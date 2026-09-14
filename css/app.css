@@ -1,0 +1,31 @@
+/*
+  App-specific additions for Weekly Report.
+  This file is layered ON TOP of the vendored docs/design-system/css/styles.css —
+  it never overrides a token or duplicates a component, it only adds the one
+  status variant that content genuinely needs (a "no-show" chip) and a couple
+  of small layout helpers, using existing tokens throughout. See
+  docs/design-system/DESIGN-GUIDELINES.md before adding anything else here.
+*/
+
+/* Appointment status needs a third, distinct-from-neutral state beyond the
+   paid/unpaid pair: a no-show is not merely "unpaid/inactive" (grey), it is
+   the bad outcome the crit KPI card already calls out in vermillion. Same
+   class-naming style as the other chip modifier, same danger token used by
+   .kpi.crit elsewhere on this page. */
+.chip.crit{ background:var(--danger-soft); color:var(--danger-ink); }
+
+/* Topbar right-hand cluster: last-updated stamp above the export button. */
+.top-actions{ display:flex; flex-direction:column; align-items:flex-end; gap:8px; }
+.top-actions .btn{ white-space:nowrap; }
+
+/* Table filter row sits directly under the KPI/period controls and above the
+   panel grid; no new classes needed, this only tightens the gap on narrow
+   screens where .filters already reflows to two columns. */
+@media (max-width:880px){
+  .top-actions{ align-items:stretch; width:100%; }
+  .top-actions .btn{ width:100%; justify-content:center; }
+}
+
+/* "No results" state for the table, following the copy rule: say what to do
+   next, not "sorry, nothing here". Hidden by default, toggled by app.js. */
+.rtable-empty{ padding:28px 18px; text-align:center; color:var(--ink-muted); font-size:14.5px; }
