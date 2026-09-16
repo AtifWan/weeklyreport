@@ -1,98 +1,62 @@
 /*
-  Reviews & Trends — data module (Phase 1: static, hand-extracted from
-  Report #55, 16 Sep 2026).
+  Reviews & Trends — data module, keyed by report number.
 */
 (function () {
   window.DASHBOARD_DATA = window.DASHBOARD_DATA || {};
 
   window.DASHBOARD_DATA.reviews = {
-    clinics: [
-      {
-        name: 'YourGP@Crace',
-        address: '5 Baratta St, Crace ACT 2911, Australia',
-        rating: 4.8,
-        reviewCount: 1285,
-        rolling20Avg: 4.8,
-        trend: 'unchanged',
-      },
-      {
-        name: 'YourGP@Denman',
-        address: '1B Felstead Vis, Denman Prospect ACT 2611, Australia',
-        rating: 4.8,
-        reviewCount: 399,
-        rolling20Avg: 4.85,
-        trend: 'unchanged',
-      },
-      {
-        name: 'YourGP@Lyneham',
-        address: '62 Brigalow St, Lyneham ACT 2602, Australia',
-        rating: 4.8,
-        reviewCount: 236,
-        rolling20Avg: 4.8,
-        trend: 'unchanged',
-      },
-    ],
-
-    weekReviews: [
-      {
-        author: 'Diane Bray',
-        reviewerMeta: '1 review',
-        rating: 5,
-        when: '15 hours ago',
-        isNew: true,
-        text: 'Dr Julie is always supportive and thorough. Staff at reception welcoming the respectful',
-      },
-      {
-        author: 'Jo Berry',
-        reviewerMeta: '1 review',
-        rating: 5,
-        when: '16 hours ago',
-        isNew: true,
-        text: null,
-      },
-      {
-        author: 'Kendall Morrison',
-        reviewerMeta: '2 reviews',
-        rating: 5,
-        when: 'a day ago',
-        isNew: true,
-        text: null,
-      },
-      {
-        author: 'Annh Pacar',
-        reviewerMeta: 'Local Guide · 16 reviews',
-        rating: 5,
-        when: '5 days ago',
-        isNew: true,
-        text: 'I loved the building, the clinic is very clean and tidy, all the receptionists are very friendly and very helpful. The doctor that I went to see is very knowledgeable, kind and very professional. I really loved my experience over YourGP@Crace.',
-      },
-      {
-        author: 'Jordyn Singh',
-        reviewerMeta: 'Local Guide · 9 reviews · 50 photos',
-        rating: 5,
-        when: '6 days ago',
-        isNew: true,
-        text: null,
-      },
-      {
-        author: 'Harry Trivedi',
-        reviewerMeta: 'Local Guide · 4 reviews · 22 photos',
-        rating: 5,
-        when: 'a day ago',
-        isNew: true,
-        text: null,
-      },
-    ],
-
-    documentAudit: {
-      labels: [
-        'R37 (13 May)', 'R38 (19 May)', 'R39 (26 May)', 'R40 (3 Jun)', 'R41 (10 Jun)',
-        'R42 (17 Jun)', 'R43 (23 Jun)', 'R44 (30 Jun)', 'R45 (7 Jul)', 'R46 (14 Jul)',
-        'R47 (21 Jul)', 'R48 (28 Jul)', 'R49 (4 Aug)', 'R50 (11 Aug)', 'R51 (18 Aug)',
-        'R52 (25 Aug)', 'R53 (1 Sep)', 'R54 (8 Sep)', 'R55 (16 Sep)',
+    36: {
+      clinics: [
+        { name: 'YourGP@Crace', address: '5 Baratta St, Crace ACT 2911, Australia', rating: 4.7, reviewCount: 1203, rolling20Avg: 4.45, trend: 'unchanged' },
+        { name: 'YourGP@Denman', address: '1B Felstead Vis, Denman Prospect ACT 2611, Australia', rating: 4.8, reviewCount: 371, rolling20Avg: 5, trend: 'unchanged' },
+        { name: 'YourGP@Lyneham', address: '62 Brigalow St, Lyneham ACT 2602, Australia', rating: 4.8, reviewCount: 235, rolling20Avg: 4.8, trend: 'unchanged' },
       ],
-      values: [596, 612, 709, 617, 783, 835, 778, 683, 669, 719, 655, 732, 775, 790, 774, 821, 819, 877, 766],
-      note: 'Imported document volume. Older reports (e.g. Report #36) additionally break this down by upload method (Samantha Uploader / Email / Manual) — not carried into this trend in Phase 1.',
+      weekReviews: [
+        { author: 'Hilda Viljoen', reviewerMeta: '9 reviews', rating: 4, when: '2 hours ago', isNew: true, text: 'Got a flue shot and COVID booster. Easy to book, great parking, friendly staff.' },
+        { author: 'Duane Harrison', reviewerMeta: '12 reviews · 3 photos', rating: 4, when: '19 hours ago', isNew: true, text: "Dr Raymond Liu is a fantastic doctor, always willing to help. Easy to talk to and extremely knowledgeable. He's worth 5 stars. I just wish it was easier to get through on phone sometimes. As it seems like you wait forever for the phone to be picked up sometimes." },
+        { author: 'Susan Holt', reviewerMeta: '3 reviews', rating: 5, when: 'Edited 20 hours ago', isNew: true, text: 'Very well organised team. Staff pleasant and efficient. Dr Muir compassionate and committed.', ownerReply: 'Thanks Susan' },
+        { author: 'Liz Challis', reviewerMeta: '3 reviews', rating: 5, when: 'a day ago', isNew: true, text: null },
+        { author: 'Susan Edmunds', reviewerMeta: '1 review', rating: 5, when: '3 days ago', isNew: true, text: null },
+        { author: 'Henry Hilhorst', reviewerMeta: '2 reviews', rating: 5, when: '6 days ago', isNew: true, text: null, ownerReply: "Thanks for the 5 stars Henry! Stoked to know we're providing you the best care." },
+        { author: 'Tanya Hoare', reviewerMeta: '1 review', rating: 5, when: '20 hours ago', isNew: true, text: 'I had my first appointment with my Dr after leaving my previous Dr of 30 years. She was very thorough, friendly and on time.' },
+        { author: 'Sarah Hodge', reviewerMeta: '1 review', rating: 5, when: '6 days ago', isNew: true, text: null },
+      ],
+      documentAudit: {
+        labels: [
+          'R20 (13 Jan)', 'R21 (20 Jan)', 'R22 (27 Jan)', 'R23 (3 Feb)', 'R24 (10 Feb)',
+          'R25 (17 Feb)', 'R26 (24 Feb)', 'R27 (3 Mar)', 'R28 (11 Mar)', 'R29 (17 Mar)',
+          'R30 (27 Mar)', 'R31 (1 Apr)', 'R32 (9 Apr)', 'R33 (14 Apr)', 'R34 (21 Apr)',
+          'R35 (29 Apr)', 'R36 (6 May)',
+        ],
+        values: [569, 699, 610, 717, 829, 882, 769, 840, 593, 747, 805, 756, 490, 680, 688, 598, 718],
+        note: "Imported document volume. This report's own chart actually plots every report since #1 (26th Aug 2025) — 36 points — but a handful of its bars use a colour-cycling legend that doesn't read back to a reliable left-to-right order, so this trend is limited to the last 17 reports (#20–#36) it could be transcribed accurately from.",
+      },
+    },
+
+    55: {
+      clinics: [
+        { name: 'YourGP@Crace', address: '5 Baratta St, Crace ACT 2911, Australia', rating: 4.8, reviewCount: 1285, rolling20Avg: 4.8, trend: 'unchanged' },
+        { name: 'YourGP@Denman', address: '1B Felstead Vis, Denman Prospect ACT 2611, Australia', rating: 4.8, reviewCount: 399, rolling20Avg: 4.85, trend: 'unchanged' },
+        { name: 'YourGP@Lyneham', address: '62 Brigalow St, Lyneham ACT 2602, Australia', rating: 4.8, reviewCount: 236, rolling20Avg: 4.8, trend: 'unchanged' },
+      ],
+      weekReviews: [
+        { author: 'Diane Bray', reviewerMeta: '1 review', rating: 5, when: '15 hours ago', isNew: true, text: 'Dr Julie is always supportive and thorough. Staff at reception welcoming the respectful' },
+        { author: 'Jo Berry', reviewerMeta: '1 review', rating: 5, when: '16 hours ago', isNew: true, text: null },
+        { author: 'Kendall Morrison', reviewerMeta: '2 reviews', rating: 5, when: 'a day ago', isNew: true, text: null },
+        { author: 'Annh Pacar', reviewerMeta: 'Local Guide · 16 reviews', rating: 5, when: '5 days ago', isNew: true, text: 'I loved the building, the clinic is very clean and tidy, all the receptionists are very friendly and very helpful. The doctor that I went to see is very knowledgeable, kind and very professional. I really loved my experience over YourGP@Crace.' },
+        { author: 'Jordyn Singh', reviewerMeta: 'Local Guide · 9 reviews · 50 photos', rating: 5, when: '6 days ago', isNew: true, text: null },
+        { author: 'Harry Trivedi', reviewerMeta: 'Local Guide · 4 reviews · 22 photos', rating: 5, when: 'a day ago', isNew: true, text: null },
+      ],
+      documentAudit: {
+        labels: [
+          'R37 (13 May)', 'R38 (19 May)', 'R39 (26 May)', 'R40 (3 Jun)', 'R41 (10 Jun)',
+          'R42 (17 Jun)', 'R43 (23 Jun)', 'R44 (30 Jun)', 'R45 (7 Jul)', 'R46 (14 Jul)',
+          'R47 (21 Jul)', 'R48 (28 Jul)', 'R49 (4 Aug)', 'R50 (11 Aug)', 'R51 (18 Aug)',
+          'R52 (25 Aug)', 'R53 (1 Sep)', 'R54 (8 Sep)', 'R55 (16 Sep)',
+        ],
+        values: [596, 612, 709, 617, 783, 835, 778, 683, 669, 719, 655, 732, 775, 790, 774, 821, 819, 877, 766],
+        note: 'Imported document volume. Older reports (e.g. Report #36) additionally break this down by upload method (Samantha Uploader / Email / Manual) — not carried into this trend in Phase 1.',
+      },
     },
   };
 })();

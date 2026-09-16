@@ -1,0 +1,54 @@
+/*
+  Report registry — every weekly "Practice Performance Dashboard" snapshot
+  from Report #1 (26th Aug 2025) to Report #55 (16th Sep 2026), with its
+  date and whether Phase 1 has real data loaded for it.
+
+  Only #36 (6th May 2026) and #55 (16th Sep 2026) are `hasData: true` — the
+  two editions this build was given. Every other date is real (taken from
+  the date labels printed across both reports' own trend charts) but has
+  no data behind it yet; the calendar picker shows them, greyed out, ready
+  for Phase 2 to fill in as more reports are wired up.
+*/
+(function () {
+  window.DASHBOARD_DATA = window.DASHBOARD_DATA || {};
+
+  var RAW = [
+    [1, '2025-08-26'], [2, '2025-09-02'], [3, '2025-09-09'], [4, '2025-09-16'],
+    [5, '2025-09-24'], [6, '2025-09-30'], [7, '2025-10-07'], [8, '2025-10-17'],
+    [9, '2025-10-24'], [10, '2025-11-04'], [11, '2025-11-11'], [12, '2025-11-18'],
+    [13, '2025-11-25'], [14, '2025-12-03'], [15, '2025-12-09'], [16, '2025-12-16'],
+    [17, '2025-12-23'], [18, '2025-12-30'], [19, '2026-01-06'], [20, '2026-01-13'],
+    [21, '2026-01-20'], [22, '2026-01-27'], [23, '2026-02-03'], [24, '2026-02-10'],
+    [25, '2026-02-17'], [26, '2026-02-24'], [27, '2026-03-03'], [28, '2026-03-11'],
+    [29, '2026-03-17'], [30, '2026-03-27'], [31, '2026-04-01'], [32, '2026-04-09'],
+    [33, '2026-04-14'], [34, '2026-04-21'], [35, '2026-04-29'], [36, '2026-05-06'],
+    [37, '2026-05-13'], [38, '2026-05-19'], [39, '2026-05-26'], [40, '2026-06-03'],
+    [41, '2026-06-10'], [42, '2026-06-17'], [43, '2026-06-23'], [44, '2026-06-30'],
+    [45, '2026-07-07'], [46, '2026-07-14'], [47, '2026-07-21'], [48, '2026-07-28'],
+    [49, '2026-08-04'], [50, '2026-08-11'], [51, '2026-08-18'], [52, '2026-08-25'],
+    [53, '2026-09-01'], [54, '2026-09-08'], [55, '2026-09-16'],
+  ];
+
+  var LOADED = { 36: true, 55: true };
+  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+  var reports = RAW.map(function (row) {
+    var num = row[0], iso = row[1];
+    var parts = iso.split('-').map(Number);
+    var d = new Date(parts[0], parts[1] - 1, parts[2]);
+    return {
+      number: num,
+      iso: iso,
+      label: 'Report #' + num,
+      dateLabel: d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + parts[0],
+      hasData: !!LOADED[num],
+    };
+  });
+
+  window.DASHBOARD_DATA.reportsRegistry = {
+    reports: reports,
+    latest: 55,
+    byNumber: reports.reduce(function (acc, r) { acc[r.number] = r; return acc; }, {}),
+    byIso: reports.reduce(function (acc, r) { acc[r.iso] = r; return acc; }, {}),
+  };
+})();

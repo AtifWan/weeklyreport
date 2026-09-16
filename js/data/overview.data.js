@@ -3,12 +3,15 @@
 
   This page doesn't hold its own numbers. It curates a condensed view
   (status + current value + trend arrow only, no descriptions or full
-  charts) pulled from the four detail pages' own data modules, so the
-  headline figures on Overview can never drift out of sync with the
-  detail pages — there is exactly one place each number is typed in.
+  charts) pulled from the four detail pages' own data modules for
+  whichever report is currently selected, so the headline figures on
+  Overview can never drift out of sync with the detail pages — there is
+  exactly one place each number is typed in, and switching the report
+  picker just re-runs this same curation against a different report id.
 
-  Load order in index.html matters: debt.data.js, followup.data.js,
-  reviews.data.js and staff.data.js must run before this file.
+  Load order in index.html matters: reports.registry.js, debt.data.js,
+  followup.data.js, reviews.data.js and staff.data.js must run before this
+  file.
 */
 (function () {
   window.DASHBOARD_DATA = window.DASHBOARD_DATA || {};
@@ -33,27 +36,31 @@
     };
   }
 
-  function buildSections() {
+  function buildSections(reportId) {
     var sections = [];
+    var debt = D.debt && D.debt[reportId];
+    var followup = D.followup && D.followup[reportId];
+    var reviews = D.reviews && D.reviews[reportId];
+    var staff = D.staff && D.staff[reportId];
 
-    if (D.debt && D.debt.available) {
+    if (debt && debt.available) {
       sections.push({
         id: 'debt-payment',
         title: 'Debt & Payment Processing',
         pageId: 'debt',
-        cards: D.debt.groups.reduce(function (acc, g) {
+        cards: debt.groups.reduce(function (acc, g) {
           return acc.concat(g.trackers.map(condensed));
         }, []),
       });
     }
 
-    if (D.followup) {
-      var followupCards = D.followup.queueTrackers.map(condensed);
+    if (followup) {
+      var followupCards = followup.queueTrackers.map(condensed);
 
       // Per-clinic folders: one condensed card per folder type, status =
       // worst of its clinics (atrisk > average > good) since Overview
       // shows one tile per major tracker, not per clinic.
-      D.followup.perClinicFolders.forEach(function (folder) {
+      followup.perClinicFolders.forEach(function (folder) {
         var worst = 'good';
         folder.clinics.forEach(function (c) {
           if (c.status === 'atrisk') worst = 'atrisk';
@@ -70,8 +77,8 @@
         });
       });
 
-      if (D.followup.patientClaiming) {
-        var pc = D.followup.patientClaiming;
+      if (followup.patientClaiming) {
+        var pc = followup.patientClaiming;
         followupCards.push({
           id: 'patient-claiming',
           label: pc.label,
@@ -84,7 +91,7 @@
         });
       }
 
-      D.followup.hotdocNuas.forEach(function (t) {
+      followup.hotdocNuas.forEach(function (t) {
         if (t.olderReportOnly) return;
         followupCards.push(condensed(t));
       });
@@ -95,7 +102,7 @@
         id: 'at-a-glance',
         title: 'At a Glance',
         pageId: 'followup',
-        cards: D.followup.atAGlance
+        cards: followup.atAGlance
           .filter(function (i) { return !i.olderReportOnly; })
           .map(function (i) {
             return { id: i.id, label: i.label, status: i.status, current: i.value, previous: null, arrow: null, target: null };
@@ -103,12 +110,12 @@
       });
     }
 
-    if (D.reviews) {
+    if (reviews) {
       sections.push({
         id: 'reviews',
         title: 'Reviews & Trends',
         pageId: 'reviews',
-        cards: D.reviews.clinics.map(function (c) {
+        cards: reviews.clinics.map(function (c) {
           return {
             id: c.name,
             label: c.name.replace('YourGP@', ''),
@@ -123,16 +130,16 @@
       });
     }
 
-    if (D.staff) {
+    if (staff) {
       sections.push({
         id: 'staff',
         title: 'Staff & Doctors',
         pageId: 'staff',
         cards: [
-          { id: 'staff-total', label: 'Total staff', status: null, current: D.staff.totals.total, previous: null, arrow: null, target: null },
-          { id: 'staff-onboarding', label: 'Onboarding', status: 'good', current: D.staff.totals.onboarding, previous: null, arrow: null, target: null },
-          { id: 'staff-induction', label: 'In induction', status: 'average', current: D.staff.totals.induction, previous: null, arrow: null, target: null },
-          { id: 'staff-offboarding', label: 'Offboarding', status: 'average', current: D.staff.totals.offboarding, previous: null, arrow: null, target: null },
+          { id: 'staff-total', label: 'Total staff', status: null, current: staff.totals.total, previous: null, arrow: null, target: null },
+          { id: 'staff-onboarding', label: 'Onboarding', status: 'good', current: staff.totals.onboarding, previous: null, arrow: null, target: null },
+          { id: 'staff-induction', label: 'In induction', status: 'average', current: staff.totals.induction, previous: null, arrow: null, target: null },
+          { id: 'staff-offboarding', label: 'Offboarding', status: 'average', current: staff.totals.offboarding, previous: null, arrow: null, target: null },
         ],
       });
     }
@@ -140,15 +147,19 @@
     return sections;
   }
 
+  function reportMeta(reportId) {
+    var reg = D.reportsRegistry.byNumber[reportId];
+    var followup = D.followup && D.followup[reportId];
+    return {
+      number: reportId,
+      label: reg.label,
+      dateLabel: reg.dateLabel,
+      hotdocCommentary: followup ? followup.hotdocCommentary : null,
+    };
+  }
+
   D.overview = {
-    reportMeta: {
-      number: 55,
-      label: 'Report #55',
-      snapshot: '9:30am, Wednesday 16th September 2026',
-      period: '7th August 2026 – 11th September 2026',
-    },
-    get sections() {
-      return buildSections();
-    },
+    buildSections: buildSections,
+    reportMeta: reportMeta,
   };
 })();

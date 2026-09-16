@@ -45,10 +45,6 @@
         Staff &amp; Doctors
       </button>
     </nav>
-    <div class="side-user">
-      <div class="su-id"><div class="su-av">A</div><span class="su-email">atif.wan@ygp.au</span></div>
-      <button class="signout">Sign out</button>
-    </div>
   </aside>
 
   <main class="main">
@@ -60,7 +56,15 @@
         <div class="tt" id="page-title">Overview</div>
         <div class="ts" id="page-subtitle">At-a-glance summary across every tracked section</div>
       </div>
-      <button class="signout mob-only">Sign out</button>
+      <div class="spacer"></div>
+      <div class="report-picker" id="report-picker">
+        <button class="report-picker-btn" id="report-picker-btn" aria-haspopup="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="16" rx="2"/><path d="M3.5 9.5h17"/><path d="M8 2.5v4M16 2.5v4"/></svg>
+          <span id="report-picker-label">Report</span>
+          <svg class="rp-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="report-picker-panel" id="report-picker-panel"></div>
+      </div>
     </div>
 
     <div class="content">
@@ -73,10 +77,15 @@
   </main>
 </div>
 
+<div class="chart-tip" id="chart-tip"></div>
+
 <!-- Phase 1 data modules: one per page, each a self-contained script that
-     assigns into window.DASHBOARD_DATA. Order matters — overview.data.js
-     curates its cards from the other four, so it loads last. Phase 2 swaps
-     these for a live data source without touching app.js. -->
+     assigns into window.DASHBOARD_DATA. Order matters — reports.registry.js
+     first (the calendar picker's date list), then the four detail-page
+     modules, then overview.data.js last since it curates its cards from
+     those four. Phase 2 swaps these for a live data source without
+     touching app.js. -->
+<script src="js/data/reports.registry.js"></script>
 <script src="js/data/debt.data.js"></script>
 <script src="js/data/followup.data.js"></script>
 <script src="js/data/reviews.data.js"></script>

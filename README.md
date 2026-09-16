@@ -6,14 +6,16 @@ around. Built on the YourGP design system so it looks and behaves like the
 rest of YourGP's internal tools.
 
 **Phase 1 (this build):** static/mock data display only, hand-extracted from
-two real editions of the report (Report #55, 16th September 2026, and
-Report #36, 6th May 2026). No backend, no build step — open `index.html`
-through a local static server and it works.
+two real editions of the report — Report #55 (16th September 2026) and
+Report #36 (6th May 2026) — with a report picker to switch between them.
+No backend, no build step — open `index.html` through a local static
+server and it works.
 
 **Phase 2 (future):** point the data modules in `js/data/` at a live source
-(an API, a scheduled export) instead of the hand-typed values below. The
-renderers in `js/app.js` never change — they only read the shapes documented
-in those data files.
+(an API, a scheduled export) instead of the hand-typed values below, and
+extend `reports.registry.js` as more weekly reports come in. The renderers
+in `js/app.js` never change — they only read the shapes documented in
+those data files, keyed by report number.
 
 ## Running it locally
 
@@ -34,62 +36,97 @@ Reachable from the sidebar (or the mobile drawer under the hamburger icon),
 routed client-side via the URL hash (`#/overview`, `#/debt`, `#/followup`,
 `#/reviews`, `#/staff`):
 
-1. **Overview** — condensed traffic-light + current value + trend arrow for
-   every tracker across all four other pages, grouped by section, each
-   group linking through to its detail page. It holds no numbers of its
-   own; it's assembled at load time from the other four data modules so it
-   can never drift out of sync with the detail pages.
+1. **Overview** — a "Needs attention" panel pulling every at-risk tracker
+   to the top (or a plain "nothing flagged" note when there isn't one), a
+   Good/Average/At-risk health strip, then condensed traffic-light +
+   current value + trend-arrow cards for every tracker across all four
+   other pages, grouped by section. It holds no numbers of its own — it's
+   assembled at load time from the other four data modules for whichever
+   report is selected, so it can never drift out of sync with them. Every
+   card is clickable and jumps straight to (and briefly highlights) that
+   tracker on its detail page.
 2. **Debt & Payment Processing** — 3rd Party Debt, Payment Processing &
    Remittance, Doctor Disbursement, Payment Discrepancies. Full tracker
    cards: traffic light, current vs. target, plain-language description,
-   5-week status history.
+   5-week status history, each section collapsible. Guarded by an
+   `available` flag since this whole section doesn't exist before
+   Report #37.
 3. **Follow-Up & Action Queues** — Medicare Rejections, Held Billings,
    Reception to Advise, Uncompleted Appointments, eReferrals Out,
    Unallocated Reports (each with an 18/19-report trend line); Faxes Out
    Folder and Direct-to-Patient File Folder per clinic; Patient Claiming
    (per clinic + a 4-report trend); the "At a Glance" tile; HotDoc NUAs.
+   Has its own search box and status filter (Good/Average/At risk) across
+   every tracker, clinic tile and at-a-glance row on the page.
 4. **Reviews & Trends** — Google reviews per clinic (rating, review count,
-   rolling-20 average, trend arrow), the week's individual review snippets,
-   and the Document Audit volume trend.
+   rolling-20 average, trend arrow), the week's individual review snippets
+   (with the practice's own replies where the source showed one), and the
+   Document Audit volume trend.
 5. **Staff & Doctors** — the SLIDE onboarding/induction/offboarding
-   dashboard as a 3-column kanban board, with per-person progress.
+   dashboard as a 3-column kanban board, with per-person progress and a
+   name/role/department/coach search box.
+
+## The report picker
+
+The calendar button in the top-right (📅 "Report #55 · 16 Sep 2026") opens
+a popover with:
+- **Quick-select** buttons for every report that actually has data loaded
+  (currently #36 and #55).
+- **A real month calendar** built from `js/data/reports.registry.js` —
+  every Wednesday from Report #1 (26th Aug 2025) to Report #55 has its
+  real date plotted, coloured teal and clickable if data is loaded, or
+  greyed out and disabled (with a "not loaded in Phase 1" tooltip) if not.
+
+Switching reports re-renders every page against the newly selected
+report's data the next time it's visited — including Overview, which
+recomputes its whole curated view.
 
 ## Data modules — the Phase 2 seam
 
-Every number lives in `js/data/*.js`, one file per page (plus
-`overview.data.js`, which derives its cards from the other four). Each is a
-plain script that assigns into a shared `window.DASHBOARD_DATA` object —
-classic scripts rather than ES modules so the app also runs by double
-clicking `index.html` in a browser that allows local script tags, no
-bundler required.
+Every number lives in `js/data/*.js`: one file per page, each keyed by
+report number (`window.DASHBOARD_DATA.followup[55]`,
+`...followup[36]`, etc.), plus `reports.registry.js` (the full list of
+report dates and which ones are loaded) and `overview.data.js` (which
+derives its cards from the other four for whichever report is active).
+Each is a plain script assigning into a shared `window.DASHBOARD_DATA`
+object — classic scripts rather than ES modules so the app also runs by
+double clicking `index.html` in a browser that allows local script tags,
+no bundler required.
 
 **The schema is built around real reports changing shape week to week.**
-Comparing Report #55 (16th Sep 2026) against Report #36 (6th May 2026)
-showed several fields that only exist in one edition:
+Comparing Report #55 against Report #36 showed several fields that only
+exist in one edition:
 
 - The entire **Debt Management / Payment Processing & Remittance / Doctor
   Disbursement / Payment Discrepancies** section, and the **Patient
   Claiming** tracker, don't exist before Report #37 — Report #36 has
   neither. `debt.data.js` has an `available` flag the page checks before
-  rendering anything; when false (or the field is simply omitted) the page
-  shows an explanatory empty state instead of a blank or broken layout.
+  rendering anything, and `followup.data.js` simply omits
+  `patientClaiming` for #36; when either is missing, the page shows an
+  explanatory empty state instead of a blank or broken layout.
 - Report #36's "At a Glance" tile includes **Healthlink Forms in Parked**
   (12 that week); Report #55 has dropped it. Report #36's **HotDoc NUAs**
   tracks a third **To Action** tracker (with its own traffic light) that
   Report #55 no longer shows as a dedicated card (though the number still
   appears in HotDoc's own raw widget). Both are modelled as an
-  `olderReportOnly` item so future data can supply them or omit them
-  without a code change, and the current UI renders a plainly-labelled
-  "older reports only" placeholder for each rather than pretending they
-  don't exist.
-- Trend history length varies: most trend charts print the last 19 reports,
-  a few tiles' 4/5-week status strips are shorter, and it's normal for
-  arrays to be different lengths report to report — nothing assumes a
-  fixed size.
+  `olderReportOnly` item on the report that dropped them, so future data
+  can supply or omit them without a code change — the UI renders a
+  plainly-labelled "older reports only" placeholder for each rather than
+  pretending they don't exist.
+- Trend history length varies: most trend charts print the last 19
+  reports, a few tiles' status strips are shorter (4 or 5 weeks), and it's
+  normal for arrays to be different lengths report to report — nothing
+  assumes a fixed size. A `trend: null` (as opposed to the field simply
+  not existing) marks a tracker whose source chart uses a colour-cycling
+  legend that couldn't be read back to a reliable left-to-right order —
+  see Report #36's Unallocated Reports and Faxes Out Folder — and the UI
+  shows a plain note rather than guessing at numbers.
 
 When wiring up Phase 2, the shape to match is whatever's already in
-`js/data/`: a `null`/omitted field or a missing group is meant to be handled
-gracefully, not treated as a data error.
+`js/data/`: a `null`/omitted field or a missing group is meant to be
+handled gracefully, not treated as a data error. New reports just need a
+new key added to each data module plus an entry (or a flipped `hasData`)
+in `reports.registry.js`.
 
 ## The traffic light: a deliberate, scoped exception
 
@@ -106,6 +143,23 @@ either: every status also carries a shape (✓ / – / ✗) and a text label
 ("Good" / "Average" / "At risk"), and the three-light traffic signal icon
 reads correctly in greyscale by which light is lit, not just its hue.
 
+## Interactivity
+
+- **Custom chart tooltips** — every chart point/bar carries a `data-tip`
+  attribute; a single delegated listener shows the design system's own
+  dark pill tooltip (`.chart-tip`) following the cursor, instead of the
+  plain browser title tooltip.
+- **Clickable drill-through** — every card on Overview is a full click
+  target (and keyboard-focusable) that jumps to its tracker's detail page
+  and briefly highlights it there.
+- **Search & filter** — Follow-Up & Action Queues has a search box and a
+  Good/Average/At-risk status filter across every tracker, clinic tile
+  and at-a-glance row; Staff & Doctors has a name/role/department/coach
+  search across all three kanban columns.
+- **Collapsible sections** — every group on Debt & Payment Processing and
+  Follow-Up & Action Queues can be collapsed to focus on one area at a
+  time.
+
 ## What's reused vs. added
 
 - `docs/design-system/` is the supplied design system, vendored as-is —
@@ -113,14 +167,20 @@ reads correctly in greyscale by which light is lit, not just its hue.
   in this app. `index.html` links its stylesheet and assets directly.
 - `css/app.css` adds only what this dashboard's content needs beyond that
   library: the traffic-light components, history strips, tracker/kanban/
-  review cards, and the inline SVG chart helpers in `js/app.js` (a small
-  line-chart and bar-chart renderer, no external charting library).
-  Existing classes (`.kpi`, `.panel`, `.chip`, `.rtable`, `.brow`, `.pill`,
-  `.grid2`, the app shell) are reused unmodified everywhere they fit.
+  review cards, the report picker/calendar popover, and the inline SVG
+  chart helpers in `js/app.js` (a small line-chart and bar-chart renderer,
+  no external charting library). Existing classes (`.kpi`, `.panel`,
+  `.chip`, `.rtable`, `.brow`, `.pill`, `.grid2`, `.filters`, `.chart-tip`,
+  the app shell) are reused unmodified everywhere they fit.
 
 ## Known, deliberate data quirks
 
-A couple of dates in the Staff & Doctors data look inconsistent (e.g. an
-offboarding "Last Day of Work" earlier than its "SLIDE Offboarding
-Started" date) — that's transcribed exactly as printed in the source
-SLIDE dashboard screenshot, not a bug introduced here.
+A couple of dates/headcounts look inconsistent across the two reports —
+transcribed exactly as printed in the source, not bugs introduced here:
+- Report #36 lists **Lisa Martin** in both the Onboarding column and as
+  the first Induction card (the Induction column even carries a "5
+  people" badge while the stat tile says "4 in induction") — she's
+  mid-transition between the two stages in the source screenshot.
+- Report #55's offboarding dates for **Maria Ianelli** and **Neena Sood**
+  show a "Last Day of Work" earlier than their "SLIDE Offboarding
+  Started" date.

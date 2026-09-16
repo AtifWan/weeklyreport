@@ -1,15 +1,26 @@
 /*
   Practice Performance Dashboard — router + renderers.
   Reads from window.DASHBOARD_DATA (populated by js/data/*.js, loaded
-  before this file) and renders each of the five pages on demand. Swapping
-  Phase 1's static data modules for a live fetch in Phase 2 changes nothing
-  here — the renderers only ever read the shared tracker/data shapes.
+  before this file) and renders each of the five pages for whichever
+  report is currently selected. Swapping Phase 1's static data modules for
+  a live data source in Phase 2 changes nothing here — the renderers only
+  ever read the shapes documented in those data files, keyed by report
+  number.
 */
 (function () {
   'use strict';
 
   var D = window.DASHBOARD_DATA;
+  var REG = D.reportsRegistry;
   var PAGES = ['overview', 'debt', 'followup', 'reviews', 'staff'];
+
+  var state = {
+    page: 'overview',
+    reportId: REG.latest,
+    calendarMonthIso: null, // set on first picker open
+  };
+
+  var rendered = {}; // page -> reportId last rendered for, so a report switch forces a re-render
 
   /* ---------- tiny helpers ---------- */
 
@@ -33,10 +44,9 @@
     return { good: '✓', average: '–', atrisk: '✕' }[status] || '?';
   }
 
-  function el(html) {
-    var t = document.createElement('template');
-    t.innerHTML = html.trim();
-    return t.content.firstElementChild;
+  function shortDate(label) {
+    var m = String(label).match(/\(([^)]+)\)/);
+    return m ? m[1] : String(label);
   }
 
   /* ---------- shared bits: traffic light, history strip, arrow ---------- */
@@ -53,10 +63,15 @@
     if (!history || !history.length) return '';
     var dots = history
       .map(function (s) {
-        return '<span class="hd ' + s + '" title="' + statusWord(s) + '">' + histGlyph(s) + '</span>';
+        return '<span class="hd ' + s + '" data-tip="' + statusWord(s) + '">' + histGlyph(s) + '</span>';
       })
       .join('');
     return '<div class="tlhist">' + dots + '</div><div class="tlhist-lbl">' + esc(label || (history.length + '-week history, oldest → last week')) + '</div>';
+  }
+
+  function miniHistDots(history) {
+    if (!history || !history.length) return '';
+    return '<div class="mini-hist">' + history.map(function (s) { return '<i class="' + s + '"></i>'; }).join('') + '</div>';
   }
 
   function arrowHtml(arrow) {
@@ -65,7 +80,7 @@
     return '<span class="tcard-arrow ' + arrow + '">' + glyph + '</span>';
   }
 
-  /* ---------- chart helpers (inline SVG, no library) ---------- */
+  /* ---------- chart helpers (inline SVG, no library, custom tooltips via data-tip) ---------- */
 
   function niceMax(max) {
     if (max <= 0) return 10;
@@ -90,7 +105,7 @@
     var max = niceMax(Math.max.apply(null, allVals.concat([1])));
     var n = values.length;
     var stepX = n > 1 ? innerW / (n - 1) : 0;
-    var tickEvery = Math.max(1, Math.ceil(n / 7));
+    var tickEvery = Math.max(1, Math.ceil(n / 6));
 
     function xy(i, v) {
       var x = padL + stepX * i;
@@ -113,7 +128,7 @@
         var lbl = esc(labels[i] || '');
         var showVal = n <= 8 || i % tickEvery === 0 || i === n - 1;
         return (
-          '<circle class="tc-dot" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="2.4"><title>' + lbl + ': ' + v + '</title></circle>' +
+          '<circle class="tc-dot" data-tip="' + lbl + ': ' + v + '" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="5"/>' +
           (showVal ? '<text class="tc-val" x="' + p[0].toFixed(1) + '" y="' + (p[1] - 5).toFixed(1) + '" text-anchor="middle">' + v + '</text>' : '')
         );
       })
@@ -123,8 +138,7 @@
       .map(function (lbl, i) {
         if (i % tickEvery !== 0 && i !== n - 1) return '';
         var p = xy(i, 0);
-        var short = (String(lbl).match(/^R\d+/) || [String(lbl)])[0];
-        return '<text class="tc-x" x="' + p[0].toFixed(1) + '" y="' + (H - 4) + '" text-anchor="middle">' + esc(short) + '</text>';
+        return '<text class="tc-x" x="' + p[0].toFixed(1) + '" y="' + (H - 4) + '" text-anchor="middle">' + esc(shortDate(lbl)) + '</text>';
       })
       .join('');
 
@@ -149,29 +163,41 @@
     opts = opts || {};
     var values = series.values, labels = series.labels;
     var n = values.length;
-    // Default viewBox assumes a wide, full-panel chart (e.g. Document
-    // Audit, 19 bars). A narrower call site (e.g. the 4-bar Patient
-    // Claiming charts, each in a half-width grid2 column) passes a
-    // smaller `width` so its labels don't scale down into illegibility,
-    // and skips the rotation it doesn't need with only a few short labels.
-    var W = opts.width || 900, H = 190, padL = 34, padR = 10, padT = 16, padB = opts.rotateLabels === false ? 26 : 40;
+    var willRotate = opts.rotateLabels !== false && n > 6;
+    var W = opts.width || 900, H = willRotate ? 205 : 190, padL = 34, padR = 10, padT = 16, padB = opts.rotateLabels === false ? 26 : 40;
     var innerW = W - padL - padR, innerH = H - padT - padB;
     var max = niceMax(Math.max.apply(null, values));
     var gap = 4;
     var barW = innerW / n - gap;
-    var rotate = opts.rotateLabels !== false && n > 6;
+    var rotate = willRotate;
+    // Rotated date labels ("13 May") are much wider than the "R37" report
+    // codes this chart used to show — at 19+ bars, printing every single
+    // one overlaps its neighbours into an unreadable smear. Thin them out
+    // the same way the trend line chart does, but always keep the last one
+    // (the most recent report) legible.
+    var tickEvery = rotate ? Math.max(1, Math.ceil(n / 12)) : 1;
+    // A -55° rotated label anchored near the very bottom edge swings its
+    // *start* well below that anchor point (roughly textWidth * sin(55°)
+    // further down) — anchored at H-8 that overshoots the viewBox entirely
+    // and gets clipped, which is why long date labels ("13 May") used to
+    // render as just their last couple of letters. Anchoring higher, right
+    // under the axis, keeps the whole rotated label inside the viewBox.
+    var labelY = rotate ? padT + innerH + 9 : H - 8;
 
     var bars = values
       .map(function (v, i) {
         var x = padL + i * (barW + gap);
         var h = (v / max) * innerH;
         var y = padT + innerH - h;
-        var short = (String(labels[i]).match(/^R\d+/) || [String(labels[i])])[0];
-        var xLabel = rotate
-          ? '<text class="bc-x" x="' + (x + barW / 2).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="end" transform="rotate(-55 ' + (x + barW / 2).toFixed(1) + ' ' + (H - 8) + ')">' + esc(short) + '</text>'
-          : '<text class="bc-x" x="' + (x + barW / 2).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">' + esc(short) + '</text>';
+        var short = shortDate(labels[i]);
+        var showLabel = i % tickEvery === 0 || i === n - 1;
+        var xLabel = !showLabel
+          ? ''
+          : rotate
+          ? '<text class="bc-x" x="' + (x + barW / 2).toFixed(1) + '" y="' + labelY.toFixed(1) + '" text-anchor="end" transform="rotate(-55 ' + (x + barW / 2).toFixed(1) + ' ' + labelY.toFixed(1) + ')">' + esc(short) + '</text>'
+          : '<text class="bc-x" x="' + (x + barW / 2).toFixed(1) + '" y="' + labelY.toFixed(1) + '" text-anchor="middle">' + esc(short) + '</text>';
         return (
-          '<rect class="bc-bar" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + h.toFixed(1) + '"><title>' + esc(labels[i]) + ': ' + v + '</title></rect>' +
+          '<rect class="bc-bar" data-tip="' + esc(labels[i]) + ': ' + v + '" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + h.toFixed(1) + '"/>' +
           '<text class="bc-val" x="' + (x + barW / 2).toFixed(1) + '" y="' + (y - 4).toFixed(1) + '" text-anchor="middle">' + v + '</text>' +
           xLabel
         );
@@ -185,62 +211,186 @@
     );
   }
 
+  function sparkSVG(values) {
+    if (!values || values.length < 2) return '';
+    var vals = values.slice(-8);
+    var W = 90, H = 26, pad = 3;
+    var max = Math.max.apply(null, vals), min = Math.min.apply(null, vals);
+    var range = max - min || 1;
+    var n = vals.length;
+    var stepX = (W - pad * 2) / (n - 1);
+    var pts = vals.map(function (v, i) {
+      var x = pad + stepX * i;
+      var y = H - pad - ((v - min) / range) * (H - pad * 2);
+      return x.toFixed(1) + ',' + y.toFixed(1);
+    });
+    var path = pts.map(function (p, i) { return (i === 0 ? 'M' : 'L') + p; }).join(' ');
+    var last = pts[pts.length - 1].split(',');
+    return (
+      '<svg class="sparkmini" viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true">' +
+      '<path d="' + path + '"/>' +
+      '<circle cx="' + last[0] + '" cy="' + last[1] + '" r="2.4"/>' +
+      '</svg>'
+    );
+  }
+
   function stars(rating) {
     var full = Math.round(rating);
     return '<span class="rc-stars" aria-label="' + rating + ' out of 5 stars">' + '★'.repeat(full) + '☆'.repeat(5 - full) + '</span>';
+  }
+
+  /* ---------- custom chart tooltip (replaces the plain browser tooltip) ---------- */
+
+  function initTooltip() {
+    var tip = document.getElementById('chart-tip');
+    document.addEventListener('mousemove', function (e) {
+      var el = e.target.closest && e.target.closest('[data-tip]');
+      if (!el) {
+        tip.classList.remove('show');
+        return;
+      }
+      tip.textContent = el.getAttribute('data-tip');
+      var x = e.clientX + 16, y = e.clientY + 16;
+      if (x + 220 > window.innerWidth) x = e.clientX - 16 - 220;
+      tip.style.left = x + 'px';
+      tip.style.top = y + 'px';
+      tip.classList.add('show');
+    });
+    document.addEventListener('mouseleave', function () { tip.classList.remove('show'); }, true);
+  }
+
+  /* ---------- collapsible section header ---------- */
+
+  var collapseSeq = 0;
+
+  function sectionHead(title, opts) {
+    opts = opts || {};
+    collapseSeq += 1;
+    var bodyId = 'sec-body-' + collapseSeq;
+    var right = opts.right || '';
+    return {
+      bodyId: bodyId,
+      openTag:
+        '<div class="section-head">' +
+        '<button class="section-toggle" data-collapse-target="' + bodyId + '" aria-expanded="true">' +
+        '<svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>' +
+        '<h2>' + esc(title) + '</h2></button>' +
+        right +
+        '</div>' +
+        '<div class="collapsible-body" id="' + bodyId + '">',
+      closeTag: '</div>',
+    };
+  }
+
+  function wireCollapsibles(root) {
+    root.querySelectorAll('.section-toggle').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var body = document.getElementById(btn.dataset.collapseTarget);
+        var open = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+        btn.classList.toggle('collapsed', open);
+        if (body) body.hidden = open;
+      });
+    });
+  }
+
+  /* ---------- drill-through highlight ---------- */
+
+  function flashHighlight(el) {
+    if (!el) return;
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    el.classList.add('flash-highlight');
+    setTimeout(function () { el.classList.remove('flash-highlight'); }, 1700);
   }
 
   /* ---------- Overview ---------- */
 
   function renderOverview() {
     var root = document.getElementById('view-overview');
-    var o = D.overview;
-    var meta =
-      '<div class="report-meta"><span><b>' + esc(o.reportMeta.label) + '</b></span>' +
-      '<span>Snapshot: ' + esc(o.reportMeta.snapshot) + '</span>' +
-      '<span>Reporting period: ' + esc(o.reportMeta.period) + '</span></div>';
+    var meta = D.overview.reportMeta(state.reportId);
+    var sections = D.overview.buildSections(state.reportId);
 
-    var sections = o.sections
+    var allCards = sections.reduce(function (acc, s) { return acc.concat(s.cards.map(function (c) { return Object.assign({}, c, { sectionTitle: s.title, pageId: s.pageId }); })); }, []);
+    var atRisk = allCards.filter(function (c) { return c.status === 'atrisk'; });
+    var counts = { good: 0, average: 0, atrisk: 0 };
+    allCards.forEach(function (c) { if (c.status) counts[c.status]++; });
+
+    var html = '<div class="report-meta"><b>' + esc(meta.label) + '</b><span>' + esc(meta.dateLabel) + '</span>' +
+      (meta.hotdocCommentary ? '<span>' + esc(meta.hotdocCommentary) + '</span>' : '') + '</div>';
+
+    html += '<div class="health-strip">' +
+      '<div class="health-chip good"><span class="tl-dot good"></span>' + counts.good + ' Good</div>' +
+      '<div class="health-chip average"><span class="tl-dot average"></span>' + counts.average + ' Average</div>' +
+      '<div class="health-chip atrisk"><span class="tl-dot atrisk"></span>' + counts.atrisk + ' At risk</div>' +
+      '</div>';
+
+    if (atRisk.length) {
+      html += '<div class="hero-attention">' +
+        '<h2>⚠ Needs attention (' + atRisk.length + ')</h2>' +
+        '<div class="tcards">' + atRisk.map(function (c) { return tcardHtml(c, true); }).join('') + '</div>' +
+        '</div>';
+    } else {
+      html += '<div class="hero-clear">✓ Nothing is flagged at risk this week — nice work.</div>';
+    }
+
+    html += sections
       .map(function (sec) {
-        var cards = sec.cards
-          .map(function (c) {
-            return (
-              '<div class="tcard">' +
-              '<div class="tcard-top"><span class="tcard-label">' + esc(c.label) + '</span>' +
-              (c.status ? '<span class="tl-dot ' + c.status + '" title="' + statusWord(c.status) + '"></span>' : '') +
-              '</div>' +
-              '<div class="tcard-val"><span class="v">' + esc(c.current == null ? '—' : c.current) + '</span>' + arrowHtml(c.arrow) + '</div>' +
-              (c.previous != null ? '<div class="tcard-target">was ' + esc(c.previous) + '</div>' : '') +
-              (c.target ? '<div class="tcard-target">' + (c.plainCaption ? '' : 'Target: ') + esc(c.target) + '</div>' : '') +
-              '</div>'
-            );
-          })
-          .join('');
+        var cards = sec.cards.map(function (c) { return tcardHtml(Object.assign({}, c, { pageId: sec.pageId }), false); }).join('');
         return (
-          '<div class="section-head"><h2>' + esc(sec.title) + '</h2>' +
+          '<div class="section-head"><h2>' + sectionIcon(sec.pageId) + esc(sec.title) + '</h2>' +
           '<button class="section-link" data-goto="' + sec.pageId + '">View detail →</button></div>' +
           '<div class="tcards">' + cards + '</div>'
         );
       })
       .join('');
 
-    root.innerHTML = meta + sections;
+    root.innerHTML = html;
     root.querySelectorAll('[data-goto]').forEach(function (btn) {
-      btn.addEventListener('click', function () { location.hash = '#/' + btn.dataset.goto; });
+      btn.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); btn.click(); }
+      });
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        navigate(btn.dataset.goto, btn.dataset.anchor);
+      });
     });
+  }
+
+  function sectionIcon(pageId) {
+    var icons = {
+      debt: '<svg class="sh-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2.5H6.5A1.5 1.5 0 0 0 5 4v16a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 20V7.5z"/><path d="M14 2.5V8h5"/><path d="M8.5 13h7M8.5 16.5h7"/></svg>',
+      followup: '<svg class="sh-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 16.5 9 10.5 13 14.5 21 6.5"/><polyline points="15 6.5 21 6.5 21 12.5"/></svg>',
+      reviews: '<svg class="sh-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.3l2.4 5 5.5.6-4 3.8 1 5.4-4.9-2.7-4.9 2.7 1-5.4-4-3.8 5.5-.6z"/></svg>',
+      staff: '<svg class="sh-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3.5 20c0-3.5 2.5-5.5 5.5-5.5s5.5 2 5.5 5.5"/><circle cx="17" cy="9" r="2.3"/><path d="M14.8 14.2c2.7.3 4.7 2.1 4.7 5.3"/></svg>',
+    };
+    return icons[pageId] || '';
+  }
+
+  function tcardHtml(c, inHero) {
+    return (
+      '<div class="tcard tcard-clickable' + (c.status ? ' rail-' + c.status : '') + '" data-goto="' + c.pageId + '" data-anchor="tr-' + c.id + '" tabindex="0" role="button">' +
+      '<div class="tcard-top"><span class="tcard-label">' + esc(c.label) + '</span>' +
+      (c.status ? '<span class="tl-dot ' + c.status + '" data-tip="' + statusWord(c.status) + '"></span>' : '') +
+      '</div>' +
+      '<div class="tcard-val"><span class="v">' + esc(c.current == null ? '—' : c.current) + '</span>' + arrowHtml(c.arrow) + '</div>' +
+      (c.previous != null ? '<div class="tcard-target">was ' + esc(c.previous) + '</div>' : '') +
+      (c.target ? '<div class="tcard-target">' + (c.plainCaption ? '' : 'Target: ') + esc(c.target) + '</div>' : '') +
+      (inHero ? '<div class="tcard-section">' + esc(c.sectionTitle) + '</div>' : '') +
+      '</div>'
+    );
   }
 
   /* ---------- Debt & Payment Processing ---------- */
 
   function trackerCardHtml(t) {
     return (
-      '<div class="tracker-card">' +
+      '<div class="tracker-card" id="tr-' + t.id + '">' +
       '<div class="tracker-top">' + tlightHtml(t.status) +
       '<div class="tracker-head"><h4>' + esc(t.label) + '</h4>' +
       '<span class="tl-label ' + (t.status || 'none') + '">' + statusWord(t.status) + '</span></div></div>' +
       '<div class="tracker-current ' + (t.status || 'none') + '"><b>Current: ' + esc(t.current) + '</b>Target: ' + esc(t.target) + '</div>' +
       (t.description ? '<p class="tracker-desc">' + esc(t.description) + '</p>' : '') +
-      (t.trend ? trendChartSVG(t.trend, { secondary: t.trendSecondary }) : '') +
+      (t.trend ? trendChartSVG(t.trend, { secondary: t.trendSecondary }) : (t.trend === null && t.history5 ? '<p class="tracker-desc muted-note">Trend chart not available for this report — see the README for why.</p>' : '')) +
       '<div class="tracker-foot">' +
       (t.previous != null ? '<span class="tracker-vs">Was ' + esc(t.previous) + '</span>' : '<span></span>') +
       histStripHtml(t.history5) +
@@ -250,24 +400,23 @@
 
   function renderDebt() {
     var root = document.getElementById('view-debt');
-    var debt = D.debt;
+    var debt = D.debt[state.reportId];
     if (!debt || !debt.available) {
       root.innerHTML =
         '<div class="empty-state"><b>No Debt & Payment Processing data in this report.</b><br>' +
-        'This section is a newer addition to the Practice Performance Dashboard — older editions (e.g. Report #36, 6th May 2026) do not include it. ' +
-        'Nothing to omit here except the whole page; it will appear automatically once a report that includes it is loaded.</div>';
+        esc(debt ? debt.note : 'This section is a newer addition to the Practice Performance Dashboard.') +
+        '</div>';
       return;
     }
     var html = '<div class="report-meta"><b>' + esc(debt.asOf) + '</b><span>' + esc(debt.note) + '</span></div>';
     html += debt.groups
       .map(function (g) {
-        return (
-          '<div class="section-head"><h2>' + esc(g.title) + '</h2></div>' +
-          '<div class="trackers">' + g.trackers.map(trackerCardHtml).join('') + '</div>'
-        );
+        var sh = sectionHead(g.title);
+        return sh.openTag + '<div class="trackers">' + g.trackers.map(trackerCardHtml).join('') + '</div>' + sh.closeTag;
       })
       .join('');
     root.innerHTML = html;
+    wireCollapsibles(root);
   }
 
   /* ---------- Follow-Up & Action Queues ---------- */
@@ -276,7 +425,8 @@
     var tiles = folder.clinics
       .map(function (c) {
         return (
-          '<div class="clinic-tile"><div class="ct-name">' + esc(c.clinic) + '</div>' +
+          '<div class="clinic-tile" data-search="' + esc((folder.label + ' ' + c.clinic).toLowerCase()) + '">' +
+          '<div class="ct-name">' + esc(c.clinic) + '</div>' +
           '<div class="ct-val">' + esc(c.current) + '</div>' +
           '<div class="tl-label ' + (c.status || 'none') + '">' + statusWord(c.status) + '</div>' +
           histStripHtml(c.history4, '4-week history') +
@@ -284,84 +434,154 @@
         );
       })
       .join('');
-    return (
-      '<div class="section-head"><h2>' + esc(folder.label) + '</h2>' +
-      '<span class="sh-note">Total = ' + esc(folder.current) + ' (was ' + esc(folder.previous) + ') · Target = ' + esc(folder.target) + '</span></div>' +
-      '<div class="clinic-group">' + tiles + '</div>'
-    );
+    var sh = sectionHead(folder.label, { right: '<span class="sh-note">Total = ' + esc(folder.current) + ' (was ' + esc(folder.previous) + ') · Target = ' + esc(folder.target) + '</span>' });
+    return sh.openTag + '<div class="clinic-group" id="tr-' + folder.id + '">' + tiles + '</div>' + sh.closeTag;
   }
 
   function renderFollowup() {
     var root = document.getElementById('view-followup');
-    var f = D.followup;
+    var f = D.followup[state.reportId];
     var html = '';
 
-    html += '<div class="section-head"><h2>Follow-Up Queues</h2></div>';
-    html += '<div class="trackers">' + f.queueTrackers.map(trackerCardHtml).join('') + '</div>';
+    html += '<div class="filters" id="followup-filters">' +
+      '<div class="fgrp inv"><span class="flbl">Search</span><div class="sinput">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3-3"/></svg>' +
+      '<input type="text" id="fu-search" placeholder="Search trackers, clinics, at-a-glance…"></div></div>' +
+      '<div class="fgrp"><span class="flbl">Status</span><div class="selwrap"><select id="fu-status">' +
+      '<option value="all">All</option><option value="good">Good</option><option value="average">Average</option><option value="atrisk">At risk</option>' +
+      '</select></div></div>' +
+      '<div class="fgrp act"><span class="flbl">&nbsp;</span><button class="btn" id="fu-reset" type="button">Clear</button></div>' +
+      '</div>' +
+      '<p class="result-meta" id="fu-result-meta" hidden>No trackers match these filters.</p>';
+
+    var qsh = sectionHead('Follow-Up Queues');
+    html += qsh.openTag + '<div class="trackers">' + f.queueTrackers.map(trackerCardHtml).join('') + '</div>' + qsh.closeTag;
 
     html += f.perClinicFolders.map(clinicFolderHtml).join('');
 
     var pc = f.patientClaiming;
-    html +=
-      '<div class="section-head"><h2>' + esc(pc.label) + '</h2>' +
-      '<span class="sh-note">' + esc(pc.subtitle) + '</span></div>' +
-      '<div class="panel">' +
-      '<div class="tcards" style="margin-bottom:16px">' +
-      '<div class="tcard"><div class="tcard-label">Total patients</div><div class="tcard-val"><span class="v">' + pc.current + '</span></div></div>' +
-      '<div class="tcard"><div class="tcard-label">Unreceived rebates</div><div class="tcard-val"><span class="v">' + money(pc.currentAmount) + '</span></div></div>' +
-      '</div>' +
-      '<div class="rtable-wrap" style="max-height:none"><table class="rtable"><thead><tr><th>Practice</th><th class="r">Patients</th><th class="r">Amount</th></tr></thead><tbody>' +
-      pc.clinics.map(function (c) {
-        return '<tr><td class="strong">' + esc(c.clinic) + '</td><td class="r num">' + c.patients + '</td><td class="r num">' + money(c.amount) + '</td></tr>';
-      }).join('') +
-      '</tbody></table></div>' +
-      '<div class="grid2">' +
-      '<div><h3 style="font-size:13.5px;margin:14px 0 4px">Total patients (last 4 reports)</h3>' + barChartSVG({ labels: pc.trend4.labels, values: pc.trend4.patients }, { width: 420, rotateLabels: false }) + '</div>' +
-      '<div><h3 style="font-size:13.5px;margin:14px 0 4px">Total rebate amount (last 4 reports)</h3>' + barChartSVG({ labels: pc.trend4.labels, values: pc.trend4.amounts.map(function (v) { return Math.round(v); }) }, { width: 420, rotateLabels: false }) + '</div>' +
-      '</div>' +
-      (pc.note ? '<p class="foot-note">' + esc(pc.note) + '</p>' : '') +
-      '</div>';
+    if (pc) {
+      var pcsh = sectionHead(pc.label, { right: '<span class="sh-note">' + esc(pc.subtitle) + '</span>' });
+      html += pcsh.openTag + '<div class="panel" id="tr-patient-claiming" data-search="patient claiming">' +
+        '<div class="tcards" style="margin-bottom:16px">' +
+        '<div class="tcard"><div class="tcard-label">Total patients</div><div class="tcard-val"><span class="v">' + pc.current + '</span></div></div>' +
+        '<div class="tcard"><div class="tcard-label">Unreceived rebates</div><div class="tcard-val"><span class="v">' + money(pc.currentAmount) + '</span></div></div>' +
+        '</div>' +
+        '<div class="rtable-wrap" style="max-height:none"><table class="rtable"><thead><tr><th>Practice</th><th class="r">Patients</th><th class="r">Amount</th></tr></thead><tbody>' +
+        pc.clinics.map(function (c) {
+          return '<tr><td class="strong">' + esc(c.clinic) + '</td><td class="r num">' + c.patients + '</td><td class="r num">' + money(c.amount) + '</td></tr>';
+        }).join('') +
+        '</tbody></table></div>' +
+        '<div class="grid2">' +
+        '<div><h3 style="font-size:13.5px;margin:14px 0 4px">Total patients (last 4 reports)</h3>' + barChartSVG({ labels: pc.trend4.labels, values: pc.trend4.patients }, { width: 420, rotateLabels: false }) + '</div>' +
+        '<div><h3 style="font-size:13.5px;margin:14px 0 4px">Total rebate amount (last 4 reports)</h3>' + barChartSVG({ labels: pc.trend4.labels, values: pc.trend4.amounts.map(function (v) { return Math.round(v); }) }, { width: 420, rotateLabels: false }) + '</div>' +
+        '</div>' +
+        (pc.note ? '<p class="foot-note">' + esc(pc.note) + '</p>' : '') +
+        '</div>' + pcsh.closeTag;
+    } else {
+      html += '<div class="section-head"><h2>Patient Claiming</h2></div>' +
+        '<div class="legacy-card">Not present in this report — Patient Claiming is a newer addition to the Practice Performance Dashboard (see Debt &amp; Payment Processing for the same caveat).</div>';
+    }
 
-    html += '<div class="section-head"><h2>At a Glance</h2></div><div class="panel">';
+    var atsh = sectionHead('At a Glance');
+    html += atsh.openTag + '<div class="panel" id="tr-at-a-glance">';
     html += f.atAGlance
       .map(function (i) {
         if (i.olderReportOnly) {
           return (
-            '<div class="brow"><div class="bl">' + esc(i.label) + ' <span class="legacy-pill">older reports only</span></div>' +
+            '<div class="brow" data-search="' + esc(i.label.toLowerCase()) + '"><div class="bl">' + esc(i.label) + ' <span class="legacy-pill">older reports only</span></div>' +
             '<div></div><div class="bv" style="color:var(--ink-faint)">' + esc(i.note) + '</div></div>'
           );
         }
         return (
-          '<div class="brow"><div class="bl"><span class="tl-dot ' + (i.status || 'none') + '" style="margin-right:8px"></span>' + esc(i.label) + '</div>' +
+          '<div class="brow" data-search="' + esc(i.label.toLowerCase()) + '"><div class="bl"><span class="tl-dot ' + (i.status || 'none') + '" style="margin-right:8px"></span>' + esc(i.label) + '</div>' +
           '<div></div><div class="bv">' + i.value + '</div></div>'
         );
       })
       .join('');
-    html += '</div>';
+    html += '</div>' + atsh.closeTag;
 
-    html += '<div class="section-head"><h2>HotDoc NUAs</h2>' + (f.hotdocCommentary ? '<span class="sh-note">' + esc(f.hotdocCommentary) + '</span>' : '') + '</div>';
-    html += '<div class="trackers">';
+    var hsh = sectionHead('HotDoc NUAs', { right: f.hotdocCommentary ? '<span class="sh-note">' + esc(f.hotdocCommentary) + '</span>' : '' });
+    html += hsh.openTag + '<div class="trackers">';
     html += f.hotdocNuas
       .map(function (t) {
         if (t.olderReportOnly) {
           return (
-            '<div class="tracker-card legacy-card"><h4 style="margin:0 0 6px;color:var(--ink)">' + esc(t.label) + ' <span class="legacy-pill">older reports only</span></h4>' +
+            '<div class="tracker-card legacy-card" data-search="' + esc(t.label.toLowerCase()) + '"><h4 style="margin:0 0 6px;color:var(--ink)">' + esc(t.label) + ' <span class="legacy-pill">older reports only</span></h4>' +
             '<p style="margin:0">' + esc(t.note) + '</p></div>'
           );
         }
         return trackerCardHtml(t);
       })
       .join('');
-    html += '</div>';
+    html += '</div>' + hsh.closeTag;
 
     root.innerHTML = html;
+    wireCollapsibles(root);
+    wireFollowupFilters(root);
+  }
+
+  function wireFollowupFilters(root) {
+    var search = root.querySelector('#fu-search');
+    var status = root.querySelector('#fu-status');
+    var reset = root.querySelector('#fu-reset');
+    var resultMeta = root.querySelector('#fu-result-meta');
+
+    // Every filterable unit within Follow-Up: tracker cards (status +
+    // label text), clinic tiles, brow rows and legacy cards. We match on
+    // a data-search string where present, and fall back to the card's own
+    // visible text for status-carrying tracker cards.
+    var candidates = Array.prototype.slice.call(root.querySelectorAll('.tracker-card, .clinic-tile, .brow, #tr-patient-claiming'));
+
+    function apply() {
+      var q = search.value.trim().toLowerCase();
+      var st = status.value;
+      var visibleCount = 0;
+      candidates.forEach(function (el) {
+        var text = (el.dataset.search || el.textContent || '').toLowerCase();
+        var matchesText = !q || text.indexOf(q) !== -1;
+        // Status comes from whichever status-carrying element is present
+        // (.tl-label on tracker/clinic cards, .tl-dot on At-a-Glance rows).
+        // A legacy/placeholder card carries neither and is only ever a
+        // stand-in note, not a real tracker, so a specific status filter
+        // hides it rather than showing it under every status.
+        var elStatus = null;
+        var statusEl = el.querySelector('.tl-label, .tl-dot');
+        ['good', 'average', 'atrisk'].forEach(function (s) {
+          if (statusEl && statusEl.classList.contains(s)) elStatus = s;
+        });
+        var isLegacy = el.classList.contains('legacy-card');
+        var matchesStatus = st === 'all' || (isLegacy ? false : elStatus === st);
+        var show = matchesText && matchesStatus;
+        el.hidden = !show;
+        if (show) visibleCount++;
+      });
+      resultMeta.hidden = visibleCount !== 0;
+    }
+
+    search.addEventListener('input', debounce(apply, 120));
+    status.addEventListener('change', apply);
+    reset.addEventListener('click', function () {
+      search.value = '';
+      status.value = 'all';
+      apply();
+    });
+  }
+
+  function debounce(fn, ms) {
+    var t;
+    return function () {
+      var args = arguments;
+      clearTimeout(t);
+      t = setTimeout(function () { fn.apply(null, args); }, ms);
+    };
   }
 
   /* ---------- Reviews & Trends ---------- */
 
   function renderReviews() {
     var root = document.getElementById('view-reviews');
-    var r = D.reviews;
+    var r = D.reviews[state.reportId];
 
     var clinics = r.clinics
       .map(function (c) {
@@ -383,20 +603,22 @@
           '<div class="rc-meta">' + esc(rv.reviewerMeta) + '</div></div></div>' +
           stars(rv.rating) + ' <span class="rc-when">' + esc(rv.when) + '</span>' +
           (rv.text ? '<p class="rc-text">' + esc(rv.text) + '</p>' : '') +
+          (rv.ownerReply ? '<p class="rc-reply"><b>YourGP (owner):</b> ' + esc(rv.ownerReply) + '</p>' : '') +
           '</div>'
         );
       })
       .join('');
 
+    var dash = sectionHead('Document Audit', { right: '<span class="sh-note">Imported document volume, per report</span>' });
     root.innerHTML =
       '<div class="section-head"><h2>Google Reviews</h2></div>' +
       '<div class="review-clinics">' + clinics + '</div>' +
       '<div class="section-head"><h2>Reviews Over the Week</h2></div>' +
       '<div class="review-feed">' + feed + '</div>' +
-      '<div class="section-head"><h2>Document Audit</h2><span class="sh-note">Imported document volume, per report</span></div>' +
-      '<div class="panel">' + barChartSVG(r.documentAudit) +
+      dash.openTag + '<div class="panel">' + barChartSVG(r.documentAudit) +
       (r.documentAudit.note ? '<p class="foot-note">' + esc(r.documentAudit.note) + '</p>' : '') +
-      '</div>';
+      '</div>' + dash.closeTag;
+    wireCollapsibles(root);
   }
 
   /* ---------- Staff & Doctors ---------- */
@@ -414,15 +636,16 @@
       lines =
         '<div class="person-meta">Coach: ' + esc(p.coach) + '<br>First Day of Work: ' + esc(p.firstDay) + '</div>' +
         '<span class="person-week">' + esc(p.weekLabel) + '</span>' +
-        (p.notes ? '<div class="person-notes">' + esc(p.notes) + '</div>' : '');
+        (p.notes ? '<div class="person-notes">' + esc(p.notes).replace(/\n/g, '<br>') + '</div>' : '');
     } else {
       lines =
         '<div class="person-meta">Coach: ' + esc(p.coach) + '<br>SLIDE Offboarding Started: ' + esc(p.offboardStarted) + '<br>Last Day of Work: ' + esc(p.lastDay) + '</div>' +
         '<div class="person-progress"><div class="pp-row"><span>Tasks completed</span><span class="pp-pct">' + p.tasksDone + ' / ' + p.tasksTotal + ' · ' + p.pctDone + '%</span></div>' +
         '<div class="pp-track"><div class="pp-fill" style="width:' + p.pctDone + '%"></div></div></div>';
     }
+    var search = [p.name, p.role, p.dept, p.coach].join(' ').toLowerCase();
     return (
-      '<div class="person-card"><h5>' + esc(p.name) + ' ' + badges + '</h5>' +
+      '<div class="person-card" data-search="' + esc(search) + '"><h5>' + esc(p.name) + ' ' + badges + '</h5>' +
       '<div class="person-role">' + esc(p.role) + '</div><span class="person-dept">' + esc(p.dept) + '</span>' +
       lines + '</div>'
     );
@@ -435,15 +658,19 @@
     return (
       '<div class="kanban-col"><div class="kanban-col-head ' + kind + '"><span>' + esc(title) + '</span>' +
       '<span class="kanban-count">' + people.length + '</span></div>' +
-      '<div class="kanban-body">' + body + '</div></div>'
+      '<div class="kanban-body" data-col="' + kind + '">' + body + '</div></div>'
     );
   }
 
   function renderStaff() {
     var root = document.getElementById('view-staff');
-    var s = D.staff;
+    var s = D.staff[state.reportId];
     root.innerHTML =
       '<div class="report-meta"><b>' + esc(s.asOf) + '</b><span>SLIDE Staff Onboarding, Induction &amp; Offboarding Tracker</span></div>' +
+      '<div class="filters"><div class="fgrp inv"><span class="flbl">Search</span><div class="sinput">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3-3"/></svg>' +
+      '<input type="text" id="staff-search" placeholder="Search by name, role, department, coach…"></div></div>' +
+      '<div class="fgrp act"><span class="flbl">&nbsp;</span><button class="btn" id="staff-reset" type="button">Clear</button></div></div>' +
       '<div class="staff-stats">' +
       '<div class="kpi"><div class="k-l">Total staff</div><div class="k-v num">' + s.totals.total + '</div></div>' +
       '<div class="kpi good"><div class="k-l">Onboarding</div><div class="k-v num">' + s.totals.onboarding + '</div></div>' +
@@ -455,6 +682,125 @@
       kanbanColHtml('induction', 'Induction', s.columns.induction) +
       kanbanColHtml('offboarding', 'Offboarding', s.columns.offboarding) +
       '</div>';
+
+    var search = root.querySelector('#staff-search');
+    var reset = root.querySelector('#staff-reset');
+    var cards = Array.prototype.slice.call(root.querySelectorAll('.person-card'));
+    function apply() {
+      var q = search.value.trim().toLowerCase();
+      cards.forEach(function (el) { el.hidden = q && el.dataset.search.indexOf(q) === -1; });
+    }
+    search.addEventListener('input', debounce(apply, 120));
+    reset.addEventListener('click', function () { search.value = ''; apply(); });
+  }
+
+  /* ---------- report picker (calendar) ---------- */
+
+  function reportDate(reportId) {
+    var iso = REG.byNumber[reportId].iso;
+    var p = iso.split('-').map(Number);
+    return new Date(p[0], p[1] - 1, p[2]);
+  }
+
+  function monthKey(d) { return d.getFullYear() + '-' + (d.getMonth() + 1); }
+
+  function renderPickerButton() {
+    var reg = REG.byNumber[state.reportId];
+    document.getElementById('report-picker-label').textContent = reg.label + ' · ' + reg.dateLabel;
+  }
+
+  function renderCalendar() {
+    var panel = document.getElementById('report-picker-panel');
+    var d = state.calendarDate;
+    var year = d.getFullYear(), month = d.getMonth();
+    var firstOfMonth = new Date(year, month, 1);
+    var startOffset = (firstOfMonth.getDay() + 6) % 7; // Monday-first
+    var daysInMonth = new Date(year, month + 1, 0).getDate();
+    var monthLabel = firstOfMonth.toLocaleDateString('en-AU', { month: 'long', year: 'numeric' });
+
+    var cells = '';
+    for (var i = 0; i < startOffset; i++) cells += '<div class="cal-cell empty"></div>';
+    for (var day = 1; day <= daysInMonth; day++) {
+      var iso = year + '-' + String(month + 1).padStart(2, '0') + '-' + String(day).padStart(2, '0');
+      var rep = REG.byIso[iso];
+      if (!rep) {
+        cells += '<div class="cal-cell"><span class="cal-daynum">' + day + '</span></div>';
+      } else if (rep.hasData) {
+        var isSelected = rep.number === state.reportId;
+        cells += '<button class="cal-cell cal-report has-data' + (isSelected ? ' selected' : '') + '" data-report="' + rep.number + '" data-tip="' + esc(rep.label) + ' — loaded">' +
+          '<span class="cal-daynum">' + day + '</span><span class="cal-dot"></span></button>';
+      } else {
+        cells += '<button class="cal-cell cal-report no-data" data-tip="' + esc(rep.label) + ' — not loaded in Phase 1" disabled>' +
+          '<span class="cal-daynum">' + day + '</span><span class="cal-dot"></span></button>';
+      }
+    }
+
+    var loadedQuick = REG.reports
+      .filter(function (r) { return r.hasData; })
+      .map(function (r) {
+        return '<button class="cal-quick' + (r.number === state.reportId ? ' on' : '') + '" data-report="' + r.number + '">' + r.label + ' · ' + r.dateLabel + '</button>';
+      })
+      .join('');
+
+    panel.innerHTML =
+      '<div class="cal-quicklist">' + loadedQuick + '</div>' +
+      '<div class="cal-head">' +
+      '<button class="cal-nav" id="cal-prev" aria-label="Previous month">‹</button>' +
+      '<span class="cal-month">' + monthLabel + '</span>' +
+      '<button class="cal-nav" id="cal-next" aria-label="Next month">›</button>' +
+      '</div>' +
+      '<div class="cal-grid cal-dow"><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span></div>' +
+      '<div class="cal-grid">' + cells + '</div>' +
+      '<div class="cal-legend"><span><i class="cal-dot loaded"></i>Loaded</span><span><i class="cal-dot"></i>Not loaded yet</span></div>';
+
+    panel.querySelector('#cal-prev').addEventListener('click', function () {
+      state.calendarDate = new Date(year, month - 1, 1);
+      renderCalendar();
+    });
+    panel.querySelector('#cal-next').addEventListener('click', function () {
+      state.calendarDate = new Date(year, month + 1, 1);
+      renderCalendar();
+    });
+    panel.querySelectorAll('[data-report]').forEach(function (btn) {
+      btn.addEventListener('click', function () { selectReport(Number(btn.dataset.report)); });
+    });
+  }
+
+  function openPicker() {
+    document.getElementById('report-picker').classList.add('open');
+    document.getElementById('report-picker-btn').setAttribute('aria-expanded', 'true');
+    if (!state.calendarDate) state.calendarDate = reportDate(state.reportId);
+    renderCalendar();
+  }
+  function closePicker() {
+    document.getElementById('report-picker').classList.remove('open');
+    document.getElementById('report-picker-btn').setAttribute('aria-expanded', 'false');
+  }
+
+  function selectReport(reportId) {
+    if (reportId === state.reportId) { closePicker(); return; }
+    state.reportId = reportId;
+    state.calendarDate = reportDate(reportId);
+    renderPickerButton();
+    closePicker();
+    // Every page's data may have changed — force a re-render of all of
+    // them, not just the current one, next time each is visited.
+    rendered = {};
+    RENDERERS[state.page]();
+    rendered[state.page] = state.reportId;
+  }
+
+  function wireReportPicker() {
+    var btn = document.getElementById('report-picker-btn');
+    var panel = document.getElementById('report-picker');
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (panel.classList.contains('open')) closePicker(); else openPicker();
+    });
+    document.addEventListener('click', function (e) {
+      if (!panel.contains(e.target) && e.target !== btn) closePicker();
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePicker(); });
   }
 
   /* ---------- router ---------- */
@@ -473,10 +819,10 @@
     reviews: ['Reviews & Trends', 'Google reviews per clinic and the document audit trend'],
     staff: ['Staff & Doctors', 'SLIDE onboarding, induction and offboarding tracker'],
   };
-  var rendered = {};
 
-  function navigate(pageId) {
+  function navigate(pageId, anchorId) {
     if (PAGES.indexOf(pageId) === -1) pageId = 'overview';
+    state.page = pageId;
 
     document.querySelectorAll('.view').forEach(function (v) { v.classList.remove('active'); });
     document.getElementById('view-' + pageId).classList.add('active');
@@ -491,13 +837,18 @@
     document.getElementById('page-title').textContent = titles[0];
     document.getElementById('page-subtitle').textContent = titles[1];
 
-    if (!rendered[pageId]) {
+    if (rendered[pageId] !== state.reportId) {
       RENDERERS[pageId]();
-      rendered[pageId] = true;
+      rendered[pageId] = state.reportId;
     }
 
     closeDrawer();
-    window.scrollTo(0, 0);
+    closePicker();
+    if (anchorId) {
+      setTimeout(function () { flashHighlight(document.getElementById(anchorId)); }, 60);
+    } else {
+      window.scrollTo(0, 0);
+    }
   }
 
   function currentPageFromHash() {
@@ -533,6 +884,9 @@
     });
     window.addEventListener('hashchange', function () { navigate(currentPageFromHash()); });
     wireDrawer();
+    wireReportPicker();
+    initTooltip();
+    renderPickerButton();
     navigate(currentPageFromHash());
   }
 
