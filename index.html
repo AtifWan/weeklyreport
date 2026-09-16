@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Weekly report · YourGP</title>
+<title>Practice Performance Dashboard · YourGP</title>
 <link rel="icon" href="docs/design-system/favicon/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="docs/design-system/favicon/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="docs/design-system/favicon/favicon-16.png" sizes="16x16" type="image/png">
 <link rel="apple-touch-icon" href="docs/design-system/favicon/apple-touch-icon.png">
 <link rel="manifest" href="docs/design-system/favicon/site.webmanifest">
 <meta name="theme-color" content="#008C99">
-<meta name="description" content="Weekly practice performance report for YourGP clinics.">
+<meta name="description" content="Internal operations dashboard for YourGP — debt & payment processing, follow-up queues, reviews, and staff onboarding, replacing the weekly emailed PDF.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -21,16 +21,28 @@
 <div class="app">
   <div class="nav-backdrop"></div>
   <aside class="sidebar">
-    <div class="brand"><div class="mark">Y</div><div class="nm">Weekly report<span>YourGP</span></div></div>
+    <div class="brand"><div class="mark">Y</div><div class="nm">Practice Dashboard<span>YourGP</span></div></div>
     <div class="nav-label">Sections</div>
     <nav class="nav">
-      <button class="nav-item on" aria-current="page">
+      <button class="nav-item" data-page="overview">
         <svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12.5 16V8M17 16v-6"/></svg>
         Overview
       </button>
-      <button class="nav-item" id="nav-appointments">
+      <button class="nav-item" data-page="debt">
         <svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2.5H6.5A1.5 1.5 0 0 0 5 4v16a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 20V7.5z"/><path d="M14 2.5V8h5"/><path d="M8.5 13h7M8.5 16.5h7"/></svg>
-        Appointments log
+        Debt &amp; Payment
+      </button>
+      <button class="nav-item" data-page="followup">
+        <svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 16.5 9 10.5 13 14.5 21 6.5"/><polyline points="15 6.5 21 6.5 21 12.5"/></svg>
+        Follow-Up Queues
+      </button>
+      <button class="nav-item" data-page="reviews">
+        <svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.3l2.4 5 5.5.6-4 3.8 1 5.4-4.9-2.7-4.9 2.7 1-5.4-4-3.8 5.5-.6z"/></svg>
+        Reviews &amp; Trends
+      </button>
+      <button class="nav-item" data-page="staff">
+        <svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3.5 20c0-3.5 2.5-5.5 5.5-5.5s5.5 2 5.5 5.5"/><circle cx="17" cy="9" r="2.3"/><path d="M14.8 14.2c2.7.3 4.7 2.1 4.7 5.3"/></svg>
+        Staff &amp; Doctors
       </button>
     </nav>
     <div class="side-user">
@@ -45,168 +57,31 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
       </button>
       <div class="tb-titles">
-        <div class="tt">Weekly report</div>
-        <div class="ts">Practice performance for the week of <span id="week-range">–</span></div>
+        <div class="tt" id="page-title">Overview</div>
+        <div class="ts" id="page-subtitle">At-a-glance summary across every tracked section</div>
       </div>
       <button class="signout mob-only">Sign out</button>
     </div>
 
     <div class="content">
-
-      <div class="demo-note">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><path d="M12 7.5h.01"/></svg>
-        <span><b>Running on sample data.</b> The numbers below come from the placeholder export in <code>js/app.js</code> so the whole report can be seen working end to end. Point it at a real weekly export from your practice management system to go live — every card, chart and table recalculates from that one dataset.</span>
-      </div>
-
-      <div class="period">
-        <div class="period-ranges">
-          <button class="rchip a"><span class="rdot" style="background:var(--accent)"></span><span id="rchip-this">This week</span></button>
-          <span class="rvs">VS</span>
-          <button class="rchip b"><span class="rdot" style="background:var(--infer)"></span><span id="rchip-last">Last week</span></button>
-        </div>
-        <div class="period-ctl">
-          <button class="pchip on" data-period="week">Week</button>
-          <button class="pchip" data-period="fortnight">Fortnight</button>
-          <button class="pchip" data-period="month">Month</button>
-          <button class="pchip" data-period="quarter">Quarter</button>
-        </div>
-      </div>
-
-      <div class="kpis">
-        <div class="kpi">
-          <div class="k-l">Appointments booked</div>
-          <div class="k-v num" id="k-booked">–</div>
-          <div class="k-n">across 3 locations<span class="k-vs" id="k-booked-vs"></span></div>
-        </div>
-        <div class="kpi good">
-          <div class="k-l">Patients seen</div>
-          <div class="k-v num" id="k-seen">–</div>
-          <div class="k-n" id="k-seen-note"><span class="k-vs" id="k-seen-vs"></span></div>
-        </div>
-        <div class="kpi">
-          <div class="k-l">New patients</div>
-          <div class="k-v num" id="k-new">–</div>
-          <div class="k-n" id="k-new-note"><span class="k-vs" id="k-new-vs"></span></div>
-        </div>
-        <div class="kpi crit">
-          <div class="k-l">No-shows &amp; late cancels</div>
-          <div class="k-v num" id="k-noshow">–</div>
-          <div class="k-n" id="k-noshow-note"><span class="k-vs">vs last week <span class="d-up" id="k-noshow-delta"></span></span></div>
-        </div>
-        <div class="kpi">
-          <div class="k-l">Billings</div>
-          <div class="k-v num" id="k-billings">–</div>
-          <div class="k-n">incl GST · completed visits<span class="k-vs" id="k-billings-vs"></span></div>
-        </div>
-        <div class="kpi good">
-          <div class="k-l">Avg wait time</div>
-          <div class="k-v num" id="k-wait">–</div>
-          <div class="k-n">reception to room<span class="k-vs">vs last week <span class="d-down" id="k-wait-delta"></span></span></div>
-        </div>
-      </div>
-
-      <div class="grid2">
-        <div class="panel">
-          <h3>Appointments by day</h3>
-          <p class="q">When is the week's demand?</p>
-          <div class="daybars" id="day-bars"></div>
-          <div class="daylbls"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
-          <div class="take" id="day-take"></div>
-        </div>
-        <div class="panel">
-          <h3>Appointments by location</h3>
-          <p class="q">Where are patients being seen?</p>
-          <div id="location-bars"></div>
-          <div class="take" id="location-take"></div>
-        </div>
-      </div>
-
-      <div class="panel" style="margin-top:16px">
-        <h3>Attendance mix</h3>
-        <p class="q">How much of the booked week actually showed up?</p>
-        <p class="result-meta" id="split-meta" style="margin-top:14px"></p>
-        <div class="splitbar">
-          <div class="seg" id="split-a" style="background:var(--live)"></div>
-          <div class="seg" id="split-b" style="background:var(--danger)"></div>
-        </div>
-      </div>
-
-      <div class="panel" id="appointments-panel" style="margin-top:16px">
-        <h3>Appointments this week</h3>
-        <p class="q">Every booking behind the numbers above.</p>
-
-        <div class="filters" style="margin-top:16px">
-          <div class="fgrp date"><span class="flbl">From</span><input class="dinput" type="date" id="date-from"></div>
-          <div class="fgrp date"><span class="flbl">To</span><input class="dinput" type="date" id="date-to"></div>
-          <div class="fgrp inv"><span class="flbl">Patient</span>
-            <div class="sinput">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3-3"/></svg>
-              <input type="text" id="filter-search" placeholder="Search patient name">
-            </div>
-          </div>
-          <div class="fgrp prac"><span class="flbl">Location</span>
-            <div class="selwrap"><select id="filter-location">
-              <option>All</option><option>Crace</option><option>Denman</option><option>Lyneham</option>
-            </select></div>
-          </div>
-          <div class="fgrp prov"><span class="flbl">Provider</span>
-            <div class="selwrap"><select id="filter-provider">
-              <option>All</option><option>Dr Nguyen</option><option>Dr Patel</option><option>Dr O'Connor</option>
-            </select></div>
-          </div>
-          <div class="fgrp act">
-            <span class="flbl">&nbsp;</span>
-            <button class="btn" id="filter-reset" type="button">Clear filters</button>
-          </div>
-        </div>
-
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px">
-          <p class="result-meta" id="result-meta" style="margin:0"></p>
-          <button class="btn btn-primary" id="export-btn" type="button">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M8 11l4 4 4-4"/><path d="M5 20h14"/></svg>
-            Download CSV
-          </button>
-        </div>
-
-        <div class="rtable-wrap" id="appt-table" style="max-height:none">
-          <table class="rtable">
-            <thead>
-              <tr>
-                <th><button class="thsort on" data-key="day">Date <span class="thsort-i">▲</span></button></th>
-                <th>Time</th>
-                <th><button class="thsort" data-key="patient">Patient <span class="thsort-i">⇅</span></button></th>
-                <th><button class="thsort" data-key="provider">Provider <span class="thsort-i">⇅</span></button></th>
-                <th><button class="thsort" data-key="location">Location <span class="thsort-i">⇅</span></button></th>
-                <th><button class="thsort" data-key="status">Status <span class="thsort-i">⇅</span></button></th>
-                <th class="r"><button class="thsort" data-key="fee">Fee <span class="thsort-i">⇅</span></button></th>
-              </tr>
-            </thead>
-            <tbody id="appt-body"></tbody>
-            <tfoot><tr><td>Total</td><td></td><td></td><td></td><td></td><td></td><td class="r num" id="appt-total"></td></tr></tfoot>
-          </table>
-        </div>
-
-        <div class="pager">
-          <div class="pg-l" id="pager-summary"></div>
-          <div class="pg-btns">
-            <button class="pg-btn" disabled>Prev</button>
-            <button class="pg-btn" disabled>Next</button>
-          </div>
-        </div>
-
-        <p class="foot-note">Fees shown are the amount billed per completed visit; no-shows and cancellations are not billed. All figures are sample data — see the note at the top of this page.</p>
-      </div>
-
+      <div id="view-overview" class="view"></div>
+      <div id="view-debt" class="view"></div>
+      <div id="view-followup" class="view"></div>
+      <div id="view-reviews" class="view"></div>
+      <div id="view-staff" class="view"></div>
     </div>
-    <div class="stamp" style="text-align:right;padding:0 32px 24px" id="generated-stamp"></div>
   </main>
 </div>
 
-<div class="toast" id="toast" role="status" aria-live="polite">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-  <span id="toast-text"></span>
-</div>
-
+<!-- Phase 1 data modules: one per page, each a self-contained script that
+     assigns into window.DASHBOARD_DATA. Order matters — overview.data.js
+     curates its cards from the other four, so it loads last. Phase 2 swaps
+     these for a live data source without touching app.js. -->
+<script src="js/data/debt.data.js"></script>
+<script src="js/data/followup.data.js"></script>
+<script src="js/data/reviews.data.js"></script>
+<script src="js/data/staff.data.js"></script>
+<script src="js/data/overview.data.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

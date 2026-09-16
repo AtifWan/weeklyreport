@@ -1,474 +1,539 @@
 /*
-  Weekly Report — app logic.
-  One data source (APPOINTMENTS, a stand-in for a real weekly export from the
-  practice management system) drives every number on the page: the stat
-  cards, the two bar panels, the attendance split and the table. Swap
-  APPOINTMENTS for a fetch() against your real export and everything above
-  it recalculates the same way.
+  Practice Performance Dashboard — router + renderers.
+  Reads from window.DASHBOARD_DATA (populated by js/data/*.js, loaded
+  before this file) and renders each of the five pages on demand. Swapping
+  Phase 1's static data modules for a live fetch in Phase 2 changes nothing
+  here — the renderers only ever read the shared tracker/data shapes.
 */
-(() => {
+(function () {
   'use strict';
 
-  /* ---------- date helpers ---------- */
+  var D = window.DASHBOARD_DATA;
+  var PAGES = ['overview', 'debt', 'followup', 'reviews', 'staff'];
 
-  const DAY_MS = 24 * 60 * 60 * 1000;
-  const WEEKDAY_SHORT = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-  const MONTH_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  /* ---------- tiny helpers ---------- */
 
-  function startOfWeek(date) {
-    const d = new Date(date);
-    const isoDay = (d.getDay() + 6) % 7; // Monday = 0
-    d.setDate(d.getDate() - isoDay);
-    d.setHours(0, 0, 0, 0);
-    return d;
-  }
-
-  function addDays(date, n) {
-    const d = new Date(date);
-    d.setDate(d.getDate() + n);
-    return d;
-  }
-
-  function fmtDay(date) {
-    return `${date.getDate()} ${MONTH_SHORT[date.getMonth()]}`;
-  }
-
-  function fmtRange(start, end) {
-    if (start.getMonth() === end.getMonth()) {
-      return `${start.getDate()}–${end.getDate()} ${MONTH_SHORT[start.getMonth()]} ${end.getFullYear()}`;
-    }
-    return `${fmtDay(start)} – ${fmtDay(end)} ${end.getFullYear()}`;
-  }
-
-  function isoDate(date) {
-    const d = new Date(date);
-    const off = d.getTimezoneOffset();
-    return new Date(d.getTime() - off * 60000).toISOString().slice(0, 10);
+  function esc(s) {
+    if (s == null) return '';
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
   }
 
   function money(n) {
-    return n.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+    if (typeof n !== 'number') return '—';
+    return '$' + n.toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
 
-  const today = new Date();
-  const thisWeekStart = startOfWeek(today);
-  const thisWeekEnd = addDays(thisWeekStart, 6);
-  const lastWeekStart = addDays(thisWeekStart, -7);
-  const lastWeekEnd = addDays(thisWeekStart, -1);
-
-  /* ---------- sample data ----------
-     Stand-in for a weekly export. dayOffset 0=Mon .. 5=Sat (the practice is
-     closed Sunday). fee is null for a visit nothing was billed for. */
-  const APPOINTMENTS = [
-    { dayOffset: 0, time: '09:00', patient: 'Jane Cooper', isNew: false, provider: 'Dr Nguyen', location: 'Crace', status: 'Completed', fee: 42.35 },
-    { dayOffset: 0, time: '09:40', patient: 'Wade Warren', isNew: false, provider: 'Dr Patel', location: 'Denman', status: 'Completed', fee: 82.90 },
-    { dayOffset: 0, time: '10:20', patient: 'Esther Howard', isNew: false, provider: 'Dr Nguyen', location: 'Crace', status: 'No-show', fee: null },
-    { dayOffset: 0, time: '11:00', patient: 'Cameron Williamson', isNew: false, provider: "Dr O'Connor", location: 'Lyneham', status: 'Completed', fee: 116.60 },
-    { dayOffset: 0, time: '14:30', patient: 'Brooklyn Simmons', isNew: true, provider: 'Dr Nguyen', location: 'Crace', status: 'Completed', fee: 42.35 },
-
-    { dayOffset: 1, time: '09:20', patient: 'Leslie Alexander', isNew: false, provider: 'Dr Patel', location: 'Denman', status: 'Completed', fee: 42.35 },
-    { dayOffset: 1, time: '10:00', patient: 'Jenny Wilson', isNew: false, provider: "Dr O'Connor", location: 'Lyneham', status: 'Cancelled', fee: null },
-    { dayOffset: 1, time: '11:40', patient: 'Guy Hawkins', isNew: false, provider: 'Dr Nguyen', location: 'Crace', status: 'Completed', fee: 82.90 },
-    { dayOffset: 1, time: '15:10', patient: 'Kathryn Murphy', isNew: true, provider: 'Dr Patel', location: 'Denman', status: 'Completed', fee: 42.35 },
-
-    { dayOffset: 2, time: '09:00', patient: 'Courtney Henry', isNew: false, provider: 'Dr Nguyen', location: 'Crace', status: 'Completed', fee: 42.35 },
-    { dayOffset: 2, time: '09:40', patient: 'Robert Fox', isNew: false, provider: "Dr O'Connor", location: 'Lyneham', status: 'Completed', fee: 116.60 },
-    { dayOffset: 2, time: '10:40', patient: 'Darlene Robertson', isNew: false, provider: 'Dr Patel', location: 'Denman', status: 'Completed', fee: 42.35 },
-    { dayOffset: 2, time: '13:00', patient: 'Albert Flores', isNew: false, provider: 'Dr Nguyen', location: 'Crace', status: 'No-show', fee: null },
-    { dayOffset: 2, time: '15:40', patient: 'Savannah Nguyen', isNew: true, provider: "Dr O'Connor", location: 'Lyneham', status: 'Completed', fee: 82.90 },
-
-    { dayOffset: 3, time: '09:10', patient: 'Eleanor Pena', isNew: false, provider: 'Dr Patel', location: 'Denman', status: 'Completed', fee: 42.35 },
-    { dayOffset: 3, time: '10:30', patient: 'Ronald Richards', isNew: false, provider: 'Dr Nguyen', location: 'Crace', status: 'Completed', fee: 42.35 },
-    { dayOffset: 3, time: '12:00', patient: 'Theresa Webb', isNew: false, provider: "Dr O'Connor", location: 'Lyneham', status: 'Cancelled', fee: null },
-    { dayOffset: 3, time: '14:00', patient: 'Marvin McKinney', isNew: false, provider: 'Dr Patel', location: 'Denman', status: 'Completed', fee: 82.90 },
-
-    { dayOffset: 4, time: '09:00', patient: 'Annette Black', isNew: false, provider: 'Dr Nguyen', location: 'Crace', status: 'Completed', fee: 42.35 },
-    { dayOffset: 4, time: '10:20', patient: 'Dianne Russell', isNew: false, provider: "Dr O'Connor", location: 'Lyneham', status: 'Completed', fee: 116.60 },
-    { dayOffset: 4, time: '11:50', patient: 'Bessie Cooper', isNew: false, provider: 'Dr Patel', location: 'Denman', status: 'Completed', fee: 42.35 },
-    { dayOffset: 4, time: '15:20', patient: 'Arlene McCoy', isNew: false, provider: 'Dr Nguyen', location: 'Crace', status: 'Completed', fee: 42.35 },
-
-    { dayOffset: 5, time: '09:00', patient: 'Floyd Miles', isNew: false, provider: 'Dr Patel', location: 'Crace', status: 'Completed', fee: 42.35 },
-    { dayOffset: 5, time: '09:40', patient: 'Devon Lane', isNew: false, provider: 'Dr Nguyen', location: 'Crace', status: 'No-show', fee: null },
-  ];
-
-  // A stored reference for the prior week — normally the same export, one
-  // period back. Only the totals are needed for the KPI deltas.
-  const LAST_WEEK = { booked: 22, seen: 17, newPatients: 2, noShowsCancelled: 4, billings: 998.40, avgWaitMin: 16 };
-  const AVG_WAIT_MIN = 14; // reception-to-room, tracked separately at front desk
-
-  /* ---------- derive everything from APPOINTMENTS ---------- */
-
-  function summarise(rows) {
-    const completed = rows.filter(r => r.status === 'Completed');
-    const noShow = rows.filter(r => r.status === 'No-show');
-    const cancelled = rows.filter(r => r.status === 'Cancelled');
-    const byDay = [0, 0, 0, 0, 0, 0];
-    const byLocation = {};
-    rows.forEach(r => {
-      byDay[r.dayOffset]++;
-      byLocation[r.location] = (byLocation[r.location] || 0) + 1;
-    });
-    return {
-      booked: rows.length,
-      completed: completed.length,
-      noShow: noShow.length,
-      cancelled: cancelled.length,
-      noShowsCancelled: noShow.length + cancelled.length,
-      newPatients: rows.filter(r => r.isNew).length,
-      billings: completed.reduce((sum, r) => sum + (r.fee || 0), 0),
-      byDay,
-      byLocation,
-    };
+  function statusWord(status) {
+    return { good: 'Good', average: 'Average', atrisk: 'At risk' }[status] || 'Not scored';
   }
 
-  const summary = summarise(APPOINTMENTS);
-
-  /* ---------- render: page chrome ---------- */
-
-  function renderHeader() {
-    document.getElementById('week-range').textContent = fmtRange(thisWeekStart, thisWeekEnd);
-    document.getElementById('rchip-this').textContent = `This week (${fmtRange(thisWeekStart, thisWeekEnd)})`;
-    document.getElementById('rchip-last').textContent = `Last week (${fmtRange(lastWeekStart, lastWeekEnd)})`;
-    document.getElementById('generated-stamp').textContent =
-      `Generated ${today.toLocaleDateString('en-AU', { weekday: 'short', day: 'numeric', month: 'short' })}, ` +
-      today.toLocaleTimeString('en-AU', { hour: 'numeric', minute: '2-digit' });
-    document.getElementById('date-from').value = isoDate(thisWeekStart);
-    document.getElementById('date-to').value = isoDate(thisWeekEnd);
+  function histGlyph(status) {
+    return { good: '✓', average: '–', atrisk: '✕' }[status] || '?';
   }
 
-  /* ---------- render: KPI cards ----------
-     Only two cards get a coloured delta (.d-up / .d-down): the ones where
-     the arithmetic direction we're showing actually lines up with this
-     system's fixed up=vermillion/down=blue convention (more no-shows is
-     worse; a shorter wait is better). Everywhere else "more/higher" would
-     be the good outcome, which that convention can't represent without
-     misreading the arrow, so those deltas stay plain, uncoloured text —
-     the coloured rail on the .good/.crit card is the semantic cue there. */
-
-  function pct(part, whole) {
-    return whole ? Math.round((part / whole) * 1000) / 10 : 0;
+  function el(html) {
+    var t = document.createElement('template');
+    t.innerHTML = html.trim();
+    return t.content.firstElementChild;
   }
 
-  function renderKpis() {
-    const attendanceRate = pct(summary.completed, summary.booked);
-    const lastAttendanceRate = pct(LAST_WEEK.seen, LAST_WEEK.booked);
-    const noShowRate = pct(summary.noShowsCancelled, summary.booked);
-    const billingsDeltaPct = pct(summary.billings - LAST_WEEK.billings, LAST_WEEK.billings);
-    const waitDeltaMin = AVG_WAIT_MIN - LAST_WEEK.avgWaitMin;
+  /* ---------- shared bits: traffic light, history strip, arrow ---------- */
 
-    setText('k-booked', summary.booked.toLocaleString());
-    setText('k-booked-vs', `vs last week ${LAST_WEEK.booked.toLocaleString()} (${signed(summary.booked - LAST_WEEK.booked)})`);
-
-    setText('k-seen', summary.completed.toLocaleString());
-    setText('k-seen-note', `${attendanceRate}% attendance rate`);
-    setText('k-seen-vs', `vs last week ${LAST_WEEK.seen.toLocaleString()} seen (${lastAttendanceRate}% attendance)`);
-
-    setText('k-new', summary.newPatients.toLocaleString());
-    setText('k-new-note', `${pct(summary.newPatients, summary.booked)}% of this week's visits`);
-    setText('k-new-vs', `vs last week ${LAST_WEEK.newPatients} (${signed(summary.newPatients - LAST_WEEK.newPatients)})`);
-
-    setText('k-noshow', summary.noShowsCancelled.toLocaleString());
-    setText('k-noshow-note', `${noShowRate}% of bookings · ${summary.noShow} no-show, ${summary.cancelled} cancelled`);
-    setText('k-noshow-delta', `▲ ${summary.noShowsCancelled - LAST_WEEK.noShowsCancelled} (${signed(pct(summary.noShowsCancelled - LAST_WEEK.noShowsCancelled, LAST_WEEK.noShowsCancelled))}%)`);
-
-    setText('k-billings', money(summary.billings));
-    setText('k-billings-vs', `vs last week ${money(LAST_WEEK.billings)} (${signed(billingsDeltaPct)}%)`);
-
-    setText('k-wait', `${AVG_WAIT_MIN} min`);
-    setText('k-wait-delta', `▼ ${Math.abs(waitDeltaMin)} min (${signed(pct(waitDeltaMin, LAST_WEEK.avgWaitMin))}%)`);
+  function tlightHtml(status) {
+    var cls = status || 'none';
+    return (
+      '<div class="tlight ' + cls + '" role="img" aria-label="Status: ' + statusWord(status) + '">' +
+      '<i></i><i></i><i></i></div>'
+    );
   }
 
-  function signed(n) {
-    return n > 0 ? `+${n}` : `${n}`;
+  function histStripHtml(history, label) {
+    if (!history || !history.length) return '';
+    var dots = history
+      .map(function (s) {
+        return '<span class="hd ' + s + '" title="' + statusWord(s) + '">' + histGlyph(s) + '</span>';
+      })
+      .join('');
+    return '<div class="tlhist">' + dots + '</div><div class="tlhist-lbl">' + esc(label || (history.length + '-week history, oldest → last week')) + '</div>';
   }
 
-  function setText(id, text) {
-    const el = document.getElementById(id);
-    if (el) el.textContent = text;
+  function arrowHtml(arrow) {
+    if (!arrow) return '';
+    var glyph = { up: '▲', down: '▼', flat: '–' }[arrow];
+    return '<span class="tcard-arrow ' + arrow + '">' + glyph + '</span>';
   }
 
-  /* ---------- render: by-day bar panel ---------- */
+  /* ---------- chart helpers (inline SVG, no library) ---------- */
 
-  function renderDayBars() {
-    const wrap = document.getElementById('day-bars');
-    wrap.innerHTML = '';
-    const max = Math.max(...summary.byDay, 1);
-    summary.byDay.forEach((count, i) => {
-      const date = addDays(thisWeekStart, i);
-      const col = document.createElement('div');
-      col.className = 'daycol';
-      col.dataset.tip = `${WEEKDAY_SHORT[i]} ${fmtDay(date)} · ${count} appointment${count === 1 ? '' : 's'}`;
-      const val = document.createElement('div');
-      val.className = 'dayval';
-      val.textContent = count;
-      const bar = document.createElement('div');
-      bar.className = 'daybar';
-      bar.style.height = `${Math.max(6, Math.round((count / max) * 130))}px`;
-      col.append(val, bar);
-      wrap.appendChild(col);
-    });
-    const busiest = WEEKDAY_SHORT[summary.byDay.indexOf(max)];
-    setText('day-take', `Reads as: ${busiest} is the busiest day this week; Saturday morning runs a short list at under half weekday volume.`);
+  function niceMax(max) {
+    if (max <= 0) return 10;
+    var mag = Math.pow(10, Math.floor(Math.log10(max)));
+    var norm = max / mag;
+    var step = norm <= 1 ? 1 : norm <= 2 ? 2 : norm <= 5 ? 5 : 10;
+    return step * mag;
   }
 
-  /* ---------- render: by-location bar panel ---------- */
+  function trendChartSVG(series, opts) {
+    opts = opts || {};
+    var values = series.values;
+    var labels = series.labels;
+    var secondary = opts.secondary;
+    // Trend charts always sit inside a narrow tracker-card (~360-420px
+    // rendered), so the viewBox is tuned for that width rather than a
+    // generic 900 — a wider viewBox scaled down that far makes the value
+    // and axis labels shrink to unreadable.
+    var W = 440, H = 150, padL = 22, padR = 10, padT = 14, padB = 26;
+    var innerW = W - padL - padR, innerH = H - padT - padB;
+    var allVals = values.concat(secondary ? secondary.values : []);
+    var max = niceMax(Math.max.apply(null, allVals.concat([1])));
+    var n = values.length;
+    var stepX = n > 1 ? innerW / (n - 1) : 0;
+    var tickEvery = Math.max(1, Math.ceil(n / 7));
 
-  function renderLocationBars() {
-    const wrap = document.getElementById('location-bars');
-    wrap.innerHTML = '';
-    const entries = Object.entries(summary.byLocation).sort((a, b) => b[1] - a[1]);
-    const max = entries.length ? entries[0][1] : 1;
-    entries.forEach(([loc, count]) => {
-      const row = document.createElement('div');
-      row.className = 'brow';
-      row.innerHTML = `
-        <div class="bl">${loc}</div>
-        <div class="minibar"><i style="width:${Math.round((count / max) * 100)}%"></i></div>
-        <div class="bv">${count}<small>${pct(count, summary.booked)}% of bookings</small></div>`;
-      wrap.appendChild(row);
-    });
-    const [topLoc, topCount] = entries[0];
-    const [, lowCount] = entries[entries.length - 1];
-    const ratio = Math.round((topCount / lowCount) * 10) / 10;
-    setText('location-take', `Reads as: ${topLoc} carries the largest share of this week's bookings, about ${ratio}× the lowest site.`);
-  }
-
-  /* ---------- render: attendance split ---------- */
-
-  function renderSplit() {
-    const notCompleted = summary.noShowsCancelled;
-    const completedPct = pct(summary.completed, summary.booked);
-    const notCompletedPct = pct(notCompleted, summary.booked);
-    document.getElementById('split-meta').innerHTML =
-      `${summary.booked} appointments booked this week · ` +
-      `<span style="color:var(--live-ink);font-weight:700">Completed ${summary.completed} (${completedPct}%)</span> · ` +
-      `No-show or cancelled ${notCompleted} (${notCompletedPct}%)`;
-    document.getElementById('split-a').style.width = `${completedPct}%`;
-    document.getElementById('split-a').textContent = `Completed ${completedPct}%`;
-    document.getElementById('split-b').style.width = `${notCompletedPct}%`;
-    document.getElementById('split-b').textContent = `${notCompletedPct}%`;
-  }
-
-  /* ---------- table: filter, sort, render ---------- */
-
-  const statusChipClass = { Completed: 'paid', Cancelled: 'unpaid', 'No-show': 'crit' };
-  let sortKey = 'day';
-  let sortDir = 1; // 1 asc, -1 desc
-
-  function rowDate(row) {
-    return addDays(thisWeekStart, row.dayOffset);
-  }
-
-  function currentFilters() {
-    return {
-      from: document.getElementById('date-from').value,
-      to: document.getElementById('date-to').value,
-      location: document.getElementById('filter-location').value,
-      provider: document.getElementById('filter-provider').value,
-      search: document.getElementById('filter-search').value.trim().toLowerCase(),
-    };
-  }
-
-  function applyFilters(rows) {
-    const f = currentFilters();
-    return rows.filter(r => {
-      const iso = isoDate(rowDate(r));
-      if (f.from && iso < f.from) return false;
-      if (f.to && iso > f.to) return false;
-      if (f.location !== 'All' && r.location !== f.location) return false;
-      if (f.provider !== 'All' && r.provider !== f.provider) return false;
-      if (f.search && !r.patient.toLowerCase().includes(f.search)) return false;
-      return true;
-    });
-  }
-
-  function sortRows(rows) {
-    const keyed = rows.map((r, i) => ({ r, i }));
-    keyed.sort((a, b) => {
-      let av, bv;
-      switch (sortKey) {
-        case 'day': av = a.r.dayOffset * 1440 + toMinutes(a.r.time); bv = b.r.dayOffset * 1440 + toMinutes(b.r.time); break;
-        case 'patient': av = a.r.patient; bv = b.r.patient; break;
-        case 'provider': av = a.r.provider; bv = b.r.provider; break;
-        case 'location': av = a.r.location; bv = b.r.location; break;
-        case 'status': av = a.r.status; bv = b.r.status; break;
-        case 'fee': av = a.r.fee || 0; bv = b.r.fee || 0; break;
-        default: av = a.i; bv = b.i;
-      }
-      if (av < bv) return -1 * sortDir;
-      if (av > bv) return 1 * sortDir;
-      return a.i - b.i;
-    });
-    return keyed.map(k => k.r);
-  }
-
-  function toMinutes(hhmm) {
-    const [h, m] = hhmm.split(':').map(Number);
-    return h * 60 + m;
-  }
-
-  function renderTable() {
-    const tbody = document.getElementById('appt-body');
-    const filtered = sortRows(applyFilters(APPOINTMENTS));
-    tbody.innerHTML = '';
-
-    if (filtered.length === 0) {
-      const tr = document.createElement('tr');
-      tr.innerHTML = `<td colspan="7" class="rtable-empty">No appointments match these filters. Try widening the date range or clearing the location and provider filters.</td>`;
-      tbody.appendChild(tr);
-    } else {
-      filtered.forEach(r => {
-        const date = rowDate(r);
-        const tr = document.createElement('tr');
-        tr.innerHTML = `
-          <td class="strong">${WEEKDAY_SHORT[r.dayOffset]} ${fmtDay(date)}</td>
-          <td>${r.time}</td>
-          <td>${r.patient}${r.isNew ? ' <span style="color:var(--ink-faint);font-weight:500">(new)</span>' : ''}</td>
-          <td>${r.provider}</td>
-          <td>${r.location}</td>
-          <td><span class="chip ${statusChipClass[r.status]}">${r.status}</span></td>
-          <td class="r num">${r.fee != null ? r.fee.toFixed(2) : '—'}</td>`;
-        tbody.appendChild(tr);
-      });
+    function xy(i, v) {
+      var x = padL + stepX * i;
+      var y = padT + innerH - (v / max) * innerH;
+      return [x, y];
     }
 
-    const total = filtered.reduce((sum, r) => sum + (r.fee || 0), 0);
-    document.getElementById('appt-total').textContent = money(total);
-    document.getElementById('result-meta').textContent =
-      `Showing ${filtered.length} of ${APPOINTMENTS.length} appointments this week`;
-    document.getElementById('pager-summary').textContent = `Showing ${filtered.length} of ${APPOINTMENTS.length}`;
+    function pathFor(vals) {
+      return vals
+        .map(function (v, i) {
+          var p = xy(i, v);
+          return (i === 0 ? 'M' : 'L') + p[0].toFixed(1) + ',' + p[1].toFixed(1);
+        })
+        .join(' ');
+    }
+
+    var dots = values
+      .map(function (v, i) {
+        var p = xy(i, v);
+        var lbl = esc(labels[i] || '');
+        var showVal = n <= 8 || i % tickEvery === 0 || i === n - 1;
+        return (
+          '<circle class="tc-dot" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="2.4"><title>' + lbl + ': ' + v + '</title></circle>' +
+          (showVal ? '<text class="tc-val" x="' + p[0].toFixed(1) + '" y="' + (p[1] - 5).toFixed(1) + '" text-anchor="middle">' + v + '</text>' : '')
+        );
+      })
+      .join('');
+
+    var ticks = labels
+      .map(function (lbl, i) {
+        if (i % tickEvery !== 0 && i !== n - 1) return '';
+        var p = xy(i, 0);
+        var short = (String(lbl).match(/^R\d+/) || [String(lbl)])[0];
+        return '<text class="tc-x" x="' + p[0].toFixed(1) + '" y="' + (H - 4) + '" text-anchor="middle">' + esc(short) + '</text>';
+      })
+      .join('');
+
+    var secondaryPath = secondary
+      ? '<path class="tc-line2" d="' + pathFor(secondary.values) + '"/>'
+      : '';
+
+    var legend = secondary
+      ? '<div class="trend-legend"><span><i></i>Count</span><span><i class="b"></i>' + esc(secondary.name) + '</span></div>'
+      : '';
+
+    return (
+      '<div class="chartbox"><svg class="trendchart" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMinYMin meet">' +
+      '<line class="tc-axis" x1="' + padL + '" y1="' + (padT + innerH) + '" x2="' + (W - padR) + '" y2="' + (padT + innerH) + '"/>' +
+      '<path class="tc-line" d="' + pathFor(values) + '"/>' +
+      secondaryPath + dots + ticks +
+      '</svg></div>' + legend
+    );
   }
 
-  function wireSort() {
-    document.querySelectorAll('#appt-table button.thsort').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const key = btn.dataset.key;
-        if (sortKey === key) {
-          sortDir *= -1;
-        } else {
-          sortKey = key;
-          sortDir = 1;
+  function barChartSVG(series, opts) {
+    opts = opts || {};
+    var values = series.values, labels = series.labels;
+    var n = values.length;
+    // Default viewBox assumes a wide, full-panel chart (e.g. Document
+    // Audit, 19 bars). A narrower call site (e.g. the 4-bar Patient
+    // Claiming charts, each in a half-width grid2 column) passes a
+    // smaller `width` so its labels don't scale down into illegibility,
+    // and skips the rotation it doesn't need with only a few short labels.
+    var W = opts.width || 900, H = 190, padL = 34, padR = 10, padT = 16, padB = opts.rotateLabels === false ? 26 : 40;
+    var innerW = W - padL - padR, innerH = H - padT - padB;
+    var max = niceMax(Math.max.apply(null, values));
+    var gap = 4;
+    var barW = innerW / n - gap;
+    var rotate = opts.rotateLabels !== false && n > 6;
+
+    var bars = values
+      .map(function (v, i) {
+        var x = padL + i * (barW + gap);
+        var h = (v / max) * innerH;
+        var y = padT + innerH - h;
+        var short = (String(labels[i]).match(/^R\d+/) || [String(labels[i])])[0];
+        var xLabel = rotate
+          ? '<text class="bc-x" x="' + (x + barW / 2).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="end" transform="rotate(-55 ' + (x + barW / 2).toFixed(1) + ' ' + (H - 8) + ')">' + esc(short) + '</text>'
+          : '<text class="bc-x" x="' + (x + barW / 2).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">' + esc(short) + '</text>';
+        return (
+          '<rect class="bc-bar" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + h.toFixed(1) + '"><title>' + esc(labels[i]) + ': ' + v + '</title></rect>' +
+          '<text class="bc-val" x="' + (x + barW / 2).toFixed(1) + '" y="' + (y - 4).toFixed(1) + '" text-anchor="middle">' + v + '</text>' +
+          xLabel
+        );
+      })
+      .join('');
+
+    return (
+      '<div class="chartbox"><svg class="barchart" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMinYMin meet">' +
+      '<line class="bc-axis" x1="' + padL + '" y1="' + (padT + innerH) + '" x2="' + (W - padR) + '" y2="' + (padT + innerH) + '"/>' +
+      bars + '</svg></div>'
+    );
+  }
+
+  function stars(rating) {
+    var full = Math.round(rating);
+    return '<span class="rc-stars" aria-label="' + rating + ' out of 5 stars">' + '★'.repeat(full) + '☆'.repeat(5 - full) + '</span>';
+  }
+
+  /* ---------- Overview ---------- */
+
+  function renderOverview() {
+    var root = document.getElementById('view-overview');
+    var o = D.overview;
+    var meta =
+      '<div class="report-meta"><span><b>' + esc(o.reportMeta.label) + '</b></span>' +
+      '<span>Snapshot: ' + esc(o.reportMeta.snapshot) + '</span>' +
+      '<span>Reporting period: ' + esc(o.reportMeta.period) + '</span></div>';
+
+    var sections = o.sections
+      .map(function (sec) {
+        var cards = sec.cards
+          .map(function (c) {
+            return (
+              '<div class="tcard">' +
+              '<div class="tcard-top"><span class="tcard-label">' + esc(c.label) + '</span>' +
+              (c.status ? '<span class="tl-dot ' + c.status + '" title="' + statusWord(c.status) + '"></span>' : '') +
+              '</div>' +
+              '<div class="tcard-val"><span class="v">' + esc(c.current == null ? '—' : c.current) + '</span>' + arrowHtml(c.arrow) + '</div>' +
+              (c.previous != null ? '<div class="tcard-target">was ' + esc(c.previous) + '</div>' : '') +
+              (c.target ? '<div class="tcard-target">' + (c.plainCaption ? '' : 'Target: ') + esc(c.target) + '</div>' : '') +
+              '</div>'
+            );
+          })
+          .join('');
+        return (
+          '<div class="section-head"><h2>' + esc(sec.title) + '</h2>' +
+          '<button class="section-link" data-goto="' + sec.pageId + '">View detail →</button></div>' +
+          '<div class="tcards">' + cards + '</div>'
+        );
+      })
+      .join('');
+
+    root.innerHTML = meta + sections;
+    root.querySelectorAll('[data-goto]').forEach(function (btn) {
+      btn.addEventListener('click', function () { location.hash = '#/' + btn.dataset.goto; });
+    });
+  }
+
+  /* ---------- Debt & Payment Processing ---------- */
+
+  function trackerCardHtml(t) {
+    return (
+      '<div class="tracker-card">' +
+      '<div class="tracker-top">' + tlightHtml(t.status) +
+      '<div class="tracker-head"><h4>' + esc(t.label) + '</h4>' +
+      '<span class="tl-label ' + (t.status || 'none') + '">' + statusWord(t.status) + '</span></div></div>' +
+      '<div class="tracker-current ' + (t.status || 'none') + '"><b>Current: ' + esc(t.current) + '</b>Target: ' + esc(t.target) + '</div>' +
+      (t.description ? '<p class="tracker-desc">' + esc(t.description) + '</p>' : '') +
+      (t.trend ? trendChartSVG(t.trend, { secondary: t.trendSecondary }) : '') +
+      '<div class="tracker-foot">' +
+      (t.previous != null ? '<span class="tracker-vs">Was ' + esc(t.previous) + '</span>' : '<span></span>') +
+      histStripHtml(t.history5) +
+      '</div></div>'
+    );
+  }
+
+  function renderDebt() {
+    var root = document.getElementById('view-debt');
+    var debt = D.debt;
+    if (!debt || !debt.available) {
+      root.innerHTML =
+        '<div class="empty-state"><b>No Debt & Payment Processing data in this report.</b><br>' +
+        'This section is a newer addition to the Practice Performance Dashboard — older editions (e.g. Report #36, 6th May 2026) do not include it. ' +
+        'Nothing to omit here except the whole page; it will appear automatically once a report that includes it is loaded.</div>';
+      return;
+    }
+    var html = '<div class="report-meta"><b>' + esc(debt.asOf) + '</b><span>' + esc(debt.note) + '</span></div>';
+    html += debt.groups
+      .map(function (g) {
+        return (
+          '<div class="section-head"><h2>' + esc(g.title) + '</h2></div>' +
+          '<div class="trackers">' + g.trackers.map(trackerCardHtml).join('') + '</div>'
+        );
+      })
+      .join('');
+    root.innerHTML = html;
+  }
+
+  /* ---------- Follow-Up & Action Queues ---------- */
+
+  function clinicFolderHtml(folder) {
+    var tiles = folder.clinics
+      .map(function (c) {
+        return (
+          '<div class="clinic-tile"><div class="ct-name">' + esc(c.clinic) + '</div>' +
+          '<div class="ct-val">' + esc(c.current) + '</div>' +
+          '<div class="tl-label ' + (c.status || 'none') + '">' + statusWord(c.status) + '</div>' +
+          histStripHtml(c.history4, '4-week history') +
+          '</div>'
+        );
+      })
+      .join('');
+    return (
+      '<div class="section-head"><h2>' + esc(folder.label) + '</h2>' +
+      '<span class="sh-note">Total = ' + esc(folder.current) + ' (was ' + esc(folder.previous) + ') · Target = ' + esc(folder.target) + '</span></div>' +
+      '<div class="clinic-group">' + tiles + '</div>'
+    );
+  }
+
+  function renderFollowup() {
+    var root = document.getElementById('view-followup');
+    var f = D.followup;
+    var html = '';
+
+    html += '<div class="section-head"><h2>Follow-Up Queues</h2></div>';
+    html += '<div class="trackers">' + f.queueTrackers.map(trackerCardHtml).join('') + '</div>';
+
+    html += f.perClinicFolders.map(clinicFolderHtml).join('');
+
+    var pc = f.patientClaiming;
+    html +=
+      '<div class="section-head"><h2>' + esc(pc.label) + '</h2>' +
+      '<span class="sh-note">' + esc(pc.subtitle) + '</span></div>' +
+      '<div class="panel">' +
+      '<div class="tcards" style="margin-bottom:16px">' +
+      '<div class="tcard"><div class="tcard-label">Total patients</div><div class="tcard-val"><span class="v">' + pc.current + '</span></div></div>' +
+      '<div class="tcard"><div class="tcard-label">Unreceived rebates</div><div class="tcard-val"><span class="v">' + money(pc.currentAmount) + '</span></div></div>' +
+      '</div>' +
+      '<div class="rtable-wrap" style="max-height:none"><table class="rtable"><thead><tr><th>Practice</th><th class="r">Patients</th><th class="r">Amount</th></tr></thead><tbody>' +
+      pc.clinics.map(function (c) {
+        return '<tr><td class="strong">' + esc(c.clinic) + '</td><td class="r num">' + c.patients + '</td><td class="r num">' + money(c.amount) + '</td></tr>';
+      }).join('') +
+      '</tbody></table></div>' +
+      '<div class="grid2">' +
+      '<div><h3 style="font-size:13.5px;margin:14px 0 4px">Total patients (last 4 reports)</h3>' + barChartSVG({ labels: pc.trend4.labels, values: pc.trend4.patients }, { width: 420, rotateLabels: false }) + '</div>' +
+      '<div><h3 style="font-size:13.5px;margin:14px 0 4px">Total rebate amount (last 4 reports)</h3>' + barChartSVG({ labels: pc.trend4.labels, values: pc.trend4.amounts.map(function (v) { return Math.round(v); }) }, { width: 420, rotateLabels: false }) + '</div>' +
+      '</div>' +
+      (pc.note ? '<p class="foot-note">' + esc(pc.note) + '</p>' : '') +
+      '</div>';
+
+    html += '<div class="section-head"><h2>At a Glance</h2></div><div class="panel">';
+    html += f.atAGlance
+      .map(function (i) {
+        if (i.olderReportOnly) {
+          return (
+            '<div class="brow"><div class="bl">' + esc(i.label) + ' <span class="legacy-pill">older reports only</span></div>' +
+            '<div></div><div class="bv" style="color:var(--ink-faint)">' + esc(i.note) + '</div></div>'
+          );
         }
-        document.querySelectorAll('#appt-table button.thsort').forEach(b => {
-          const on = b === btn;
-          b.classList.toggle('on', on);
-          b.parentElement.removeAttribute('aria-sort');
-          const arrow = b.querySelector('.thsort-i');
-          arrow.textContent = on ? (sortDir === 1 ? '▲' : '▼') : '⇅';
-        });
-        btn.closest('th').setAttribute('aria-sort', sortDir === 1 ? 'ascending' : 'descending');
-        renderTable();
-      });
+        return (
+          '<div class="brow"><div class="bl"><span class="tl-dot ' + (i.status || 'none') + '" style="margin-right:8px"></span>' + esc(i.label) + '</div>' +
+          '<div></div><div class="bv">' + i.value + '</div></div>'
+        );
+      })
+      .join('');
+    html += '</div>';
+
+    html += '<div class="section-head"><h2>HotDoc NUAs</h2>' + (f.hotdocCommentary ? '<span class="sh-note">' + esc(f.hotdocCommentary) + '</span>' : '') + '</div>';
+    html += '<div class="trackers">';
+    html += f.hotdocNuas
+      .map(function (t) {
+        if (t.olderReportOnly) {
+          return (
+            '<div class="tracker-card legacy-card"><h4 style="margin:0 0 6px;color:var(--ink)">' + esc(t.label) + ' <span class="legacy-pill">older reports only</span></h4>' +
+            '<p style="margin:0">' + esc(t.note) + '</p></div>'
+          );
+        }
+        return trackerCardHtml(t);
+      })
+      .join('');
+    html += '</div>';
+
+    root.innerHTML = html;
+  }
+
+  /* ---------- Reviews & Trends ---------- */
+
+  function renderReviews() {
+    var root = document.getElementById('view-reviews');
+    var r = D.reviews;
+
+    var clinics = r.clinics
+      .map(function (c) {
+        return (
+          '<div class="clinic-review-card"><h3>' + esc(c.name) + '</h3><div class="cr-addr">' + esc(c.address) + '</div>' +
+          '<div class="cr-rating"><span class="num">' + c.rating + '</span>' + stars(c.rating) + '<span class="cr-count">' + c.reviewCount.toLocaleString() + ' reviews</span></div>' +
+          '<div class="cr-rolling"><div class="cr-rolling-badge">Average from our last 20 reviews <b>' + c.rolling20Avg + '</b></div>' +
+          '<span class="cr-trend-arrow ' + c.trend + '">' + { increased: '▲', decreased: '▼', unchanged: '↔' }[c.trend] + '</span></div>' +
+          '</div>'
+        );
+      })
+      .join('');
+
+    var feed = r.weekReviews
+      .map(function (rv) {
+        return (
+          '<div class="review-card"><div class="rc-top"><div class="review-avatar">' + esc(rv.author[0]) + '</div>' +
+          '<div><div class="rc-name">' + esc(rv.author) + (rv.isNew ? ' <span class="rc-new">New</span>' : '') + '</div>' +
+          '<div class="rc-meta">' + esc(rv.reviewerMeta) + '</div></div></div>' +
+          stars(rv.rating) + ' <span class="rc-when">' + esc(rv.when) + '</span>' +
+          (rv.text ? '<p class="rc-text">' + esc(rv.text) + '</p>' : '') +
+          '</div>'
+        );
+      })
+      .join('');
+
+    root.innerHTML =
+      '<div class="section-head"><h2>Google Reviews</h2></div>' +
+      '<div class="review-clinics">' + clinics + '</div>' +
+      '<div class="section-head"><h2>Reviews Over the Week</h2></div>' +
+      '<div class="review-feed">' + feed + '</div>' +
+      '<div class="section-head"><h2>Document Audit</h2><span class="sh-note">Imported document volume, per report</span></div>' +
+      '<div class="panel">' + barChartSVG(r.documentAudit) +
+      (r.documentAudit.note ? '<p class="foot-note">' + esc(r.documentAudit.note) + '</p>' : '') +
+      '</div>';
+  }
+
+  /* ---------- Staff & Doctors ---------- */
+
+  function personCardHtml(p, kind) {
+    var badges = p.remote ? '<span class="person-badge">Remote</span>' : '';
+    var lines = '';
+    if (kind === 'onboarding') {
+      lines =
+        '<div class="person-meta">Coach: ' + esc(p.coach) + '<br>SLIDE Started: ' + esc(p.slideStarted) + '<br>First Day of Work: ' + esc(p.firstDay) + '</div>' +
+        '<div class="person-progress"><div class="pp-row"><span>Tasks completed</span><span class="pp-pct">' + p.tasksDone + ' / ' + p.tasksTotal + ' · ' + p.pctDone + '%</span></div>' +
+        '<div class="pp-track"><div class="pp-fill" style="width:' + p.pctDone + '%"></div></div></div>' +
+        (p.flag ? '<div class="person-flag">⚠ ' + esc(p.flag) + '</div>' : '');
+    } else if (kind === 'induction') {
+      lines =
+        '<div class="person-meta">Coach: ' + esc(p.coach) + '<br>First Day of Work: ' + esc(p.firstDay) + '</div>' +
+        '<span class="person-week">' + esc(p.weekLabel) + '</span>' +
+        (p.notes ? '<div class="person-notes">' + esc(p.notes) + '</div>' : '');
+    } else {
+      lines =
+        '<div class="person-meta">Coach: ' + esc(p.coach) + '<br>SLIDE Offboarding Started: ' + esc(p.offboardStarted) + '<br>Last Day of Work: ' + esc(p.lastDay) + '</div>' +
+        '<div class="person-progress"><div class="pp-row"><span>Tasks completed</span><span class="pp-pct">' + p.tasksDone + ' / ' + p.tasksTotal + ' · ' + p.pctDone + '%</span></div>' +
+        '<div class="pp-track"><div class="pp-fill" style="width:' + p.pctDone + '%"></div></div></div>';
+    }
+    return (
+      '<div class="person-card"><h5>' + esc(p.name) + ' ' + badges + '</h5>' +
+      '<div class="person-role">' + esc(p.role) + '</div><span class="person-dept">' + esc(p.dept) + '</span>' +
+      lines + '</div>'
+    );
+  }
+
+  function kanbanColHtml(kind, title, people) {
+    var body = people.length
+      ? people.map(function (p) { return personCardHtml(p, kind); }).join('')
+      : '<div class="kanban-empty">No one in this column.</div>';
+    return (
+      '<div class="kanban-col"><div class="kanban-col-head ' + kind + '"><span>' + esc(title) + '</span>' +
+      '<span class="kanban-count">' + people.length + '</span></div>' +
+      '<div class="kanban-body">' + body + '</div></div>'
+    );
+  }
+
+  function renderStaff() {
+    var root = document.getElementById('view-staff');
+    var s = D.staff;
+    root.innerHTML =
+      '<div class="report-meta"><b>' + esc(s.asOf) + '</b><span>SLIDE Staff Onboarding, Induction &amp; Offboarding Tracker</span></div>' +
+      '<div class="staff-stats">' +
+      '<div class="kpi"><div class="k-l">Total staff</div><div class="k-v num">' + s.totals.total + '</div></div>' +
+      '<div class="kpi good"><div class="k-l">Onboarding</div><div class="k-v num">' + s.totals.onboarding + '</div></div>' +
+      '<div class="kpi"><div class="k-l">In induction</div><div class="k-v num">' + s.totals.induction + '</div></div>' +
+      '<div class="kpi"><div class="k-l">Offboarding</div><div class="k-v num">' + s.totals.offboarding + '</div></div>' +
+      '</div>' +
+      '<div class="kanban">' +
+      kanbanColHtml('onboarding', 'Onboarding', s.columns.onboarding) +
+      kanbanColHtml('induction', 'Induction', s.columns.induction) +
+      kanbanColHtml('offboarding', 'Offboarding', s.columns.offboarding) +
+      '</div>';
+  }
+
+  /* ---------- router ---------- */
+
+  var RENDERERS = {
+    overview: renderOverview,
+    debt: renderDebt,
+    followup: renderFollowup,
+    reviews: renderReviews,
+    staff: renderStaff,
+  };
+  var PAGE_TITLES = {
+    overview: ['Overview', 'At-a-glance summary across every tracked section'],
+    debt: ['Debt & Payment Processing', '3rd party debt, remittance, doctor disbursement and payment discrepancies'],
+    followup: ['Follow-Up & Action Queues', 'Reception, billing and clinical follow-up queues, per clinic where relevant'],
+    reviews: ['Reviews & Trends', 'Google reviews per clinic and the document audit trend'],
+    staff: ['Staff & Doctors', 'SLIDE onboarding, induction and offboarding tracker'],
+  };
+  var rendered = {};
+
+  function navigate(pageId) {
+    if (PAGES.indexOf(pageId) === -1) pageId = 'overview';
+
+    document.querySelectorAll('.view').forEach(function (v) { v.classList.remove('active'); });
+    document.getElementById('view-' + pageId).classList.add('active');
+
+    document.querySelectorAll('.nav-item').forEach(function (b) {
+      var on = b.dataset.page === pageId;
+      b.classList.toggle('on', on);
+      if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
     });
+
+    var titles = PAGE_TITLES[pageId];
+    document.getElementById('page-title').textContent = titles[0];
+    document.getElementById('page-subtitle').textContent = titles[1];
+
+    if (!rendered[pageId]) {
+      RENDERERS[pageId]();
+      rendered[pageId] = true;
+    }
+
+    closeDrawer();
+    window.scrollTo(0, 0);
   }
 
-  function wireFilters() {
-    ['date-from', 'date-to', 'filter-location', 'filter-provider'].forEach(id => {
-      document.getElementById(id).addEventListener('change', renderTable);
-    });
-    document.getElementById('filter-search').addEventListener('input', debounce(renderTable, 150));
-    document.getElementById('filter-reset').addEventListener('click', () => {
-      document.getElementById('date-from').value = isoDate(thisWeekStart);
-      document.getElementById('date-to').value = isoDate(thisWeekEnd);
-      document.getElementById('filter-location').value = 'All';
-      document.getElementById('filter-provider').value = 'All';
-      document.getElementById('filter-search').value = '';
-      renderTable();
-    });
-  }
-
-  function debounce(fn, ms) {
-    let t;
-    return (...args) => { clearTimeout(t); t = setTimeout(() => fn(...args), ms); };
-  }
-
-  /* ---------- period chips (Week is the only wired granularity) ---------- */
-
-  function wirePeriodChips() {
-    document.querySelectorAll('.period-ctl .pchip').forEach(chip => {
-      chip.addEventListener('click', () => {
-        if (chip.dataset.period === 'week') return;
-        showToast('Only the weekly view has data in this starter — extend js/app.js to add day, fortnight, month or quarter rollups.');
-      });
-    });
-  }
-
-  /* ---------- toast ---------- */
-
-  let toastTimer;
-  function showToast(message) {
-    const toast = document.getElementById('toast');
-    toast.textContent = message;
-    toast.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
-  }
-
-  /* ---------- CSV export ---------- */
-
-  function wireExport() {
-    document.getElementById('export-btn').addEventListener('click', () => {
-      const rows = sortRows(applyFilters(APPOINTMENTS));
-      const header = ['Date', 'Time', 'Patient', 'Provider', 'Location', 'Status', 'Fee'];
-      const lines = [header.join(',')].concat(rows.map(r => {
-        const date = rowDate(r);
-        return [
-          `${WEEKDAY_SHORT[r.dayOffset]} ${fmtDay(date)}`,
-          r.time,
-          csvField(r.patient),
-          csvField(r.provider),
-          r.location,
-          r.status,
-          r.fee != null ? r.fee.toFixed(2) : '',
-        ].join(',');
-      }));
-      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `weekly-report-${isoDate(thisWeekStart)}.csv`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
-      showToast('Downloaded weekly-report.csv');
-    });
-  }
-
-  function csvField(value) {
-    return /[,"\n]/.test(value) ? `"${value.replace(/"/g, '""')}"` : value;
+  function currentPageFromHash() {
+    var m = location.hash.match(/^#\/(\w+)/);
+    return m ? m[1] : 'overview';
   }
 
   /* ---------- mobile drawer ---------- */
 
+  function closeDrawer() {
+    document.querySelector('.sidebar').classList.remove('open');
+    document.querySelector('.nav-backdrop').classList.remove('show');
+  }
+
   function wireDrawer() {
-    const sidebar = document.querySelector('.sidebar');
-    const backdrop = document.querySelector('.nav-backdrop');
-    const open = () => { sidebar.classList.add('open'); backdrop.classList.add('show'); };
-    const close = () => { sidebar.classList.remove('open'); backdrop.classList.remove('show'); };
-    document.querySelectorAll('.menu-btn').forEach(btn => btn.addEventListener('click', open));
-    backdrop.addEventListener('click', close);
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
-    document.getElementById('nav-appointments').addEventListener('click', () => {
-      close();
-      document.getElementById('appointments-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    var sidebar = document.querySelector('.sidebar');
+    var backdrop = document.querySelector('.nav-backdrop');
+    document.querySelectorAll('.menu-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        sidebar.classList.add('open');
+        backdrop.classList.add('show');
+      });
     });
+    backdrop.addEventListener('click', closeDrawer);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeDrawer(); });
   }
 
   /* ---------- boot ---------- */
 
   function init() {
-    renderHeader();
-    renderKpis();
-    renderDayBars();
-    renderLocationBars();
-    renderSplit();
-    wireSort();
-    wireFilters();
-    wirePeriodChips();
-    wireExport();
+    document.querySelectorAll('.nav-item[data-page]').forEach(function (btn) {
+      btn.addEventListener('click', function () { location.hash = '#/' + btn.dataset.page; });
+    });
+    window.addEventListener('hashchange', function () { navigate(currentPageFromHash()); });
     wireDrawer();
-    renderTable();
+    navigate(currentPageFromHash());
   }
 
   document.addEventListener('DOMContentLoaded', init);

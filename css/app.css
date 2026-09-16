@@ -1,31 +1,271 @@
 /*
-  App-specific additions for Weekly Report.
-  This file is layered ON TOP of the vendored docs/design-system/css/styles.css —
-  it never overrides a token or duplicates a component, it only adds the one
-  status variant that content genuinely needs (a "no-show" chip) and a couple
-  of small layout helpers, using existing tokens throughout. See
-  docs/design-system/DESIGN-GUIDELINES.md before adding anything else here.
+  Practice Performance Dashboard — app-specific additions.
+  Layered on top of the vendored docs/design-system/css/styles.css. Reuses
+  its tokens, .kpi/.panel/.chip/.filters/.btn/.sidebar/.topbar/.nav-item
+  classes wherever they fit, and adds only what the content in this app
+  genuinely needs beyond that library — this dashboard's traffic-light
+  status cards, its 5/4-week history strips, trend line/bar charts, the
+  review cards and the onboarding kanban board.
+
+  ONE DELIBERATE, SCOPED DEPARTURE FROM THE BASE TOKEN PALETTE:
+  the design system's accessibility rule is "good = blue, bad = vermillion,
+  never green-vs-red". The source reports this app renders use a literal
+  green/amber/red traffic light as their entire visual vocabulary, and the
+  person commissioning this app explicitly asked to preserve that
+  convention "since that's how staff currently read these at a glance".
+  So --tl-good/--tl-avg/--tl-bad below intentionally reintroduce green/red
+  for traffic-light status ONLY, scoped to this app. To keep it
+  colour-blind-safe regardless, colour is never the only signal here:
+  every status also carries a shape (✓ / ● / ✗) and a text label, and the
+  literal traffic-light icon (three stacked lights, only one lit) makes
+  the metaphor legible in greyscale by position, not just hue.
 */
 
-/* Appointment status needs a third, distinct-from-neutral state beyond the
-   paid/unpaid pair: a no-show is not merely "unpaid/inactive" (grey), it is
-   the bad outcome the crit KPI card already calls out in vermillion. Same
-   class-naming style as the other chip modifier, same danger token used by
-   .kpi.crit elsewhere on this page. */
-.chip.crit{ background:var(--danger-soft); color:var(--danger-ink); }
-
-/* Topbar right-hand cluster: last-updated stamp above the export button. */
-.top-actions{ display:flex; flex-direction:column; align-items:flex-end; gap:8px; }
-.top-actions .btn{ white-space:nowrap; }
-
-/* Table filter row sits directly under the KPI/period controls and above the
-   panel grid; no new classes needed, this only tightens the gap on narrow
-   screens where .filters already reflows to two columns. */
-@media (max-width:880px){
-  .top-actions{ align-items:stretch; width:100%; }
-  .top-actions .btn{ width:100%; justify-content:center; }
+:root {
+  --tl-good: #1e8e3e;
+  --tl-good-soft: #e6f4ea;
+  --tl-avg: #d98b09; /* same hue as the base --infer token */
+  --tl-avg-soft: #fbf1de;
+  --tl-bad: #c62828;
+  --tl-bad-soft: #fbe9e7;
 }
 
-/* "No results" state for the table, following the copy rule: say what to do
-   next, not "sorry, nothing here". Hidden by default, toggled by app.js. */
-.rtable-empty{ padding:28px 18px; text-align:center; color:var(--ink-muted); font-size:14.5px; }
+/* ---------- page routing ---------- */
+.view { display: none; }
+.view.active { display: block; }
+
+/* ---------- section headers within a page ---------- */
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 28px 0 14px;
+}
+.section-head:first-child { margin-top: 0; }
+.section-head h2 {
+  font-family: "Fraunces", serif;
+  font-weight: 500;
+  font-size: 18px;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+.section-head .sh-note { font-size: 13px; color: var(--ink-faint); margin-top: 2px; }
+.section-link {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--accent-strong);
+  white-space: nowrap;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+.section-link:hover { text-decoration: underline; }
+
+.report-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  font-size: 13.5px;
+  color: var(--ink-muted);
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+  padding: 10px 16px;
+  margin-bottom: 20px;
+}
+.report-meta b { color: var(--ink); }
+
+/* ---------- traffic light: small dot (compact cards, lists) ---------- */
+.tl-dot {
+  width: 12px; height: 12px; border-radius: 50%; flex: none; display: inline-block;
+  border: 1px solid rgba(0,0,0,.12);
+}
+.tl-dot.good { background: var(--tl-good); }
+.tl-dot.average { background: var(--tl-avg); }
+.tl-dot.atrisk { background: var(--tl-bad); }
+.tl-dot.none { background: var(--hairline-strong); }
+
+/* ---------- traffic light: full signal (tracker cards) ---------- */
+.tlight {
+  width: 24px; height: 52px; flex: none;
+  background: #24282b; border-radius: 6px;
+  display: flex; flex-direction: column; align-items: center; justify-content: space-evenly;
+  padding: 5px 0;
+}
+.tlight i { width: 13px; height: 13px; border-radius: 50%; background: rgba(255,255,255,.08); }
+.tlight.atrisk i:nth-child(1) { background: var(--tl-bad); box-shadow: 0 0 7px var(--tl-bad); }
+.tlight.average i:nth-child(2) { background: var(--tl-avg); box-shadow: 0 0 7px var(--tl-avg); }
+.tlight.good i:nth-child(3) { background: var(--tl-good); box-shadow: 0 0 7px var(--tl-good); }
+.tlight.none i { background: rgba(255,255,255,.08); }
+
+/* ---------- status text pairing colour with a word, never colour alone ---------- */
+.tl-label { font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: .03em; }
+.tl-label.good { color: var(--tl-good); }
+.tl-label.average { color: var(--tl-avg); }
+.tl-label.atrisk { color: var(--tl-bad); }
+.tl-label.none { color: var(--ink-faint); }
+
+/* ---------- history strip: 4-5 small weekly status icons, oldest -> last week ---------- */
+.tlhist { display: flex; align-items: center; gap: 4px; }
+.tlhist .hd {
+  width: 17px; height: 17px; border-radius: 50%; flex: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 700; color: #fff; line-height: 1;
+}
+.tlhist .hd.good { background: var(--tl-good); }
+.tlhist .hd.average { background: var(--tl-avg); }
+.tlhist .hd.atrisk { background: var(--tl-bad); }
+.tlhist-lbl { font-size: 11px; color: var(--ink-faint); white-space: nowrap; }
+
+/* ---------- condensed overview card ---------- */
+.tcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+.tcard {
+  background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--radius-sm);
+  padding: 13px 15px; display: flex; flex-direction: column; gap: 7px;
+}
+.tcard-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.tcard-label { font-size: 12.5px; font-weight: 600; color: var(--ink-muted); text-transform: uppercase; letter-spacing: .03em; line-height: 1.3; }
+.tcard-val { display: flex; align-items: baseline; gap: 8px; }
+.tcard-val .v { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.tcard-arrow { font-size: 12.5px; font-weight: 700; }
+.tcard-arrow.up { color: var(--tl-bad); }
+.tcard-arrow.down { color: var(--tl-good); }
+.tcard-arrow.flat { color: var(--ink-faint); }
+.tcard-target { font-size: 12px; color: var(--ink-faint); }
+
+/* ---------- full tracker card (Debt & Payment, Follow-up queues) ---------- */
+.trackers { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; margin-bottom: 8px; }
+.tracker-card {
+  background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 16px 18px; display: flex; flex-direction: column; gap: 12px;
+}
+.tracker-top { display: flex; gap: 14px; align-items: flex-start; }
+.tracker-head { flex: 1 1 auto; min-width: 0; }
+.tracker-head h4 { margin: 0 0 4px; font-size: 15px; font-weight: 700; letter-spacing: -.005em; }
+.tracker-current {
+  border: 1.5px solid var(--hairline-strong); border-radius: var(--radius-sm);
+  padding: 9px 12px; font-size: 13.5px;
+}
+.tracker-current b { display: block; font-size: 14.5px; }
+.tracker-current.good { border-color: var(--tl-good); background: var(--tl-good-soft); }
+.tracker-current.average { border-color: var(--tl-avg); background: var(--tl-avg-soft); }
+.tracker-current.atrisk { border-color: var(--tl-bad); background: var(--tl-bad-soft); }
+.tracker-desc { font-size: 13.5px; color: var(--ink-muted); line-height: 1.5; margin: 0; }
+.tracker-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; border-top: 1px solid var(--hairline); padding-top: 10px; }
+.tracker-vs { font-size: 12.5px; color: var(--ink-faint); }
+
+.trendchart { width: 100%; height: auto; display: block; }
+.trendchart .tc-line { fill: none; stroke: var(--accent); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+.trendchart .tc-line2 { fill: none; stroke: var(--infer); stroke-width: 1.8; stroke-dasharray: 4 3; stroke-linejoin: round; stroke-linecap: round; }
+.trendchart .tc-dot { fill: var(--accent); }
+.trendchart .tc-x { fill: var(--ink-faint); font-size: 10px; }
+.trendchart .tc-val { fill: var(--ink-muted); font-size: 10.5px; font-weight: 600; }
+.trendchart .tc-axis { stroke: var(--hairline); stroke-width: 1; }
+.trend-legend { display: flex; gap: 14px; font-size: 12px; color: var(--ink-muted); margin-top: 4px; }
+.trend-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.trend-legend i { width: 10px; height: 2.5px; background: var(--accent); display: inline-block; }
+.trend-legend i.b { background: var(--infer); }
+
+/* ---------- empty / older-report-only states ---------- */
+.empty-state {
+  border: 1px dashed var(--hairline-strong); border-radius: var(--radius); padding: 26px 22px;
+  text-align: center; color: var(--ink-muted); background: var(--surface-sunk);
+}
+.empty-state b { color: var(--ink); }
+.legacy-card {
+  border: 1px dashed var(--hairline-strong); border-radius: var(--radius); padding: 15px 17px;
+  background: var(--surface-sunk); color: var(--ink-faint); font-size: 13.5px;
+}
+.legacy-pill {
+  font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em;
+  color: var(--ink-faint); border: 1px dashed var(--hairline-strong); padding: 2px 8px; border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* ---------- per-clinic mini group (Faxes Out / DTP folders) ---------- */
+.clinic-group { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+.clinic-tile {
+  border: 1px solid var(--hairline); border-radius: var(--radius-sm); padding: 12px 14px;
+  background: var(--surface); text-align: center;
+}
+.clinic-tile .ct-name { font-size: 12.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-muted); }
+.clinic-tile .ct-val { font-size: 20px; font-weight: 700; margin: 6px 0; }
+.clinic-tile .tlhist { justify-content: center; margin-top: 6px; }
+
+/* ---------- Google review clinic summary card ---------- */
+.review-clinics { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.clinic-review-card { background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px 20px; }
+.clinic-review-card h3 { margin: 0 0 2px; font-size: 16px; }
+.clinic-review-card .cr-addr { font-size: 12.5px; color: var(--ink-faint); margin-bottom: 10px; }
+.clinic-review-card .cr-rating { display: flex; align-items: baseline; gap: 8px; margin-bottom: 12px; }
+.clinic-review-card .cr-rating .num { font-size: 26px; font-weight: 700; }
+.clinic-review-card .cr-stars { color: #f2a600; letter-spacing: 1px; }
+.clinic-review-card .cr-count { font-size: 12.5px; color: var(--ink-faint); }
+.cr-rolling { display: flex; align-items: center; gap: 10px; }
+.cr-rolling-badge {
+  background: var(--tl-good); color: #fff; border-radius: var(--radius-sm); padding: 8px 12px;
+  font-size: 12px; line-height: 1.3; display: flex; align-items: center; gap: 10px; flex: 1 1 auto;
+}
+.cr-rolling-badge b { font-size: 18px; }
+.cr-trend-arrow { font-weight: 700; }
+.cr-trend-arrow.increased { color: var(--tl-good); }
+.cr-trend-arrow.decreased { color: var(--tl-bad); }
+.cr-trend-arrow.unchanged { color: var(--tl-avg); }
+
+/* ---------- individual review feed ---------- */
+.review-feed { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.review-card { border: 1px solid var(--hairline); border-radius: var(--radius-sm); padding: 12px 14px; background: var(--surface); }
+.review-card .rc-top { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+.review-avatar {
+  width: 30px; height: 30px; border-radius: 50%; background: var(--accent-2); color: #fff;
+  display: grid; place-items: center; font-weight: 700; font-size: 13px; flex: none;
+}
+.rc-name { font-weight: 700; font-size: 14px; }
+.rc-meta { font-size: 11.5px; color: var(--ink-faint); }
+.rc-stars { color: #f2a600; font-size: 13px; margin: 3px 0; }
+.rc-when { font-size: 11.5px; color: var(--ink-faint); }
+.rc-new { background: var(--accent-weak); color: var(--accent-strong); font-size: 10.5px; font-weight: 700; padding: 1px 7px; border-radius: 999px; }
+.rc-text { font-size: 13.5px; color: var(--ink-muted); margin-top: 6px; line-height: 1.45; }
+
+/* ---------- staff kanban board ---------- */
+.staff-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin-bottom: 22px; }
+.kanban { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 900px) { .kanban { grid-template-columns: 1fr; } }
+.kanban-col { background: var(--surface-sunk); border: 1px solid var(--hairline); border-radius: var(--radius); overflow: hidden; }
+.kanban-col-head { padding: 12px 16px; font-weight: 700; font-size: 14.5px; display: flex; align-items: center; justify-content: space-between; }
+.kanban-col-head.onboarding { background: #d9f2ea; }
+.kanban-col-head.induction { background: #f1def0; }
+.kanban-col-head.offboarding { background: #faf0cf; }
+.kanban-count { font-size: 12px; font-weight: 700; background: rgba(0,0,0,.08); border-radius: 999px; padding: 2px 8px; }
+.kanban-body { padding: 12px; display: flex; flex-direction: column; gap: 12px; min-height: 40px; }
+.kanban-empty { font-size: 13px; color: var(--ink-faint); padding: 8px 4px; }
+.person-card { background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--radius-sm); padding: 13px 15px; }
+.person-card h5 { margin: 0 0 2px; font-size: 14.5px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+.person-role { font-size: 12.5px; color: var(--ink-muted); }
+.person-dept { font-size: 11px; color: var(--ink-faint); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 6px; display: block; }
+.person-meta { font-size: 12px; color: var(--ink-faint); line-height: 1.6; }
+.person-badge { background: var(--accent-weak); color: var(--accent-strong); font-size: 10.5px; font-weight: 700; padding: 1px 7px; border-radius: 999px; }
+.person-week { display: inline-block; margin-top: 8px; background: var(--tl-good-soft); color: var(--tl-good); font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+.person-progress { margin-top: 10px; }
+.pp-track { height: 8px; border-radius: 5px; background: var(--surface-sunk); overflow: hidden; }
+.pp-fill { height: 100%; border-radius: 5px; background: var(--accent); }
+.pp-row { display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--ink-muted); margin-bottom: 4px; }
+.pp-pct { font-weight: 700; color: var(--ink); }
+.person-notes { margin-top: 9px; padding-top: 9px; border-top: 1px solid var(--hairline); font-size: 12.5px; color: var(--ink-muted); }
+.person-flag { display: flex; gap: 6px; align-items: flex-start; font-size: 12px; color: var(--tl-bad); margin-top: 6px; }
+
+/* ---------- bar chart (Document Audit) ---------- */
+.barchart { width: 100%; height: auto; display: block; }
+.barchart .bc-bar { fill: var(--accent); }
+.barchart .bc-val { fill: var(--ink-muted); font-size: 10px; font-weight: 600; }
+.barchart .bc-x { fill: var(--ink-faint); font-size: 9.5px; }
+.barchart .bc-axis { stroke: var(--hairline); stroke-width: 1; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 880px) {
+  .tcards { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .trackers { grid-template-columns: 1fr; }
+  .review-clinics { grid-template-columns: 1fr; }
+  .review-feed { grid-template-columns: 1fr; }
+}
