@@ -95,17 +95,16 @@
     var values = series.values;
     var labels = series.labels;
     var secondary = opts.secondary;
-    // Trend charts always sit inside a narrow tracker-card (~360-420px
-    // rendered), so the viewBox is tuned for that width rather than a
-    // generic 900 — a wider viewBox scaled down that far makes the value
-    // and axis labels shrink to unreadable.
-    var W = 440, H = 150, padL = 22, padR = 10, padT = 14, padB = 26;
+    // Tracker cards are wide enough now (see .trackers in app.css) to give
+    // this chart real room — sized so it reads as a proper chart rather
+    // than a cramped sparkline.
+    var W = 560, H = 210, padL = 30, padR = 16, padT = 20, padB = 34;
     var innerW = W - padL - padR, innerH = H - padT - padB;
     var allVals = values.concat(secondary ? secondary.values : []);
     var max = niceMax(Math.max.apply(null, allVals.concat([1])));
     var n = values.length;
     var stepX = n > 1 ? innerW / (n - 1) : 0;
-    var tickEvery = Math.max(1, Math.ceil(n / 6));
+    var tickEvery = Math.max(1, Math.ceil(n / 8));
 
     function xy(i, v) {
       var x = padL + stepX * i;
@@ -128,8 +127,8 @@
         var lbl = esc(labels[i] || '');
         var showVal = n <= 8 || i % tickEvery === 0 || i === n - 1;
         return (
-          '<circle class="tc-dot" data-tip="' + lbl + ': ' + v + '" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="5"/>' +
-          (showVal ? '<text class="tc-val" x="' + p[0].toFixed(1) + '" y="' + (p[1] - 5).toFixed(1) + '" text-anchor="middle">' + v + '</text>' : '')
+          '<circle class="tc-dot" data-tip="' + lbl + ': ' + v + '" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="6"/>' +
+          (showVal ? '<text class="tc-val" x="' + p[0].toFixed(1) + '" y="' + (p[1] - 9).toFixed(1) + '" text-anchor="middle">' + v + '</text>' : '')
         );
       })
       .join('');
@@ -138,7 +137,10 @@
       .map(function (lbl, i) {
         if (i % tickEvery !== 0 && i !== n - 1) return '';
         var p = xy(i, 0);
-        return '<text class="tc-x" x="' + p[0].toFixed(1) + '" y="' + (H - 4) + '" text-anchor="middle">' + esc(shortDate(lbl)) + '</text>';
+        return (
+          '<line class="tc-tick" x1="' + p[0].toFixed(1) + '" y1="' + (padT + innerH).toFixed(1) + '" x2="' + p[0].toFixed(1) + '" y2="' + (padT + innerH + 5).toFixed(1) + '"/>' +
+          '<text class="tc-x" x="' + p[0].toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle">' + esc(shortDate(lbl)) + '</text>'
+        );
       })
       .join('');
 
@@ -164,41 +166,43 @@
     var values = series.values, labels = series.labels;
     var n = values.length;
     var willRotate = opts.rotateLabels !== false && n > 6;
-    var W = opts.width || 900, H = willRotate ? 205 : 190, padL = 34, padR = 10, padT = 16, padB = opts.rotateLabels === false ? 26 : 40;
+    var W = opts.width || 1000, H = willRotate ? 250 : 210, padL = 40, padR = 16, padT = 20, padB = willRotate ? 70 : 34;
     var innerW = W - padL - padR, innerH = H - padT - padB;
     var max = niceMax(Math.max.apply(null, values));
-    var gap = 4;
+    var gap = 6;
     var barW = innerW / n - gap;
     var rotate = willRotate;
-    // Rotated date labels ("13 May") are much wider than the "R37" report
-    // codes this chart used to show — at 19+ bars, printing every single
-    // one overlaps its neighbours into an unreadable smear. Thin them out
-    // the same way the trend line chart does, but always keep the last one
-    // (the most recent report) legible.
-    var tickEvery = rotate ? Math.max(1, Math.ceil(n / 12)) : 1;
-    // A -55° rotated label anchored near the very bottom edge swings its
-    // *start* well below that anchor point (roughly textWidth * sin(55°)
-    // further down) — anchored at H-8 that overshoots the viewBox entirely
-    // and gets clipped, which is why long date labels ("13 May") used to
-    // render as just their last couple of letters. Anchoring higher, right
-    // under the axis, keeps the whole rotated label inside the viewBox.
-    var labelY = rotate ? padT + innerH + 9 : H - 8;
+    // A gentler angle than a steep -55° keeps each label from swinging so
+    // far that it visually drifts under the *next* bar over — the bigger
+    // risk once these are wide, easy-to-read dates instead of short "R37"
+    // codes. A short unrotated tick mark straight down from each bar
+    // (bc-tick) then makes the bar-to-label mapping unambiguous even where
+    // the rotated text leans toward a neighbour.
+    var angle = -35;
+    var tickEvery = rotate ? Math.max(1, Math.ceil(n / 10)) : 1;
+    var axisY = padT + innerH;
+    // The anchor sits just under a short tick from the axis; padB above
+    // was sized generously so the rotated text — which swings roughly
+    // textWidth*sin(angle) further down from this anchor — stays inside H.
+    var labelY = rotate ? axisY + 10 : H - 10;
 
     var bars = values
       .map(function (v, i) {
         var x = padL + i * (barW + gap);
         var h = (v / max) * innerH;
         var y = padT + innerH - h;
+        var cx = x + barW / 2;
         var short = shortDate(labels[i]);
         var showLabel = i % tickEvery === 0 || i === n - 1;
         var xLabel = !showLabel
           ? ''
           : rotate
-          ? '<text class="bc-x" x="' + (x + barW / 2).toFixed(1) + '" y="' + labelY.toFixed(1) + '" text-anchor="end" transform="rotate(-55 ' + (x + barW / 2).toFixed(1) + ' ' + labelY.toFixed(1) + ')">' + esc(short) + '</text>'
-          : '<text class="bc-x" x="' + (x + barW / 2).toFixed(1) + '" y="' + labelY.toFixed(1) + '" text-anchor="middle">' + esc(short) + '</text>';
+          ? '<line class="bc-tick" x1="' + cx.toFixed(1) + '" y1="' + axisY.toFixed(1) + '" x2="' + cx.toFixed(1) + '" y2="' + (labelY - 2).toFixed(1) + '"/>' +
+            '<text class="bc-x" x="' + cx.toFixed(1) + '" y="' + labelY.toFixed(1) + '" text-anchor="end" transform="rotate(' + angle + ' ' + cx.toFixed(1) + ' ' + labelY.toFixed(1) + ')">' + esc(short) + '</text>'
+          : '<text class="bc-x" x="' + cx.toFixed(1) + '" y="' + labelY.toFixed(1) + '" text-anchor="middle">' + esc(short) + '</text>';
         return (
           '<rect class="bc-bar" data-tip="' + esc(labels[i]) + ': ' + v + '" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + h.toFixed(1) + '"/>' +
-          '<text class="bc-val" x="' + (x + barW / 2).toFixed(1) + '" y="' + (y - 4).toFixed(1) + '" text-anchor="middle">' + v + '</text>' +
+          '<text class="bc-val" x="' + cx.toFixed(1) + '" y="' + (y - 6).toFixed(1) + '" text-anchor="middle">' + v + '</text>' +
           xLabel
         );
       })
@@ -237,6 +241,10 @@
   function stars(rating) {
     var full = Math.round(rating);
     return '<span class="rc-stars" aria-label="' + rating + ' out of 5 stars">' + '★'.repeat(full) + '☆'.repeat(5 - full) + '</span>';
+  }
+
+  function trendWord(trend) {
+    return { increased: 'Increased', decreased: 'Decreased', unchanged: 'Unchanged' }[trend] || trend;
   }
 
   /* ---------- custom chart tooltip (replaces the plain browser tooltip) ---------- */
@@ -489,8 +497,8 @@
       .map(function (i) {
         if (i.olderReportOnly) {
           return (
-            '<div class="brow" data-search="' + esc(i.label.toLowerCase()) + '"><div class="bl">' + esc(i.label) + ' <span class="legacy-pill">older reports only</span></div>' +
-            '<div></div><div class="bv" style="color:var(--ink-faint)">' + esc(i.note) + '</div></div>'
+            '<div class="brow brow-note" data-search="' + esc(i.label.toLowerCase()) + '"><div class="bl">' + esc(i.label) + ' <span class="legacy-pill">older reports only</span></div>' +
+            '<div class="bv">' + esc(i.note) + '</div></div>'
           );
         }
         return (
@@ -589,7 +597,9 @@
           '<div class="clinic-review-card"><h3>' + esc(c.name) + '</h3><div class="cr-addr">' + esc(c.address) + '</div>' +
           '<div class="cr-rating"><span class="num">' + c.rating + '</span>' + stars(c.rating) + '<span class="cr-count">' + c.reviewCount.toLocaleString() + ' reviews</span></div>' +
           '<div class="cr-rolling"><div class="cr-rolling-badge">Average from our last 20 reviews <b>' + c.rolling20Avg + '</b></div>' +
-          '<span class="cr-trend-arrow ' + c.trend + '">' + { increased: '▲', decreased: '▼', unchanged: '↔' }[c.trend] + '</span></div>' +
+          '<span class="cr-trend-arrow ' + c.trend + '" data-tip="Rolling average vs. the previous 20 reviews: ' + esc(trendWord(c.trend)) + '">' +
+          '<span class="cr-arrow-glyph">' + { increased: '▲', decreased: '▼', unchanged: '↔' }[c.trend] + '</span>' +
+          '<span class="cr-arrow-word">' + esc(trendWord(c.trend)) + '</span></span></div>' +
           '</div>'
         );
       })
