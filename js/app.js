@@ -36,6 +36,13 @@
     return '$' + n.toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
 
+  // Whole-dollar AUD, for on-chart labels where the cents aren't worth the
+  // extra width (e.g. "$10,667" rather than "$10,666.60").
+  function moneyCompact(n) {
+    if (typeof n !== 'number') return '—';
+    return '$' + Math.round(n).toLocaleString('en-AU');
+  }
+
   function statusWord(status) {
     return { good: 'Good', average: 'Average', atrisk: 'At risk' }[status] || 'Not scored';
   }
@@ -82,12 +89,15 @@
 
   /* ---------- chart helpers (inline SVG, no library, custom tooltips via data-tip) ---------- */
 
-  function niceMax(max) {
+  // Neither chart draws a y-axis scale (no gridlines or axis numbers) — the
+  // max is only ever used to decide how tall a bar/line gets, so it just
+  // needs headroom above the tallest value for the value label to sit in,
+  // not a "nice round" gridline number. The old 1-2-5-10 stepped scale
+  // rounded a max like 11,416 up to a clean 20,000, leaving bars sitting
+  // in the bottom half of the chart with a big dead gap above them.
+  function headroomMax(max) {
     if (max <= 0) return 10;
-    var mag = Math.pow(10, Math.floor(Math.log10(max)));
-    var norm = max / mag;
-    var step = norm <= 1 ? 1 : norm <= 2 ? 2 : norm <= 5 ? 5 : 10;
-    return step * mag;
+    return max * 1.15;
   }
 
   function trendChartSVG(series, opts) {
@@ -95,16 +105,21 @@
     var values = series.values;
     var labels = series.labels;
     var secondary = opts.secondary;
-    // Tracker cards are wide enough now (see .trackers in app.css) to give
-    // this chart real room — sized so it reads as a proper chart rather
-    // than a cramped sparkline.
-    var W = 560, H = 210, padL = 30, padR = 16, padT = 20, padB = 34;
+    var n = values.length;
+    // Every point gets its own date and value shown permanently (not just
+    // on hover) — past about 8 points that needs more width than a
+    // tracker card has, so from there the chart switches to a fixed pixel
+    // width (each point gets a guaranteed ~60px lane) and scrolls
+    // horizontally inside its card instead of squeezing everything down
+    // to illegible size.
+    var wide = n > 8;
+    var padL = 34, padR = 20, padT = 28, padB = 40;
+    var W = wide ? padL + padR + (n - 1) * 60 : 560;
+    var H = 230;
     var innerW = W - padL - padR, innerH = H - padT - padB;
     var allVals = values.concat(secondary ? secondary.values : []);
-    var max = niceMax(Math.max.apply(null, allVals.concat([1])));
-    var n = values.length;
+    var max = headroomMax(Math.max.apply(null, allVals.concat([1])));
     var stepX = n > 1 ? innerW / (n - 1) : 0;
-    var tickEvery = Math.max(1, Math.ceil(n / 8));
 
     function xy(i, v) {
       var x = padL + stepX * i;
@@ -125,21 +140,20 @@
       .map(function (v, i) {
         var p = xy(i, v);
         var lbl = esc(labels[i] || '');
-        var showVal = n <= 8 || i % tickEvery === 0 || i === n - 1;
         return (
           '<circle class="tc-dot" data-tip="' + lbl + ': ' + v + '" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="6"/>' +
-          (showVal ? '<text class="tc-val" x="' + p[0].toFixed(1) + '" y="' + (p[1] - 9).toFixed(1) + '" text-anchor="middle">' + v + '</text>' : '')
+          '<text class="tc-val" x="' + p[0].toFixed(1) + '" y="' + (p[1] - 10).toFixed(1) + '" text-anchor="middle">' + v + '</text>'
         );
       })
       .join('');
 
+    var axisY = padT + innerH;
     var ticks = labels
       .map(function (lbl, i) {
-        if (i % tickEvery !== 0 && i !== n - 1) return '';
         var p = xy(i, 0);
         return (
-          '<line class="tc-tick" x1="' + p[0].toFixed(1) + '" y1="' + (padT + innerH).toFixed(1) + '" x2="' + p[0].toFixed(1) + '" y2="' + (padT + innerH + 5).toFixed(1) + '"/>' +
-          '<text class="tc-x" x="' + p[0].toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle">' + esc(shortDate(lbl)) + '</text>'
+          '<line class="tc-tick" x1="' + p[0].toFixed(1) + '" y1="' + axisY.toFixed(1) + '" x2="' + p[0].toFixed(1) + '" y2="' + (axisY + 5).toFixed(1) + '"/>' +
+          '<text class="tc-x" x="' + p[0].toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">' + esc(shortDate(lbl)) + '</text>'
         );
       })
       .join('');
@@ -152,9 +166,11 @@
       ? '<div class="trend-legend"><span><i></i>Count</span><span><i class="b"></i>' + esc(secondary.name) + '</span></div>'
       : '';
 
+    var svgStyle = wide ? ' style="width:' + W + 'px;max-width:none"' : '';
+
     return (
-      '<div class="chartbox"><svg class="trendchart" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMinYMin meet">' +
-      '<line class="tc-axis" x1="' + padL + '" y1="' + (padT + innerH) + '" x2="' + (W - padR) + '" y2="' + (padT + innerH) + '"/>' +
+      '<div class="chartbox' + (wide ? ' chartbox-scroll' : '') + '"><svg class="trendchart"' + svgStyle + ' viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMinYMin meet">' +
+      '<line class="tc-axis" x1="' + padL + '" y1="' + axisY + '" x2="' + (W - padR) + '" y2="' + axisY + '"/>' +
       '<path class="tc-line" d="' + pathFor(values) + '"/>' +
       secondaryPath + dots + ticks +
       '</svg></div>' + legend
@@ -165,26 +181,28 @@
     opts = opts || {};
     var values = series.values, labels = series.labels;
     var n = values.length;
-    var willRotate = opts.rotateLabels !== false && n > 6;
-    var W = opts.width || 1000, H = willRotate ? 250 : 210, padL = 40, padR = 16, padT = 20, padB = willRotate ? 70 : 34;
-    var innerW = W - padL - padR, innerH = H - padT - padB;
-    var max = niceMax(Math.max.apply(null, values));
-    var gap = 6;
-    var barW = innerW / n - gap;
-    var rotate = willRotate;
-    // A gentler angle than a steep -55° keeps each label from swinging so
-    // far that it visually drifts under the *next* bar over — the bigger
-    // risk once these are wide, easy-to-read dates instead of short "R37"
-    // codes. A short unrotated tick mark straight down from each bar
-    // (bc-tick) then makes the bar-to-label mapping unambiguous even where
-    // the rotated text leans toward a neighbour.
-    var angle = -35;
-    var tickEvery = rotate ? Math.max(1, Math.ceil(n / 10)) : 1;
+    var formatValue = opts.formatValue || function (v) { return String(v); };
+    // Same "show everything, scroll if it needs more room" approach as
+    // trendChartSVG: every bar gets a fixed ~78px lane (wide enough for a
+    // full "13 May" label without rotating it) once there are enough bars
+    // that squeezing them into a fixed width would hide most of the dates.
+    var wide = n > 8;
+    var padL = 40, padR = 20, padT = 26, padB = 44;
+    var H = 230;
+    var innerH = H - padT - padB;
+    var max = headroomMax(Math.max.apply(null, values));
+    var gap = 14;
+    var barW, W, innerW;
+    if (wide) {
+      barW = 64;
+      W = padL + padR + n * (barW + gap) - gap;
+    } else {
+      W = opts.width || 1000;
+      innerW = W - padL - padR;
+      barW = innerW / n - gap;
+    }
     var axisY = padT + innerH;
-    // The anchor sits just under a short tick from the axis; padB above
-    // was sized generously so the rotated text — which swings roughly
-    // textWidth*sin(angle) further down from this anchor — stays inside H.
-    var labelY = rotate ? axisY + 10 : H - 10;
+    var labelY = H - 12;
 
     var bars = values
       .map(function (v, i) {
@@ -193,24 +211,20 @@
         var y = padT + innerH - h;
         var cx = x + barW / 2;
         var short = shortDate(labels[i]);
-        var showLabel = i % tickEvery === 0 || i === n - 1;
-        var xLabel = !showLabel
-          ? ''
-          : rotate
-          ? '<line class="bc-tick" x1="' + cx.toFixed(1) + '" y1="' + axisY.toFixed(1) + '" x2="' + cx.toFixed(1) + '" y2="' + (labelY - 2).toFixed(1) + '"/>' +
-            '<text class="bc-x" x="' + cx.toFixed(1) + '" y="' + labelY.toFixed(1) + '" text-anchor="end" transform="rotate(' + angle + ' ' + cx.toFixed(1) + ' ' + labelY.toFixed(1) + ')">' + esc(short) + '</text>'
-          : '<text class="bc-x" x="' + cx.toFixed(1) + '" y="' + labelY.toFixed(1) + '" text-anchor="middle">' + esc(short) + '</text>';
+        var display = formatValue(v);
         return (
-          '<rect class="bc-bar" data-tip="' + esc(labels[i]) + ': ' + v + '" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + h.toFixed(1) + '"/>' +
-          '<text class="bc-val" x="' + cx.toFixed(1) + '" y="' + (y - 6).toFixed(1) + '" text-anchor="middle">' + v + '</text>' +
-          xLabel
+          '<rect class="bc-bar" data-tip="' + esc(labels[i]) + ': ' + esc(display) + '" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + h.toFixed(1) + '"/>' +
+          '<text class="bc-val" x="' + cx.toFixed(1) + '" y="' + (y - 8).toFixed(1) + '" text-anchor="middle">' + esc(display) + '</text>' +
+          '<text class="bc-x" x="' + cx.toFixed(1) + '" y="' + labelY.toFixed(1) + '" text-anchor="middle">' + esc(short) + '</text>'
         );
       })
       .join('');
 
+    var svgStyle = wide ? ' style="width:' + W + 'px;max-width:none"' : '';
+
     return (
-      '<div class="chartbox"><svg class="barchart" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMinYMin meet">' +
-      '<line class="bc-axis" x1="' + padL + '" y1="' + (padT + innerH) + '" x2="' + (W - padR) + '" y2="' + (padT + innerH) + '"/>' +
+      '<div class="chartbox' + (wide ? ' chartbox-scroll' : '') + '"><svg class="barchart"' + svgStyle + ' viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMinYMin meet">' +
+      '<line class="bc-axis" x1="' + padL + '" y1="' + axisY + '" x2="' + (W - padR) + '" y2="' + axisY + '"/>' +
       bars + '</svg></div>'
     );
   }
@@ -463,7 +477,7 @@
       '<p class="result-meta" id="fu-result-meta" hidden>No trackers match these filters.</p>';
 
     var qsh = sectionHead('Follow-Up Queues');
-    html += qsh.openTag + '<div class="trackers">' + f.queueTrackers.map(trackerCardHtml).join('') + '</div>' + qsh.closeTag;
+    html += qsh.openTag + '<div class="trackers trackers-charts">' + f.queueTrackers.map(trackerCardHtml).join('') + '</div>' + qsh.closeTag;
 
     html += f.perClinicFolders.map(clinicFolderHtml).join('');
 
@@ -481,8 +495,8 @@
         }).join('') +
         '</tbody></table></div>' +
         '<div class="grid2">' +
-        '<div><h3 style="font-size:13.5px;margin:14px 0 4px">Total patients (last 4 reports)</h3>' + barChartSVG({ labels: pc.trend4.labels, values: pc.trend4.patients }, { width: 420, rotateLabels: false }) + '</div>' +
-        '<div><h3 style="font-size:13.5px;margin:14px 0 4px">Total rebate amount (last 4 reports)</h3>' + barChartSVG({ labels: pc.trend4.labels, values: pc.trend4.amounts.map(function (v) { return Math.round(v); }) }, { width: 420, rotateLabels: false }) + '</div>' +
+        '<div><h3 class="chart-title">Total patients (last 4 reports)</h3>' + barChartSVG({ labels: pc.trend4.labels, values: pc.trend4.patients }, { width: 460 }) + '</div>' +
+        '<div><h3 class="chart-title">Total rebate amount (last 4 reports)</h3>' + barChartSVG({ labels: pc.trend4.labels, values: pc.trend4.amounts }, { width: 460, formatValue: moneyCompact }) + '</div>' +
         '</div>' +
         (pc.note ? '<p class="foot-note">' + esc(pc.note) + '</p>' : '') +
         '</div>' + pcsh.closeTag;
@@ -510,7 +524,7 @@
     html += '</div>' + atsh.closeTag;
 
     var hsh = sectionHead('HotDoc NUAs', { right: f.hotdocCommentary ? '<span class="sh-note">' + esc(f.hotdocCommentary) + '</span>' : '' });
-    html += hsh.openTag + '<div class="trackers">';
+    html += hsh.openTag + '<div class="trackers trackers-charts">';
     html += f.hotdocNuas
       .map(function (t) {
         if (t.olderReportOnly) {

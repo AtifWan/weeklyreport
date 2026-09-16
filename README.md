@@ -143,6 +143,35 @@ either: every status also carries a shape (✓ / – / ✗) and a text label
 ("Good" / "Average" / "At risk"), and the three-light traffic signal icon
 reads correctly in greyscale by which light is lit, not just its hue.
 
+## Chart sizing and currency formatting
+
+Every trend/bar chart always shows every point's date **and** value directly
+on the chart — nothing is thinned out or hidden behind hover-only tooltips
+(the custom tooltip below is a convenience, not the only way to read a
+number). Two sizing modes, picked automatically from the series length:
+
+- **8 points or fewer** — the chart is fully responsive (`width: 100%`,
+  scales with its container).
+- **More than 8 points** — the chart switches to a fixed native pixel width
+  (enough for every point's label to sit horizontally, no rotation) inside
+  a `.chartbox-scroll` wrapper that scrolls horizontally only if its
+  container is narrower than that fixed width, with a right-edge fade hint
+  (same pattern as the vendored table scroll affordance) showing there's
+  more to see. Follow-Up Queues and HotDoc NUAs — the sections with these
+  longer 18/19-report trend lines — give their tracker cards the full row
+  width (`.trackers.trackers-charts`) instead of splitting two-up, so on a
+  normal desktop width almost the entire chart fits without scrolling; on
+  narrow/mobile viewports it scrolls within the card, never breaking the
+  page's own width.
+- The y-axis headroom above the tallest bar/point is a flat 15% padding
+  (`headroomMax`), not a rounded-up "nice number" scale — neither chart
+  draws a visible axis, so rounding up to the next power-of-ten-ish value
+  (e.g. a max of 11,416 becoming a 20,000 ceiling) only wasted vertical
+  space and made the chart look disconnected from its heading.
+- Dollar figures on charts use `moneyCompact` (whole-dollar AUD, e.g.
+  `$11,416`) rather than the detail-page `money` helper's cents precision —
+  cents aren't legible at chart-label size and aren't worth the extra width.
+
 ## Interactivity
 
 - **Custom chart tooltips** — every chart point/bar carries a `data-tip`
