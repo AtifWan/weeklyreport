@@ -18,6 +18,7 @@
     page: 'overview',
     reportId: REG.latest,
     calendarMonthIso: null, // set on first picker open
+    overviewFilter: 'all', // 'all' | 'good' | 'average' | 'atrisk' — set by clicking a health-strip pill
   };
 
   var rendered = {}; // page -> reportId last rendered for, so a report switch forces a re-render
@@ -337,30 +338,46 @@
     var counts = { good: 0, average: 0, atrisk: 0 };
     allCards.forEach(function (c) { if (c.status) counts[c.status]++; });
 
+    var filter = state.overviewFilter || 'all';
+
     var html = '<div class="report-meta"><b>' + esc(meta.label) + '</b><span>' + esc(meta.dateLabel) + '</span>' +
       (meta.hotdocCommentary ? '<span>' + esc(meta.hotdocCommentary) + '</span>' : '') + '</div>';
 
     html += '<div class="health-strip">' +
-      '<div class="health-chip good"><span class="tl-dot good"></span>' + counts.good + ' Good</div>' +
-      '<div class="health-chip average"><span class="tl-dot average"></span>' + counts.average + ' Average</div>' +
-      '<div class="health-chip atrisk"><span class="tl-dot atrisk"></span>' + counts.atrisk + ' At risk</div>' +
+      healthChipHtml('good', counts.good, 'Good', filter) +
+      healthChipHtml('average', counts.average, 'Average', filter) +
+      healthChipHtml('atrisk', counts.atrisk, 'At risk', filter) +
+      (filter !== 'all' ? '<button type="button" class="health-chip-clear" id="ov-filter-clear">✕ Clear filter</button>' : '') +
       '</div>';
 
-    if (atRisk.length) {
-      html += '<div class="hero-attention">' +
-        '<h2>⚠ Needs attention (' + atRisk.length + ')</h2>' +
-        '<div class="tcards">' + atRisk.map(function (c) { return tcardHtml(c, true); }).join('') + '</div>' +
-        '</div>';
-    } else {
-      html += '<div class="hero-clear">✓ Nothing is flagged at risk this week — nice work.</div>';
+    if (filter === 'all') {
+      if (atRisk.length) {
+        html += '<div class="hero-attention">' +
+          '<h2>⚠ Needs attention (' + atRisk.length + ')</h2>' +
+          '<div class="tcards">' + atRisk.map(function (c) { return tcardHtml(c, true); }).join('') + '</div>' +
+          '</div>';
+      } else {
+        html += '<div class="hero-clear">✓ Nothing is flagged at risk this week — nice work.</div>';
+      }
     }
 
-    html += sections
+    var visibleSections = sections
       .map(function (sec) {
-        var cards = sec.cards.map(function (c) { return tcardHtml(Object.assign({}, c, { pageId: sec.pageId }), false); }).join('');
+        var cards = filter === 'all' ? sec.cards : sec.cards.filter(function (c) { return c.status === filter; });
+        return { sec: sec, cards: cards };
+      })
+      .filter(function (x) { return x.cards.length > 0; });
+
+    if (filter !== 'all' && visibleSections.length === 0) {
+      html += '<p class="result-meta filters-empty">No trackers match this status.</p>';
+    }
+
+    html += visibleSections
+      .map(function (x) {
+        var cards = x.cards.map(function (c) { return tcardHtml(Object.assign({}, c, { pageId: x.sec.pageId }), false); }).join('');
         return (
-          '<div class="section-head"><h2>' + sectionIcon(sec.pageId) + esc(sec.title) + '</h2>' +
-          '<button class="section-link" data-goto="' + sec.pageId + '">View detail →</button></div>' +
+          '<div class="section-head"><h2>' + sectionIcon(x.sec.pageId) + esc(x.sec.title) + '</h2>' +
+          '<button class="section-link" data-goto="' + x.sec.pageId + '">View detail →</button></div>' +
           '<div class="tcards">' + cards + '</div>'
         );
       })
@@ -376,6 +393,21 @@
         navigate(btn.dataset.goto, btn.dataset.anchor);
       });
     });
+    root.querySelectorAll('.health-chip').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var f = btn.dataset.filter;
+        state.overviewFilter = (state.overviewFilter === f) ? 'all' : f;
+        renderOverview();
+      });
+    });
+    var clearBtn = root.querySelector('#ov-filter-clear');
+    if (clearBtn) clearBtn.addEventListener('click', function () { state.overviewFilter = 'all'; renderOverview(); });
+  }
+
+  function healthChipHtml(status, count, label, filter) {
+    var active = filter === status;
+    return '<button type="button" class="health-chip ' + status + (active ? ' active' : '') + '" data-filter="' + status + '" aria-pressed="' + active + '" data-tip="Show only ' + label + ' trackers">' +
+      '<span class="tl-dot ' + status + '"></span>' + count + ' ' + label + '</button>';
   }
 
   function sectionIcon(pageId) {
@@ -431,6 +463,7 @@
       return;
     }
     var html = '<div class="report-meta"><b>' + esc(debt.asOf) + '</b><span>' + esc(debt.note) + '</span></div>';
+    html += filterBarHtml('debt', 'Search trackers…');
     html += debt.groups
       .map(function (g) {
         var sh = sectionHead(g.title);
@@ -439,6 +472,7 @@
       .join('');
     root.innerHTML = html;
     wireCollapsibles(root);
+    wireFilters(root, 'debt', '.tracker-card');
   }
 
   /* ---------- Follow-Up & Action Queues ---------- */
@@ -465,16 +499,7 @@
     var f = D.followup[state.reportId];
     var html = '';
 
-    html += '<div class="filters" id="followup-filters">' +
-      '<div class="fgrp inv"><span class="flbl">Search</span><div class="sinput">' +
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3-3"/></svg>' +
-      '<input type="text" id="fu-search" placeholder="Search trackers, clinics, at-a-glance…"></div></div>' +
-      '<div class="fgrp"><span class="flbl">Status</span><div class="selwrap"><select id="fu-status">' +
-      '<option value="all">All</option><option value="good">Good</option><option value="average">Average</option><option value="atrisk">At risk</option>' +
-      '</select></div></div>' +
-      '<div class="fgrp act"><span class="flbl">&nbsp;</span><button class="btn" id="fu-reset" type="button">Clear</button></div>' +
-      '</div>' +
-      '<p class="result-meta" id="fu-result-meta" hidden>No trackers match these filters.</p>';
+    html += filterBarHtml('fu', 'Search trackers, clinics, at-a-glance…');
 
     var qsh = sectionHead('Follow-Up Queues');
     html += qsh.openTag + '<div class="trackers trackers-charts">' + f.queueTrackers.map(trackerCardHtml).join('') + '</div>' + qsh.closeTag;
@@ -540,20 +565,35 @@
 
     root.innerHTML = html;
     wireCollapsibles(root);
-    wireFollowupFilters(root);
+    wireFilters(root, 'fu', '.tracker-card, .clinic-tile, .brow, #tr-patient-claiming');
   }
 
-  function wireFollowupFilters(root) {
-    var search = root.querySelector('#fu-search');
-    var status = root.querySelector('#fu-status');
-    var reset = root.querySelector('#fu-reset');
-    var resultMeta = root.querySelector('#fu-result-meta');
+  // Shared search + status filter bar, reused by any page with a set of
+  // status-carrying cards (Follow-Up & Action Queues, Debt & Payment).
+  function filterBarHtml(prefix, placeholder) {
+    return '<div class="filters" id="' + prefix + '-filters">' +
+      '<div class="fgrp inv"><span class="flbl">Search</span><div class="sinput">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3-3"/></svg>' +
+      '<input type="text" id="' + prefix + '-search" placeholder="' + esc(placeholder) + '"></div></div>' +
+      '<div class="fgrp"><span class="flbl">Status</span><div class="selwrap"><select id="' + prefix + '-status">' +
+      '<option value="all">All</option><option value="good">Good</option><option value="average">Average</option><option value="atrisk">At risk</option>' +
+      '</select></div></div>' +
+      '<div class="fgrp act"><span class="flbl">&nbsp;</span><button class="btn" id="' + prefix + '-reset" type="button">Clear</button></div>' +
+      '</div>' +
+      '<p class="result-meta filters-empty" id="' + prefix + '-result-meta" hidden>No trackers match these filters.</p>';
+  }
 
-    // Every filterable unit within Follow-Up: tracker cards (status +
-    // label text), clinic tiles, brow rows and legacy cards. We match on
-    // a data-search string where present, and fall back to the card's own
-    // visible text for status-carrying tracker cards.
-    var candidates = Array.prototype.slice.call(root.querySelectorAll('.tracker-card, .clinic-tile, .brow, #tr-patient-claiming'));
+  function wireFilters(root, prefix, candidateSelector) {
+    var search = root.querySelector('#' + prefix + '-search');
+    var status = root.querySelector('#' + prefix + '-status');
+    var reset = root.querySelector('#' + prefix + '-reset');
+    var resultMeta = root.querySelector('#' + prefix + '-result-meta');
+
+    // Every filterable unit on the page: tracker cards (status + label
+    // text), and on Follow-Up also clinic tiles, brow rows and the
+    // Patient Claiming panel. We match on a data-search string where
+    // present, and fall back to the card's own visible text otherwise.
+    var candidates = Array.prototype.slice.call(root.querySelectorAll(candidateSelector));
 
     function apply() {
       var q = search.value.trim().toLowerCase();
@@ -805,6 +845,7 @@
     if (reportId === state.reportId) { closePicker(); return; }
     state.reportId = reportId;
     state.calendarDate = reportDate(reportId);
+    state.overviewFilter = 'all';
     renderPickerButton();
     closePicker();
     // Every page's data may have changed — force a re-render of all of

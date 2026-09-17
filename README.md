@@ -181,9 +181,18 @@ number). Two sizing modes, picked automatically from the series length:
 - **Clickable drill-through** — every card on Overview is a full click
   target (and keyboard-focusable) that jumps to its tracker's detail page
   and briefly highlights it there.
-- **Search & filter** — Follow-Up & Action Queues has a search box and a
-  Good/Average/At-risk status filter across every tracker, clinic tile
-  and at-a-glance row; Staff & Doctors has a name/role/department/coach
+- **Clickable health-strip filter** — Overview's "13 Good / 9 Average / 11
+  At risk" pills are toggle buttons: clicking one filters every section's
+  cards down to just that status (and hides the Needs Attention hero,
+  which is redundant once a status is picked); clicking the same pill
+  again, or the "✕ Clear filter" link that appears alongside them, goes
+  back to showing everything. The counts themselves are always the
+  unfiltered totals.
+- **Search & filter** — Debt & Payment Processing and Follow-Up & Action
+  Queues both have a search box and a Good/Average/At-risk status filter
+  (shared markup/wiring — `filterBarHtml`/`wireFilters` in `js/app.js`)
+  across every tracker, and on Follow-Up also every clinic tile and
+  at-a-glance row; Staff & Doctors has a name/role/department/coach
   search across all three kanban columns.
 - **Collapsible sections** — every group on Debt & Payment Processing and
   Follow-Up & Action Queues can be collapsed to focus on one area at a

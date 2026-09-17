@@ -314,11 +314,22 @@
 .collapsible-body { overflow: hidden; }
 
 /* ---------- Overview: health strip + needs-attention hero ---------- */
-.health-strip { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+.health-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 20px; }
 .health-chip {
-  display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600;
+  display: inline-flex; align-items: center; gap: 8px; font: inherit; font-size: 13.5px; font-weight: 600;
   padding: 7px 14px; border-radius: 999px; background: var(--surface); border: 1px solid var(--hairline);
+  color: var(--ink); cursor: pointer; transition: box-shadow .12s ease, border-color .12s ease, background .12s ease;
 }
+.health-chip:hover, .health-chip:focus-visible { border-color: var(--hairline-strong); box-shadow: var(--shadow); outline: none; }
+.health-chip.active { border-width: 1.5px; }
+.health-chip.good.active { background: var(--tl-good-soft); border-color: var(--tl-good); color: var(--tl-good); }
+.health-chip.average.active { background: var(--tl-avg-soft); border-color: var(--tl-avg); color: var(--tl-avg); }
+.health-chip.atrisk.active { background: var(--tl-bad-soft); border-color: var(--tl-bad); color: var(--tl-bad); }
+.health-chip-clear {
+  font: inherit; font-size: 13px; font-weight: 600; color: var(--ink-faint); background: none; border: none;
+  cursor: pointer; padding: 7px 4px;
+}
+.health-chip-clear:hover, .health-chip-clear:focus-visible { color: var(--ink); outline: none; text-decoration: underline; }
 .hero-attention {
   background: var(--tl-bad-soft); border: 1px solid color-mix(in srgb, var(--tl-bad) 35%, transparent);
   border-radius: var(--radius); padding: 16px 18px; margin-bottom: 26px;
