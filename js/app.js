@@ -497,6 +497,8 @@
   function renderFollowup() {
     var root = document.getElementById('view-followup');
     var f = D.followup[state.reportId];
+    var reviewsData = D.reviews[state.reportId];
+    var docAudit = reviewsData && reviewsData.documentAudit;
     var html = '';
 
     html += filterBarHtml('fu', 'Search trackers, clinics, at-a-glance…');
@@ -546,6 +548,12 @@
         );
       })
       .join('');
+    if (docAudit) {
+      html += '<h3 class="chart-title" style="margin-top:22px">Document Audit</h3>' +
+        '<p class="tracker-desc">Imported document volume, per report.</p>' +
+        barChartSVG(docAudit) +
+        (docAudit.note ? '<p class="foot-note">' + esc(docAudit.note) + '</p>' : '');
+    }
     html += '</div>' + atsh.closeTag;
 
     var hsh = sectionHead('HotDoc NUAs', { right: f.hotdocCommentary ? '<span class="sh-note">' + esc(f.hotdocCommentary) + '</span>' : '' });
@@ -673,15 +681,11 @@
       })
       .join('');
 
-    var dash = sectionHead('Document Audit', { right: '<span class="sh-note">Imported document volume, per report</span>' });
     root.innerHTML =
       '<div class="section-head"><h2>Google Reviews</h2></div>' +
       '<div class="review-clinics">' + clinics + '</div>' +
       '<div class="section-head"><h2>Reviews Over the Week</h2></div>' +
-      '<div class="review-feed">' + feed + '</div>' +
-      dash.openTag + '<div class="panel">' + barChartSVG(r.documentAudit) +
-      (r.documentAudit.note ? '<p class="foot-note">' + esc(r.documentAudit.note) + '</p>' : '') +
-      '</div>' + dash.closeTag;
+      '<div class="review-feed">' + feed + '</div>';
     wireCollapsibles(root);
   }
 
@@ -881,7 +885,7 @@
     overview: ['Overview', 'At-a-glance summary across every tracked section'],
     debt: ['Debt & Payment Processing', '3rd party debt, remittance, doctor disbursement and payment discrepancies'],
     followup: ['Follow-Up & Action Queues', 'Reception, billing and clinical follow-up queues, per clinic where relevant'],
-    reviews: ['Reviews & Trends', 'Google reviews per clinic and the document audit trend'],
+    reviews: ['Reviews & Trends', 'Google reviews per clinic and this week’s individual review snippets'],
     staff: ['Staff & Doctors', 'SLIDE onboarding, induction and offboarding tracker'],
   };
 

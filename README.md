@@ -55,13 +55,14 @@ routed client-side via the URL hash (`#/overview`, `#/debt`, `#/followup`,
    Reception to Advise, Uncompleted Appointments, eReferrals Out,
    Unallocated Reports (each with an 18/19-report trend line); Faxes Out
    Folder and Direct-to-Patient File Folder per clinic; Patient Claiming
-   (per clinic + a 4-report trend); the "At a Glance" tile; HotDoc NUAs.
-   Has its own search box and status filter (Good/Average/At risk) across
-   every tracker, clinic tile and at-a-glance row on the page.
+   (per clinic + a 4-report trend); the "At a Glance" tile, which also
+   carries the Document Audit volume trend; HotDoc NUAs. Has its own
+   search box and status filter (Good/Average/At risk) across every
+   tracker, clinic tile and at-a-glance row on the page.
 4. **Reviews & Trends** — Google reviews per clinic (rating, review count,
-   rolling-20 average, trend arrow), the week's individual review snippets
-   (with the practice's own replies where the source showed one), and the
-   Document Audit volume trend.
+   rolling-20 average, trend arrow) and the week's individual review
+   snippets (with the practice's own replies where the source showed
+   one).
 5. **Staff & Doctors** — the SLIDE onboarding/induction/offboarding
    dashboard as a 3-column kanban board, with per-person progress and a
    name/role/department/coach search box.
@@ -91,7 +92,12 @@ derives its cards from the other four for whichever report is active).
 Each is a plain script assigning into a shared `window.DASHBOARD_DATA`
 object — classic scripts rather than ES modules so the app also runs by
 double clicking `index.html` in a browser that allows local script tags,
-no bundler required.
+no bundler required. One field crosses this boundary the same way
+Overview does: `documentAudit` still lives in `reviews.data.js` (it's
+sourced from the same weekly PDF page as the Google reviews) but renders
+on the Follow-Up & Action Queues page, inside "At a Glance" — `renderFollowup()`
+reads `D.reviews[reportId].documentAudit` directly rather than the data
+being duplicated into `followup.data.js`.
 
 **The schema is built around real reports changing shape week to week.**
 Comparing Report #55 against Report #36 showed several fields that only
