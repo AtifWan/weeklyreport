@@ -36,29 +36,38 @@ Reachable from the sidebar (or the mobile drawer under the hamburger icon),
 routed client-side via the URL hash (`#/overview`, `#/debt`, `#/followup`,
 `#/reviews`, `#/staff`):
 
-1. **Overview** — a "Needs attention" panel pulling every at-risk tracker
-   to the top (or a plain "nothing flagged" note when there isn't one), a
-   Good/Average/At-risk health strip, then condensed traffic-light +
-   current value + trend-arrow cards for every tracker across all four
-   other pages, grouped by section. It holds no numbers of its own — it's
-   assembled at load time from the other four data modules for whichever
-   report is selected, so it can never drift out of sync with them. Every
-   card is clickable and jumps straight to (and briefly highlights) that
-   tracker on its detail page.
+1. **Overview** — a top row featuring the 5 most critical at-risk metrics
+   as large cards, any further at-risk items condensed into a one-row-
+   per-metric list, a Good/Average/At-risk health strip (doubling as a
+   click-to-filter control), then every tracker across all four other
+   pages condensed to a single line each (grouped by section, worst
+   status first, "good" ones collapsed into a compact pill row) — see
+   "Information architecture" below for why. It holds no numbers of its
+   own — it's assembled at load time from the other four data modules for
+   whichever report is selected, so it can never drift out of sync with
+   them. Every row/pill/card is clickable and jumps straight to (and
+   briefly highlights) that tracker on its detail page.
 2. **Debt & Payment Processing** — 3rd Party Debt, Payment Processing &
-   Remittance, Doctor Disbursement, Payment Discrepancies. Full tracker
-   cards: traffic light, current vs. target, plain-language description,
-   5-week status history, each section collapsible. Guarded by an
-   `available` flag since this whole section doesn't exist before
-   Report #37.
+   Remittance, Doctor Disbursement, Payment Discrepancies. Every tracker
+   here is a status row (traffic light, current vs. target, 5-week
+   history as a sparkline) rather than a full card — none of this page's
+   metrics are a raw number, so none of them earn the "big number" stat
+   tile treatment (see "Information architecture" below). Each of the 4
+   groups is collapsible, open by default only while it has something
+   short of good in it. Guarded by an `available` flag since this whole
+   section doesn't exist before Report #37.
 3. **Follow-Up & Action Queues** — Medicare Rejections, Held Billings,
    Reception to Advise, Uncompleted Appointments, eReferrals Out,
    Unallocated Reports (each with an 18/19-report trend line); Faxes Out
    Folder and Direct-to-Patient File Folder per clinic; Patient Claiming
    (per clinic + a 4-report trend); the "At a Glance" tile, which also
-   carries the Document Audit volume trend; HotDoc NUAs. Has its own
-   search box and status filter (Good/Average/At risk) across every
-   tracker, clinic tile and at-a-glance row on the page.
+   carries the Document Audit volume trend; HotDoc NUAs. Every tracker
+   here is a real count, so each renders as a stat tile (big number +
+   sparkline) rather than a status row — except Medicare Rejections and
+   HotDoc's "To Call", kept as full traffic-light + trend-chart cards as
+   this page's two headline metrics. Has its own search box and status
+   filter (Good/Average/At risk) across every tracker, clinic tile and
+   at-a-glance row on the page.
 4. **Reviews & Trends** — Google reviews per clinic (rating, review count,
    rolling-20 average, trend arrow) and the week's individual review
    snippets (with the practice's own replies where the source showed
@@ -149,6 +158,81 @@ either: every status also carries a shape (✓ / – / ✗) and a text label
 ("Good" / "Average" / "At risk"), and the three-light traffic signal icon
 reads correctly in greyscale by which light is lit, not just its hue.
 
+## Information architecture: stat tiles, status rows, and density by status
+
+Overview, Debt & Payment and Follow-Up originally rendered every metric —
+25-40 per page — as the same large card (traffic light, big number,
+description, history strip), regardless of whether that metric was a real
+quantity or a threshold reading, and regardless of whether it needed any
+attention at all. This restructure splits that one card into pieces sized
+to what the metric actually is and how urgent it currently is, using only
+the existing tokens and status vocabulary (`--tl-good`/`-avg`/`-bad`,
+`.tl-dot`, `.tl-label`, `tlightHtml()`) — no new colors, fonts, or brand
+elements anywhere.
+
+- **Stat tile vs. status row.** Every metric's `current` field in the data
+  already told us which it is: a real magnitude (a count, a dollar
+  figure, a percentage that's an actual measurement) gets a **stat tile**
+  — the big bold number kept, plus a small sparkline. A threshold/state
+  reading (Debt & Payment stores these as bucketed text like `"Reduced"`,
+  `">14 Days"`, `"More than 5"` — never a raw number) gets a **status
+  row** instead: traffic light/dot + label + a small status badge, about
+  a third of a stat tile's height, no giant number because there isn't
+  one to show. Applying this consistently turned up a clean split: every
+  one of Debt & Payment's 13 trackers is a status row (the page has no
+  stat tiles at all), and every one of Follow-Up's queue/HotDoc trackers
+  and Patient Claiming's two totals is a stat tile.
+- **One shared sparkline everywhere a trend is shown** (`sparklineSVG()`
+  in `js/app.js`, building on `sparkSVG()` — a small inline-SVG line +
+  dot, written earlier in the file but never actually called until this
+  pass) — replacing the old 5/4-dot history strips on Overview, Debt &
+  Payment and the per-clinic folder tiles, colour-matched to the metric's
+  own status. A qualitative history (good/average/atrisk dots, as Debt &
+  Payment's `history5` and the clinic folders' `history4` are) maps onto
+  an ordinal scale (`sparklineFromHistory()`: atrisk=0, average=1, good=2)
+  so it draws through the exact same component as a numeric trend, rather
+  than keeping a second dot-strip widget just for qualitative data.
+- **Full trend/line charts are reserved for 2-3 headline metrics per
+  page** rather than appearing on every tracker card. Follow-Up keeps
+  Medicare Rejections and HotDoc's "To Call" as full cards; Debt & Payment
+  has no numeric trend data for *any* tracker (only the qualitative
+  5-week history), so it has no headline-chart candidate under the
+  current data and is status rows throughout.
+- **Density follows status, not a fixed grid.** Within any group, at-risk
+  and average metrics sort first as full stat tiles/status rows;
+  everything "good" collapses into a compact pill list underneath
+  (`metricPillHtml()`) — so a clean subsection barely takes any room next
+  to one that still needs attention, instead of every metric getting the
+  same size regardless of how much it matters right now. `sortByStatus()`
+  applies this worst-first order everywhere a list or grid used to render
+  in raw data order.
+- **Debt & Payment / Follow-Up subsections collapse by default only when
+  clean.** Each group defaults open if it has anything short of good in
+  it, closed only once every tracker inside is good
+  (`groupNeedsAttention()`). Worth knowing: under both currently-loaded
+  reports, every single group on both pages has at least one non-good
+  tracker, so this doesn't visually collapse anything *yet* — it starts
+  paying off the first time a subsection is genuinely clean.
+- **Overview de-duplicates itself.** Every section below the top row used
+  to repeat that page's cards in full, identical to the detail page.
+  Now each metric is one line (`denseRowHtml()` for anything short of
+  good, `metricPillHtml()` for good, both clickable through to the real
+  card on the detail page) instead of a second full-size copy — applied
+  to all four sections (Debt & Payment, Follow-Up, Reviews, Staff) for
+  consistency, not just Debt & Payment as literally named in the original
+  ask, since all four were equally duplicated.
+- **Overview's top row features the 5 most critical at-risk metrics**
+  (`featureCardHtml()`) as larger cards; there's no numeric severity score
+  in the data to rank "most critical" by, so the rule is simply the first
+  5 at-risk metrics encountered in page order (Debt & Payment → Follow-Up
+  → Reviews → Staff). Anything beyond those 5 still needing attention
+  drops to the same condensed one-row-per-metric list as the rest of the
+  page rather than a second row of big cards.
+- **Nothing dropped from the data was thrown away outright** — a compact
+  row/tile/pill doesn't have room for a full description or "Target: …"
+  line, so that text moved to the same hover tooltip mechanism the charts
+  already use (`tipAttr()`), reachable on hover instead of gone.
+
 ## Chart sizing and currency formatting
 
 Every trend/bar chart always shows every point's date **and** value directly
@@ -202,7 +286,8 @@ number). Two sizing modes, picked automatically from the series length:
   search across all three kanban columns.
 - **Collapsible sections** — every group on Debt & Payment Processing and
   Follow-Up & Action Queues can be collapsed to focus on one area at a
-  time.
+  time, and defaults open or closed based on whether it currently has
+  anything short of good in it (see "Information architecture" above).
 
 ## What's reused vs. added
 

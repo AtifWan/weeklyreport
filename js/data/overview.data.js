@@ -33,6 +33,12 @@
       previous: tracker.previous,
       arrow: arrowFromNumbers(tracker.current, tracker.previous),
       target: tracker.target,
+      // Carried through so Overview's cards can draw the same sparkline
+      // as the detail page: a numeric trend where one exists, otherwise
+      // the qualitative 5-week history (mapped onto an ordinal scale by
+      // the sparkline helper itself).
+      trend: tracker.trend ? tracker.trend.values : null,
+      history: tracker.trend ? null : (tracker.history5 || null),
     };
   }
 
