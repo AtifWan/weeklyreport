@@ -254,12 +254,15 @@
   }
 
   /* =====================================================================
-     Information-architecture components — stat tile / status row / dense
-     list row / metric pill / feature card — shared by Overview, Debt &
-     Payment and Follow-Up & Action Queues. These reuse sparkSVG above
-     (previously written but never actually called — the "existing
-     sparkline component" the redesign standardizes on) plus the same
-     esc/statusWord/tl-dot/tlightHtml vocabulary as the original cards.
+     PREVIEW_NOTES — information-architecture components (stat tile /
+     status row / dense list / metric pill / feature card), built for the
+     Overview, Debt & Payment and Follow-Up restructure. These reuse
+     sparkSVG above (previously written but never actually called — the
+     "existing sparkline component" the redesign asks to standardize on)
+     plus the same esc/statusWord/tl-dot vocabulary as the current cards.
+     Not called by any renderer yet — this block exists so the new
+     components can be demoed against real data before renderOverview /
+     renderDebt / renderFollowup are rewritten to use them.
      ===================================================================== */
 
   var STATUS_ORDINAL = { atrisk: 0, average: 1, good: 2 };
@@ -297,16 +300,6 @@
       .map(function (x) { return x.item; });
   }
 
-  // Combines whichever of target/previous a card carries into one
-  // hover-tooltip string, so info dropped from a compact row/tile/pill to
-  // save height stays reachable instead of just disappearing.
-  function tipAttr(m) {
-    var parts = [];
-    if (m.target) parts.push('Target: ' + m.target);
-    if (m.previous != null) parts.push('Was ' + m.previous);
-    return parts.length ? ' data-tip="' + esc(parts.join(' · ')) + '"' : '';
-  }
-
   // ---------- stat tile: a true magnitude (currency, count, %) ----------
   // m: { id, label, status, current, target, trend:[numbers] | history:[good/average/atrisk], goto:{pageId,anchorId} }
   function statTileHtml(m) {
@@ -314,7 +307,7 @@
     var clickable = m.goto ? ' stat-tile-clickable' : '';
     var attrs = m.goto ? ' data-goto="' + m.goto.pageId + '" data-anchor="' + m.goto.anchorId + '" tabindex="0" role="button"' : '';
     return (
-      '<div class="stat-tile' + (m.status ? ' rail-' + m.status : '') + clickable + '"' + attrs + (m.id && !m.goto ? ' id="tr-' + m.id + '"' : '') + '>' +
+      '<div class="stat-tile' + (m.status ? ' rail-' + m.status : '') + clickable + '"' + attrs + (m.id ? ' id="tr-' + m.id + '"' : '') + '>' +
       '<div class="stat-top"><span class="stat-label">' + esc(m.label) + '</span>' +
       (m.status ? '<span class="tl-dot ' + m.status + '" data-tip="' + statusWord(m.status) + '"></span>' : '') +
       '</div>' +
@@ -326,19 +319,11 @@
   }
 
   // ---------- status row: a threshold/state tracker, ~1/3 a stat tile's height ----------
-  // opts.fullLight keeps the existing 3-light traffic-light icon instead
-  // of a plain dot — used on Debt & Payment Processing, whose traffic
-  // light was explicitly kept "as is" rather than replaced.
-  function statusRowHtml(m, opts) {
-    opts = opts || {};
+  function statusRowHtml(m) {
     var spark = m.trend ? sparklineSVG(m.trend, m.status) : sparklineFromHistory(m.history, m.status);
-    var icon = opts.fullLight ? tlightHtml(m.status) : '<span class="tl-dot ' + (m.status || 'none') + '"></span>';
-    // Target/previous are dropped from the visible row to keep it
-    // compact, but stay reachable on hover via the same custom-tooltip
-    // system the charts already use, rather than disappearing entirely.
     return (
-      '<div class="status-row"' + (m.id ? ' id="tr-' + m.id + '"' : '') + tipAttr(m) + '>' +
-      icon +
+      '<div class="status-row"' + (m.id ? ' id="tr-' + m.id + '"' : '') + '>' +
+      '<span class="tl-dot ' + (m.status || 'none') + '"></span>' +
       '<span class="row-label">' + esc(m.label) + '</span>' +
       '<span class="row-current">' + esc(m.current) + '</span>' +
       (spark ? '<span class="row-spark">' + spark + '</span>' : '') +
@@ -348,27 +333,19 @@
   }
 
   // ---------- compact "good" pill — for metrics that don't need attention ----------
-  // m.goto (optional): jump to the metric's real card on another page,
-  // for Overview's pills; on-page pills (Debt, Follow-Up) omit it since
-  // the pill itself is the only representation of that metric there.
   function metricPillHtml(m) {
-    var clickable = m.goto ? ' dense-row-clickable' : '';
-    var attrs = m.goto
-      ? ' data-goto="' + m.goto.pageId + '" data-anchor="tr-' + m.id + '" tabindex="0" role="button"'
-      : (m.id ? ' id="tr-' + m.id + '"' : '');
-    return '<span class="metric-pill' + clickable + '"' + attrs + tipAttr(m) + '>' +
-      '<span class="tl-dot ' + (m.status || 'none') + '"></span>' + esc(m.label) +
-      (m.current != null ? '<b>' + esc(m.current) + '</b>' : '') + '</span>';
+    return '<span class="metric-pill" data-tip="' + esc(m.label) + ': ' + esc(m.current) + '">' +
+      '<span class="tl-dot ' + (m.status || 'none') + '"></span>' + esc(m.label) + '</span>';
   }
 
   // ---------- dense list row: one line per metric ----------
   function denseRowHtml(m) {
     return (
-      '<div class="dense-row" data-goto="' + m.pageId + '" data-anchor="tr-' + m.id + '" tabindex="0" role="button"' + tipAttr(m) + '>' +
+      '<div class="dense-row" data-goto="' + m.pageId + '" data-anchor="tr-' + m.id + '" tabindex="0" role="button">' +
       '<span class="tl-dot ' + (m.status || 'none') + '"></span>' +
       '<span class="dr-label">' + esc(m.label) + '</span>' +
       (m.sectionTitle ? '<span class="dr-section">' + esc(m.sectionTitle) + '</span>' : '') +
-      '<span class="dr-val">' + esc(m.current == null ? '—' : m.current) + '</span>' + arrowHtml(m.arrow) +
+      '<span class="dr-val">' + esc(m.current == null ? '—' : m.current) + '</span>' +
       '<svg class="dr-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg>' +
       '</div>'
     );
@@ -378,9 +355,9 @@
   function featureCardHtml(m) {
     var spark = m.trend ? sparklineSVG(m.trend, m.status) : sparklineFromHistory(m.history, m.status);
     return (
-      '<div class="feature-card" data-goto="' + m.pageId + '" data-anchor="tr-' + m.id + '" tabindex="0" role="button"' + tipAttr(m) + '>' +
+      '<div class="feature-card" data-goto="' + m.pageId + '" data-anchor="tr-' + m.id + '" tabindex="0" role="button">' +
       '<div class="stat-top"><span class="stat-label">' + esc(m.label) + '</span><span class="tl-dot atrisk"></span></div>' +
-      '<div class="stat-body"><span class="stat-val">' + esc(m.current == null ? '—' : m.current) + arrowHtml(m.arrow) + '</span>' + (spark || '') + '</div>' +
+      '<div class="stat-body"><span class="stat-val">' + esc(m.current == null ? '—' : m.current) + '</span>' + (spark || '') + '</div>' +
       (m.target ? '<div class="stat-target">Target: ' + esc(m.target) + '</div>' : '') +
       '</div>'
     );
@@ -424,27 +401,18 @@
     collapseSeq += 1;
     var bodyId = 'sec-body-' + collapseSeq;
     var right = opts.right || '';
-    var open = opts.defaultOpen !== false; // default true — most sections still always start open
     return {
       bodyId: bodyId,
       openTag:
         '<div class="section-head">' +
-        '<button class="section-toggle' + (open ? '' : ' collapsed') + '" data-collapse-target="' + bodyId + '" aria-expanded="' + open + '">' +
+        '<button class="section-toggle" data-collapse-target="' + bodyId + '" aria-expanded="true">' +
         '<svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>' +
         '<h2>' + esc(title) + '</h2></button>' +
         right +
         '</div>' +
-        '<div class="collapsible-body" id="' + bodyId + '"' + (open ? '' : ' hidden') + '>',
+        '<div class="collapsible-body" id="' + bodyId + '">',
       closeTag: '</div>',
     };
-  }
-
-  // A subsection defaults open if it has anything worth a second look
-  // (at risk or average) and closed only when every tracker in it is
-  // good — so a genuinely clean subsection stays out of the way, but
-  // nothing that isn't perfect gets hidden by default.
-  function groupNeedsAttention(statuses) {
-    return statuses.some(function (s) { return s && s !== 'good'; });
   }
 
   function wireCollapsibles(root) {
@@ -492,22 +460,11 @@
       (filter !== 'all' ? '<button type="button" class="health-chip-clear" id="ov-filter-clear">✕ Clear filter</button>' : '') +
       '</div>';
 
-    // The 5 most critical at-risk metrics get a larger, more prominent
-    // feature card at the very top of the page — there's no numeric
-    // severity score in the data to rank by, so "most critical" is
-    // simply the first 5 encountered (Debt & Payment, then Follow-Up,
-    // then Reviews, then Staff). Anything beyond those 5 still needs
-    // attention, just not the same amount of page real estate, so it
-    // drops to a dense one-row-per-metric list instead of another big card.
-    var FEATURED_N = 5;
     if (filter === 'all') {
       if (atRisk.length) {
-        var featured = atRisk.slice(0, FEATURED_N);
-        var overflow = atRisk.slice(FEATURED_N);
         html += '<div class="hero-attention">' +
           '<h2>⚠ Needs attention (' + atRisk.length + ')</h2>' +
-          '<div class="feature-row">' + featured.map(featureCardHtml).join('') + '</div>' +
-          (overflow.length ? '<div class="dense-list stack-gap">' + overflow.map(denseRowHtml).join('') + '</div>' : '') +
+          '<div class="tcards">' + atRisk.map(function (c) { return tcardHtml(c, true); }).join('') + '</div>' +
           '</div>';
       } else {
         html += '<div class="hero-clear">✓ Nothing is flagged at risk this week — nice work.</div>';
@@ -525,23 +482,13 @@
       html += '<p class="result-meta filters-empty">No trackers match this status.</p>';
     }
 
-    // Every section here is the exact same data as its own detail page —
-    // showing the full card a second time was pure duplication, so each
-    // metric condenses to one line instead: a dense row (worst-first) for
-    // anything short of good, a compact pill for anything that's fine.
     html += visibleSections
       .map(function (x) {
-        var withPage = x.cards.map(function (c) { return Object.assign({}, c, { pageId: x.sec.pageId }); });
-        var sorted = sortByStatus(withPage);
-        var notGood = sorted.filter(function (c) { return c.status !== 'good'; });
-        var good = sorted.filter(function (c) { return c.status === 'good'; });
-        var rows = notGood.map(denseRowHtml).join('');
-        var pills = good.map(function (c) { return metricPillHtml(Object.assign({}, c, { goto: { pageId: c.pageId, anchorId: c.id } })); }).join('');
+        var cards = x.cards.map(function (c) { return tcardHtml(Object.assign({}, c, { pageId: x.sec.pageId }), false); }).join('');
         return (
           '<div class="section-head"><h2>' + sectionIcon(x.sec.pageId) + esc(x.sec.title) + '</h2>' +
           '<button class="section-link" data-goto="' + x.sec.pageId + '">View detail →</button></div>' +
-          (rows ? '<div class="dense-list">' + rows + '</div>' : '') +
-          (pills ? '<div class="metric-pill-list' + (rows ? ' stack-gap' : '') + '">' + pills + '</div>' : '')
+          '<div class="tcards">' + cards + '</div>'
         );
       })
       .join('');
@@ -583,6 +530,20 @@
     return icons[pageId] || '';
   }
 
+  function tcardHtml(c, inHero) {
+    return (
+      '<div class="tcard tcard-clickable' + (c.status ? ' rail-' + c.status : '') + '" data-goto="' + c.pageId + '" data-anchor="tr-' + c.id + '" tabindex="0" role="button">' +
+      '<div class="tcard-top"><span class="tcard-label">' + esc(c.label) + '</span>' +
+      (c.status ? '<span class="tl-dot ' + c.status + '" data-tip="' + statusWord(c.status) + '"></span>' : '') +
+      '</div>' +
+      '<div class="tcard-val"><span class="v">' + esc(c.current == null ? '—' : c.current) + '</span>' + arrowHtml(c.arrow) + '</div>' +
+      (c.previous != null ? '<div class="tcard-target">was ' + esc(c.previous) + '</div>' : '') +
+      (c.target ? '<div class="tcard-target">' + (c.plainCaption ? '' : 'Target: ') + esc(c.target) + '</div>' : '') +
+      (inHero ? '<div class="tcard-section">' + esc(c.sectionTitle) + '</div>' : '') +
+      '</div>'
+    );
+  }
+
   /* ---------- Debt & Payment Processing ---------- */
 
   function trackerCardHtml(t) {
@@ -613,57 +574,33 @@
     }
     var html = '<div class="report-meta"><b>' + esc(debt.asOf) + '</b><span>' + esc(debt.note) + '</span></div>';
     html += filterBarHtml('debt', 'Search trackers…');
-    // Every Debt & Payment tracker's "current" is a bucketed/qualitative
-    // reading ("Reduced", ">14 Days", "More than 5"), never a raw number —
-    // so every one of them is a status row, not a stat tile. At-risk and
-    // average trackers sort to the top as full status rows (traffic light
-    // kept as-is, per the redesign brief); good ones collapse into a
-    // compact pill list underneath, so a clean subsection barely takes up
-    // any room next to one that still needs attention.
     html += debt.groups
       .map(function (g) {
-        var sorted = sortByStatus(g.trackers);
-        var notGood = sorted.filter(function (t) { return t.status !== 'good'; });
-        var good = sorted.filter(function (t) { return t.status === 'good'; });
-        var sh = sectionHead(g.title, { defaultOpen: groupNeedsAttention(g.trackers.map(function (t) { return t.status; })) });
-        var rows = notGood.map(function (t) {
-          return statusRowHtml({ id: t.id, label: t.label, status: t.status, current: t.current, target: t.target, history: t.history5 }, { fullLight: true });
-        }).join('');
-        var pills = good.map(function (t) {
-          return metricPillHtml({ id: t.id, label: t.label, status: t.status, current: t.current, target: t.target });
-        }).join('');
-        return sh.openTag +
-          (rows ? '<div class="status-row-list">' + rows + '</div>' : '') +
-          (pills ? '<div class="metric-pill-list' + (rows ? ' stack-gap' : '') + '">' + pills + '</div>' : '') +
-          sh.closeTag;
+        var sh = sectionHead(g.title);
+        return sh.openTag + '<div class="trackers">' + g.trackers.map(trackerCardHtml).join('') + '</div>' + sh.closeTag;
       })
       .join('');
     root.innerHTML = html;
     wireCollapsibles(root);
-    wireFilters(root, 'debt', '.status-row, .metric-pill');
+    wireFilters(root, 'debt', '.tracker-card');
   }
 
   /* ---------- Follow-Up & Action Queues ---------- */
 
   function clinicFolderHtml(folder) {
-    // Worst-first, same as every other list — a clinic that's fallen
-    // behind shouldn't be buried after two that are fine.
-    var tiles = sortByStatus(folder.clinics)
+    var tiles = folder.clinics
       .map(function (c) {
         return (
           '<div class="clinic-tile" data-search="' + esc((folder.label + ' ' + c.clinic).toLowerCase()) + '">' +
           '<div class="ct-name">' + esc(c.clinic) + '</div>' +
           '<div class="ct-val">' + esc(c.current) + '</div>' +
           '<div class="tl-label ' + (c.status || 'none') + '">' + statusWord(c.status) + '</div>' +
-          (sparklineFromHistory(c.history4, c.status) || '') +
+          histStripHtml(c.history4, '4-week history') +
           '</div>'
         );
       })
       .join('');
-    var sh = sectionHead(folder.label, {
-      right: '<span class="sh-note">Total = ' + esc(folder.current) + ' (was ' + esc(folder.previous) + ') · Target = ' + esc(folder.target) + '</span>',
-      defaultOpen: groupNeedsAttention(folder.clinics.map(function (c) { return c.status; })),
-    });
+    var sh = sectionHead(folder.label, { right: '<span class="sh-note">Total = ' + esc(folder.current) + ' (was ' + esc(folder.previous) + ') · Target = ' + esc(folder.target) + '</span>' });
     return sh.openTag + '<div class="clinic-group" id="tr-' + folder.id + '">' + tiles + '</div>' + sh.closeTag;
   }
 
@@ -676,35 +613,8 @@
 
     html += filterBarHtml('fu', 'Search trackers, clinics, at-a-glance…');
 
-    // Medicare Rejections and HotDoc's "To Call" are this page's two
-    // headline metrics — kept as the full traffic-light + description +
-    // trend-chart card for a closer look; every other tracker on the page
-    // is a real magnitude (a count), so it becomes a compact stat tile,
-    // worst-first, with "good" ones collapsed into a pill list.
-    var HEADLINE_IDS = { 'medicare-rejections': true, 'hotdoc-to-call': true };
-
-    function trackerGroupHtml(trackers, sectionTitle, opts) {
-      var sorted = sortByStatus(trackers);
-      var headline = sorted.filter(function (t) { return HEADLINE_IDS[t.id]; });
-      var rest = sorted.filter(function (t) { return !HEADLINE_IDS[t.id]; });
-      var notGood = rest.filter(function (t) { return t.status !== 'good'; });
-      var good = rest.filter(function (t) { return t.status === 'good'; });
-      var sh = sectionHead(sectionTitle, Object.assign({ defaultOpen: groupNeedsAttention(trackers.map(function (t) { return t.status; })) }, opts || {}));
-      var tiles = notGood.map(function (t) {
-        return statTileHtml({ id: t.id, label: t.label, status: t.status, current: t.current, target: t.target, trend: t.trend ? t.trend.values : null });
-      }).join('');
-      var pills = good.map(function (t) {
-        return metricPillHtml({ id: t.id, label: t.label, status: t.status, current: t.current, target: t.target });
-      }).join('');
-      return sh.openTag +
-        (headline.length ? '<div class="trackers trackers-charts">' + headline.map(trackerCardHtml).join('') + '</div>' : '') +
-        (tiles ? '<div class="tcards' + (headline.length ? ' stack-gap' : '') + '">' + tiles + '</div>' : '') +
-        (pills ? '<div class="metric-pill-list stack-gap">' + pills + '</div>' : '') +
-        (opts && opts.extraHtml ? opts.extraHtml : '') +
-        sh.closeTag;
-    }
-
-    html += trackerGroupHtml(f.queueTrackers, 'Follow-Up Queues');
+    var qsh = sectionHead('Follow-Up Queues');
+    html += qsh.openTag + '<div class="trackers trackers-charts">' + f.queueTrackers.map(trackerCardHtml).join('') + '</div>' + qsh.closeTag;
 
     html += f.perClinicFolders.map(clinicFolderHtml).join('');
 
@@ -713,8 +623,8 @@
       var pcsh = sectionHead(pc.label, { right: '<span class="sh-note">' + esc(pc.subtitle) + '</span>' });
       html += pcsh.openTag + '<div class="panel" id="tr-patient-claiming" data-search="patient claiming">' +
         '<div class="tcards" style="margin-bottom:16px">' +
-        statTileHtml({ label: 'Total patients', status: 'atrisk', current: pc.current, trend: pc.trend4.patients }) +
-        statTileHtml({ label: 'Unreceived rebates', status: 'atrisk', current: money(pc.currentAmount), trend: pc.trend4.amounts }) +
+        '<div class="tcard"><div class="tcard-label">Total patients</div><div class="tcard-val"><span class="v">' + pc.current + '</span></div></div>' +
+        '<div class="tcard"><div class="tcard-label">Unreceived rebates</div><div class="tcard-val"><span class="v">' + money(pc.currentAmount) + '</span></div></div>' +
         '</div>' +
         '<div class="rtable-wrap" style="max-height:none"><table class="rtable"><thead><tr><th>Practice</th><th class="r">Patients</th><th class="r">Amount</th></tr></thead><tbody>' +
         pc.clinics.map(function (c) {
@@ -732,15 +642,9 @@
         '<div class="legacy-card">Not present in this report — Patient Claiming is a newer addition to the Practice Performance Dashboard (see Debt &amp; Payment Processing for the same caveat).</div>';
     }
 
-    // At a Glance carries no historical series of its own (no sparkline
-    // to show), so it keeps its existing compact one-line-per-item shape —
-    // just worst-first now instead of report order. The "older reports
-    // only" placeholder has no status to rank by, so it sorts last.
-    var atAGlanceScored = f.atAGlance.filter(function (i) { return !i.olderReportOnly; });
-    var atAGlanceLegacy = f.atAGlance.filter(function (i) { return i.olderReportOnly; });
-    var atsh = sectionHead('At a Glance', { defaultOpen: groupNeedsAttention(atAGlanceScored.map(function (i) { return i.status; })) });
+    var atsh = sectionHead('At a Glance');
     html += atsh.openTag + '<div class="panel" id="tr-at-a-glance">';
-    html += sortByStatus(atAGlanceScored).concat(atAGlanceLegacy)
+    html += f.atAGlance
       .map(function (i) {
         if (i.olderReportOnly) {
           return (
@@ -762,21 +666,24 @@
     }
     html += '</div>' + atsh.closeTag;
 
-    var hotdocScored = f.hotdocNuas.filter(function (t) { return !t.olderReportOnly; });
-    var hotdocLegacy = f.hotdocNuas.filter(function (t) { return t.olderReportOnly; });
-    var hotdocLegacyHtml = hotdocLegacy.length
-      ? '<div class="tcards stack-gap">' + hotdocLegacy.map(function (t) {
-          return '<div class="tcard legacy-card" data-search="' + esc(t.label.toLowerCase()) + '"><b>' + esc(t.label) + '</b> <span class="legacy-pill">older reports only</span><p style="margin:6px 0 0">' + esc(t.note) + '</p></div>';
-        }).join('') + '</div>'
-      : '';
-    html += trackerGroupHtml(hotdocScored, 'HotDoc NUAs', {
-      right: f.hotdocCommentary ? '<span class="sh-note">' + esc(f.hotdocCommentary) + '</span>' : '',
-      extraHtml: hotdocLegacyHtml,
-    });
+    var hsh = sectionHead('HotDoc NUAs', { right: f.hotdocCommentary ? '<span class="sh-note">' + esc(f.hotdocCommentary) + '</span>' : '' });
+    html += hsh.openTag + '<div class="trackers trackers-charts">';
+    html += f.hotdocNuas
+      .map(function (t) {
+        if (t.olderReportOnly) {
+          return (
+            '<div class="tracker-card legacy-card" data-search="' + esc(t.label.toLowerCase()) + '"><h4 style="margin:0 0 6px;color:var(--ink)">' + esc(t.label) + ' <span class="legacy-pill">older reports only</span></h4>' +
+            '<p style="margin:0">' + esc(t.note) + '</p></div>'
+          );
+        }
+        return trackerCardHtml(t);
+      })
+      .join('');
+    html += '</div>' + hsh.closeTag;
 
     root.innerHTML = html;
     wireCollapsibles(root);
-    wireFilters(root, 'fu', '.tracker-card, .stat-tile, .metric-pill, .clinic-tile, .brow, .legacy-card, #tr-patient-claiming');
+    wireFilters(root, 'fu', '.tracker-card, .clinic-tile, .brow, #tr-patient-claiming');
   }
 
   // Shared search + status filter bar, reused by any page with a set of

@@ -118,16 +118,21 @@
 .tlhist .hd.atrisk { background: var(--tl-bad); }
 .tlhist-lbl { font-size: 11px; color: var(--ink-faint); white-space: nowrap; }
 
-/* ---------- small card grid (stat-tile grids, legacy placeholder tiles) ---------- */
+/* ---------- condensed overview card ---------- */
 .tcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
 .tcard {
   background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--radius-sm);
   padding: 13px 15px; display: flex; flex-direction: column; gap: 7px;
 }
+.tcard-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.tcard-label { font-size: 12.5px; font-weight: 600; color: var(--ink-muted); text-transform: uppercase; letter-spacing: .03em; line-height: 1.3; }
+.tcard-val { display: flex; align-items: baseline; gap: 8px; }
+.tcard-val .v { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .tcard-arrow { font-size: 12.5px; font-weight: 700; }
 .tcard-arrow.up { color: var(--tl-bad); }
 .tcard-arrow.down { color: var(--tl-good); }
 .tcard-arrow.flat { color: var(--ink-faint); }
+.tcard-target { font-size: 12px; color: var(--ink-faint); }
 
 /* ---------- full tracker card (Debt & Payment, Follow-up queues) ---------- */
 .trackers { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 16px; margin-bottom: 8px; }
@@ -330,15 +335,21 @@
   border-radius: var(--radius); padding: 16px 18px; margin-bottom: 26px;
 }
 .hero-attention h2 { font-family: "Fraunces", serif; font-size: 17px; font-weight: 600; color: var(--tl-bad); margin: 0 0 12px; }
+.hero-attention .tcards { background: transparent; }
+.hero-attention .tcard { border-color: color-mix(in srgb, var(--tl-bad) 25%, var(--hairline)); }
 .hero-clear {
   background: var(--tl-good-soft); border: 1px solid color-mix(in srgb, var(--tl-good) 30%, transparent);
   color: var(--tl-good); font-weight: 600; border-radius: var(--radius); padding: 14px 18px; margin-bottom: 26px;
 }
+.tcard-section { font-size: 11px; color: var(--ink-faint); text-transform: uppercase; letter-spacing: .03em; margin-top: 2px; }
 .sh-ic { width: 18px; height: 18px; margin-right: 8px; vertical-align: -3px; color: var(--accent-strong); }
 
-/* ---------- clickable feature card (drill-through) ---------- */
-.feature-card { cursor: pointer; transition: transform .1s ease, box-shadow .1s ease, border-color .1s ease; }
-.feature-card:hover, .feature-card:focus-visible { box-shadow: var(--shadow-pop); transform: translateY(-1px); outline: none; }
+/* ---------- clickable overview card (drill-through) ---------- */
+.tcard-clickable { cursor: pointer; transition: transform .1s ease, box-shadow .1s ease, border-color .1s ease; border-left: 3px solid transparent; }
+.tcard-clickable:hover, .tcard-clickable:focus-visible { box-shadow: var(--shadow); border-color: var(--hairline-strong); transform: translateY(-1px); outline: none; }
+.tcard-clickable.rail-good { border-left-color: var(--tl-good); }
+.tcard-clickable.rail-average { border-left-color: var(--tl-avg); }
+.tcard-clickable.rail-atrisk { border-left-color: var(--tl-bad); }
 
 /* ---------- drill-through landing highlight ---------- */
 .flash-highlight { animation: flash-pulse 1.7s ease; }
@@ -465,19 +476,11 @@ button.cal-report .cal-daynum { font-weight: 700; }
 
 /* ---------- compact "good" pill — denser than a status row, for metrics that don't need attention ---------- */
 .metric-pill-list { display: flex; flex-wrap: wrap; gap: 8px; }
-/* Generic "this follows another block in the same section" spacer —
-   used wherever a headline chart, status-row list, stat-tile grid or
-   pill list stacks on top of another one inside a single collapsible
-   section, instead of each one carrying its own bottom margin. */
-.stack-gap { margin-top: 14px; }
 .metric-pill {
   display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600;
   padding: 5px 11px; border-radius: 999px; background: var(--surface); border: 1px solid var(--hairline);
   color: var(--ink-muted); cursor: default;
 }
-.metric-pill b { color: var(--ink); font-weight: 700; }
-.metric-pill.dense-row-clickable { cursor: pointer; transition: box-shadow .1s ease, border-color .1s ease; }
-.metric-pill.dense-row-clickable:hover, .metric-pill.dense-row-clickable:focus-visible { box-shadow: var(--shadow); border-color: var(--hairline-strong); outline: none; }
 
 /* ---------- dense list row: one line per metric (Overview overflow + de-duped section summaries) ---------- */
 .dense-list { display: flex; flex-direction: column; border: 1px solid var(--hairline); border-radius: var(--radius-sm); overflow: hidden; }
@@ -515,50 +518,4 @@ button.cal-report .cal-daynum { font-weight: 700; }
   .topbar .spacer { flex: 0 0 0; width: 0; }
   .report-picker-panel { right: 8px; left: 8px; width: auto; max-width: none; }
   .report-picker-btn #report-picker-label { max-width: 92px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-
-  /* Status row / dense row pack an icon, label, current value, sparkline,
-     badge/section-tag and a chevron onto one flex line — there's room for
-     that on desktop, but at mobile width it was squashing the label down
-     to 3-4 characters. Switching to a 2-row grid (icon spanning both
-     rows; full-width label on row 1; value/spark/badge/chevron on row 2)
-     keeps the label fully readable without the rest of the row visually
-     colliding with a label that's wrapped onto several lines. The
-     section tag in the "Needs attention" overflow list (the one dense-row
-     use with more fields than fit even a 2-row layout) is dropped at this
-     width — still reachable by tapping through, and secondary to the
-     label/value it sat beside.
-  */
-  .status-row {
-    display: grid; grid-template-columns: auto 1fr auto auto; align-items: center;
-    column-gap: 10px; row-gap: 4px;
-  }
-  .status-row > :first-child { grid-row: 1 / 3; grid-column: 1; }
-  .status-row .row-label { grid-row: 1; grid-column: 2 / 5; white-space: normal; overflow: visible; text-overflow: clip; }
-  .status-row .row-current { grid-row: 2; grid-column: 2; justify-self: start; }
-  .status-row .row-spark { grid-row: 2; grid-column: 3; justify-self: start; }
-  .status-row .row-badge { grid-row: 2; grid-column: 4; justify-self: end; }
-
-  .dense-row {
-    display: grid; grid-template-columns: auto 1fr auto auto; align-items: center;
-    column-gap: 8px; row-gap: 4px;
-  }
-  .dense-row > :first-child { grid-row: 1 / 3; grid-column: 1; }
-  .dense-row .dr-label { grid-row: 1; grid-column: 2 / 5; white-space: normal; overflow: visible; text-overflow: clip; }
-  .dense-row .dr-section { display: none; }
-  .dense-row .dr-val { grid-row: 2; grid-column: 2; justify-self: start; }
-  .dense-row .tcard-arrow { grid-row: 2; grid-column: 3; justify-self: start; }
-  .dense-row .dr-chevron { grid-row: 2; grid-column: 4; justify-self: end; }
-
-  /* A currency stat-val ("$11,415.65") at the desktop 26px size overflows
-     a narrow mobile stat-tile before it ever gets the chance to wrap,
-     since white-space:nowrap on a single unbroken token just runs past
-     the edge; sizing down and allowing a break-word fallback keeps it
-     inside the tile either way. */
-  .stat-val { font-size: 20px; white-space: normal; overflow-wrap: break-word; }
-  /* .stat-body's value + fixed-width sparkline sit side by side on
-     desktop; on a narrow tile the two together don't fit on one line
-     (unlike the text alone, the 70px-wide sparkline can't shrink), so
-     letting the row wrap drops the sparkline to its own line under the
-     value instead of running off the edge of the card. */
-  .stat-body { flex-wrap: wrap; row-gap: 4px; }
 }
