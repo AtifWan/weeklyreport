@@ -36,15 +36,17 @@ Reachable from the sidebar (or the mobile drawer under the hamburger icon),
 routed client-side via the URL hash (`#/overview`, `#/debt`, `#/followup`,
 `#/reviews`, `#/staff`):
 
-1. **Overview** — a "Needs attention" panel pulling every at-risk tracker
-   to the top (or a plain "nothing flagged" note when there isn't one), a
-   Good/Average/At-risk health strip, then condensed traffic-light +
-   current value + trend-arrow cards for every tracker across all four
-   other pages, grouped by section. It holds no numbers of its own — it's
-   assembled at load time from the other four data modules for whichever
-   report is selected, so it can never drift out of sync with them. Every
-   card is clickable and jumps straight to (and briefly highlights) that
-   tracker on its detail page.
+1. **Overview** — a top row featuring the 5 most critical at-risk metrics
+   as large cards, any further at-risk items condensed into a one-row-
+   per-metric list, a Good/Average/At-risk health strip (doubling as a
+   click-to-filter control), then every tracker across all four other
+   pages condensed to a single line each (grouped by section, worst
+   status first, "good" ones collapsed into a compact pill row) — see
+   "Overview's information architecture" below. It holds no numbers of
+   its own — it's assembled at load time from the other four data
+   modules for whichever report is selected, so it can never drift out
+   of sync with them. Every row/pill/card is clickable and jumps straight
+   to (and briefly highlights) that tracker on its detail page.
 2. **Debt & Payment Processing** — 3rd Party Debt, Payment Processing &
    Remittance, Doctor Disbursement, Payment Discrepancies. Full tracker
    cards: traffic light, current vs. target, plain-language description,
@@ -148,6 +150,40 @@ To keep it colour-blind-safe anyway, colour is never the only signal here
 either: every status also carries a shape (✓ / – / ✗) and a text label
 ("Good" / "Average" / "At risk"), and the three-light traffic signal icon
 reads correctly in greyscale by which light is lit, not just its hue.
+
+## Overview's information architecture
+
+Overview originally repeated the same large card (traffic light, big
+number, trend arrow) for every one of the 25-40 tracked metrics, in a flat
+grid — it read as monotonous with nothing to anchor on. This is scoped to
+Overview only: Debt & Payment Processing and Follow-Up & Action Queues
+kept their original full tracker cards after this was tried there too and
+didn't land well. Everything below reuses the existing tokens and status
+vocabulary (`--tl-good`/`-avg`/`-bad`, `.tl-dot`) — no new colors, fonts,
+or brand elements.
+
+- **Top row features the 5 most critical at-risk metrics**
+  (`featureCardHtml()`) as larger cards. There's no numeric severity score
+  in the data to rank "most critical" by, so the rule is simply the first
+  5 at-risk metrics encountered in page order (Debt & Payment → Follow-Up
+  → Reviews → Staff). Anything beyond those 5 still needing attention
+  drops to a dense one-row-per-metric list (`denseRowHtml()`) instead of a
+  second row of big cards.
+- **Every section below de-duplicates itself.** Each section used to
+  repeat that page's cards in full, identical to the detail page. Now
+  each metric is one line — a dense row for anything short of good, a
+  compact pill (`metricPillHtml()`) for good — both clickable through to
+  the real card on the detail page, sorted worst-first
+  (`sortByStatus()`) rather than raw data order.
+- **One shared sparkline** (`sparklineSVG()`, building on `sparkSVG()` —
+  already written in this file but never actually called until this
+  pass) replaces the old per-card trend arrow's lack of any shape: a
+  numeric trend draws directly; a qualitative 5-week history (good/
+  average/atrisk dots) maps onto an ordinal scale (`sparklineFromHistory()`:
+  atrisk=0, average=1, good=2) so it draws through the same component.
+- **Text a compact row/pill has no room for** (target, "was X") moved to
+  the same hover-tooltip mechanism the charts already use (`tipAttr()`)
+  rather than being dropped outright.
 
 ## Chart sizing and currency formatting
 

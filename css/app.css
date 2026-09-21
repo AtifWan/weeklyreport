@@ -118,13 +118,12 @@
 .tlhist .hd.atrisk { background: var(--tl-bad); }
 .tlhist-lbl { font-size: 11px; color: var(--ink-faint); white-space: nowrap; }
 
-/* ---------- condensed overview card ---------- */
+/* ---------- small card grid (Patient Claiming's two summary tiles) ---------- */
 .tcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
 .tcard {
   background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--radius-sm);
   padding: 13px 15px; display: flex; flex-direction: column; gap: 7px;
 }
-.tcard-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .tcard-label { font-size: 12.5px; font-weight: 600; color: var(--ink-muted); text-transform: uppercase; letter-spacing: .03em; line-height: 1.3; }
 .tcard-val { display: flex; align-items: baseline; gap: 8px; }
 .tcard-val .v { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
@@ -132,7 +131,6 @@
 .tcard-arrow.up { color: var(--tl-bad); }
 .tcard-arrow.down { color: var(--tl-good); }
 .tcard-arrow.flat { color: var(--ink-faint); }
-.tcard-target { font-size: 12px; color: var(--ink-faint); }
 
 /* ---------- full tracker card (Debt & Payment, Follow-up queues) ---------- */
 .trackers { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 16px; margin-bottom: 8px; }
@@ -335,21 +333,52 @@
   border-radius: var(--radius); padding: 16px 18px; margin-bottom: 26px;
 }
 .hero-attention h2 { font-family: "Fraunces", serif; font-size: 17px; font-weight: 600; color: var(--tl-bad); margin: 0 0 12px; }
-.hero-attention .tcards { background: transparent; }
-.hero-attention .tcard { border-color: color-mix(in srgb, var(--tl-bad) 25%, var(--hairline)); }
 .hero-clear {
   background: var(--tl-good-soft); border: 1px solid color-mix(in srgb, var(--tl-good) 30%, transparent);
   color: var(--tl-good); font-weight: 600; border-radius: var(--radius); padding: 14px 18px; margin-bottom: 26px;
 }
-.tcard-section { font-size: 11px; color: var(--ink-faint); text-transform: uppercase; letter-spacing: .03em; margin-top: 2px; }
 .sh-ic { width: 18px; height: 18px; margin-right: 8px; vertical-align: -3px; color: var(--accent-strong); }
 
-/* ---------- clickable overview card (drill-through) ---------- */
-.tcard-clickable { cursor: pointer; transition: transform .1s ease, box-shadow .1s ease, border-color .1s ease; border-left: 3px solid transparent; }
-.tcard-clickable:hover, .tcard-clickable:focus-visible { box-shadow: var(--shadow); border-color: var(--hairline-strong); transform: translateY(-1px); outline: none; }
-.tcard-clickable.rail-good { border-left-color: var(--tl-good); }
-.tcard-clickable.rail-average { border-left-color: var(--tl-avg); }
-.tcard-clickable.rail-atrisk { border-left-color: var(--tl-bad); }
+/* ---------- Overview: featured at-risk card (top 5) ---------- */
+.feature-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+.feature-card {
+  background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 18px 20px; border-left: 4px solid var(--tl-bad); display: flex; flex-direction: column; gap: 10px;
+  cursor: pointer; transition: transform .1s ease, box-shadow .1s ease, border-color .1s ease;
+}
+.feature-card:hover, .feature-card:focus-visible { box-shadow: var(--shadow-pop); transform: translateY(-1px); outline: none; }
+.feature-card .stat-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.feature-card .stat-label { font-size: 13px; font-weight: 600; color: var(--ink-muted); text-transform: uppercase; letter-spacing: .03em; }
+.feature-card .stat-body { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; }
+.feature-card .stat-val { font-size: 32px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1; }
+.feature-card .stat-target { font-size: 12px; color: var(--ink-faint); }
+
+/* ---------- dense list row: one line per metric (Overview overflow + de-duped section summaries) ---------- */
+.dense-list { display: flex; flex-direction: column; border: 1px solid var(--hairline); border-radius: var(--radius-sm); overflow: hidden; }
+.dense-row {
+  display: flex; align-items: center; gap: 10px; padding: 9px 14px;
+  border-bottom: 1px solid var(--hairline); background: var(--surface); cursor: pointer; min-width: 0;
+}
+.dense-row:last-child { border-bottom: none; }
+.dense-row:hover, .dense-row:focus-visible { background: var(--surface-sunk); outline: none; }
+.dense-row .dr-label { flex: 1 1 auto; font-size: 13px; font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dense-row .dr-section { font-size: 11px; color: var(--ink-faint); text-transform: uppercase; letter-spacing: .03em; white-space: nowrap; }
+.dense-row .dr-val { font-size: 13px; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.dense-row .dr-chevron { color: var(--ink-faint); flex: none; width: 16px; height: 16px; }
+
+/* ---------- compact "good" pill — denser than a dense-row, for metrics that don't need attention ---------- */
+.metric-pill-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.metric-pill {
+  display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600;
+  padding: 5px 11px; border-radius: 999px; background: var(--surface); border: 1px solid var(--hairline);
+  color: var(--ink-muted); cursor: default;
+}
+.metric-pill b { color: var(--ink); font-weight: 700; }
+.metric-pill.dense-row-clickable { cursor: pointer; transition: box-shadow .1s ease, border-color .1s ease; }
+.metric-pill.dense-row-clickable:hover, .metric-pill.dense-row-clickable:focus-visible { box-shadow: var(--shadow); border-color: var(--hairline-strong); outline: none; }
+
+/* Generic "this follows another block in the same section" spacer. */
+.stack-gap { margin-top: 14px; }
 
 /* ---------- drill-through landing highlight ---------- */
 .flash-highlight { animation: flash-pulse 1.7s ease; }
@@ -423,6 +452,11 @@ button.cal-report .cal-daynum { font-weight: 700; }
 .sparkmini { width: 70px; height: 20px; display: block; }
 .sparkmini path { fill: none; stroke: var(--accent); stroke-width: 1.6; }
 .sparkmini circle { fill: var(--accent); }
+/* Status-coloured variants — same shape, tinted to match the metric's own
+   traffic-light colour instead of the neutral teal accent. */
+.sparkmini.good path, .sparkmini.good circle { stroke: var(--tl-good); fill: var(--tl-good); }
+.sparkmini.average path, .sparkmini.average circle { stroke: var(--tl-avg); fill: var(--tl-avg); }
+.sparkmini.atrisk path, .sparkmini.atrisk circle { stroke: var(--tl-bad); fill: var(--tl-bad); }
 
 /* ---------- responsive ---------- */
 @media (max-width: 880px) {
@@ -438,4 +472,30 @@ button.cal-report .cal-daynum { font-weight: 700; }
   .topbar .spacer { flex: 0 0 0; width: 0; }
   .report-picker-panel { right: 8px; left: 8px; width: auto; max-width: none; }
   .report-picker-btn #report-picker-label { max-width: 92px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  /* Overview's dense-row packs an icon, label, current value, arrow,
+     section-tag and a chevron onto one line — there's room for that on
+     desktop, but at mobile width it was squashing the label down to 3-4
+     characters. A 2-row grid (icon spanning both rows; full-width label
+     on row 1; value/arrow/chevron on row 2) keeps the label readable
+     without the rest of the row colliding with a wrapped label. The
+     section tag (only present in the mixed "Needs attention" overflow
+     list) is dropped at this width — still reachable by tapping through. */
+  .dense-row {
+    display: grid; grid-template-columns: auto 1fr auto auto; align-items: center;
+    column-gap: 8px; row-gap: 4px;
+  }
+  .dense-row > :first-child { grid-row: 1 / 3; grid-column: 1; }
+  .dense-row .dr-label { grid-row: 1; grid-column: 2 / 5; white-space: normal; overflow: visible; text-overflow: clip; }
+  .dense-row .dr-section { display: none; }
+  .dense-row .dr-val { grid-row: 2; grid-column: 2; justify-self: start; }
+  .dense-row .tcard-arrow { grid-row: 2; grid-column: 3; justify-self: start; }
+  .dense-row .dr-chevron { grid-row: 2; grid-column: 4; justify-self: end; }
+
+  /* A currency stat-val ("$11,415.65") at the desktop 26px size overflows
+     a narrow mobile feature-card before it ever gets the chance to wrap;
+     sizing down and allowing a break-word fallback keeps it inside the
+     card either way. */
+  .feature-card .stat-val { font-size: 24px; white-space: normal; overflow-wrap: break-word; }
+  .feature-card .stat-body { flex-wrap: wrap; row-gap: 4px; }
 }

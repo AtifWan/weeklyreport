@@ -253,6 +253,90 @@
     );
   }
 
+  /* =====================================================================
+     Overview-only information-architecture components — a top row
+     featuring the most critical at-risk metrics, and a dense one-row/pill
+     per-metric listing everywhere else, replacing the page's old
+     repeated grid of full-size cards. Debt & Payment and Follow-Up keep
+     their original full tracker cards; only Overview uses these.
+     ===================================================================== */
+
+  var STATUS_ORDINAL = { atrisk: 0, average: 1, good: 2 };
+
+  // Colours the shared sparkline to match a metric's own status, instead
+  // of always the neutral teal accent — reuses sparkSVG() above (already
+  // written in this file but never actually called before now).
+  function sparklineSVG(values, status) {
+    var svg = sparkSVG(values);
+    if (!svg || !status) return svg;
+    return svg.replace('class="sparkmini"', 'class="sparkmini ' + status + '"');
+  }
+
+  function sparklineFromHistory(history, status) {
+    if (!history || history.length < 2) return '';
+    return sparklineSVG(history.map(function (s) { return STATUS_ORDINAL[s]; }), status);
+  }
+
+  // Worst-first ordering for Overview's per-section listings.
+  function sortByStatus(items, statusFn) {
+    return items
+      .map(function (item, i) { return { item: item, i: i }; }) // stable sort
+      .sort(function (a, b) {
+        var ra = STATUS_ORDINAL[statusFn ? statusFn(a.item) : a.item.status];
+        var rb = STATUS_ORDINAL[statusFn ? statusFn(b.item) : b.item.status];
+        if (ra == null) ra = 3;
+        if (rb == null) rb = 3;
+        return ra - rb || a.i - b.i;
+      })
+      .map(function (x) { return x.item; });
+  }
+
+  // Combines whichever of target/previous a card carries into one
+  // hover-tooltip string, so info a compact row/pill has no room for
+  // stays reachable instead of just disappearing.
+  function tipAttr(m) {
+    var parts = [];
+    if (m.target) parts.push('Target: ' + m.target);
+    if (m.previous != null) parts.push('Was ' + m.previous);
+    return parts.length ? ' data-tip="' + esc(parts.join(' · ')) + '"' : '';
+  }
+
+  // ---------- compact "good" pill — for metrics that don't need attention ----------
+  function metricPillHtml(m) {
+    var clickable = m.goto ? ' dense-row-clickable' : '';
+    var attrs = m.goto
+      ? ' data-goto="' + m.goto.pageId + '" data-anchor="tr-' + m.id + '" tabindex="0" role="button"'
+      : (m.id ? ' id="tr-' + m.id + '"' : '');
+    return '<span class="metric-pill' + clickable + '"' + attrs + tipAttr(m) + '>' +
+      '<span class="tl-dot ' + (m.status || 'none') + '"></span>' + esc(m.label) +
+      (m.current != null ? '<b>' + esc(m.current) + '</b>' : '') + '</span>';
+  }
+
+  // ---------- dense list row: one line per metric ----------
+  function denseRowHtml(m) {
+    return (
+      '<div class="dense-row" data-goto="' + m.pageId + '" data-anchor="tr-' + m.id + '" tabindex="0" role="button"' + tipAttr(m) + '>' +
+      '<span class="tl-dot ' + (m.status || 'none') + '"></span>' +
+      '<span class="dr-label">' + esc(m.label) + '</span>' +
+      (m.sectionTitle ? '<span class="dr-section">' + esc(m.sectionTitle) + '</span>' : '') +
+      '<span class="dr-val">' + esc(m.current == null ? '—' : m.current) + '</span>' + arrowHtml(m.arrow) +
+      '<svg class="dr-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg>' +
+      '</div>'
+    );
+  }
+
+  // ---------- Overview: featured at-risk card (top 5, larger than a normal row) ----------
+  function featureCardHtml(m) {
+    var spark = m.trend ? sparklineSVG(m.trend, m.status) : sparklineFromHistory(m.history, m.status);
+    return (
+      '<div class="feature-card" data-goto="' + m.pageId + '" data-anchor="tr-' + m.id + '" tabindex="0" role="button"' + tipAttr(m) + '>' +
+      '<div class="stat-top"><span class="stat-label">' + esc(m.label) + '</span><span class="tl-dot atrisk"></span></div>' +
+      '<div class="stat-body"><span class="stat-val">' + esc(m.current == null ? '—' : m.current) + arrowHtml(m.arrow) + '</span>' + (spark || '') + '</div>' +
+      (m.target ? '<div class="stat-target">Target: ' + esc(m.target) + '</div>' : '') +
+      '</div>'
+    );
+  }
+
   function stars(rating) {
     var full = Math.round(rating);
     return '<span class="rc-stars" aria-label="' + rating + ' out of 5 stars">' + '★'.repeat(full) + '☆'.repeat(5 - full) + '</span>';
@@ -350,11 +434,22 @@
       (filter !== 'all' ? '<button type="button" class="health-chip-clear" id="ov-filter-clear">✕ Clear filter</button>' : '') +
       '</div>';
 
+    // The 5 most critical at-risk metrics get a larger, more prominent
+    // feature card at the very top of the page — there's no numeric
+    // severity score in the data to rank by, so "most critical" is
+    // simply the first 5 encountered (Debt & Payment, then Follow-Up,
+    // then Reviews, then Staff). Anything beyond those 5 still needs
+    // attention, just not the same amount of page real estate, so it
+    // drops to a dense one-row-per-metric list instead of another big card.
+    var FEATURED_N = 5;
     if (filter === 'all') {
       if (atRisk.length) {
+        var featured = atRisk.slice(0, FEATURED_N);
+        var overflow = atRisk.slice(FEATURED_N);
         html += '<div class="hero-attention">' +
           '<h2>⚠ Needs attention (' + atRisk.length + ')</h2>' +
-          '<div class="tcards">' + atRisk.map(function (c) { return tcardHtml(c, true); }).join('') + '</div>' +
+          '<div class="feature-row">' + featured.map(featureCardHtml).join('') + '</div>' +
+          (overflow.length ? '<div class="dense-list stack-gap">' + overflow.map(denseRowHtml).join('') + '</div>' : '') +
           '</div>';
       } else {
         html += '<div class="hero-clear">✓ Nothing is flagged at risk this week — nice work.</div>';
@@ -372,13 +467,23 @@
       html += '<p class="result-meta filters-empty">No trackers match this status.</p>';
     }
 
+    // Every section here is the exact same data as its own detail page —
+    // showing the full card a second time was pure duplication, so each
+    // metric condenses to one line instead: a dense row (worst-first) for
+    // anything short of good, a compact pill for anything that's fine.
     html += visibleSections
       .map(function (x) {
-        var cards = x.cards.map(function (c) { return tcardHtml(Object.assign({}, c, { pageId: x.sec.pageId }), false); }).join('');
+        var withPage = x.cards.map(function (c) { return Object.assign({}, c, { pageId: x.sec.pageId }); });
+        var sorted = sortByStatus(withPage);
+        var notGood = sorted.filter(function (c) { return c.status !== 'good'; });
+        var good = sorted.filter(function (c) { return c.status === 'good'; });
+        var rows = notGood.map(denseRowHtml).join('');
+        var pills = good.map(function (c) { return metricPillHtml(Object.assign({}, c, { goto: { pageId: c.pageId, anchorId: c.id } })); }).join('');
         return (
           '<div class="section-head"><h2>' + sectionIcon(x.sec.pageId) + esc(x.sec.title) + '</h2>' +
           '<button class="section-link" data-goto="' + x.sec.pageId + '">View detail →</button></div>' +
-          '<div class="tcards">' + cards + '</div>'
+          (rows ? '<div class="dense-list">' + rows + '</div>' : '') +
+          (pills ? '<div class="metric-pill-list' + (rows ? ' stack-gap' : '') + '">' + pills + '</div>' : '')
         );
       })
       .join('');
@@ -418,20 +523,6 @@
       staff: '<svg class="sh-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3.5 20c0-3.5 2.5-5.5 5.5-5.5s5.5 2 5.5 5.5"/><circle cx="17" cy="9" r="2.3"/><path d="M14.8 14.2c2.7.3 4.7 2.1 4.7 5.3"/></svg>',
     };
     return icons[pageId] || '';
-  }
-
-  function tcardHtml(c, inHero) {
-    return (
-      '<div class="tcard tcard-clickable' + (c.status ? ' rail-' + c.status : '') + '" data-goto="' + c.pageId + '" data-anchor="tr-' + c.id + '" tabindex="0" role="button">' +
-      '<div class="tcard-top"><span class="tcard-label">' + esc(c.label) + '</span>' +
-      (c.status ? '<span class="tl-dot ' + c.status + '" data-tip="' + statusWord(c.status) + '"></span>' : '') +
-      '</div>' +
-      '<div class="tcard-val"><span class="v">' + esc(c.current == null ? '—' : c.current) + '</span>' + arrowHtml(c.arrow) + '</div>' +
-      (c.previous != null ? '<div class="tcard-target">was ' + esc(c.previous) + '</div>' : '') +
-      (c.target ? '<div class="tcard-target">' + (c.plainCaption ? '' : 'Target: ') + esc(c.target) + '</div>' : '') +
-      (inHero ? '<div class="tcard-section">' + esc(c.sectionTitle) + '</div>' : '') +
-      '</div>'
-    );
   }
 
   /* ---------- Debt & Payment Processing ---------- */
