@@ -39,6 +39,11 @@
       // the sparkline helper itself).
       trend: tracker.trend ? tracker.trend.values : null,
       history: tracker.trend ? null : (tracker.history5 || null),
+      // The raw weekly good/average/atrisk history, unconditionally (not
+      // just when there's no numeric trend) — Follow-Up & Action Queues'
+      // traffic-light card on Overview shows this strip directly rather
+      // than a sparkline derived from it.
+      history5: tracker.history5 || null,
     };
   }
 

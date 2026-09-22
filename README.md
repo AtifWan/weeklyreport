@@ -37,12 +37,13 @@ routed client-side via the URL hash (`#/overview`, `#/debt`, `#/followup`,
 `#/reviews`, `#/staff`):
 
 1. **Overview** — Follow-Up & Action Queues (the "main" traffic-light
-   trackers) first, then Debt & Payment Processing (the finance reports),
-   then a Good/Average/At-risk health strip (doubling as a click-to-
-   filter control) and a "Needs attention" panel featuring the 5 most
-   critical at-risk metrics as large cards plus a condensed list for any
-   more, then At a Glance / Reviews & Trends / Staff & Doctors — every
-   tracker condensed to a single line each (grouped by section, worst
+   trackers, as compact traffic-light cards) first, then Debt & Payment
+   Processing (the finance reports, as the same full tracker cards its
+   detail page uses), then a Good/Average/At-risk health strip (doubling
+   as a click-to-filter control) and a "Needs attention" panel featuring
+   the 5 most critical at-risk metrics as large cards plus a condensed
+   list for any more, then At a Glance / Reviews & Trends / Staff &
+   Doctors — every tracker there condensed to a single line each (worst
    status first, "good" ones collapsed into a compact pill row) — see
    "Overview's information architecture" below. It holds no numbers of
    its own — it's assembled at load time from the other four data
@@ -171,6 +172,20 @@ or brand elements.
   summarise/derive from these (and the rest) rather than being primary
   reading themselves. At a Glance, Reviews & Trends and Staff & Doctors
   follow after the analytics tier, in their original order.
+- **Follow-Up & Action Queues and Debt & Payment Processing render as
+  actual traffic-light cards on Overview, not condensed rows** — matching
+  how the source report itself presents its "main" trackers, per an
+  explicit request with reference screenshots. Follow-Up gets a compact
+  card (`lightCardHtml()`): title, the current traffic light, and however
+  many weeks of history that tracker has — no current/target box,
+  description or chart, since Follow-Up's own detail page already has all
+  of that. Debt & Payment gets the *exact same* full card its detail page
+  uses (`trackerCardHtml()`, reused directly, extended with an optional
+  click-to-navigate — Overview looks the raw tracker back up by id since
+  the condensed shape used elsewhere on this page drops the description
+  a full card needs). Both are sorted worst-first; everything else on the
+  page (the "Needs attention" panel, At a Glance, Reviews, Staff) keeps
+  the condensed dense-row/pill treatment described below.
 - **Patient Claiming pinned directly under Medicare Rejections**
   (`pinAfter()`, in the Follow-Up section only) rather than wherever a
   pure status-tier sort would put it — Patient Claiming is always status
@@ -184,12 +199,13 @@ or brand elements.
   → Reviews → Staff). Anything beyond those 5 still needing attention
   drops to a dense one-row-per-metric list (`denseRowHtml()`) instead of a
   second row of big cards.
-- **Every section de-duplicates itself.** Each section used to repeat
-  that page's cards in full, identical to the detail page. Now each
-  metric is one line — a dense row for anything short of good, a compact
-  pill (`metricPillHtml()`) for good — both clickable through to the real
-  card on the detail page, sorted worst-first (`sortByStatus()`) rather
-  than raw data order.
+- **Everything outside the two main sections still de-duplicates itself**
+  — At a Glance, Reviews & Trends and Staff & Doctors used to repeat
+  their pages' cards in full, identical to the detail page. Each metric
+  there is one line instead — a dense row for anything short of good, a
+  compact pill (`metricPillHtml()`) for good — both clickable through to
+  the real card on the detail page, sorted worst-first (`sortByStatus()`)
+  rather than raw data order.
 - **One shared sparkline** (`sparklineSVG()`, building on `sparkSVG()` —
   already written in this file but never actually called until this
   pass) replaces the old per-card trend arrow's lack of any shape: a

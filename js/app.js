@@ -337,6 +337,21 @@
     );
   }
 
+  // ---------- Overview: Follow-Up & Action Queues' traffic-light card ----------
+  // Title, the current traffic light, and however many weeks of history
+  // the tracker has — nothing else (no current/target box, no
+  // description, no chart; the tracker's own detail page already has all
+  // of that in full).
+  function lightCardHtml(m) {
+    return (
+      '<div class="light-card" data-goto="' + m.pageId + '" data-anchor="tr-' + m.id + '" tabindex="0" role="button">' +
+      '<h4>' + esc(m.label) + '</h4>' +
+      tlightHtml(m.status) +
+      (m.history5 ? histStripHtml(m.history5) : '') +
+      '</div>'
+    );
+  }
+
   function stars(rating) {
     var full = Math.round(rating);
     return '<span class="rc-stars" aria-label="' + rating + ' out of 5 stars">' + '★'.repeat(full) + '☆'.repeat(5 - full) + '</span>';
@@ -451,7 +466,6 @@
     function sectionBlockHtml(x) {
       var withPage = x.cards.map(function (c) { return Object.assign({}, c, { pageId: x.sec.pageId }); });
       var sorted = sortByStatus(withPage);
-      if (x.sec.id === 'followup') sorted = pinAfter(sorted, 'medicare-rejections', 'patient-claiming');
       var notGood = sorted.filter(function (c) { return c.status !== 'good'; });
       var good = sorted.filter(function (c) { return c.status === 'good'; });
       var rows = notGood.map(denseRowHtml).join('');
@@ -461,6 +475,38 @@
         '<button class="section-link" data-goto="' + x.sec.pageId + '">View detail →</button></div>' +
         (rows ? '<div class="dense-list">' + rows + '</div>' : '') +
         (pills ? '<div class="metric-pill-list' + (rows ? ' stack-gap' : '') + '">' + pills + '</div>' : '')
+      );
+    }
+
+    // Follow-Up & Action Queues' "main" traffic-light trackers: title +
+    // current light + weekly history only, matching how the source
+    // report itself presents them — no current/target box, description
+    // or chart (the tracker's own detail page already has all of that).
+    function followupMainHtml(x) {
+      var withPage = x.cards.map(function (c) { return Object.assign({}, c, { pageId: x.sec.pageId }); });
+      var sorted = pinAfter(sortByStatus(withPage), 'medicare-rejections', 'patient-claiming');
+      return (
+        '<div class="section-head"><h2>' + sectionIcon(x.sec.pageId) + esc(x.sec.title) + '</h2>' +
+        '<button class="section-link" data-goto="' + x.sec.pageId + '">View detail →</button></div>' +
+        '<div class="light-cards">' + sorted.map(lightCardHtml).join('') + '</div>'
+      );
+    }
+
+    // Debt & Payment Processing's finance reports: the exact same full
+    // tracker card (traffic light, current/target box, description,
+    // weekly history) its own detail page uses — Overview's condensed
+    // cards drop the description, so this looks the raw tracker back up
+    // by id rather than reusing the condensed shape.
+    function debtMainHtml(x) {
+      var debt = D.debt[state.reportId];
+      var byId = {};
+      debt.groups.forEach(function (g) { g.trackers.forEach(function (t) { byId[t.id] = t; }); });
+      var rawTrackers = x.cards.map(function (c) { return byId[c.id]; }).filter(Boolean);
+      var sorted = sortByStatus(rawTrackers);
+      return (
+        '<div class="section-head"><h2>' + sectionIcon(x.sec.pageId) + esc(x.sec.title) + '</h2>' +
+        '<button class="section-link" data-goto="' + x.sec.pageId + '">View detail →</button></div>' +
+        '<div class="trackers">' + sorted.map(function (t) { return trackerCardHtml(t, { goto: x.sec.pageId }); }).join('') + '</div>'
       );
     }
 
@@ -476,13 +522,14 @@
     // the page, in that order — ahead of the health strip and the
     // "Needs attention" analytics panel, which summarise/derive from
     // these two (and the rest) rather than being primary reading.
+    var MAIN_RENDERERS = { followup: followupMainHtml, 'debt-payment': debtMainHtml };
     var MAIN_ORDER = ['followup', 'debt-payment'];
     var mainSections = MAIN_ORDER
       .map(function (id) { return visibleSections.filter(function (x) { return x.sec.id === id; })[0]; })
       .filter(Boolean);
     var restSections = visibleSections.filter(function (x) { return MAIN_ORDER.indexOf(x.sec.id) === -1; });
 
-    html += mainSections.map(sectionBlockHtml).join('');
+    html += mainSections.map(function (x) { return MAIN_RENDERERS[x.sec.id](x); }).join('');
 
     html += '<div class="health-strip">' +
       healthChipHtml('good', counts.good, 'Good', filter) +
@@ -558,9 +605,15 @@
 
   /* ---------- Debt & Payment Processing ---------- */
 
-  function trackerCardHtml(t) {
+  // opts.goto (optional): pageId to jump to on click — used when this
+  // card is reused on Overview rather than on the tracker's own detail
+  // page, where clicking would be pointless.
+  function trackerCardHtml(t, opts) {
+    opts = opts || {};
+    var clickable = opts.goto ? ' tracker-card-clickable' : '';
+    var attrs = opts.goto ? ' data-goto="' + opts.goto + '" data-anchor="tr-' + t.id + '" tabindex="0" role="button"' : '';
     return (
-      '<div class="tracker-card" id="tr-' + t.id + '">' +
+      '<div class="tracker-card' + clickable + '" id="tr-' + t.id + '"' + attrs + '>' +
       '<div class="tracker-top">' + tlightHtml(t.status) +
       '<div class="tracker-head"><h4>' + esc(t.label) + '</h4>' +
       '<span class="tl-label ' + (t.status || 'none') + '">' + statusWord(t.status) + '</span></div></div>' +
