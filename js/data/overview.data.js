@@ -24,6 +24,15 @@
     return 'flat';
   }
 
+  function worstStatus(statuses) {
+    var worst = 'good';
+    statuses.forEach(function (s) {
+      if (s === 'atrisk') worst = 'atrisk';
+      else if (s === 'average' && worst !== 'atrisk') worst = 'average';
+    });
+    return worst;
+  }
+
   function condensed(tracker) {
     return {
       id: tracker.id,
@@ -72,19 +81,27 @@
       // worst of its clinics (atrisk > average > good) since Overview
       // shows one tile per major tracker, not per clinic.
       followup.perClinicFolders.forEach(function (folder) {
-        var worst = 'good';
-        folder.clinics.forEach(function (c) {
-          if (c.status === 'atrisk') worst = 'atrisk';
-          else if (c.status === 'average' && worst !== 'atrisk') worst = 'average';
-        });
+        var statuses = folder.clinics.map(function (c) { return c.status; });
+        // The folder itself has no weekly history of its own — only each
+        // clinic does (history4). Deriving one the same way the current
+        // status is aggregated (worst of the 3 clinics, week by week)
+        // gives the folder's traffic-light card the same history strip
+        // every other one has, instead of leaving it blank.
+        var weeks = folder.clinics[0] && folder.clinics[0].history4 ? folder.clinics[0].history4.length : 0;
+        var history5 = weeks
+          ? Array.from({ length: weeks }, function (_, i) {
+              return worstStatus(folder.clinics.map(function (c) { return c.history4[i]; }));
+            })
+          : null;
         followupCards.push({
           id: folder.id,
           label: folder.label,
-          status: worst,
+          status: worstStatus(statuses),
           current: folder.current,
           previous: folder.previous,
           arrow: arrowFromNumbers(folder.current, folder.previous),
           target: folder.target + '.',
+          history5: history5,
         });
       });
 

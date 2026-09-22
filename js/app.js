@@ -337,15 +337,19 @@
     );
   }
 
-  // ---------- Overview: Follow-Up & Action Queues' traffic-light card ----------
+  // ---------- Overview: traffic-light card (Follow-Up + Debt & Payment) ----------
   // Title, the current traffic light, and however many weeks of history
-  // the tracker has — nothing else (no current/target box, no
-  // description, no chart; the tracker's own detail page already has all
-  // of that in full).
-  function lightCardHtml(m) {
+  // the tracker has — no current/target box, description or chart; each
+  // tracker's own detail page already has all of that in full. Debt &
+  // Payment additionally shows the status word (opts.showLabel) since it
+  // has no other on-card colour-independent status signal, the way
+  // Follow-Up's number-carrying label already implies status elsewhere.
+  function lightCardHtml(m, opts) {
+    opts = opts || {};
     return (
       '<div class="light-card" data-goto="' + m.pageId + '" data-anchor="tr-' + m.id + '" tabindex="0" role="button">' +
       '<h4>' + esc(m.label) + '</h4>' +
+      (opts.showLabel ? '<span class="tl-label ' + (m.status || 'none') + '">' + statusWord(m.status) + '</span>' : '') +
       tlightHtml(m.status) +
       (m.history5 ? histStripHtml(m.history5) : '') +
       '</div>'
@@ -446,23 +450,6 @@
     // showing the full card a second time was pure duplication, so each
     // metric condenses to one line instead: a dense row (worst-first) for
     // anything short of good, a compact pill for anything that's fine.
-    // Patient Claiming is always status 'atrisk' while Medicare Rejections'
-    // status varies week to week — a pure status-tier sort can put Patient
-    // Claiming ahead of (or well apart from) Medicare Rejections depending
-    // on the report. Pinning it directly after keeps that reading order
-    // (Medicare Rejections, then Patient Claiming) regardless of exactly
-    // which tier either one lands in that week.
-    function pinAfter(arr, anchorId, itemId) {
-      var ai = arr.findIndex(function (c) { return c.id === anchorId; });
-      var ii = arr.findIndex(function (c) { return c.id === itemId; });
-      if (ai === -1 || ii === -1 || ii === ai + 1) return arr;
-      var copy = arr.slice();
-      var item = copy.splice(ii, 1)[0];
-      var newAnchorIndex = copy.findIndex(function (c) { return c.id === anchorId; });
-      copy.splice(newAnchorIndex + 1, 0, item);
-      return copy;
-    }
-
     function sectionBlockHtml(x) {
       var withPage = x.cards.map(function (c) { return Object.assign({}, c, { pageId: x.sec.pageId }); });
       var sorted = sortByStatus(withPage);
@@ -478,35 +465,46 @@
       );
     }
 
-    // Follow-Up & Action Queues' "main" traffic-light trackers: title +
-    // current light + weekly history only, matching how the source
-    // report itself presents them — no current/target box, description
-    // or chart (the tracker's own detail page already has all of that).
+    // Follow-Up & Action Queues' "main" traffic-light trackers are the 6
+    // queue trackers plus Faxes Out Folder — the ones the source report
+    // itself presents as the headline traffic lights. Everything else in
+    // that section (To Call, Unresolved, Patient Claiming, Direct to
+    // Patient File Folder) is real, tracked data too, just not one of
+    // those "main" lights, so it condenses the same way every other
+    // non-main section on this page does (dense row / pill) underneath.
+    var FOLLOWUP_MAIN_IDS = {
+      'medicare-rejections': true, 'uncompleted-appointments': true, 'held-billings': true,
+      'reception-to-advise': true, 'unallocated-reports': true, 'ereferrals-out': true,
+      'faxes-out-folder': true,
+    };
     function followupMainHtml(x) {
       var withPage = x.cards.map(function (c) { return Object.assign({}, c, { pageId: x.sec.pageId }); });
-      var sorted = pinAfter(sortByStatus(withPage), 'medicare-rejections', 'patient-claiming');
+      var main = sortByStatus(withPage.filter(function (c) { return FOLLOWUP_MAIN_IDS[c.id]; }));
+      var rest = sortByStatus(withPage.filter(function (c) { return !FOLLOWUP_MAIN_IDS[c.id]; }));
+      var restNotGood = rest.filter(function (c) { return c.status !== 'good'; });
+      var restGood = rest.filter(function (c) { return c.status === 'good'; });
+      var restRows = restNotGood.map(denseRowHtml).join('');
+      var restPills = restGood.map(function (c) { return metricPillHtml(Object.assign({}, c, { goto: { pageId: c.pageId, anchorId: c.id } })); }).join('');
       return (
         '<div class="section-head"><h2>' + sectionIcon(x.sec.pageId) + esc(x.sec.title) + '</h2>' +
         '<button class="section-link" data-goto="' + x.sec.pageId + '">View detail →</button></div>' +
-        '<div class="light-cards">' + sorted.map(lightCardHtml).join('') + '</div>'
+        '<div class="light-cards">' + main.map(function (c) { return lightCardHtml(c); }).join('') + '</div>' +
+        (restRows ? '<div class="dense-list stack-gap">' + restRows + '</div>' : '') +
+        (restPills ? '<div class="metric-pill-list stack-gap">' + restPills + '</div>' : '')
       );
     }
 
-    // Debt & Payment Processing's finance reports: the exact same full
-    // tracker card (traffic light, current/target box, description,
-    // weekly history) its own detail page uses — Overview's condensed
-    // cards drop the description, so this looks the raw tracker back up
-    // by id rather than reusing the condensed shape.
+    // Debt & Payment Processing's finance reports: title, traffic light,
+    // status word and weekly history only — the current/target box and
+    // description are dropped from Overview specifically (they're still
+    // on the tracker's own detail page for anyone who needs them).
     function debtMainHtml(x) {
-      var debt = D.debt[state.reportId];
-      var byId = {};
-      debt.groups.forEach(function (g) { g.trackers.forEach(function (t) { byId[t.id] = t; }); });
-      var rawTrackers = x.cards.map(function (c) { return byId[c.id]; }).filter(Boolean);
-      var sorted = sortByStatus(rawTrackers);
+      var withPage = x.cards.map(function (c) { return Object.assign({}, c, { pageId: x.sec.pageId }); });
+      var sorted = sortByStatus(withPage);
       return (
         '<div class="section-head"><h2>' + sectionIcon(x.sec.pageId) + esc(x.sec.title) + '</h2>' +
         '<button class="section-link" data-goto="' + x.sec.pageId + '">View detail →</button></div>' +
-        '<div class="trackers">' + sorted.map(function (t) { return trackerCardHtml(t, { goto: x.sec.pageId }); }).join('') + '</div>'
+        '<div class="light-cards">' + sorted.map(function (c) { return lightCardHtml(c, { showLabel: true }); }).join('') + '</div>'
       );
     }
 
@@ -605,15 +603,9 @@
 
   /* ---------- Debt & Payment Processing ---------- */
 
-  // opts.goto (optional): pageId to jump to on click — used when this
-  // card is reused on Overview rather than on the tracker's own detail
-  // page, where clicking would be pointless.
-  function trackerCardHtml(t, opts) {
-    opts = opts || {};
-    var clickable = opts.goto ? ' tracker-card-clickable' : '';
-    var attrs = opts.goto ? ' data-goto="' + opts.goto + '" data-anchor="tr-' + t.id + '" tabindex="0" role="button"' : '';
+  function trackerCardHtml(t) {
     return (
-      '<div class="tracker-card' + clickable + '" id="tr-' + t.id + '"' + attrs + '>' +
+      '<div class="tracker-card" id="tr-' + t.id + '">' +
       '<div class="tracker-top">' + tlightHtml(t.status) +
       '<div class="tracker-head"><h4>' + esc(t.label) + '</h4>' +
       '<span class="tl-label ' + (t.status || 'none') + '">' + statusWord(t.status) + '</span></div></div>' +

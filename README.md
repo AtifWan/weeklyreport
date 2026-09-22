@@ -36,17 +36,18 @@ Reachable from the sidebar (or the mobile drawer under the hamburger icon),
 routed client-side via the URL hash (`#/overview`, `#/debt`, `#/followup`,
 `#/reviews`, `#/staff`):
 
-1. **Overview** — Follow-Up & Action Queues (the "main" traffic-light
-   trackers, as compact traffic-light cards) first, then Debt & Payment
-   Processing (the finance reports, as the same full tracker cards its
-   detail page uses), then a Good/Average/At-risk health strip (doubling
-   as a click-to-filter control) and a "Needs attention" panel featuring
-   the 5 most critical at-risk metrics as large cards plus a condensed
-   list for any more, then At a Glance / Reviews & Trends / Staff &
-   Doctors — every tracker there condensed to a single line each (worst
-   status first, "good" ones collapsed into a compact pill row) — see
-   "Overview's information architecture" below. It holds no numbers of
-   its own — it's assembled at load time from the other four data
+1. **Overview** — Follow-Up & Action Queues' 6 queue trackers plus Faxes
+   Out Folder (the report's "main" traffic-light trackers) as compact
+   traffic-light cards first, then Debt & Payment Processing's trackers
+   the same way, then a Good/Average/At-risk health strip (doubling as a
+   click-to-filter control) and a "Needs attention" panel featuring the
+   5 most critical at-risk metrics as large cards plus a condensed list
+   for any more, then everything else — Follow-Up's remaining trackers,
+   At a Glance, Reviews & Trends, Staff & Doctors — condensed to a single
+   line each (worst status first, "good" ones collapsed into a compact
+   pill row) — see "Overview's information architecture" below. It holds
+   no numbers of its own — it's assembled at load time from the other
+   four data
    modules for whichever report is selected, so it can never drift out
    of sync with them. Every row/pill/card is clickable and jumps straight
    to (and briefly highlights) that tracker on its detail page.
@@ -173,25 +174,32 @@ or brand elements.
   reading themselves. At a Glance, Reviews & Trends and Staff & Doctors
   follow after the analytics tier, in their original order.
 - **Follow-Up & Action Queues and Debt & Payment Processing render as
-  actual traffic-light cards on Overview, not condensed rows** — matching
-  how the source report itself presents its "main" trackers, per an
-  explicit request with reference screenshots. Follow-Up gets a compact
-  card (`lightCardHtml()`): title, the current traffic light, and however
-  many weeks of history that tracker has — no current/target box,
-  description or chart, since Follow-Up's own detail page already has all
-  of that. Debt & Payment gets the *exact same* full card its detail page
-  uses (`trackerCardHtml()`, reused directly, extended with an optional
-  click-to-navigate — Overview looks the raw tracker back up by id since
-  the condensed shape used elsewhere on this page drops the description
-  a full card needs). Both are sorted worst-first; everything else on the
-  page (the "Needs attention" panel, At a Glance, Reviews, Staff) keeps
-  the condensed dense-row/pill treatment described below.
-- **Patient Claiming pinned directly under Medicare Rejections**
-  (`pinAfter()`, in the Follow-Up section only) rather than wherever a
-  pure status-tier sort would put it — Patient Claiming is always status
-  `'atrisk'` while Medicare Rejections' status varies week to week, so a
-  strict sort could otherwise separate two trackers that read better
-  together.
+  actual traffic-light cards on Overview, not condensed rows**
+  (`lightCardHtml()`) — matching how the source report itself presents
+  its "main" trackers, per an explicit request with reference
+  screenshots. Both variants show title + the current traffic light +
+  however many weeks of history that tracker has — no current/target
+  box, description or chart; each tracker's own detail page already has
+  all of that in full. Debt & Payment's cards additionally show the
+  status word (`opts.showLabel`), since — unlike Follow-Up's trackers,
+  which carry an actual number — Debt & Payment's `current` field is
+  itself just a bucketed status description, so the card needs the word
+  as its own signal.
+- **Only Follow-Up's own "main" trackers get the traffic-light card** —
+  the 6 queue trackers plus Faxes Out Folder, again per explicit
+  instruction distinguishing the report's headline lights from
+  everything else that's still tracked but secondary (To Call,
+  Unresolved, Patient Claiming, Direct to Patient File Folder). Those
+  four drop to the same dense-row/pill treatment as every other
+  non-"main" section on the page, right underneath the light-card row,
+  rather than disappearing from Overview entirely.
+- **Faxes Out Folder's weekly history is derived, not stored** — the
+  folder-level card has no history of its own in the source data, only
+  each of its 3 clinics does (`history4`). `overview.data.js` derives one
+  by taking the worst status across all 3 clinics for each of those
+  weeks (`worstStatus()`, the same aggregation already used for the
+  folder's *current* status), so its traffic-light card gets a history
+  strip like every other one instead of an empty gap.
 - **"Needs attention" features the 5 most critical at-risk metrics**
   (`featureCardHtml()`) as larger cards. There's no numeric severity score
   in the data to rank "most critical" by, so the rule is simply the first
