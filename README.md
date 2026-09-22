@@ -36,11 +36,13 @@ Reachable from the sidebar (or the mobile drawer under the hamburger icon),
 routed client-side via the URL hash (`#/overview`, `#/debt`, `#/followup`,
 `#/reviews`, `#/staff`):
 
-1. **Overview** — a top row featuring the 5 most critical at-risk metrics
-   as large cards, any further at-risk items condensed into a one-row-
-   per-metric list, a Good/Average/At-risk health strip (doubling as a
-   click-to-filter control), then every tracker across all four other
-   pages condensed to a single line each (grouped by section, worst
+1. **Overview** — Follow-Up & Action Queues (the "main" traffic-light
+   trackers) first, then Debt & Payment Processing (the finance reports),
+   then a Good/Average/At-risk health strip (doubling as a click-to-
+   filter control) and a "Needs attention" panel featuring the 5 most
+   critical at-risk metrics as large cards plus a condensed list for any
+   more, then At a Glance / Reviews & Trends / Staff & Doctors — every
+   tracker condensed to a single line each (grouped by section, worst
    status first, "good" ones collapsed into a compact pill row) — see
    "Overview's information architecture" below. It holds no numbers of
    its own — it's assembled at load time from the other four data
@@ -162,19 +164,32 @@ didn't land well. Everything below reuses the existing tokens and status
 vocabulary (`--tl-good`/`-avg`/`-bad`, `.tl-dot`) — no new colors, fonts,
 or brand elements.
 
-- **Top row features the 5 most critical at-risk metrics**
+- **Reading order: primary trackers first, analytics after.** Follow-Up &
+  Action Queues (the report's "main" traffic-light trackers) leads the
+  page, then Debt & Payment Processing (the finance reports) — both
+  ahead of the health strip and the "Needs attention" panel, which
+  summarise/derive from these (and the rest) rather than being primary
+  reading themselves. At a Glance, Reviews & Trends and Staff & Doctors
+  follow after the analytics tier, in their original order.
+- **Patient Claiming pinned directly under Medicare Rejections**
+  (`pinAfter()`, in the Follow-Up section only) rather than wherever a
+  pure status-tier sort would put it — Patient Claiming is always status
+  `'atrisk'` while Medicare Rejections' status varies week to week, so a
+  strict sort could otherwise separate two trackers that read better
+  together.
+- **"Needs attention" features the 5 most critical at-risk metrics**
   (`featureCardHtml()`) as larger cards. There's no numeric severity score
   in the data to rank "most critical" by, so the rule is simply the first
   5 at-risk metrics encountered in page order (Debt & Payment → Follow-Up
   → Reviews → Staff). Anything beyond those 5 still needing attention
   drops to a dense one-row-per-metric list (`denseRowHtml()`) instead of a
   second row of big cards.
-- **Every section below de-duplicates itself.** Each section used to
-  repeat that page's cards in full, identical to the detail page. Now
-  each metric is one line — a dense row for anything short of good, a
-  compact pill (`metricPillHtml()`) for good — both clickable through to
-  the real card on the detail page, sorted worst-first
-  (`sortByStatus()`) rather than raw data order.
+- **Every section de-duplicates itself.** Each section used to repeat
+  that page's cards in full, identical to the detail page. Now each
+  metric is one line — a dense row for anything short of good, a compact
+  pill (`metricPillHtml()`) for good — both clickable through to the real
+  card on the detail page, sorted worst-first (`sortByStatus()`) rather
+  than raw data order.
 - **One shared sparkline** (`sparklineSVG()`, building on `sparkSVG()` —
   already written in this file but never actually called until this
   pass) replaces the old per-card trend arrow's lack of any shape: a

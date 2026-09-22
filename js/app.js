@@ -427,6 +427,63 @@
     var html = '<div class="report-meta"><b>' + esc(meta.label) + '</b><span>' + esc(meta.dateLabel) + '</span>' +
       (meta.hotdocCommentary ? '<span>' + esc(meta.hotdocCommentary) + '</span>' : '') + '</div>';
 
+    // Every section here is the exact same data as its own detail page —
+    // showing the full card a second time was pure duplication, so each
+    // metric condenses to one line instead: a dense row (worst-first) for
+    // anything short of good, a compact pill for anything that's fine.
+    // Patient Claiming is always status 'atrisk' while Medicare Rejections'
+    // status varies week to week — a pure status-tier sort can put Patient
+    // Claiming ahead of (or well apart from) Medicare Rejections depending
+    // on the report. Pinning it directly after keeps that reading order
+    // (Medicare Rejections, then Patient Claiming) regardless of exactly
+    // which tier either one lands in that week.
+    function pinAfter(arr, anchorId, itemId) {
+      var ai = arr.findIndex(function (c) { return c.id === anchorId; });
+      var ii = arr.findIndex(function (c) { return c.id === itemId; });
+      if (ai === -1 || ii === -1 || ii === ai + 1) return arr;
+      var copy = arr.slice();
+      var item = copy.splice(ii, 1)[0];
+      var newAnchorIndex = copy.findIndex(function (c) { return c.id === anchorId; });
+      copy.splice(newAnchorIndex + 1, 0, item);
+      return copy;
+    }
+
+    function sectionBlockHtml(x) {
+      var withPage = x.cards.map(function (c) { return Object.assign({}, c, { pageId: x.sec.pageId }); });
+      var sorted = sortByStatus(withPage);
+      if (x.sec.id === 'followup') sorted = pinAfter(sorted, 'medicare-rejections', 'patient-claiming');
+      var notGood = sorted.filter(function (c) { return c.status !== 'good'; });
+      var good = sorted.filter(function (c) { return c.status === 'good'; });
+      var rows = notGood.map(denseRowHtml).join('');
+      var pills = good.map(function (c) { return metricPillHtml(Object.assign({}, c, { goto: { pageId: c.pageId, anchorId: c.id } })); }).join('');
+      return (
+        '<div class="section-head"><h2>' + sectionIcon(x.sec.pageId) + esc(x.sec.title) + '</h2>' +
+        '<button class="section-link" data-goto="' + x.sec.pageId + '">View detail →</button></div>' +
+        (rows ? '<div class="dense-list">' + rows + '</div>' : '') +
+        (pills ? '<div class="metric-pill-list' + (rows ? ' stack-gap' : '') + '">' + pills + '</div>' : '')
+      );
+    }
+
+    var visibleSections = sections
+      .map(function (sec) {
+        var cards = filter === 'all' ? sec.cards : sec.cards.filter(function (c) { return c.status === filter; });
+        return { sec: sec, cards: cards };
+      })
+      .filter(function (x) { return x.cards.length > 0; });
+
+    // Follow-Up & Action Queues (the report's "main" traffic-light
+    // trackers) and Debt & Payment Processing (the finance reports) lead
+    // the page, in that order — ahead of the health strip and the
+    // "Needs attention" analytics panel, which summarise/derive from
+    // these two (and the rest) rather than being primary reading.
+    var MAIN_ORDER = ['followup', 'debt-payment'];
+    var mainSections = MAIN_ORDER
+      .map(function (id) { return visibleSections.filter(function (x) { return x.sec.id === id; })[0]; })
+      .filter(Boolean);
+    var restSections = visibleSections.filter(function (x) { return MAIN_ORDER.indexOf(x.sec.id) === -1; });
+
+    html += mainSections.map(sectionBlockHtml).join('');
+
     html += '<div class="health-strip">' +
       healthChipHtml('good', counts.good, 'Good', filter) +
       healthChipHtml('average', counts.average, 'Average', filter) +
@@ -434,13 +491,17 @@
       (filter !== 'all' ? '<button type="button" class="health-chip-clear" id="ov-filter-clear">✕ Clear filter</button>' : '') +
       '</div>';
 
+    if (filter !== 'all' && visibleSections.length === 0) {
+      html += '<p class="result-meta filters-empty">No trackers match this status.</p>';
+    }
+
     // The 5 most critical at-risk metrics get a larger, more prominent
-    // feature card at the very top of the page — there's no numeric
-    // severity score in the data to rank by, so "most critical" is
-    // simply the first 5 encountered (Debt & Payment, then Follow-Up,
-    // then Reviews, then Staff). Anything beyond those 5 still needs
-    // attention, just not the same amount of page real estate, so it
-    // drops to a dense one-row-per-metric list instead of another big card.
+    // feature card — there's no numeric severity score in the data to
+    // rank by, so "most critical" is simply the first 5 encountered
+    // (Debt & Payment, then Follow-Up, then Reviews, then Staff).
+    // Anything beyond those 5 still needs attention, just not the same
+    // amount of page real estate, so it drops to a dense one-row-per-
+    // metric list instead of another big card.
     var FEATURED_N = 5;
     if (filter === 'all') {
       if (atRisk.length) {
@@ -456,37 +517,7 @@
       }
     }
 
-    var visibleSections = sections
-      .map(function (sec) {
-        var cards = filter === 'all' ? sec.cards : sec.cards.filter(function (c) { return c.status === filter; });
-        return { sec: sec, cards: cards };
-      })
-      .filter(function (x) { return x.cards.length > 0; });
-
-    if (filter !== 'all' && visibleSections.length === 0) {
-      html += '<p class="result-meta filters-empty">No trackers match this status.</p>';
-    }
-
-    // Every section here is the exact same data as its own detail page —
-    // showing the full card a second time was pure duplication, so each
-    // metric condenses to one line instead: a dense row (worst-first) for
-    // anything short of good, a compact pill for anything that's fine.
-    html += visibleSections
-      .map(function (x) {
-        var withPage = x.cards.map(function (c) { return Object.assign({}, c, { pageId: x.sec.pageId }); });
-        var sorted = sortByStatus(withPage);
-        var notGood = sorted.filter(function (c) { return c.status !== 'good'; });
-        var good = sorted.filter(function (c) { return c.status === 'good'; });
-        var rows = notGood.map(denseRowHtml).join('');
-        var pills = good.map(function (c) { return metricPillHtml(Object.assign({}, c, { goto: { pageId: c.pageId, anchorId: c.id } })); }).join('');
-        return (
-          '<div class="section-head"><h2>' + sectionIcon(x.sec.pageId) + esc(x.sec.title) + '</h2>' +
-          '<button class="section-link" data-goto="' + x.sec.pageId + '">View detail →</button></div>' +
-          (rows ? '<div class="dense-list">' + rows + '</div>' : '') +
-          (pills ? '<div class="metric-pill-list' + (rows ? ' stack-gap' : '') + '">' + pills + '</div>' : '')
-        );
-      })
-      .join('');
+    html += restSections.map(sectionBlockHtml).join('');
 
     root.innerHTML = html;
     root.querySelectorAll('[data-goto]').forEach(function (btn) {
