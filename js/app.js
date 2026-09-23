@@ -687,8 +687,10 @@
     var qsh = sectionHead('Follow-Up Queues');
     html += qsh.openTag + '<div class="trackers trackers-charts">' + f.queueTrackers.map(trackerCardHtml).join('') + '</div>' + qsh.closeTag;
 
-    html += f.perClinicFolders.map(clinicFolderHtml).join('');
-
+    // Patient Claiming sits directly under Medicare Rejections (the first
+    // Follow-Up Queues tracker) in the page's reading order, ahead of the
+    // per-clinic folders — per explicit instruction on where it should
+    // flow.
     var pc = f.patientClaiming;
     if (pc) {
       var pcsh = sectionHead(pc.label, { right: '<span class="sh-note">' + esc(pc.subtitle) + '</span>' });
@@ -712,6 +714,8 @@
       html += '<div class="section-head"><h2>Patient Claiming</h2></div>' +
         '<div class="legacy-card">Not present in this report — Patient Claiming is a newer addition to the Practice Performance Dashboard (see Debt &amp; Payment Processing for the same caveat).</div>';
     }
+
+    html += f.perClinicFolders.map(clinicFolderHtml).join('');
 
     var atsh = sectionHead('At a Glance');
     html += atsh.openTag + '<div class="panel" id="tr-at-a-glance">';
