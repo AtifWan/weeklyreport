@@ -189,10 +189,26 @@ or brand elements.
   the 6 queue trackers plus Faxes Out Folder, again per explicit
   instruction distinguishing the report's headline lights from
   everything else that's still tracked but secondary (To Call,
-  Unresolved, Patient Claiming, Direct to Patient File Folder). Those
-  four drop to the same dense-row/pill treatment as every other
-  non-"main" section on the page, right underneath the light-card row,
-  rather than disappearing from Overview entirely.
+  Unresolved, To Action, Patient Claiming, Direct to Patient File
+  Folder). Those drop to the same dense-row/pill treatment as every
+  other non-"main" section on the page, right underneath the light-card
+  row, rather than disappearing from Overview entirely — no traffic
+  light, per explicit instruction ("put HotDoc NUA without the lights").
+- **HotDoc's own items carry a "HotDoc NUA" tag so they still read as
+  their own group, without a traffic light.** To Call/Unresolved/To
+  Action are HotDoc's raw widget items, not part of the queue trackers
+  or the folders — mixed flatly into the same secondary list as Patient
+  Claiming and Direct to Patient File Folder, they read as equally
+  arbitrary "other stuff", losing the distinction the source report
+  itself makes. `denseRowHtml()`/`metricPillHtml()` take a `groupTag`
+  field for exactly this: a small muted "HOTDOC NUA" label sitting next
+  to the row/pill (`.dr-group`/`.pill-tag`). Kept separate from the
+  pre-existing `sectionTitle`/`.dr-section` field, which serves a
+  different purpose (tagging a row with which page it came from, in the
+  cross-section "Needs attention" overflow list) and is intentionally
+  dropped at mobile width for space — the HotDoc tag is the only thing
+  telling a reader those rows belong together, so `.dense-row.has-group`
+  gives it a dedicated row in the mobile 2-row grid instead of hiding it.
 - **A folder's overall status/history is its own figure, not derived from
   its clinics.** An earlier pass computed Faxes Out Folder's traffic
   light as "worst status across its 3 clinics" and derived a history the

@@ -309,16 +309,18 @@
       : (m.id ? ' id="tr-' + m.id + '"' : '');
     return '<span class="metric-pill' + clickable + '"' + attrs + tipAttr(m) + '>' +
       '<span class="tl-dot ' + (m.status || 'none') + '"></span>' + esc(m.label) +
-      (m.current != null ? '<b>' + esc(m.current) + '</b>' : '') + '</span>';
+      (m.current != null ? '<b>' + esc(m.current) + '</b>' : '') +
+      (m.groupTag ? '<span class="pill-tag">' + esc(m.groupTag) + '</span>' : '') + '</span>';
   }
 
   // ---------- dense list row: one line per metric ----------
   function denseRowHtml(m) {
     return (
-      '<div class="dense-row" data-goto="' + m.pageId + '" data-anchor="tr-' + m.id + '" tabindex="0" role="button"' + tipAttr(m) + '>' +
+      '<div class="dense-row' + (m.groupTag ? ' has-group' : '') + '" data-goto="' + m.pageId + '" data-anchor="tr-' + m.id + '" tabindex="0" role="button"' + tipAttr(m) + '>' +
       '<span class="tl-dot ' + (m.status || 'none') + '"></span>' +
       '<span class="dr-label">' + esc(m.label) + '</span>' +
       (m.sectionTitle ? '<span class="dr-section">' + esc(m.sectionTitle) + '</span>' : '') +
+      (m.groupTag ? '<span class="dr-group">' + esc(m.groupTag) + '</span>' : '') +
       '<span class="dr-val">' + esc(m.current == null ? '—' : m.current) + '</span>' + arrowHtml(m.arrow) +
       '<svg class="dr-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg>' +
       '</div>'
@@ -478,6 +480,7 @@
       'reception-to-advise': true, 'unallocated-reports': true, 'ereferrals-out': true,
       'faxes-out-folder': true,
     };
+    var HOTDOC_IDS = { 'hotdoc-to-action': true, 'hotdoc-to-call': true, 'hotdoc-unresolved': true };
     function followupMainHtml(x) {
       var withPage = x.cards.map(function (c) { return Object.assign({}, c, { pageId: x.sec.pageId }); });
       // The "main" row keeps the fixed reading order the source report
@@ -486,7 +489,12 @@
       // Out, Faxes Out Folder) rather than sorting by status — that's
       // just the natural order these already appear in the data.
       var main = withPage.filter(function (c) { return FOLLOWUP_MAIN_IDS[c.id]; });
-      var rest = sortByStatus(withPage.filter(function (c) { return !FOLLOWUP_MAIN_IDS[c.id]; }));
+      // The HotDoc NUA widget's own items (To Call, Unresolved) are real
+      // tracked data too, but they're a separate raw widget in the source
+      // report, not one of the main lights — tagged rather than given a
+      // traffic light so they still read as their own group underneath.
+      var rest = sortByStatus(withPage.filter(function (c) { return !FOLLOWUP_MAIN_IDS[c.id]; }))
+        .map(function (c) { return HOTDOC_IDS[c.id] ? Object.assign({}, c, { groupTag: 'HotDoc NUA' }) : c; });
       var restNotGood = rest.filter(function (c) { return c.status !== 'good'; });
       var restGood = rest.filter(function (c) { return c.status === 'good'; });
       var restRows = restNotGood.map(denseRowHtml).join('');

@@ -378,6 +378,7 @@
 .dense-row:hover, .dense-row:focus-visible { background: var(--surface-sunk); outline: none; }
 .dense-row .dr-label { flex: 1 1 auto; font-size: 13px; font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .dense-row .dr-section { font-size: 11px; color: var(--ink-faint); text-transform: uppercase; letter-spacing: .03em; white-space: nowrap; }
+.dense-row .dr-group { font-size: 10.5px; font-weight: 700; color: var(--ink-faint); text-transform: uppercase; letter-spacing: .03em; white-space: nowrap; }
 .dense-row .dr-val { font-size: 13px; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .dense-row .dr-chevron { color: var(--ink-faint); flex: none; width: 16px; height: 16px; }
 
@@ -389,6 +390,7 @@
   color: var(--ink-muted); cursor: default;
 }
 .metric-pill b { color: var(--ink); font-weight: 700; }
+.metric-pill .pill-tag { font-size: 10.5px; font-weight: 700; color: var(--ink-faint); text-transform: uppercase; letter-spacing: .03em; }
 .metric-pill.dense-row-clickable { cursor: pointer; transition: box-shadow .1s ease, border-color .1s ease; }
 .metric-pill.dense-row-clickable:hover, .metric-pill.dense-row-clickable:focus-visible { box-shadow: var(--shadow); border-color: var(--hairline-strong); outline: none; }
 
@@ -506,6 +508,16 @@ button.cal-report .cal-daynum { font-weight: 700; }
   .dense-row .dr-val { grid-row: 2; grid-column: 2; justify-self: start; }
   .dense-row .tcard-arrow { grid-row: 2; grid-column: 3; justify-self: start; }
   .dense-row .dr-chevron { grid-row: 2; grid-column: 4; justify-self: end; }
+
+  /* Rows tagged with a group label (e.g. "HotDoc NUA") get a 3rd row for
+     it instead of dropping it — unlike .dr-section above, this tag is the
+     only thing telling a reader these rows belong together, so it has to
+     stay visible at this width. */
+  .dense-row.has-group > :first-child { grid-row: 1 / 4; }
+  .dense-row.has-group .dr-group { display: block; grid-row: 2; grid-column: 2 / 5; justify-self: start; }
+  .dense-row.has-group .dr-val { grid-row: 3; }
+  .dense-row.has-group .tcard-arrow { grid-row: 3; }
+  .dense-row.has-group .dr-chevron { grid-row: 3; }
 
   /* A currency stat-val ("$11,415.65") at the desktop 26px size overflows
      a narrow mobile feature-card before it ever gets the chance to wrap;
