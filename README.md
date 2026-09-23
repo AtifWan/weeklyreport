@@ -193,13 +193,28 @@ or brand elements.
   four drop to the same dense-row/pill treatment as every other
   non-"main" section on the page, right underneath the light-card row,
   rather than disappearing from Overview entirely.
-- **Faxes Out Folder's weekly history is derived, not stored** — the
-  folder-level card has no history of its own in the source data, only
-  each of its 3 clinics does (`history4`). `overview.data.js` derives one
-  by taking the worst status across all 3 clinics for each of those
-  weeks (`worstStatus()`, the same aggregation already used for the
-  folder's *current* status), so its traffic-light card gets a history
-  strip like every other one instead of an empty gap.
+- **A folder's overall status/history is its own figure, not derived from
+  its clinics.** An earlier pass computed Faxes Out Folder's traffic
+  light as "worst status across its 3 clinics" and derived a history the
+  same way, on the assumption the folder had no such figure of its own.
+  Checked against the actual source PDF: it does — its own card there
+  shows a status and a 5-week history distinct from (and not
+  reconstructable from) the per-clinic breakdown, which runs a different
+  week count and doesn't roll up by "worst clinic" either. `Faxes Out
+  Folder` in `followup.data.js` now carries hand-transcribed `status`/
+  `history5` fields read directly off that card; `overview.data.js` uses
+  them when present and only falls back to the worst-of-clinics guess
+  (status only, no history) for a folder that doesn't have them yet
+  (Direct to Patient File Folder). The per-clinic breakdown itself
+  (`clinics[].status`) also had two transcription errors this caught —
+  Crace and Lyneham read 'average' where the source shows both green —
+  now fixed.
+- **The "main" row keeps the source report's own reading order**
+  (Medicare Rejections, Uncompleted Appointments, Held Billings,
+  Reception to Advise, Unallocated Reports, eReferrals Out, Faxes Out
+  Folder) rather than sorting by status — that's simply the order these
+  already sit in within `followup.data.js`, so `followupMainHtml()`
+  filters down to the "main" ids without re-sorting them.
 - **"Needs attention" features the 5 most critical at-risk metrics**
   (`featureCardHtml()`) as larger cards. There's no numeric severity score
   in the data to rank "most critical" by, so the rule is simply the first

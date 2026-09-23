@@ -81,27 +81,24 @@
       // worst of its clinics (atrisk > average > good) since Overview
       // shows one tile per major tracker, not per clinic.
       followup.perClinicFolders.forEach(function (folder) {
+        // A folder's overall traffic light and weekly history are its own
+        // figures in the source report, not something derivable from its
+        // per-clinic breakdown (different week count, and not simply
+        // "worst of the 3 clinics" — confirmed against the source PDF for
+        // Faxes Out Folder, whose real status/history didn't match that
+        // computation). Use the hand-transcribed fields when the folder
+        // has them; only fall back to worst-of-clinics for status (and no
+        // history strip at all) when it doesn't.
         var statuses = folder.clinics.map(function (c) { return c.status; });
-        // The folder itself has no weekly history of its own — only each
-        // clinic does (history4). Deriving one the same way the current
-        // status is aggregated (worst of the 3 clinics, week by week)
-        // gives the folder's traffic-light card the same history strip
-        // every other one has, instead of leaving it blank.
-        var weeks = folder.clinics[0] && folder.clinics[0].history4 ? folder.clinics[0].history4.length : 0;
-        var history5 = weeks
-          ? Array.from({ length: weeks }, function (_, i) {
-              return worstStatus(folder.clinics.map(function (c) { return c.history4[i]; }));
-            })
-          : null;
         followupCards.push({
           id: folder.id,
           label: folder.label,
-          status: worstStatus(statuses),
+          status: folder.status || worstStatus(statuses),
           current: folder.current,
           previous: folder.previous,
           arrow: arrowFromNumbers(folder.current, folder.previous),
           target: folder.target + '.',
-          history5: history5,
+          history5: folder.history5 || null,
         });
       });
 

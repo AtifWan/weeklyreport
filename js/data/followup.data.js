@@ -268,10 +268,16 @@
           current: 0,
           previous: 0,
           target: 0,
+          // The folder's own overall traffic light and 5-week history, as
+          // printed on its own summary card — a genuinely separate figure
+          // from the per-clinic breakdown below, not derivable from it
+          // (different week count, and not just "worst of the 3 clinics").
+          status: 'good',
+          history5: ['good', 'average', 'average', 'good', 'good'],
           clinics: [
-            { clinic: 'Crace', current: 0, previous: 0, status: 'average', history4: ['good', 'average', 'good', 'good'] },
+            { clinic: 'Crace', current: 0, previous: 0, status: 'good', history4: ['good', 'average', 'good', 'good'] },
             { clinic: 'Denman', current: 0, previous: 0, status: 'good', history4: ['good', 'good', 'good', 'good'] },
-            { clinic: 'Lyneham', current: 0, previous: 0, status: 'average', history4: ['average', 'good', 'good', 'good'] },
+            { clinic: 'Lyneham', current: 0, previous: 0, status: 'good', history4: ['average', 'good', 'good', 'good'] },
           ],
         },
         {
@@ -283,7 +289,7 @@
           clinics: [
             { clinic: 'Crace', current: 1, previous: 0, status: 'average', history4: ['average', 'average', 'good', 'good'] },
             { clinic: 'Denman', current: 0, previous: 0, status: 'good', history4: ['good', 'good', 'good', 'good'] },
-            { clinic: 'Lyneham', current: 0, previous: 0, status: 'good', history4: ['average', 'good', 'good', 'good'] },
+            { clinic: 'Lyneham', current: 0, previous: 0, status: 'good', history4: ['good', 'good', 'good', 'good'] },
           ],
         },
       ],

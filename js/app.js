@@ -479,7 +479,12 @@
     };
     function followupMainHtml(x) {
       var withPage = x.cards.map(function (c) { return Object.assign({}, c, { pageId: x.sec.pageId }); });
-      var main = sortByStatus(withPage.filter(function (c) { return FOLLOWUP_MAIN_IDS[c.id]; }));
+      // The "main" row keeps the fixed reading order the source report
+      // itself uses (Medicare Rejections, Uncompleted Appointments, Held
+      // Billings, Reception to Advise, Unallocated Reports, eReferrals
+      // Out, Faxes Out Folder) rather than sorting by status — that's
+      // just the natural order these already appear in the data.
+      var main = withPage.filter(function (c) { return FOLLOWUP_MAIN_IDS[c.id]; });
       var rest = sortByStatus(withPage.filter(function (c) { return !FOLLOWUP_MAIN_IDS[c.id]; }));
       var restNotGood = rest.filter(function (c) { return c.status !== 'good'; });
       var restGood = rest.filter(function (c) { return c.status === 'good'; });
