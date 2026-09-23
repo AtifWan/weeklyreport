@@ -471,7 +471,8 @@
     // that section (To Call, Unresolved, Patient Claiming, Direct to
     // Patient File Folder) is real, tracked data too, just not one of
     // those "main" lights, so it condenses the same way every other
-    // non-main section on this page does (dense row / pill) underneath.
+    // non-main section on this page does (dense row / pill) underneath —
+    // no traffic-light icon, just the status dot.
     var FOLLOWUP_MAIN_IDS = {
       'medicare-rejections': true, 'uncompleted-appointments': true, 'held-billings': true,
       'reception-to-advise': true, 'unallocated-reports': true, 'ereferrals-out': true,
