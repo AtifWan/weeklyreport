@@ -6,10 +6,10 @@ around. Built on the YourGP design system so it looks and behaves like the
 rest of YourGP's internal tools.
 
 **Phase 1 (this build):** static/mock data display only, hand-extracted from
-two real editions of the report — Report #55 (16th September 2026) and
-Report #36 (6th May 2026) — with a report picker to switch between them.
-No backend, no build step — open `index.html` through a local static
-server and it works.
+three real editions of the report — Report #56 (22nd September 2026),
+Report #55 (16th September 2026) and Report #36 (6th May 2026) — with a
+report picker to switch between them. No backend, no build step — open
+`index.html` through a local static server and it works.
 
 **Phase 2 (future):** point the data modules in `js/data/` at a live source
 (an API, a scheduled export) instead of the hand-typed values below, and
@@ -109,8 +109,8 @@ reads `D.reviews[reportId].documentAudit` directly rather than the data
 being duplicated into `followup.data.js`.
 
 **The schema is built around real reports changing shape week to week.**
-Comparing Report #55 against Report #36 showed several fields that only
-exist in one edition:
+Comparing Report #55 against Report #36 (and now Report #56) showed
+several fields that only exist in some editions:
 
 - The entire **Debt Management / Payment Processing & Remittance / Doctor
   Disbursement / Payment Discrepancies** section, and the **Patient
@@ -118,13 +118,18 @@ exist in one edition:
   neither. `debt.data.js` has an `available` flag the page checks before
   rendering anything, and `followup.data.js` simply omits
   `patientClaiming` for #36; when either is missing, the page shows an
-  explanatory empty state instead of a blank or broken layout.
+  explanatory empty state instead of a blank or broken layout. The two
+  groups within that section can vary independently, too — Report #56
+  drops Doctor Disbursement and Payment Discrepancies entirely while
+  keeping the other two, so `debt.groups` is just whichever groups that
+  edition actually printed, with a `note` explaining the gap.
 - Report #36's "At a Glance" tile includes **Healthlink Forms in Parked**
-  (12 that week); Report #55 has dropped it. Report #36's **HotDoc NUAs**
-  tracks a third **To Action** tracker (with its own traffic light) that
-  Report #55 no longer shows as a dedicated card (though the number still
-  appears in HotDoc's own raw widget). Both are modelled as an
-  `olderReportOnly` item on the report that dropped them, so future data
+  (12 that week); Reports #55 and #56 have dropped it. Report #36's
+  **HotDoc NUAs** tracks a third **To Action** tracker (with its own
+  traffic light) that Reports #55 and #56 no longer show as a dedicated
+  card (though the number still appears in HotDoc's own raw widget each
+  week — 3 in #55, 2 in #56). All three are modelled as an
+  `olderReportOnly` item on the reports that dropped them, so future data
   can supply or omit them without a code change — the UI renders a
   plainly-labelled "older reports only" placeholder for each rather than
   pretending they don't exist.

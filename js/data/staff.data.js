@@ -11,7 +11,8 @@
     exactly as shown rather than "corrected".
   - Report #55's offboarding dates for Maria Ianelli and Neena Sood show a
     "Last Day of Work" earlier than their "SLIDE Offboarding Started"
-    date — also transcribed as printed, not a bug introduced here.
+    date — also transcribed as printed, not a bug introduced here. Both
+    still show the same dates, unchanged, in Report #56.
 */
 (function () {
   window.DASHBOARD_DATA = window.DASHBOARD_DATA || {};
@@ -153,6 +154,79 @@
             tasksDone: 22,
             tasksTotal: 26,
             pctDone: 85,
+          },
+          {
+            name: 'Neena Sood',
+            role: 'GP',
+            dept: 'GP',
+            coach: 'Mel Deery',
+            offboardStarted: '19 Aug 2026',
+            lastDay: '10 Aug 2026',
+            tasksDone: 2,
+            tasksTotal: 4,
+            pctDone: 50,
+          },
+        ],
+      },
+    },
+
+    56: {
+      asOf: 'Report #56 (22nd September 2026)',
+      totals: { total: 9, onboarding: 1, induction: 5, offboarding: 3 },
+      linkToLiveDashboard: '#',
+      columns: {
+        onboarding: [
+          {
+            name: 'Mohammad Asif (Asif)',
+            role: 'GP',
+            dept: 'GP',
+            coach: 'Mel Deery',
+            slideStarted: '2 Sept 2026',
+            firstDay: '2 Nov 2026',
+            tasksDone: 1,
+            tasksTotal: 43,
+            pctDone: 2,
+            flag: 'Induction started — onboarding tasks still incomplete.',
+          },
+        ],
+        induction: [
+          { name: 'Emily Pettett', role: 'Medical Receptionist', dept: 'RECEPTION', coach: 'Megan Wright', firstDay: '13 Apr 2026', weekLabel: 'Week 24 of 26' },
+          { name: 'Alexandra Cownie', role: 'Site Manager', dept: 'BUSINESS', coach: 'John Deery', firstDay: '15 July 2026', weekLabel: 'Week 10 of 26' },
+          { name: 'Lucinda Gonzalez', role: 'Medical Receptionist', dept: 'RECEPTION', coach: 'Megan Wright', firstDay: '13 Apr 2026', weekLabel: 'Week 24 of 26' },
+          {
+            name: 'Joshua Saw',
+            role: 'Junior Finance Executive',
+            dept: 'FINANCE',
+            coach: 'Aiden Chang',
+            firstDay: '1 Apr 2026',
+            weekLabel: 'Week 25 of 26',
+            remote: true,
+            notes: 'Survey scores for Induction Check-Ins: 3 month check in : 4.5 / 5!! :)',
+          },
+          { name: 'Jasmina Soldolovic', role: 'Medical Receptionist', dept: 'RECEPTION', coach: 'Megan Wright', firstDay: '29 June 2026', weekLabel: 'Week 13 of 26' },
+        ],
+        offboarding: [
+          {
+            name: 'Maria Ianelli',
+            role: 'GP',
+            dept: 'GP',
+            coach: 'Mel Deery',
+            offboardStarted: '19 Aug 2026',
+            lastDay: '21 Aug 2026',
+            tasksDone: 1,
+            tasksTotal: 4,
+            pctDone: 25,
+          },
+          {
+            name: 'Ella Blackamore',
+            role: 'Medical Receptionist',
+            dept: 'RECEPTION',
+            coach: 'Alexandra Cownie',
+            offboardStarted: '25 Aug 2026',
+            lastDay: '11 Sept 2026',
+            tasksDone: 25,
+            tasksTotal: 26,
+            pctDone: 96,
           },
           {
             name: 'Neena Sood',

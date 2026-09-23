@@ -1,13 +1,14 @@
 /*
   Report registry — every weekly "Practice Performance Dashboard" snapshot
-  from Report #1 (26th Aug 2025) to Report #55 (16th Sep 2026), with its
+  from Report #1 (26th Aug 2025) to Report #56 (22nd Sep 2026), with its
   date and whether Phase 1 has real data loaded for it.
 
-  Only #36 (6th May 2026) and #55 (16th Sep 2026) are `hasData: true` — the
-  two editions this build was given. Every other date is real (taken from
-  the date labels printed across both reports' own trend charts) but has
-  no data behind it yet; the calendar picker shows them, greyed out, ready
-  for Phase 2 to fill in as more reports are wired up.
+  Only #36 (6th May 2026), #55 (16th Sep 2026) and #56 (22nd Sep 2026) are
+  `hasData: true` — the three editions this build was given. Every other
+  date is real (taken from the date labels printed across these reports'
+  own trend charts) but has no data behind it yet; the calendar picker
+  shows them, greyed out, ready for Phase 2 to fill in as more reports are
+  wired up.
 */
 (function () {
   window.DASHBOARD_DATA = window.DASHBOARD_DATA || {};
@@ -26,10 +27,10 @@
     [41, '2026-06-10'], [42, '2026-06-17'], [43, '2026-06-23'], [44, '2026-06-30'],
     [45, '2026-07-07'], [46, '2026-07-14'], [47, '2026-07-21'], [48, '2026-07-28'],
     [49, '2026-08-04'], [50, '2026-08-11'], [51, '2026-08-18'], [52, '2026-08-25'],
-    [53, '2026-09-01'], [54, '2026-09-08'], [55, '2026-09-16'],
+    [53, '2026-09-01'], [54, '2026-09-08'], [55, '2026-09-16'], [56, '2026-09-22'],
   ];
 
-  var LOADED = { 36: true, 55: true };
+  var LOADED = { 36: true, 55: true, 56: true };
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
   var reports = RAW.map(function (row) {
@@ -47,7 +48,7 @@
 
   window.DASHBOARD_DATA.reportsRegistry = {
     reports: reports,
-    latest: 55,
+    latest: 56,
     byNumber: reports.reduce(function (acc, r) { acc[r.number] = r; return acc; }, {}),
     byIso: reports.reduce(function (acc, r) { acc[r.iso] = r; return acc; }, {}),
   };

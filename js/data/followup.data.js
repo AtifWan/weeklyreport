@@ -17,6 +17,11 @@
   in reviews.data.js — shows every report since #1) — a shorter or longer
   array is expected and fine; `trend` is simply whatever the source chart
   showed for this report.
+
+  Report #56's own Patient Claiming table gave a way to catch a
+  transcription error in Report #55's: Crace4Kids' unreceived-rebate
+  amount was entered as $3,502.65, which doesn't sum to that report's own
+  $11,415.65 total across all four clinics ($3,502.60 does) — fixed here.
 */
 (function () {
   window.DASHBOARD_DATA = window.DASHBOARD_DATA || {};
@@ -32,6 +37,12 @@
     'R42 (17 Jun)', 'R43 (23 Jun)', 'R44 (30 Jun)', 'R45 (7 Jul)', 'R46 (14 Jul)',
     'R47 (21 Jul)', 'R48 (28 Jul)', 'R49 (4 Aug)', 'R50 (11 Aug)', 'R51 (18 Aug)',
     'R52 (25 Aug)', 'R53 (1 Sep)', 'R54 (8 Sep)', 'R55 (16 Sep)',
+  ];
+  var LABELS_38_56 = [
+    'R38 (19 May)', 'R39 (26 May)', 'R40 (3 Jun)', 'R41 (10 Jun)', 'R42 (17 Jun)',
+    'R43 (23 Jun)', 'R44 (30 Jun)', 'R45 (7 Jul)', 'R46 (14 Jul)', 'R47 (21 Jul)',
+    'R48 (28 Jul)', 'R49 (4 Aug)', 'R50 (11 Aug)', 'R51 (18 Aug)', 'R52 (25 Aug)',
+    'R53 (1 Sep)', 'R54 (8 Sep)', 'R55 (16 Sep)', 'R56 (22 Sep)',
   ];
 
   function trend(labels, values) {
@@ -302,7 +313,7 @@
         note: 'Not present in editions before Report #37 — Report #36 has no Patient Claiming section.',
         clinics: [
           { clinic: 'Crace', patients: 18, amount: 2328.25 },
-          { clinic: 'Crace4Kids', patients: 44, amount: 3502.65 },
+          { clinic: 'Crace4Kids', patients: 44, amount: 3502.60 },
           { clinic: 'Denman', patients: 47, amount: 4203.20 },
           { clinic: 'Lyneham', patients: 12, amount: 1381.60 },
         ],
@@ -357,6 +368,180 @@
         },
       ],
       hotdocCommentary: 'The trend requires some attention.',
+    },
+
+    56: {
+      queueTrackers: [
+        {
+          id: 'medicare-rejections',
+          label: 'Medicare Rejections',
+          status: 'good',
+          current: 2,
+          previous: 2,
+          target: '0 claims older than 7 days.',
+          // The headline slide on this report reads "= 0 (was 2)" — that's
+          // the narrower "claims older than 7 days" figure this tracker
+          // targets, not the raw total the trend chart plots (flat at 2
+          // both this week and last). Same split as every earlier report:
+          // current/previous mirror the chart, the narrower number is only
+          // ever carried in this description text.
+          description: 'There are 0 claims older than 7 days.',
+          history5: ['average', 'average', 'average', 'average', 'average'],
+          trend: trend(LABELS_38_56, [26, 2, 2, 3, 2, 0, 4, 0, 2, 3, 11, 17, 6, 8, 6, 8, 13, 2, 2]),
+        },
+        {
+          id: 'uncompleted-appointments',
+          label: 'Uncompleted Appointments',
+          status: 'good',
+          current: 0,
+          previous: 0,
+          target: '0.',
+          description: 'There are 0 uncompleted appointments.',
+          history5: ['good', 'good', 'average', 'average', 'good'],
+          trend: trend(LABELS_38_56, [3, 0, 2, 3, 4, 0, 1, 1, 0, 0, 0, 1, 4, 0, 0, 1, 2, 0, 0]),
+        },
+        {
+          id: 'held-billings',
+          label: 'Held Billings',
+          status: 'good',
+          current: 4,
+          previous: 5,
+          target: 'None over 14 days.',
+          description: 'There are 0 held billings over 14 days.',
+          history5: ['average', 'good', 'average', 'average', 'average'],
+          trend: trend(LABELS_38_56, [6, 11, 8, 6, 6, 6, 3, 5, 3, 6, 6, 8, 7, 5, 3, 4, 6, 5, 4]),
+        },
+        {
+          id: 'reception-to-advise',
+          label: 'Reception to Advise',
+          status: 'good',
+          current: 3,
+          previous: 0,
+          target: 'All entries should have a call daily. No RTAs older than a week.',
+          description: 'There are 0 RTAs older than 7 days.',
+          history5: ['average', 'good', 'average', 'good', 'good'],
+          trend: trend(LABELS_38_56, [1, 3, 2, 5, 2, 2, 1, 0, 0, 1, 0, 1, 2, 7, 6, 4, 2, 0, 3]),
+        },
+        {
+          id: 'unallocated-reports',
+          label: 'Unallocated Reports',
+          status: 'good',
+          current: 0,
+          previous: 0,
+          target: 'Nothing should be over 1 day old.',
+          description: null,
+          history5: ['good', 'good', 'good', 'good', 'good'],
+          trend: trend(LABELS_38_56, [0, 0, 0, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 1, 0, 0]),
+        },
+        {
+          id: 'ereferrals-out',
+          label: 'eReferrals Out',
+          status: 'good',
+          current: 0,
+          previous: 0,
+          target: 'All need to be actioned within 7 days.',
+          description: null,
+          history5: ['good', 'good', 'good', 'good', 'good'],
+          trend: trend(LABELS_38_56, [0, 0, 0, 2, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]),
+          trendSecondary: {
+            name: 'Age of oldest eReferral (days)',
+            values: [0, 0, 0, 7, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+          },
+        },
+      ],
+
+      perClinicFolders: [
+        {
+          id: 'faxes-out-folder',
+          label: 'Faxes Out Folder',
+          current: 0,
+          previous: 0,
+          target: 0,
+          status: 'good',
+          history5: ['average', 'average', 'good', 'good', 'good'],
+          clinics: [
+            { clinic: 'Crace', current: 0, previous: 0, status: 'good', history4: ['average', 'good', 'good', 'good'] },
+            { clinic: 'Denman', current: 0, previous: 0, status: 'good', history4: ['good', 'good', 'good', 'good'] },
+            { clinic: 'Lyneham', current: 0, previous: 0, status: 'good', history4: ['good', 'good', 'good', 'good'] },
+          ],
+        },
+        {
+          id: 'direct-to-patient-file-folder',
+          label: 'Direct to Patient File Folder',
+          current: 0,
+          previous: 0,
+          target: 0,
+          clinics: [
+            { clinic: 'Crace', current: 0, previous: 1, status: 'good', history4: ['average', 'good', 'good', 'average'] },
+            { clinic: 'Denman', current: 0, previous: 0, status: 'good', history4: ['good', 'good', 'good', 'good'] },
+            { clinic: 'Lyneham', current: 0, previous: 0, status: 'good', history4: ['good', 'good', 'good', 'good'] },
+          ],
+        },
+      ],
+
+      patientClaiming: {
+        label: 'Patient Claiming',
+        subtitle: 'Patients who have not received their rebates since 25th August 2025',
+        current: 121,
+        currentAmount: 11415.65,
+        note: 'Not present in editions before Report #37 — Report #36 has no Patient Claiming section.',
+        clinics: [
+          { clinic: 'Crace', patients: 18, amount: 2328.25 },
+          { clinic: 'Crace4Kids', patients: 44, amount: 3502.60 },
+          { clinic: 'Denman', patients: 47, amount: 4203.20 },
+          { clinic: 'Lyneham', patients: 12, amount: 1381.60 },
+        ],
+        trend4: {
+          labels: ['R53 (1 Sep)', 'R54 (8 Sep)', 'R55 (16 Sep)', 'R56 (22 Sep)'],
+          patients: [114, 118, 121, 121],
+          amounts: [10740.10, 11122.90, 11415.65, 11415.65],
+        },
+      },
+
+      atAGlance: [
+        { id: 'doctor-to-advise', label: 'Doctor to Advise (Nil)', value: 2, status: 'atrisk' },
+        { id: 'urgent-unbooked', label: 'Urgent (Unbooked) Appointments (Nil)', value: 0, status: 'good' },
+        { id: 'receptionist-to-advise', label: 'Receptionist to Advise (Contacted)', value: 6, status: 'atrisk' },
+        {
+          id: 'healthlink-forms-parked',
+          label: 'Healthlink Forms in Parked',
+          value: null,
+          status: null,
+          olderReportOnly: true,
+          note: 'Shown in Report #36 (6th May 2026) as 12; dropped from the "At a Glance" tile by Report #55 and still absent in Report #56.',
+        },
+      ],
+
+      hotdocNuas: [
+        {
+          id: 'hotdoc-to-action',
+          label: 'To Action',
+          status: null,
+          current: null,
+          target: 'Less than 5.',
+          olderReportOnly: true,
+          note: 'Tracked with its own traffic light in Report #36 (current position 5); by Report #55 it still appears in the raw HotDoc widget (3), and by Report #56 (2) too — still no dedicated tracker card.',
+        },
+        {
+          id: 'hotdoc-to-call',
+          label: 'To Call',
+          status: 'good',
+          current: 30,
+          previous: null,
+          target: 'Less than 50.',
+          trend: trend(LABELS_38_56, [98, 112, 140, 138, 78, 79, 111, 113, 107, 79, 86, 101, 121, 125, 145, 123, 83, 88, 30]),
+        },
+        {
+          id: 'hotdoc-unresolved',
+          label: 'Unresolved',
+          status: 'good',
+          current: 8,
+          previous: null,
+          target: 'Less than 40.',
+          trend: trend(LABELS_38_56, [33, 30, 21, 21, 29, 32, 0, 1, 3, 4, 2, 4, 14, 20, 21, 3, 13, 8, 8]),
+        },
+      ],
+      hotdocCommentary: 'The trend has improved! Congratulations!',
     },
   };
 })();

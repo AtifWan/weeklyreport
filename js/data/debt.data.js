@@ -14,6 +14,11 @@
   history5 is the 5-week traffic-light strip printed on the report
   (oldest -> newest, ending last week), current/target/description are the
   report's own wording verbatim.
+
+  The two groups can vary independently, too: Report #56 (22nd Sep 2026)
+  carries Debt Management and Payment Processing & Remittance but drops
+  Doctor Disbursement and Payment Discrepancies entirely — see that
+  report's own `note` field.
 */
 (function () {
   window.DASHBOARD_DATA = window.DASHBOARD_DATA || {};
@@ -180,6 +185,96 @@
               target: 'Reducing',
               description: 'Whether the backlog is growing or shrinking. Should always trend down.',
               history5: ['good', 'good', 'good', 'atrisk', 'atrisk'],
+            },
+          ],
+        },
+      ],
+    },
+
+    56: {
+      available: true,
+      asOf: 'Report #56 (22nd September 2026)',
+      note: "Doctor Disbursement and Payment Discrepancies don't appear anywhere in this edition — the source report only carries Debt Management and Payment Processing & Remittance this week. Whether that's a one-off omission or a lasting change won't be clear until a later report either brings them back or confirms they're gone for good.",
+      groups: [
+        {
+          id: 'debt-management',
+          title: 'Debt Management (3rd Party Debt)',
+          trackers: [
+            {
+              id: 'debt-90-trend',
+              label: '90+ Day Debt Trend',
+              status: 'atrisk',
+              current: 'Increased',
+              previous: null,
+              target: 'Reduced',
+              description: 'Tracks if 90+ day debt is growing or shrinking week on week. Rising debt means we need to collect harder.',
+              history5: ['good', 'average', 'good', 'good', 'atrisk'],
+            },
+            {
+              id: 'debt-90-cleanup',
+              label: '90+ Day Pending Practice Team Cleanup',
+              status: 'atrisk',
+              current: 'More than 50%',
+              previous: null,
+              target: 'Less than 20%',
+              description: '90+ day invoices stuck waiting on other teams (docs or write-off approvals).',
+              history5: ['atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk'],
+            },
+            {
+              id: 'debt-90-actioned',
+              label: '90+ Day Invoices Actioned with last follow up not more than 1 month',
+              status: 'good',
+              current: '> 95%',
+              previous: null,
+              target: 'More than 95%.',
+              description: "Checks every 90+ day invoice has been followed up in the last month. No recent contact = at risk of becoming unrecoverable.",
+              history5: ['good', 'good', 'good', 'good', 'good'],
+            },
+          ],
+        },
+        {
+          id: 'payment-processing',
+          title: 'Payment Processing & Remittance',
+          trackers: [
+            {
+              id: 'remittance-attend-to-time',
+              label: 'All Remittance Attend-To Time',
+              status: 'good',
+              current: '< 2 Days',
+              previous: null,
+              target: 'Less than 2 Days',
+              description: 'How fast remittances get actioned. Must start within 2 days, even if full resolution takes longer.',
+              history5: ['good', 'good', 'good', 'good', 'good'],
+            },
+            {
+              id: 'pending-investigation-remittances',
+              label: 'Pending Investigation Remittances',
+              status: 'good',
+              current: '< 10',
+              previous: null,
+              target: 'Less than 10',
+              description: 'Remittances still under investigation and not yet cleared.',
+              history5: ['good', 'good', 'good', 'good', 'good'],
+            },
+            {
+              id: 'payment-sources-actioned',
+              label: 'All Payment sources actioned (Cloop, GP Xero, Tyro Health)',
+              status: 'good',
+              current: '100%',
+              previous: null,
+              target: '100%',
+              description: 'Confirms all payment channels (Cloop, GP Xero, Tyro Health) were processed this period. Red means one was missed or is behind.',
+              history5: ['good', 'good', 'good', 'good', 'good'],
+            },
+            {
+              id: 'upstream-errors-rework',
+              label: 'Upstream Errors – Rework Items',
+              status: 'atrisk',
+              current: '> 5',
+              previous: null,
+              target: '0-2',
+              description: 'Errors from the source (duplicate billing, wrong invoices) causing extra rework. High numbers mean root cause needs fixing.',
+              history5: ['atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk'],
             },
           ],
         },
