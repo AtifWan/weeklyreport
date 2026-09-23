@@ -684,13 +684,17 @@
 
     html += filterBarHtml('fu', 'Search trackers, clinics, at-a-glance…');
 
-    var qsh = sectionHead('Follow-Up Queues');
-    html += qsh.openTag + '<div class="trackers trackers-charts">' + f.queueTrackers.map(trackerCardHtml).join('') + '</div>' + qsh.closeTag;
+    // Patient Claiming sits directly under Medicare Rejections itself —
+    // nested inside the same Follow-Up Queues collapsible, between the
+    // Medicare Rejections card and the rest of the queue trackers — per
+    // explicit instruction on where it should flow.
+    var medicareRejections = f.queueTrackers.filter(function (t) { return t.id === 'medicare-rejections'; })[0];
+    var restQueueTrackers = f.queueTrackers.filter(function (t) { return t.id !== 'medicare-rejections'; });
 
-    // Patient Claiming sits directly under Medicare Rejections (the first
-    // Follow-Up Queues tracker) in the page's reading order, ahead of the
-    // per-clinic folders — per explicit instruction on where it should
-    // flow.
+    var qsh = sectionHead('Follow-Up Queues');
+    html += qsh.openTag;
+    html += '<div class="trackers trackers-charts">' + (medicareRejections ? trackerCardHtml(medicareRejections) : '') + '</div>';
+
     var pc = f.patientClaiming;
     if (pc) {
       var pcsh = sectionHead(pc.label, { right: '<span class="sh-note">' + esc(pc.subtitle) + '</span>' });
@@ -714,6 +718,9 @@
       html += '<div class="section-head"><h2>Patient Claiming</h2></div>' +
         '<div class="legacy-card">Not present in this report — Patient Claiming is a newer addition to the Practice Performance Dashboard (see Debt &amp; Payment Processing for the same caveat).</div>';
     }
+
+    html += '<div class="trackers trackers-charts">' + restQueueTrackers.map(trackerCardHtml).join('') + '</div>';
+    html += qsh.closeTag;
 
     html += f.perClinicFolders.map(clinicFolderHtml).join('');
 

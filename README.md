@@ -57,16 +57,17 @@ routed client-side via the URL hash (`#/overview`, `#/debt`, `#/followup`,
    5-week status history, each section collapsible. Guarded by an
    `available` flag since this whole section doesn't exist before
    Report #37.
-3. **Follow-Up & Action Queues** — Medicare Rejections, Held Billings,
-   Reception to Advise, Uncompleted Appointments, eReferrals Out,
-   Unallocated Reports (each with an 18/19-report trend line); Patient
-   Claiming (per clinic + a 4-report trend), sitting directly under
-   Medicare Rejections in the page's reading order, per explicit
-   instruction; Faxes Out Folder and Direct-to-Patient File Folder per
-   clinic; the "At a Glance" tile, which also carries the Document Audit
-   volume trend; HotDoc NUAs. Has its own search box and status filter
-   (Good/Average/At risk) across every tracker, clinic tile and
-   at-a-glance row on the page.
+3. **Follow-Up & Action Queues** — Medicare Rejections, then Patient
+   Claiming (per clinic + a 4-report trend) nested right underneath it —
+   per explicit instruction that it flow directly under Medicare
+   Rejections, not merely somewhere later on the page — then the
+   remaining queue trackers (Held Billings, Reception to Advise,
+   Uncompleted Appointments, eReferrals Out, Unallocated Reports, each
+   with an 18/19-report trend line); Faxes Out Folder and
+   Direct-to-Patient File Folder per clinic; the "At a Glance" tile,
+   which also carries the Document Audit volume trend; HotDoc NUAs. Has
+   its own search box and status filter (Good/Average/At risk) across
+   every tracker, clinic tile and at-a-glance row on the page.
 4. **Reviews & Trends** — Google reviews per clinic (rating, review count,
    rolling-20 average, trend arrow) and the week's individual review
    snippets (with the practice's own replies where the source showed
