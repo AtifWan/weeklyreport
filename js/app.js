@@ -1018,11 +1018,13 @@
       '<div class="cal-grid">' + cells + '</div>' +
       '<div class="cal-legend"><span><i class="cal-dot loaded"></i>Loaded</span><span><i class="cal-dot"></i>Not loaded yet</span></div>';
 
-    panel.querySelector('#cal-prev').addEventListener('click', function () {
+    panel.querySelector('#cal-prev').addEventListener('click', function (e) {
+      e.stopPropagation();
       state.calendarDate = new Date(year, month - 1, 1);
       renderCalendar();
     });
-    panel.querySelector('#cal-next').addEventListener('click', function () {
+    panel.querySelector('#cal-next').addEventListener('click', function (e) {
+      e.stopPropagation();
       state.calendarDate = new Date(year, month + 1, 1);
       renderCalendar();
     });
