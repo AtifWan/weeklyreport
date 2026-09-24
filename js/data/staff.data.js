@@ -59,6 +59,21 @@
     Dr. Kathleen Tong are Onboarding-only. Induction column badge: "7
     people"; stat tile (4) counts the four Induction-only people (Emily
     Pettett, Lucinda Gonzalez, Joshua Saw, Aman Singh).
+  - Report #45 (the earliest in this run) is a smaller week: 8 total
+    staff, no Offboarding at all — Simon Sinclair and Rachel Liang
+    (Report #46's two offboarding cards) haven't started offboarding
+    yet. Onboarding has 4 people, not 5: Alexandra Cownie isn't there
+    yet (she doesn't show up until Report #46), so Dr. Kathleen Tong,
+    Jasmina Sodolovic, Dr. William Fong and Dr. Hayden Henry are the
+    whole column. This edition's own cards also give Dr. William Fong
+    and Dr. Hayden Henry a smaller task denominator — 25/40 and 28/40
+    — than every other loaded report's 43 for the same two people; the
+    task checklist grew by 3 items sometime before Report #46, not a
+    transcription difference. Induction has 7 cards (badge "7 people")
+    — Jasmina Sodolovic, Dr. William Fong and Dr. Hayden Henry
+    dual-listed with Onboarding, plus Emily Pettett, Lucinda Gonzalez,
+    Joshua Saw and Aman Singh Induction-only, matching the stat tile's
+    "4 IN INDUCTION".
 */
 (function () {
   window.DASHBOARD_DATA = window.DASHBOARD_DATA || {};
@@ -140,6 +155,34 @@
             remote: true,
           },
         ],
+      },
+    },
+
+    45: {
+      asOf: 'Report #45 (7th July 2026)',
+      totals: { total: 8, onboarding: 4, induction: 4, offboarding: 0 },
+      linkToLiveDashboard: '#',
+      columns: {
+        onboarding: [
+          { name: 'Dr. Kathleen Tong', role: 'JMO Doctor', dept: 'GP', coach: 'Mel Deery', slideStarted: '23 June 2026', firstDay: '3 Aug 2026', tasksDone: 0, tasksTotal: 21, pctDone: 0, flag: 'Induction started — onboarding tasks still incomplete.' },
+          { name: 'Jasmina Sodolovic', role: 'Medical Receptionist', dept: 'RECEPTION', coach: 'Megan Wright', slideStarted: '12 June 2026', firstDay: '29 June 2026', tasksDone: 9, tasksTotal: 26, pctDone: 35, flag: 'Induction started — onboarding tasks still incomplete.' },
+          { name: 'Dr. William Fong', role: 'GP', dept: 'GP', coach: 'Mel Deery', slideStarted: '26 May 2026', firstDay: '24 June 2026', tasksDone: 25, tasksTotal: 40, pctDone: 63, flag: 'Induction started — onboarding tasks still incomplete.' },
+          { name: 'Dr. Hayden Henry', role: 'GP', dept: 'GP', coach: 'Mel Deery', slideStarted: '7 May 2026', firstDay: '14 May 2026', tasksDone: 28, tasksTotal: 40, pctDone: 70, flag: 'Induction started — onboarding tasks still incomplete.' },
+        ],
+        // Jasmina Sodolovic, Dr. William Fong and Dr. Hayden Henry appear
+        // here AND in Induction below. This column's own "7 people"
+        // badge counts all seven cards; the stat tile above counts only
+        // the four Induction-only people.
+        induction: [
+          { name: 'Emily Pettett', role: 'Medical Receptionist', dept: 'RECEPTION', coach: 'Megan Wright', firstDay: '13 Apr 2026', weekLabel: 'Week 13 of 26' },
+          { name: 'Jasmina Sodolovic', role: 'Medical Receptionist', dept: 'RECEPTION', coach: 'Megan Wright', firstDay: '29 June 2026', weekLabel: 'Week 2 of 26' },
+          { name: 'Lucinda Gonzalez', role: 'Medical Receptionist', dept: 'RECEPTION', coach: 'Megan Wright', firstDay: '13 Apr 2026', weekLabel: 'Week 13 of 26' },
+          { name: 'Dr. William Fong', role: 'GP', dept: 'GP', coach: 'Mel Deery', firstDay: '24 June 2026', weekLabel: 'Week 2 of 26' },
+          { name: 'Joshua Saw', role: 'Junior Finance Executive', dept: 'FINANCE', coach: 'Aiden Chang', firstDay: '1 Apr 2026', weekLabel: 'Week 14 of 26', remote: true, notes: 'Survey scores for Induction Check-Ins: 3 month check in : 4.5 / 5!! :)' },
+          { name: 'Dr. Hayden Henry', role: 'GP', dept: 'GP', coach: 'Mel Deery', firstDay: '14 May 2026', weekLabel: 'Week 8 of 26' },
+          { name: 'Aman Singh', role: 'Product Manager', dept: 'PROJECTS & INNOVATION', coach: 'Kenneth Lobo', firstDay: '10 Mar 2026', weekLabel: 'Week 18 of 26', remote: true, notes: 'Three month check in : 4.75 out of 5' },
+        ],
+        offboarding: [],
       },
     },
 

@@ -33,6 +33,30 @@
       },
     },
 
+    45: {
+      clinics: [
+        { name: 'YourGP@Crace', address: '5 Baratta St, Crace ACT 2911, Australia', rating: 4.7, reviewCount: 1241, rolling20Avg: 4.55, trend: 'decreased' },
+        { name: 'YourGP@Denman', address: '1B Felstead Vis, Denman Prospect ACT 2611, Australia', rating: 4.8, reviewCount: 386, rolling20Avg: 5, trend: 'unchanged' },
+        { name: 'YourGP@Lyneham', address: '62 Brigalow St, Lyneham ACT 2602, Australia', rating: 4.8, reviewCount: 235, rolling20Avg: 4.8, trend: 'unchanged' },
+      ],
+      weekReviews: [
+        { author: 'Ladina Castle', reviewerMeta: null, rating: 5, when: 'a day ago', isNew: true, text: null, ownerReply: 'Thanks for the 5 stars Ladina! Cheers!' },
+        { author: 'John Polak', reviewerMeta: '3 reviews', rating: 1, when: '6 days ago', isNew: true, text: 'Not good today, 70 minute wait.' },
+        { author: 'Kristen Kyle', reviewerMeta: 'Local Guide · 27 reviews · 3 photos', rating: 5, when: 'Edited a day ago', isNew: false, text: "Consistently amazing! I would highly recommend YourGP@Denman. I try to make my appointments with Dr Maria Ianelli (who is truly lovely) but it is not always possible. However, of the other doctors I have seen, they are equally as great and true professionals in their field. If you're looking for a change, this practice is it!", ownerReply: 'Hi Kristen, “consistently amazing” is exactly what we strive for! So glad Dr Iannelli and the wider Denman team continue to look after you so well. Thank you for the lovely recommendation. \u{1F60A}' },
+        { author: 'Adam Wenck', reviewerMeta: '4 reviews', rating: 5, when: '4 days ago', isNew: true, text: null, ownerReply: 'Cheers for the 5 stars Adam! Appreciate :D' },
+      ],
+      documentAudit: {
+        labels: [
+          'R27 (3 Mar)', 'R28 (11 Mar)', 'R29 (17 Mar)', 'R30 (27 Mar)', 'R31 (1 Apr)',
+          'R32 (9 Apr)', 'R33 (14 Apr)', 'R34 (21 Apr)', 'R35 (29 Apr)', 'R36 (6 May)',
+          'R37 (13 May)', 'R38 (19 May)', 'R39 (26 May)', 'R40 (3 Jun)', 'R41 (10 Jun)',
+          'R42 (17 Jun)', 'R43 (23 Jun)', 'R44 (30 Jun)', 'R45 (7 Jul)',
+        ],
+        values: [840, 593, 747, 805, 756, 490, 680, 688, 598, 718, 596, 612, 709, 617, 783, 835, 778, 683, 669],
+        note: 'Imported document volume. Older reports (e.g. Report #36) additionally break this down by upload method (Samantha Uploader / Email / Manual) — not carried into this trend in Phase 1.',
+      },
+    },
+
     46: {
       clinics: [
         { name: 'YourGP@Crace', address: '5 Baratta St, Crace ACT 2911, Australia', rating: 4.7, reviewCount: 1242, rolling20Avg: 4.55, trend: 'unchanged' },

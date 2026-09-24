@@ -219,6 +219,156 @@
       hotdocCommentary: null,
     },
 
+    45: {
+      queueTrackers: [
+        {
+          id: 'medicare-rejections',
+          label: 'Medicare Rejections',
+          status: 'good',
+          current: 0,
+          previous: 4,
+          target: '0 claims older than 7 days.',
+          description: 'There are 0 claims older than 7 days.',
+          history5: ['average', 'average', 'average', 'good', 'average'],
+          trend: trend(weekLabels(27, 45), [0, 4, 2, 9, 6, 4, 2, 11, 13, 13, 24, 26, 2, 2, 3, 2, 0, 4, 0]),
+        },
+        {
+          id: 'uncompleted-appointments',
+          label: 'Uncompleted Appointments',
+          status: 'average',
+          current: 1,
+          previous: 1,
+          target: '0.',
+          description: null,
+          history5: ['average', 'average', 'average', 'good', 'average'],
+          trend: trend(weekLabels(27, 45), [7, 3, 6, 6, 2, 0, 0, 3, 6, 3, 22, 3, 0, 2, 3, 4, 0, 1, 1]),
+        },
+        {
+          id: 'held-billings',
+          label: 'Held Billings',
+          status: 'good',
+          current: 5,
+          previous: 3,
+          target: 'None over 14 days.',
+          description: 'There are 0 aged Held Billing over 14 days old.',
+          history5: ['average', 'average', 'average', 'good', 'good'],
+          trend: trend(weekLabels(27, 45), [9, 12, 9, 21, 9, 9, 14, 15, 11, 14, 12, 6, 11, 8, 6, 6, 6, 3, 5]),
+        },
+        {
+          id: 'reception-to-advise',
+          label: 'Reception to Advise',
+          status: 'good',
+          current: 0,
+          previous: 1,
+          target: 'All entries should have a call daily. No RTAs older than a week.',
+          description: 'There are 0 RTAs older than 7 days old.',
+          history5: ['average', 'average', 'good', 'average', 'good'],
+          trend: trend(weekLabels(27, 45), [7, 5, 17, 6, 8, 5, 0, 2, 2, 4, 2, 1, 3, 2, 5, 2, 2, 1, 0]),
+        },
+        {
+          id: 'unallocated-reports',
+          label: 'Unallocated Reports',
+          status: 'good',
+          current: 0,
+          previous: 0,
+          target: 'Nothing should be over 1 day old.',
+          description: null,
+          history5: ['good', 'average', 'average', 'good', 'good'],
+          trend: trend(weekLabels(27, 45), [0, 56, 23, 1, 44, 66, 20, 70, 80, 67, 0, 0, 0, 0, 2, 1, 0, 0, 0]),
+        },
+        {
+          id: 'ereferrals-out',
+          label: 'eReferrals Out',
+          status: 'good',
+          current: 0,
+          previous: 0,
+          target: 'All need to be actioned within 7 days.',
+          description: null,
+          history5: ['good', 'good', 'good', 'good', 'good'],
+          trend: trend(weekLabels(27, 45), [0, 0, 0, 3, 7, 14, 0, 7, 18, 26, 25, 0, 0, 0, 2, 3, 0, 0, 0]),
+          trendSecondary: {
+            name: 'Age of oldest eReferral (days)',
+            values: [0, 0, 0, 10, 15, 23, 0, 8, 16, 23, 30, 0, 0, 0, 7, 6, 0, 0, 0],
+          },
+        },
+      ],
+
+      perClinicFolders: [
+        {
+          id: 'faxes-out-folder',
+          label: 'Faxes Out Folder',
+          current: 0,
+          previous: 0,
+          target: 0,
+          status: 'good',
+          history5: ['average', 'average', 'average', 'good', 'good'],
+          clinics: [
+            { clinic: 'Crace', current: 0, previous: 0, status: 'good', history4: ['average', 'good', 'good', 'good'] },
+            { clinic: 'Denman', current: 0, previous: 0, status: 'good', history4: ['good', 'average', 'good', 'good'] },
+            { clinic: 'Lyneham', current: 0, previous: 0, status: 'good', history4: ['average', 'good', 'good', 'good'] },
+          ],
+        },
+        {
+          id: 'direct-to-patient-file-folder',
+          label: 'Direct to Patient File Folder',
+          current: 0,
+          previous: 2,
+          target: 0,
+          clinics: [
+            { clinic: 'Crace', current: 0, previous: 2, status: 'good', history4: ['good', 'average', 'average', 'average'] },
+            { clinic: 'Denman', current: 0, previous: 0, status: 'good', history4: ['good', 'average', 'good', 'good'] },
+            { clinic: 'Lyneham', current: 0, previous: 0, status: 'good', history4: ['good', 'good', 'good', 'good'] },
+          ],
+        },
+      ],
+
+      // Unlike every other loaded report, this edition still shows a
+      // live "Healthlink Forms in Parked" value (5) on its own "At a
+      // Glance" tile — it's Report #46 where this tile is first shown
+      // dropped, not this one.
+      atAGlance: [
+        { id: 'doctor-to-advise', label: 'Doctor to Advise (Nil)', value: 0, status: 'good' },
+        { id: 'urgent-unbooked', label: 'Urgent (Unbooked) Appointments (Nil)', value: 0, status: 'good' },
+        { id: 'receptionist-to-advise', label: 'Receptionist to Advise (Contacted)', value: 0, status: 'good' },
+        { id: 'healthlink-forms-parked', label: 'Healthlink Forms in Parked', value: 5, status: 'atrisk' },
+      ],
+
+      // No Patient Claiming section in this edition either — same as
+      // Reports #46/#47/#48/#49/#50/#51.
+      patientClaiming: null,
+
+      hotdocNuas: [
+        {
+          id: 'hotdoc-to-action',
+          label: 'To Action',
+          status: 'good',
+          current: 1,
+          previous: null,
+          target: 'Less than 5.',
+          trend: trend(weekLabels(27, 45), [2, 2, 10, 2, 20, 1, 4, 1, 0, 5, 7, 0, 0, 25, 5, 9, 6, 6, 1]),
+        },
+        {
+          id: 'hotdoc-to-call',
+          label: 'To Call',
+          status: 'atrisk',
+          current: 113,
+          previous: null,
+          target: 'Less than 50.',
+          trend: trend(weekLabels(27, 45), [148, 176, 120, 149, 165, 178, 131, 58, 70, 76, 87, 98, 112, 140, 138, 78, 79, 111, 113]),
+        },
+        {
+          id: 'hotdoc-unresolved',
+          label: 'Unresolved',
+          status: 'good',
+          current: 1,
+          previous: null,
+          target: 'Less than 40.',
+          trend: trend(weekLabels(27, 45), [21, 18, 11, 18, 23, 24, 11, 8, 14, 19, 23, 33, 30, 21, 21, 29, 32, 0, 1]),
+        },
+      ],
+      hotdocCommentary: 'The trend requires some attention.',
+    },
+
     46: {
       queueTrackers: [
         {
