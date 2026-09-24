@@ -115,6 +115,22 @@
     Lisa Martin's Offboarding card is already here a week earlier too, at
     22/26 tasks (85%) against Report #42's 23/26 (88%) — the same person,
     one week further along.
+  - Report #39 (two reports before #41, the earliest in this run) is a
+    bigger week: 8 total staff, 3 Onboarding, 4 Induction (stat tile) / 7
+    people (Induction badge), 1 Offboarding. All three Onboarding cards —
+    Dr. William Fong, Dr. Hayden Henry and Lisa Martin — carry a "Week X
+    of 26" pill instead of "First Day: …" (a wider version of the single-
+    card quirk seen in Reports #41-#43), and all three are also dual-
+    listed in Induction. Lisa Martin — the same Site Manager (coach John
+    Deery) seen dual-listed in Report #36 and later Offboarding from
+    Report #42 onward — is at 90% onboarding tasks done (27/30, a smaller
+    denominator than her eventual 26-task Offboarding checklist) here,
+    with notes about a Xero account and Outlook access check. Her jump
+    from 90% Onboarding here to Offboarding by Report #42 is printed as
+    shown, not reconciled or smoothed over. Offboarding is a different
+    person altogether:
+    Dii Muniandi (remote Practice Support Officer, coach Jess Hinchy),
+    5/26 tasks (19%), Last Day of Work 21 May 2026.
 */
 (function () {
   window.DASHBOARD_DATA = window.DASHBOARD_DATA || {};
@@ -195,6 +211,38 @@
             pctDone: 4,
             remote: true,
           },
+        ],
+      },
+    },
+
+    39: {
+      asOf: 'Report #39 (26th May 2026)',
+      totals: { total: 8, onboarding: 3, induction: 4, offboarding: 1 },
+      linkToLiveDashboard: '#',
+      columns: {
+        // All three Onboarding cards this week carry a "Week X of 26"
+        // pill (Induction styling) instead of "First Day: …" — the same
+        // rendering quirk seen on Dr. Hayden Henry alone in Reports
+        // #41-#43, here affecting the whole column.
+        onboarding: [
+          { name: 'Dr. William Fong', role: 'GP', dept: 'GP', coach: 'Mel Deery', slideStarted: '13 May 2026', firstDay: '20 May 2026', tasksDone: 0, tasksTotal: 40, pctDone: 0, flag: 'Induction started — onboarding tasks still incomplete.' },
+          { name: 'Dr. Hayden Henry', role: 'GP', dept: 'GP', coach: 'Mel Deery', slideStarted: '7 May 2026', firstDay: '14 May 2026', tasksDone: 18, tasksTotal: 40, pctDone: 45, flag: 'Induction started — onboarding tasks still incomplete.' },
+          { name: 'Lisa Martin', role: 'Site Manager', dept: 'BUSINESS', coach: 'John Deery', slideStarted: '21 Apr 2026', firstDay: '28 Apr 2026', tasksDone: 27, tasksTotal: 30, pctDone: 90, flag: 'Induction started — onboarding tasks still incomplete.', notes: '1. Check if Xero account is created\n2. Check if Doctor leave group access on Outlook has been created' },
+        ],
+        // All three Onboarding people are also dual-listed here — the
+        // Induction column's own badge reads "7 people" against the stat
+        // tile's "4 IN INDUCTION" (Induction-only count).
+        induction: [
+          { name: 'Dr. William Fong', role: 'GP', dept: 'GP', coach: 'Mel Deery', firstDay: '20 May 2026', weekLabel: 'Week 1 of 26' },
+          { name: 'Emily Pettett', role: 'Medical Receptionist', dept: 'RECEPTION', coach: 'Megan Wright', firstDay: '13 Apr 2026', weekLabel: 'Week 7 of 26' },
+          { name: 'Dr. Hayden Henry', role: 'GP', dept: 'GP', coach: 'Mel Deery', firstDay: '14 May 2026', weekLabel: 'Week 2 of 26' },
+          { name: 'Lucinda Gonzalez', role: 'Medical Receptionist', dept: 'RECEPTION', coach: 'Megan Wright', firstDay: '13 Apr 2026', weekLabel: 'Week 7 of 26' },
+          { name: 'Lisa Martin', role: 'Site Manager', dept: 'BUSINESS', coach: 'John Deery', firstDay: '28 Apr 2026', weekLabel: 'Week 5 of 26', notes: '1. Check if Xero account is created\n2. Check if Doctor leave group access on Outlook has been created' },
+          { name: 'Joshua Saw', role: 'Junior Finance Executive', dept: 'FINANCE', coach: 'Aiden Chang', firstDay: '1 Apr 2026', weekLabel: 'Week 8 of 26', remote: true, notes: 'Survey scores for Induction Check-Ins:\nWeek 1: 4.7 / 5\nWeek 2: 5 / 5' },
+          { name: 'Aman Singh', role: 'Product Manager', dept: 'PROJECTS & INNOVATION', coach: 'Kenneth Lobo', firstDay: '10 Mar 2026', weekLabel: 'Week 12 of 26', remote: true, notes: 'Survey scores for Induction Check-Ins:\nWeek 1: 5 / 5\nWeek 2: 5 / 5' },
+        ],
+        offboarding: [
+          { name: 'Dii Muniandi', role: 'Practice Support Officer', dept: 'PST', coach: 'Jess Hinchy', offboardStarted: '21 Apr 2026', lastDay: '21 May 2026', tasksDone: 5, tasksTotal: 26, pctDone: 19, remote: true },
         ],
       },
     },

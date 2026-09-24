@@ -33,6 +33,30 @@
       },
     },
 
+    39: {
+      clinics: [
+        { name: 'YourGP@Crace', address: '5 Baratta St, Crace ACT 2911, Australia', rating: 4.7, reviewCount: 1212, rolling20Avg: 4.9, trend: 'increased' },
+        { name: 'YourGP@Denman', address: '1B Felstead Vis, Denman Prospect ACT 2611, Australia', rating: 4.8, reviewCount: 374, rolling20Avg: 5, trend: 'unchanged' },
+        { name: 'YourGP@Lyneham', address: '62 Brigalow St, Lyneham ACT 2602, Australia', rating: 4.8, reviewCount: 235, rolling20Avg: 4.8, trend: 'unchanged' },
+      ],
+      weekReviews: [
+        { author: 'Damian Jenkins', reviewerMeta: null, rating: 5, when: '5 days ago', isNew: true, text: null },
+        { author: 'Maree Heaume', reviewerMeta: '1 review', rating: 5, when: '6 days ago', isNew: true, text: 'The nurse was lovely, and very caring', ownerReply: 'Thanks for that swell feedback for our nurse Maree. So grateful that you took your time to give us a review. :)' },
+        { author: 'Jacqueline Mather', reviewerMeta: null, rating: 5, when: '3 days ago', isNew: true, text: null },
+        { author: 'Huanan Yang', reviewerMeta: '6 reviews · 1 photo', rating: 4, when: '4 days ago', isNew: true, text: null },
+      ],
+      documentAudit: {
+        labels: [
+          'R21 (20 Jan)', 'R22 (27 Jan)', 'R23 (3 Feb)', 'R24 (10 Feb)', 'R25 (17 Feb)',
+          'R26 (24 Feb)', 'R27 (3 Mar)', 'R28 (11 Mar)', 'R29 (17 Mar)', 'R30 (27 Mar)',
+          'R31 (1 Apr)', 'R32 (9 Apr)', 'R33 (14 Apr)', 'R34 (21 Apr)', 'R35 (29 Apr)',
+          'R36 (6 May)', 'R37 (13 May)', 'R38 (19 May)', 'R39 (26 May)',
+        ],
+        values: [699, 610, 717, 829, 882, 769, 840, 593, 747, 805, 756, 490, 680, 688, 598, 718, 596, 612, 709],
+        note: 'Imported document volume. Older reports (e.g. Report #36) additionally break this down by upload method (Samantha Uploader / Email / Manual) — not carried into this trend in Phase 1.',
+      },
+    },
+
     41: {
       clinics: [
         { name: 'YourGP@Crace', address: '5 Baratta St, Crace ACT 2911, Australia', rating: 4.7, reviewCount: 1221, rolling20Avg: 4.95, trend: 'increased' },
