@@ -1071,6 +1071,46 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePicker(); });
   }
 
+  /* ---------- export (whole report -> browser print/save-as-PDF) ---------- */
+
+  function exportReport() {
+    closePicker();
+    closeDrawer();
+
+    // A fresh, from-scratch render of every page for the current report —
+    // this is also what clears any in-progress search text, status filter
+    // or collapsed section, so the export always covers everything rather
+    // than whatever was left filtered/collapsed on screen.
+    state.overviewFilter = 'all';
+    PAGES.forEach(function (p) {
+      RENDERERS[p]();
+      rendered[p] = state.reportId;
+      // Page titles normally live in the topbar, which print hides —
+      // each view needs its own heading so a reader can tell the
+      // sections apart once they're all stacked into one document.
+      document.getElementById('view-' + p).insertAdjacentHTML('afterbegin', '<h1 class="print-section-heading">' + esc(PAGE_TITLES[p][0]) + '</h1>');
+    });
+
+    var reg = REG.byNumber[state.reportId];
+    document.getElementById('print-report-header').innerHTML =
+      '<div class="prh-brand">YourGP · Practice Performance Dashboard</div>' +
+      '<div class="prh-report">' + esc(reg.label) + ' · ' + esc(reg.dateLabel) + '</div>' +
+      '<div class="prh-generated">Exported ' + new Date().toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' }) + '</div>';
+
+    document.body.classList.add('exporting');
+    window.print();
+  }
+
+  function wireExport() {
+    document.getElementById('export-btn').addEventListener('click', exportReport);
+    // Chrome/Firefox fire this after the print dialog closes (whether
+    // printed, saved or cancelled) — either way it's safe to restore the
+    // normal single-page view.
+    window.addEventListener('afterprint', function () {
+      document.body.classList.remove('exporting');
+    });
+  }
+
   /* ---------- router ---------- */
 
   var RENDERERS = {
@@ -1153,6 +1193,7 @@
     window.addEventListener('hashchange', function () { navigate(currentPageFromHash()); });
     wireDrawer();
     wireReportPicker();
+    wireExport();
     initTooltip();
     renderPickerButton();
     navigate(currentPageFromHash());
