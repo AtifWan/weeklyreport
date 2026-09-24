@@ -1001,6 +1001,7 @@
 
     var loadedQuick = REG.reports
       .filter(function (r) { return r.hasData; })
+      .reverse() // newest first — the list scrolls, so lead with what people look for most
       .map(function (r) {
         return '<button class="cal-quick' + (r.number === state.reportId ? ' on' : '') + '" data-report="' + r.number + '">' + r.label + ' · ' + r.dateLabel + '</button>';
       })

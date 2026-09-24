@@ -425,10 +425,18 @@
   border-radius: var(--radius); box-shadow: var(--shadow-pop); padding: 14px;
 }
 .report-picker.open .report-picker-panel { display: block; }
-.cal-quicklist { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--hairline); }
+.cal-quicklist {
+  display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; padding-bottom: 12px;
+  padding-right: 4px; border-bottom: 1px solid var(--hairline);
+  max-height: 299px; overflow-y: auto; scroll-behavior: smooth; scroll-snap-type: y proximity;
+}
+.cal-quicklist::-webkit-scrollbar { width: 6px; }
+.cal-quicklist::-webkit-scrollbar-track { background: transparent; }
+.cal-quicklist::-webkit-scrollbar-thumb { background: var(--hairline-strong); border-radius: 3px; }
 .cal-quick {
   text-align: left; border: 1px solid var(--hairline-strong); background: var(--surface); color: var(--ink);
   font-size: 13px; font-weight: 600; padding: 7px 10px; border-radius: var(--radius-sm); cursor: pointer;
+  flex: none; scroll-snap-align: start;
 }
 .cal-quick:hover { border-color: var(--accent); color: var(--accent-strong); }
 .cal-quick.on { background: var(--accent-weak); border-color: var(--accent); color: var(--accent-strong); }
