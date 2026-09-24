@@ -82,6 +82,18 @@
     Induction's own week-of-26 labels are each one lower than Report
     #45's, confirming this isn't a duplicated screenshot, just no
     onboarding progress that particular week.
+  - Report #43 (one report before #44, the earliest in this run) still
+    has 8 total / 4 onboarding / 4 induction (stat) / 0 offboarding,
+    but a different roster shape: only Dr. Hayden Henry is dual-listed
+    (Jasmina Sodolovic, Dr. William Fong and Aman Singh haven't joined
+    Induction yet, or in Aman Singh's case have dropped out of it
+    entirely that week before reappearing in Report #44). Dr. Hayden
+    Henry's own Onboarding card is also visually different from the
+    other three that week — a "Week 6 of 26" pill and a coloured
+    "Coach" bullet where the other cards show a plain "First Day: …"
+    pill, the same styling Induction cards use — kept as printed
+    (`firstDay` still carries the real date) rather than reproducing
+    the glitch.
 */
 (function () {
   window.DASHBOARD_DATA = window.DASHBOARD_DATA || {};
@@ -163,6 +175,33 @@
             remote: true,
           },
         ],
+      },
+    },
+
+    43: {
+      asOf: 'Report #43 (23rd June 2026)',
+      totals: { total: 8, onboarding: 4, induction: 4, offboarding: 0 },
+      linkToLiveDashboard: '#',
+      columns: {
+        onboarding: [
+          { name: 'Dr. Kathleen Tong', role: 'JMO Doctor', dept: 'GP', coach: 'Mel Deery', slideStarted: '23 June 2026', firstDay: '3 Aug 2026', tasksDone: 0, tasksTotal: 21, pctDone: 0, flag: 'Induction started — onboarding tasks still incomplete.' },
+          { name: 'Jasmina Sodolovic', role: 'Medical Receptionist', dept: 'RECEPTION', coach: 'Megan Wright', slideStarted: '12 June 2026', firstDay: '29 June 2026', tasksDone: 2, tasksTotal: 26, pctDone: 8, flag: 'Induction started — onboarding tasks still incomplete.' },
+          { name: 'Dr. William Fong', role: 'GP', dept: 'GP', coach: 'Mel Deery', slideStarted: '26 May 2026', firstDay: '24 June 2026', tasksDone: 22, tasksTotal: 40, pctDone: 55, flag: 'Induction started — onboarding tasks still incomplete.' },
+          // This card's own bottom pill reads "Week 6 of 26" (Induction
+          // styling) rather than "First Day: …" like the other three
+          // cards, with a coloured "Coach" bullet to match — a rendering
+          // quirk in the source screenshot, not a transcription choice.
+          { name: 'Dr. Hayden Henry', role: 'GP', dept: 'GP', coach: 'Mel Deery', slideStarted: '7 May 2026', firstDay: '14 May 2026', tasksDone: 25, tasksTotal: 40, pctDone: 63, flag: 'Induction started — onboarding tasks still incomplete.' },
+        ],
+        // Only Dr. Hayden Henry is dual-listed with Induction this week.
+        induction: [
+          { name: 'Emily Pettett', role: 'Medical Receptionist', dept: 'RECEPTION', coach: 'Megan Wright', firstDay: '13 Apr 2026', weekLabel: 'Week 11 of 26' },
+          { name: 'Lucinda Gonzalez', role: 'Medical Receptionist', dept: 'RECEPTION', coach: 'Megan Wright', firstDay: '13 Apr 2026', weekLabel: 'Week 11 of 26' },
+          { name: 'Joshua Saw', role: 'Junior Finance Executive', dept: 'FINANCE', coach: 'Aiden Chang', firstDay: '1 Apr 2026', weekLabel: 'Week 12 of 26', remote: true, notes: 'Survey scores for Induction Check-Ins: 3 month check in : 4.5 / 5!! :)' },
+          { name: 'Dr. Hayden Henry', role: 'GP', dept: 'GP', coach: 'Mel Deery', firstDay: '14 May 2026', weekLabel: 'Week 6 of 26' },
+          { name: 'Aman Singh', role: 'Product Manager', dept: 'PROJECTS & INNOVATION', coach: 'Kenneth Lobo', firstDay: '10 Mar 2026', weekLabel: 'Week 16 of 26', remote: true },
+        ],
+        offboarding: [],
       },
     },
 

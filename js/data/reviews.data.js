@@ -33,6 +33,36 @@
       },
     },
 
+    43: {
+      clinics: [
+        { name: 'YourGP@Crace', address: '5 Baratta St, Crace ACT 2911, Australia', rating: 4.8, reviewCount: 1232, rolling20Avg: 4.75, trend: 'decreased' },
+        { name: 'YourGP@Denman', address: '1B Felstead Vis, Denman Prospect ACT 2611, Australia', rating: 4.8, reviewCount: 384, rolling20Avg: 5, trend: 'unchanged' },
+        { name: 'YourGP@Lyneham', address: '62 Brigalow St, Lyneham ACT 2602, Australia', rating: 4.8, reviewCount: 235, rolling20Avg: 4.8, trend: 'unchanged' },
+      ],
+      weekReviews: [
+        { author: 'Joe Smith', reviewerMeta: '1 review', rating: 5, when: '19 hours ago', isNew: true, text: null },
+        { author: 'John Carlson', reviewerMeta: '12 reviews', rating: 5, when: 'a day ago', isNew: true, text: 'An outstanding practice - professional and caring doctors and nursing staff, friendly and helpful front desk. Highly recommended.' },
+        { author: 'Brendan Vernon', reviewerMeta: '6 reviews', rating: 5, when: '3 days ago', isNew: true, text: "Good and doc in a hurry so neglected to look completely at my diagram of skin cancer concerns so missed one in the rush. I dont wish to go back for $180 for one lesion??" },
+        { author: 'Tony Commons', reviewerMeta: '4 reviews · 4 photos', rating: 5, when: '3 days ago', isNew: true, text: "Efficient & friendly service. Couldn't ask for more!" },
+        { author: 'Keith hodgins', reviewerMeta: '7 reviews', rating: 5, when: '5 days ago', isNew: true, text: 'I was extremely impressed with the service provided by Doctor John. He gave me a thorough skin check in a professional manner.' },
+        { author: 'murmur', reviewerMeta: '1 review', rating: 5, when: '4 days ago', isNew: true, text: null, ownerReply: 'Thanks for the 5 stars murmur! Cheers!' },
+        { author: 'Denise Penfold', reviewerMeta: '10 reviews', rating: 5, when: '4 days ago', isNew: true, text: null, ownerReply: "Thanks for the 5 stars Denise! Really happy to know we're on the right track. :)" },
+        { author: 'Hue Man', reviewerMeta: 'Local Guide · 32 reviews · 18 photos', rating: 1, when: 'Edited 4 days ago', isNew: false, text: "Steer away. This place is a business that has one priority and that is suck every dollar out of you. It's certainly not operating in the best interest of a patient. It is not patient-centered, or close to compassionate care it's purely operating to get as much $ out of you." },
+        { author: 'Jayshree k', reviewerMeta: 'Local Guide · 17 reviews · 7 photos', rating: 5, when: 'Edited 5 days ago', isNew: false, text: 'I have always had a good experience with Dr. Ranasinghe, over the several years in his care, he’s been incredibly knowledgeable and supportive.\n0 stars for the reception/ office staff \u{1F621} , so many unresolved queries, called numerous times and staff have no idea. Called Medicare to be advised the reception team have sent unpaid to Medicare, when I paid \u{1F621} .Medicare have advised i have to wait for a letter, and go back to the GP to get a refund!!!\nTime to change to another GP…..' },
+        { author: 'Laurelle Vingoe', reviewerMeta: '7 reviews · 5 photos', rating: 5, when: 'Edited 3 days ago', isNew: true, text: 'The best GP surgery in Canberra - everyone is a delight and goes out of their way to try and make life easier. Dr Iannelli, in particular, is a breath of fresh air, after many years of doctors not really listening to me, or not remembering who I am.' },
+      ],
+      documentAudit: {
+        labels: [
+          'R25 (17 Feb)', 'R26 (24 Feb)', 'R27 (3 Mar)', 'R28 (11 Mar)', 'R29 (17 Mar)',
+          'R30 (27 Mar)', 'R31 (1 Apr)', 'R32 (9 Apr)', 'R33 (14 Apr)', 'R34 (21 Apr)',
+          'R35 (29 Apr)', 'R36 (6 May)', 'R37 (13 May)', 'R38 (19 May)', 'R39 (26 May)',
+          'R40 (3 Jun)', 'R41 (10 Jun)', 'R42 (17 Jun)', 'R43 (23 Jun)',
+        ],
+        values: [882, 769, 840, 593, 747, 805, 756, 490, 680, 688, 598, 718, 596, 612, 709, 617, 783, 835, 778],
+        note: 'Imported document volume. Older reports (e.g. Report #36) additionally break this down by upload method (Samantha Uploader / Email / Manual) — not carried into this trend in Phase 1.',
+      },
+    },
+
     44: {
       clinics: [
         { name: 'YourGP@Crace', address: '5 Baratta St, Crace ACT 2911, Australia', rating: 4.8, reviewCount: 1239, rolling20Avg: 4.75, trend: 'unchanged' },

@@ -19,6 +19,12 @@
   carries Debt Management and Payment Processing & Remittance but drops
   Doctor Disbursement and Payment Discrepancies entirely — see that
   report's own `note` field.
+
+  This section's presence isn't simply "every report from #37 onward":
+  Report #43 (23rd June 2026) — well after #37 — drops the whole section
+  again, exactly like Report #36 did. It resumes the following week in
+  Report #44. Treat each report's own presence/absence as independent
+  rather than assuming a clean cutover.
 */
 (function () {
   window.DASHBOARD_DATA = window.DASHBOARD_DATA || {};
@@ -189,6 +195,11 @@
           ],
         },
       ],
+    },
+
+    43: {
+      available: false,
+      note: 'Report #43 (23rd June 2026) drops Debt Management, Payment Processing & Remittance, Doctor Disbursement and Payment Discrepancies entirely — the same as Report #36, but this time in the middle of a run of reports that otherwise carry the section (it resumes the following week in Report #44).',
     },
 
     44: {
