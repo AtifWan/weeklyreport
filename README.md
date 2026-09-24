@@ -6,10 +6,11 @@ around. Built on the YourGP design system so it looks and behaves like the
 rest of YourGP's internal tools.
 
 **Phase 1 (this build):** static/mock data display only, hand-extracted from
-three real editions of the report — Report #56 (22nd September 2026),
-Report #55 (16th September 2026) and Report #36 (6th May 2026) — with a
-report picker to switch between them. No backend, no build step — open
-`index.html` through a local static server and it works.
+real editions of the report — currently Report #56 (22nd September 2026),
+#55 (16th September 2026), #54 (8th September 2026) and #36 (6th May
+2026), with more being added — with a report picker to switch between
+them. No backend, no build step — open `index.html` through a local
+static server and it works.
 
 **Phase 2 (future):** point the data modules in `js/data/` at a live source
 (an API, a scheduled export) instead of the hand-typed values below, and

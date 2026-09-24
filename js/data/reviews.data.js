@@ -33,6 +33,31 @@
       },
     },
 
+    54: {
+      clinics: [
+        { name: 'YourGP@Crace', address: '5 Baratta St, Crace ACT 2911, Australia', rating: 4.7, reviewCount: 1281, rolling20Avg: 4.8, trend: 'increased' },
+        { name: 'YourGP@Denman', address: '1B Felstead Vis, Denman Prospect ACT 2611, Australia', rating: 4.8, reviewCount: 398, rolling20Avg: 4.85, trend: 'decreased' },
+        { name: 'YourGP@Lyneham', address: '62 Brigalow St, Lyneham ACT 2602, Australia', rating: 4.8, reviewCount: 236, rolling20Avg: 4.8, trend: 'unchanged' },
+      ],
+      weekReviews: [
+        { author: 'Mark Canning', reviewerMeta: '3 reviews', rating: 5, when: '3 hours ago', isNew: true, text: 'High quality doctors who are knowledgeable, care about their patients and provide helpful advice. You pay for it though.' },
+        { author: 'Fiona Boxall', reviewerMeta: '17 reviews · 2 photos', rating: 5, when: 'Edited a day ago', isNew: false, text: "Great level of care. Wouldn't go anywhere else." },
+        { author: 'John Ribeiro', reviewerMeta: '2 reviews', rating: 5, when: '5 days ago', isNew: true, text: 'Dr. Kit Wong was very diligent and thorough during my full skin check, and he spotted an obvious area of concern on my forehead which needs immediate attention. My previous full skin check, at a different clinic, which was conducted only a … More', ownerReply: "Hi John, thank you for sharing this! We're so glad Dr Wong was thorough enough to catch what was missed elsewhere. That's exactly the standard of care we strive for. We hope everything gets sorted quickly and smoothly. We'll make sure Dr Wong hears this :)" },
+        { author: 'Alex Carder', reviewerMeta: '1 review', rating: 5, when: '6 days ago', isNew: true, text: null },
+        { author: 'Paul H', reviewerMeta: '9 reviews', rating: 2, when: 'a week ago', isNew: true, text: "Seems expensive for the service you get, with lots of random fees for this, that and the other. Friends have had a similar experience (their words: they were 'shocked'). I was once charged an extra $40 for just 54 seconds, although the accuracy of the timing was certainly debatable." },
+      ],
+      documentAudit: {
+        labels: [
+          'R36 (6 May)', 'R37 (13 May)', 'R38 (19 May)', 'R39 (26 May)', 'R40 (3 Jun)',
+          'R41 (10 Jun)', 'R42 (17 Jun)', 'R43 (23 Jun)', 'R44 (30 Jun)', 'R45 (7 Jul)',
+          'R46 (14 Jul)', 'R47 (21 Jul)', 'R48 (28 Jul)', 'R49 (4 Aug)', 'R50 (11 Aug)',
+          'R51 (18 Aug)', 'R52 (25 Aug)', 'R53 (1 Sep)', 'R54 (8 Sep)',
+        ],
+        values: [718, 596, 612, 709, 617, 783, 835, 778, 683, 669, 719, 655, 877, 732, 775, 790, 774, 821, 819],
+        note: 'Imported document volume. Older reports (e.g. Report #36) additionally break this down by upload method (Samantha Uploader / Email / Manual) — not carried into this trend in Phase 1.',
+      },
+    },
+
     55: {
       clinics: [
         { name: 'YourGP@Crace', address: '5 Baratta St, Crace ACT 2911, Australia', rating: 4.8, reviewCount: 1285, rolling20Avg: 4.8, trend: 'unchanged' },
