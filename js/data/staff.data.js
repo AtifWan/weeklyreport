@@ -131,6 +131,18 @@
     person altogether:
     Dii Muniandi (remote Practice Support Officer, coach Jess Hinchy),
     5/26 tasks (19%), Last Day of Work 21 May 2026.
+  - Report #38 (one report before #39, the earliest in this run) has 8
+    total staff, 2 Onboarding (Dr. Hayden Henry at 12/40 = 30%, "Week 1
+    of 26"; Lisa Martin at 27/30 = 90%, "Week 4 of 26" — Dr. William Fong
+    isn't on the roster at all this week, reappearing in Report #39), and
+    both are also dual-listed in Induction, whose own badge reads "6
+    people" against the stat tile's "4 IN INDUCTION". Offboarding has two
+    people: Dii Muniandi, one week behind her Report #39 card at 1/26
+    tasks (4%); and Helen Stephenson (Registered Nurse, coach Micah Haly,
+    22/26 = 85%), whose own printed "Last Day of Work" (21 Apr 2026) is
+    earlier than her own "SLIDE Offboarding Started" (22 Apr 2026) — the
+    same date-ordering quirk documented for Report #55's Maria Ianelli
+    and Neena Sood, transcribed as printed here too.
 */
 (function () {
   window.DASHBOARD_DATA = window.DASHBOARD_DATA || {};
@@ -211,6 +223,37 @@
             pctDone: 4,
             remote: true,
           },
+        ],
+      },
+    },
+
+    38: {
+      asOf: 'Report #38 (19th May 2026)',
+      totals: { total: 8, onboarding: 2, induction: 4, offboarding: 2 },
+      linkToLiveDashboard: '#',
+      columns: {
+        onboarding: [
+          { name: 'Dr. Hayden Henry', role: 'GP', dept: 'GP', coach: 'Mel Deery', slideStarted: '7 May 2026', firstDay: '14 May 2026', tasksDone: 12, tasksTotal: 40, pctDone: 30, flag: 'Induction started — onboarding tasks still incomplete.' },
+          { name: 'Lisa Martin', role: 'Site Manager', dept: 'BUSINESS', coach: 'John Deery', slideStarted: '21 Apr 2026', firstDay: '28 Apr 2026', tasksDone: 27, tasksTotal: 30, pctDone: 90, flag: 'Induction started — onboarding tasks still incomplete.', notes: '1. Check if Xero account is created\n2. Check if Doctor leave group access on Outlook has been created' },
+        ],
+        // Both Onboarding people are also dual-listed here — the
+        // Induction column's own badge reads "6 people" against the stat
+        // tile's "4 IN INDUCTION" (Induction-only count).
+        induction: [
+          { name: 'Dr. Hayden Henry', role: 'GP', dept: 'GP', coach: 'Mel Deery', firstDay: '14 May 2026', weekLabel: 'Week 1 of 26' },
+          { name: 'Emily Pettett', role: 'Medical Receptionist', dept: 'RECEPTION', coach: 'Megan Wright', firstDay: '13 Apr 2026', weekLabel: 'Week 6 of 26' },
+          { name: 'Lisa Martin', role: 'Site Manager', dept: 'BUSINESS', coach: 'John Deery', firstDay: '28 Apr 2026', weekLabel: 'Week 4 of 26', notes: '1. Check if Xero account is created\n2. Check if Doctor leave group access on Outlook has been created' },
+          { name: 'Lucinda Gonzalez', role: 'Medical Receptionist', dept: 'RECEPTION', coach: 'Megan Wright', firstDay: '13 Apr 2026', weekLabel: 'Week 6 of 26' },
+          { name: 'Joshua Saw', role: 'Junior Finance Executive', dept: 'FINANCE', coach: 'Aiden Chang', firstDay: '1 Apr 2026', weekLabel: 'Week 7 of 26', remote: true, notes: 'Survey scores for Induction Check-Ins:\nWeek 1: 4.7 / 5\nWeek 2: 5 / 5' },
+          { name: 'Aman Singh', role: 'Product Manager', dept: 'PROJECTS & INNOVATION', coach: 'Kenneth Lobo', firstDay: '10 Mar 2026', weekLabel: 'Week 11 of 26', remote: true, notes: 'Survey scores for Induction Check-Ins:\nWeek 1: 5 / 5\nWeek 2: 5 / 5' },
+        ],
+        // Helen Stephenson's own card prints a Last Day of Work earlier
+        // than her own SLIDE Offboarding Started date — the same
+        // ordering quirk seen on Report #55's Maria Ianelli and Neena
+        // Sood, kept as printed rather than corrected.
+        offboarding: [
+          { name: 'Helen Stephenson', role: 'Registered Nurse', dept: 'NURSING', coach: 'Micah Haly', offboardStarted: '22 Apr 2026', lastDay: '21 Apr 2026', tasksDone: 22, tasksTotal: 26, pctDone: 85 },
+          { name: 'Dii Muniandi', role: 'Practice Support Officer', dept: 'PST', coach: 'Jess Hinchy', offboardStarted: '21 Apr 2026', lastDay: '21 May 2026', tasksDone: 1, tasksTotal: 26, pctDone: 4, remote: true },
         ],
       },
     },

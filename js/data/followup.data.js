@@ -219,6 +219,174 @@
       hotdocCommentary: null,
     },
 
+    38: {
+      queueTrackers: [
+        {
+          id: 'medicare-rejections',
+          label: 'Medicare Rejections',
+          status: 'atrisk',
+          current: 26,
+          previous: 24,
+          target: '0 claims older than 7 days.',
+          description: 'There are 20 claim older than 7 days.',
+          history5: ['average', 'average', 'atrisk', 'atrisk', 'atrisk'],
+          trend: trend(weekLabels(20, 38), [19, 28, 4, 3, 5, 22, 2, 0, 4, 2, 9, 6, 4, 2, 11, 13, 13, 24, 26]),
+        },
+        {
+          id: 'uncompleted-appointments',
+          label: 'Uncompleted Appointments',
+          status: 'average',
+          current: 3,
+          previous: 22,
+          target: '0.',
+          description: null,
+          history5: ['good', 'average', 'average', 'average', 'atrisk'],
+          trend: trend(weekLabels(20, 38), [0, 3, 28, 6, 0, 2, 3, 7, 3, 6, 6, 2, 0, 0, 3, 6, 3, 22, 3]),
+        },
+        {
+          id: 'held-billings',
+          label: 'Held Billings',
+          status: 'average',
+          current: 6,
+          previous: 12,
+          target: 'None over 14 days.',
+          description: 'There are 4 Held Billings older than 14 days.',
+          history5: ['average', 'average', 'average', 'average', 'average'],
+          trend: trend(weekLabels(20, 38), [13, 16, 20, 14, 12, 18, 22, 9, 12, 9, 21, 9, 9, 14, 15, 11, 14, 12, 6]),
+        },
+        {
+          id: 'reception-to-advise',
+          label: 'Reception to Advise',
+          status: 'good',
+          current: 1,
+          previous: 2,
+          target: 'All entries should have a call daily. No RTAs older than a week.',
+          description: 'There are 0 RTAs older than 7 days old.',
+          history5: ['good', 'good', 'average', 'good', 'average'],
+          trend: trend(weekLabels(20, 38), [6, 9, 19, 3, 3, 12, 8, 7, 5, 17, 6, 8, 5, 0, 2, 2, 4, 2, 1]),
+        },
+        {
+          id: 'unallocated-reports',
+          label: 'Unallocated Reports',
+          status: 'good',
+          current: 0,
+          previous: 0,
+          target: 'Nothing should be over 1 day old.',
+          description: 'There are 0 reports that are over 1 day old.',
+          history5: ['good', 'good', 'good', 'good', 'good'],
+          // Report #20 = 7 and Report #21 = 14 here (both otherwise
+          // unlabelled slivers on this chart, same "colour-cycling-legend
+          // vs. crushed axis" limitation described on Report #39's own
+          // copy of this tracker) are read from precise pixel-height
+          // measurement of each bar, cross-checked against each other:
+          // Report #22 (labelled 32) and Report #23 (labelled 81) give a
+          // consistent calibration on this chart too, and the resulting
+          // Report #21 ≈ 14 matches the independent estimate made from
+          // Report #39's own chart — two different reports' charts
+          // agreeing is the closest this tracker gets to a confirmed
+          // reading for that point.
+          trend: trend(weekLabels(20, 38), [7, 14, 32, 81, 1, 1, 65, 0, 56, 23, 1, 44, 66, 20, 70, 80, 67, 0, 0]),
+        },
+        {
+          id: 'ereferrals-out',
+          label: 'eReferrals Out',
+          status: 'good',
+          current: 0,
+          previous: 25,
+          target: 'All need to be actioned within 7 days.',
+          description: null,
+          history5: ['good', 'average', 'atrisk', 'atrisk', 'atrisk'],
+          trend: trend(weekLabels(20, 38), [3, 13, 14, 0, 0, 4, 1, 0, 0, 0, 3, 7, 14, 0, 7, 18, 26, 25, 0]),
+          trendSecondary: {
+            name: 'Age of oldest eReferral (days)',
+            values: [14, 21, 28, 0, 0, 6, 13, 0, 0, 0, 10, 15, 23, 0, 8, 16, 23, 30, 0],
+          },
+        },
+      ],
+
+      perClinicFolders: [
+        {
+          id: 'faxes-out-folder',
+          label: 'Faxes Out Folder',
+          current: 1,
+          previous: 5,
+          target: 0,
+          status: 'average',
+          history5: ['atrisk', 'average', 'average', 'average', 'average'],
+          clinics: [
+            { clinic: 'Crace', current: 1, previous: 2, status: 'average', history4: ['atrisk', 'average', 'average', 'average'] },
+            { clinic: 'Denman', current: 0, previous: 1, status: 'good', history4: ['average', 'average', 'good', 'average'] },
+            { clinic: 'Lyneham', current: 0, previous: 0, status: 'good', history4: ['good', 'good', 'good', 'good'] },
+          ],
+        },
+        {
+          id: 'direct-to-patient-file-folder',
+          label: 'Direct to Patient File Folder',
+          current: 4,
+          previous: 3,
+          target: 0,
+          clinics: [
+            { clinic: 'Crace', current: 3, previous: 2, status: 'average', history4: ['good', 'good', 'average', 'average'] },
+            { clinic: 'Denman', current: 1, previous: 1, status: 'average', history4: ['good', 'good', 'good', 'average'] },
+            { clinic: 'Lyneham', current: 0, previous: 0, status: 'good', history4: ['good', 'good', 'good', 'good'] },
+          ],
+        },
+      ],
+
+      // No Patient Claiming section in this edition either — same as
+      // Reports #39/#41/#42/#43/#44/#45/#46/#47/#48/#49/#50/#51.
+      patientClaiming: null,
+
+      atAGlance: [
+        { id: 'doctor-to-advise', label: 'Doctor to Advise (Nil)', value: 0, status: 'good' },
+        { id: 'urgent-unbooked', label: 'Urgent (Unbooked) Appointments (Nil)', value: 0, status: 'good' },
+        { id: 'receptionist-to-advise', label: 'Receptionist to Advise (Contacted)', value: 2, status: 'atrisk' },
+        { id: 'healthlink-forms-parked', label: 'Healthlink Forms in Parked', value: 12, status: 'atrisk' },
+      ],
+
+      hotdocNuas: [
+        {
+          id: 'hotdoc-to-action',
+          label: 'To Action',
+          status: 'good',
+          current: 0,
+          previous: null,
+          target: 'Less than 5.',
+          trend: trend(weekLabels(20, 38), [5, 12, 14, 12, 9, 1, 8, 2, 2, 10, 2, 20, 1, 4, 1, 0, 5, 7, 0]),
+        },
+        {
+          id: 'hotdoc-to-call',
+          label: 'To Call',
+          status: 'atrisk',
+          current: 98,
+          previous: null,
+          target: 'Less than 50.',
+          trend: trend(weekLabels(20, 38), [96, 84, 100, 111, 107, 127, 129, 148, 176, 120, 149, 165, 178, 131, 58, 70, 76, 87, 98]),
+        },
+        {
+          id: 'hotdoc-unresolved',
+          label: 'Unresolved',
+          status: 'good',
+          current: 33,
+          previous: null,
+          target: 'Less than 40.',
+          // This chart's own printed window runs Report #20 through
+          // Report #37 only — 18 points, one short of every other trend
+          // in this report, and it doesn't include Report #38's own
+          // current value (33) at all. Its 15 most recent values also
+          // read identically to Report #39's own chart for Reports
+          // #21-#35 (both read [24, 20, 21, 29, 21, 18, 11, 18, 23, 24,
+          // 11, 8, 14, 19, 23]) — this chart looks like a stale/carried-
+          // over copy from an earlier edition rather than this week's
+          // own plot. Transcribed as printed rather than reconciled;
+          // `current` above (33) is still this report's own stated
+          // value.
+          trend: trend(weekLabels(20, 37), [17, 12, 16, 24, 20, 21, 29, 21, 18, 11, 18, 23, 24, 11, 8, 14, 19, 23]),
+        },
+      ],
+      hotdocCommentary: 'Trend shows consistency! However still needs attention.',
+    },
+
     39: {
       queueTrackers: [
         {
@@ -275,14 +443,20 @@
           description: 'There are 0 reports that are over 1 day old.',
           history5: ['good', 'good', 'good', 'good', 'good'],
           // Report #21's own value (the oldest point in this window) isn't
-          // legible from the source chart — its bars share an axis with
-          // the "Age of oldest report" series, which reaches into the
+          // legible from this chart — its bars share an axis with the
+          // "Age of oldest report" series, which reaches into the
           // hundreds here and crushes every "count" bar to a sliver with
-          // no printed label. Estimated from the bar's rendered pixel
-          // height, calibrated against the two adjacent labelled bars
-          // (Report #22 = 32, Report #23 = 81) — every other value in
-          // this array is read directly off the chart or confirmed via
-          // shift-check against Report #41's own already-committed trend.
+          // no printed label. Estimated at 14 from the bar's rendered
+          // pixel height (calibrated against the two adjacent labelled
+          // bars, Report #22 = 32 and Report #23 = 81), then independently
+          // cross-checked against Report #38's own copy of this same
+          // chart — same limitation, but there Report #21 sits one bar
+          // further from the crushed axis, with its own labelled
+          // neighbours (Report #22 = 32, Report #23 = 81 again) giving a
+          // second, consistent pixel-height estimate of ~14-15. Every
+          // other value in this array is read directly off the chart or
+          // confirmed via shift-check against Report #41's own
+          // already-committed trend.
           trend: trend(weekLabels(21, 39), [14, 32, 81, 1, 1, 65, 0, 56, 23, 1, 44, 66, 20, 70, 80, 67, 0, 0, 0]),
         },
         {

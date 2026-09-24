@@ -33,6 +33,33 @@
       },
     },
 
+    38: {
+      clinics: [
+        { name: 'YourGP@Crace', address: '5 Baratta St, Crace ACT 2911, Australia', rating: 4.7, reviewCount: 1211, rolling20Avg: 4.65, trend: 'increased' },
+        { name: 'YourGP@Denman', address: '1B Felstead Vis, Denman Prospect ACT 2611, Australia', rating: 4.8, reviewCount: 372, rolling20Avg: 5, trend: 'unchanged' },
+        { name: 'YourGP@Lyneham', address: '62 Brigalow St, Lyneham ACT 2602, Australia', rating: 4.8, reviewCount: 235, rolling20Avg: 4.8, trend: 'unchanged' },
+      ],
+      weekReviews: [
+        { author: 'Colleen White', reviewerMeta: '1 review', rating: 5, when: '17 hours ago', isNew: true, text: null },
+        { author: 'Elaine Lui', reviewerMeta: '4 reviews · 3 photos', rating: 5, when: '23 hours ago', isNew: true, text: null },
+        // The owner reply here is printed "5 years ago" even though the
+        // review itself reads "Edited a day ago" — the review is an old
+        // one just recently edited, with its original reply timestamp
+        // still attached. Transcribed as printed.
+        { author: 'Virginia Dixon', reviewerMeta: '1 review', rating: 5, when: 'Edited a day ago', isNew: false, text: null, ownerReply: 'Thanks Virginia' },
+      ],
+      documentAudit: {
+        labels: [
+          'R20 (13 Jan)', 'R21 (20 Jan)', 'R22 (27 Jan)', 'R23 (3 Feb)', 'R24 (10 Feb)',
+          'R25 (17 Feb)', 'R26 (24 Feb)', 'R27 (3 Mar)', 'R28 (11 Mar)', 'R29 (17 Mar)',
+          'R30 (27 Mar)', 'R31 (1 Apr)', 'R32 (9 Apr)', 'R33 (14 Apr)', 'R34 (21 Apr)',
+          'R35 (29 Apr)', 'R36 (6 May)', 'R37 (13 May)', 'R38 (19 May)',
+        ],
+        values: [569, 699, 610, 717, 829, 882, 769, 840, 593, 747, 805, 756, 490, 680, 688, 598, 718, 596, 612],
+        note: 'Imported document volume. Older reports (e.g. Report #36) additionally break this down by upload method (Samantha Uploader / Email / Manual) — not carried into this trend in Phase 1.',
+      },
+    },
+
     39: {
       clinics: [
         { name: 'YourGP@Crace', address: '5 Baratta St, Crace ACT 2911, Australia', rating: 4.7, reviewCount: 1212, rolling20Avg: 4.9, trend: 'increased' },
