@@ -33,6 +33,35 @@
       },
     },
 
+    41: {
+      clinics: [
+        { name: 'YourGP@Crace', address: '5 Baratta St, Crace ACT 2911, Australia', rating: 4.7, reviewCount: 1221, rolling20Avg: 4.95, trend: 'increased' },
+        { name: 'YourGP@Denman', address: '1B Felstead Vis, Denman Prospect ACT 2611, Australia', rating: 4.8, reviewCount: 379, rolling20Avg: 5, trend: 'unchanged' },
+        { name: 'YourGP@Lyneham', address: '62 Brigalow St, Lyneham ACT 2602, Australia', rating: 4.8, reviewCount: 235, rolling20Avg: 4.8, trend: 'unchanged' },
+      ],
+      weekReviews: [
+        { author: 'Jayshree k', reviewerMeta: 'Local Guide · 16 reviews · 7 photos', rating: 5, when: 'Edited 2 days ago', isNew: false, text: 'I have always had a good experience with Dr. Ranasinghe, over the several years in his care, he’s been incredibly knowledgeable and supportive.\n0 stars for the reception/ office staff \u{1F621} , so many unresolved queries.' },
+        { author: 'Gabriel Anderson', reviewerMeta: null, rating: 4, when: '2 days ago', isNew: true, text: null },
+        { author: 'Dianne Dunn', reviewerMeta: '6 reviews · 7 photos', rating: 5, when: '3 days ago', isNew: true, text: null },
+        { author: 'Markus Hegland', reviewerMeta: '1 review', rating: 5, when: '6 days ago', isNew: true, text: null },
+        { author: 'Natasha Svilicich', reviewerMeta: '1 review', rating: 5, when: '6 days ago', isNew: true, text: 'It took me for such a long time for find a good doctor, I have been with my doctor for 6 years I am so grateful to have him the admin are always lovely and do there best to support where they can!!! … More' },
+        { author: 'Rhonda porter', reviewerMeta: '4 reviews', rating: 5, when: 'Edited 6 days ago', isNew: false, text: "Didn't have to wait. Dr Ray Liu puts you at ease and is personable, thorough, efficient and explains clearly and comprehensively. Certainly one of the best doctors I've come across for quite some time." },
+        { author: 'Julie Brigden', reviewerMeta: 'Local Guide · 15 reviews', rating: 5, when: '6 days ago', isNew: true, text: null },
+        { author: 'Joseph J Ellis', reviewerMeta: 'Local Guide · 39 reviews · 19 photos', rating: 5, when: '4 hours ago', isNew: true, text: 'I have been a patient at MyGP@Denman since 2018, and in my experience it is the best medical practice in Canberra. … More' },
+        { author: 'Melanie Cook', reviewerMeta: '7 reviews', rating: 5, when: 'Edited a week ago', isNew: false, text: 'Dr Mel Deery is an exceptional GP. My family and I have been seeing for for over 10 years. Mel consistently shows genuine care, compassion and understanding, and always goes above and beyond to make sure her patients are well looked after. … More' },
+      ],
+      documentAudit: {
+        labels: [
+          'R23 (3 Feb)', 'R24 (10 Feb)', 'R25 (17 Feb)', 'R26 (24 Feb)', 'R27 (3 Mar)',
+          'R28 (11 Mar)', 'R29 (17 Mar)', 'R30 (27 Mar)', 'R31 (1 Apr)', 'R32 (9 Apr)',
+          'R33 (14 Apr)', 'R34 (21 Apr)', 'R35 (29 Apr)', 'R36 (6 May)', 'R37 (13 May)',
+          'R38 (19 May)', 'R39 (26 May)', 'R40 (3 Jun)', 'R41 (10 Jun)',
+        ],
+        values: [717, 829, 882, 769, 840, 593, 747, 805, 756, 490, 680, 688, 598, 718, 596, 612, 709, 617, 783],
+        note: 'Imported document volume. Older reports (e.g. Report #36) additionally break this down by upload method (Samantha Uploader / Email / Manual) — not carried into this trend in Phase 1.',
+      },
+    },
+
     42: {
       clinics: [
         { name: 'YourGP@Crace', address: '5 Baratta St, Crace ACT 2911, Australia', rating: 4.7, reviewCount: 1226, rolling20Avg: 4.95, trend: 'unchanged' },

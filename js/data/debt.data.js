@@ -21,11 +21,11 @@
   report's own `note` field.
 
   This section's presence isn't simply "every report from #37 onward":
-  Reports #42 (17th June 2026) and #43 (23rd June 2026) — well after #37 —
-  drop the whole section for two weeks running, exactly like Report #36
-  did. It resumes the following week in Report #44. Treat each report's
-  own presence/absence as independent rather than assuming a clean
-  cutover.
+  Reports #41 (10th June 2026), #42 (17th June 2026) and #43 (23rd June
+  2026) — well after #37 — drop the whole section for three weeks running,
+  exactly like Report #36 did. It resumes the following week in Report
+  #44. Treat each report's own presence/absence as independent rather
+  than assuming a clean cutover.
 */
 (function () {
   window.DASHBOARD_DATA = window.DASHBOARD_DATA || {};
@@ -198,14 +198,19 @@
       ],
     },
 
+    41: {
+      available: false,
+      note: 'Report #41 (10th June 2026) drops Debt Management, Payment Processing & Remittance, Doctor Disbursement and Payment Discrepancies entirely — the same as Report #36, but this time at the start of a three-week run (alongside Reports #42 and #43) in the middle of a stretch of reports that otherwise carry the section. It resumes in Report #44.',
+    },
+
     42: {
       available: false,
-      note: 'Report #42 (17th June 2026) also drops Debt Management, Payment Processing & Remittance, Doctor Disbursement and Payment Discrepancies entirely — the second week running without this section, alongside Report #43. It resumes in Report #44.',
+      note: 'Report #42 (17th June 2026) also drops Debt Management, Payment Processing & Remittance, Doctor Disbursement and Payment Discrepancies entirely — the second week running without this section, alongside Reports #41 and #43. It resumes in Report #44.',
     },
 
     43: {
       available: false,
-      note: 'Report #43 (23rd June 2026) drops Debt Management, Payment Processing & Remittance, Doctor Disbursement and Payment Discrepancies entirely — the same as Report #36, but this time in the middle of a run of reports that otherwise carry the section (it resumes the following week in Report #44).',
+      note: 'Report #43 (23rd June 2026) also drops Debt Management, Payment Processing & Remittance, Doctor Disbursement and Payment Discrepancies entirely — the third week running without this section, alongside Reports #41 and #42. It resumes the following week in Report #44.',
     },
 
     44: {
