@@ -33,6 +33,39 @@
       },
     },
 
+    49: {
+      clinics: [
+        { name: 'YourGP@Crace', address: '5 Baratta St, Crace ACT 2911, Australia', rating: 4.7, reviewCount: 1260, rolling20Avg: 4.6, trend: 'increased' },
+        { name: 'YourGP@Denman', address: '1B Felstead Vis, Denman Prospect ACT 2611, Australia', rating: 4.8, reviewCount: 391, rolling20Avg: 5, trend: 'unchanged' },
+        { name: 'YourGP@Lyneham', address: '62 Brigalow St, Lyneham ACT 2602, Australia', rating: 4.8, reviewCount: 236, rolling20Avg: 4.8, trend: 'unchanged' },
+      ],
+      weekReviews: [
+        { author: 'Kay & Ken Dal Broi', reviewerMeta: '3 reviews', rating: 5, when: 'an hour ago', isNew: true, text: null },
+        { author: 'Helena Norback', reviewerMeta: '8 reviews', rating: 5, when: '2 hours ago', isNew: true, text: 'Quick, efficient and Dr Kristy Muir was lovely :)' },
+        { author: 'Doug Herschel', reviewerMeta: '3 reviews', rating: 5, when: 'Edited 2 hours ago', isNew: false, text: null },
+        { author: 'Alana Mathews', reviewerMeta: '1 review', rating: 5, when: 'a day ago', isNew: true, text: null, ownerReply: 'Appreciate the 5 stars Alana! Thank you!' },
+        { author: 'Glenn Waterston', reviewerMeta: '1 review', rating: 4, when: 'a day ago', isNew: true, text: null, ownerReply: 'Love the 5 star rating Glenn. Much appreciated!!' },
+        { author: 'Rose Marimon', reviewerMeta: '1 review', rating: 5, when: '4 days ago', isNew: true, text: null, ownerReply: "Thanks for the 5 stars Rose! :)" },
+        { author: 'david martin', reviewerMeta: null, rating: 5, when: '3 days ago', isNew: true, text: 'Awesome at dealing with my skin checks \u{1F4AA}', ownerReply: 'Hi David, glad we could take good care of you! Thanks for the thumbs up.' },
+        { author: 'Eli P', reviewerMeta: 'Local Guide · 86 reviews · 4 photos', rating: 5, when: '3 days ago', isNew: true, text: 'First visit to the clinic from interstate move. Very happy with the overall care and service received.' },
+        { author: 'Juliet Reeve', reviewerMeta: '8 reviews', rating: 5, when: 'Edited 4 days ago', isNew: false, text: 'Have always had great experiences with YourGP@Crace, both with the admin and the medical staff. The premises are easy to find, easy to park (and lots of parking), pleasant waiting areas, and doctors who take good care of me.', ownerReply: 'Hi Juliet, thank you for coming back to share this again! Always lovely to hear from you and so glad every visit continues to hit the mark. We’ll pass your kind words on to the whole Crace team.' },
+        { author: 'Julie Pizzano', reviewerMeta: 'Local Guide · 34 reviews · 4 photos', rating: 5, when: 'Edited 4 days ago', isNew: false, text: null },
+        { author: 'David Rose', reviewerMeta: '1 review', rating: 5, when: '5 days ago', isNew: true, text: null, ownerReply: 'Thank you for the 5 stars David!' },
+        { author: 'Kay Alford', reviewerMeta: '3 reviews · 12 photos', rating: 5, when: '6 days ago', isNew: true, text: 'Dr Liu cut out a skin cancer from my hand yesterday. It was a difficult procedure as it was near a lot of veins and I take blood thinners, I have no fat on my hands and my skin is very fragile. He did an excellent job, working very … More' },
+        { author: 'Jean Waghorn', reviewerMeta: '16 reviews', rating: 5, when: 'Edited 6 days ago', isNew: false, text: 'Dr Chan undertook my skin procedures skillfully and without pain. He is personable, knowledgeable and happy to answer questions . I will continue to see Dr Chan for any skin related issues.', ownerReply: 'Hi Jean, thank you for coming back to share this again! So glad Dr Chan continues to look after you so well. We’ll make sure he hears it.' },
+      ],
+      documentAudit: {
+        labels: [
+          'R31 (1 Apr)', 'R32 (9 Apr)', 'R33 (14 Apr)', 'R34 (21 Apr)', 'R35 (29 Apr)',
+          'R36 (6 May)', 'R37 (13 May)', 'R38 (19 May)', 'R39 (26 May)', 'R40 (3 Jun)',
+          'R41 (10 Jun)', 'R42 (17 Jun)', 'R43 (23 Jun)', 'R44 (30 Jun)', 'R45 (7 Jul)',
+          'R46 (14 Jul)', 'R47 (21 Jul)', 'R48 (28 Jul)', 'R49 (4 Aug)',
+        ],
+        values: [756, 490, 680, 688, 598, 718, 596, 612, 709, 617, 783, 835, 778, 683, 669, 719, 655, 877, 732],
+        note: 'Imported document volume. Older reports (e.g. Report #36) additionally break this down by upload method (Samantha Uploader / Email / Manual) — not carried into this trend in Phase 1.',
+      },
+    },
+
     50: {
       clinics: [
         { name: 'YourGP@Crace', address: '5 Baratta St, Crace ACT 2911, Australia', rating: 4.7, reviewCount: 1261, rolling20Avg: 4.6, trend: 'unchanged' },
