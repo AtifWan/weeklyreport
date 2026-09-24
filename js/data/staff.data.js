@@ -21,6 +21,12 @@
     Offboarding, just gone from the tracker), while Mohammad Asif appears
     for the first time, in Onboarding. Total staff tracked drops from 12
     to 9 across that same change (-4 graduates, +1 new onboarding).
+  - Report #52 (one report before #53) shows the transition already
+    starting: Dr Sandeep Pratap and Dr. Kathleen Tong both appear in
+    Onboarding (93% and 76% tasks done) AND in Induction — the same
+    mid-transition double-listing as Report #36's Lisa Martin. The
+    Induction stat tile (7) excludes them; the column's own "9 people"
+    badge counts all nine cards.
 */
 (function () {
   window.DASHBOARD_DATA = window.DASHBOARD_DATA || {};
@@ -100,6 +106,89 @@
             tasksTotal: 26,
             pctDone: 4,
             remote: true,
+          },
+        ],
+      },
+    },
+
+    52: {
+      asOf: 'Report #52 (25th August 2026)',
+      totals: { total: 11, onboarding: 2, induction: 7, offboarding: 2 },
+      linkToLiveDashboard: '#',
+      columns: {
+        onboarding: [
+          {
+            name: 'Dr Sandeep Pratap',
+            role: 'Registrar',
+            dept: 'GP',
+            coach: 'Mel Deery',
+            slideStarted: '16 July 2026',
+            firstDay: '3 Aug 2026',
+            tasksDone: 40,
+            tasksTotal: 43,
+            pctDone: 93,
+            flag: 'Induction started — onboarding tasks still incomplete.',
+          },
+          {
+            name: 'Dr. Kathleen Tong',
+            role: 'JMO Doctor',
+            dept: 'GP',
+            coach: 'Mel Deery',
+            slideStarted: '23 June 2026',
+            firstDay: '3 Aug 2026',
+            tasksDone: 16,
+            tasksTotal: 21,
+            pctDone: 76,
+            flag: 'Induction started — onboarding tasks still incomplete.',
+          },
+        ],
+        // Dr Sandeep Pratap and Dr. Kathleen Tong appear in BOTH this
+        // column and Onboarding above — same mid-transition quirk as
+        // Report #36's Lisa Martin, kept as printed. The "9 people" badge
+        // on this column counts them; the "7 IN INDUCTION" stat tile
+        // above doesn't (7 = the other 7 cards only).
+        induction: [
+          { name: 'Dr Sandeep Pratap', role: 'Registrar', dept: 'GP', coach: 'Mel Deery', firstDay: '3 Aug 2026', weekLabel: 'Week 4 of 26' },
+          { name: 'Emily Pettett', role: 'Medical Receptionist', dept: 'RECEPTION', coach: 'Megan Wright', firstDay: '13 Apr 2026', weekLabel: 'Week 20 of 26' },
+          { name: 'Alexandra Cownie', role: 'Site Manager', dept: 'BUSINESS', coach: 'John Deery', firstDay: '15 July 2026', weekLabel: 'Week 6 of 26' },
+          { name: 'Lucinda Gonzalez', role: 'Medical Receptionist', dept: 'RECEPTION', coach: 'Megan Wright', firstDay: '13 Apr 2026', weekLabel: 'Week 20 of 26' },
+          { name: 'Dr. Kathleen Tong', role: 'JMO Doctor', dept: 'GP', coach: 'Mel Deery', firstDay: '3 Aug 2026', weekLabel: 'Week 4 of 26' },
+          {
+            name: 'Joshua Saw',
+            role: 'Junior Finance Executive',
+            dept: 'FINANCE',
+            coach: 'Aiden Chang',
+            firstDay: '1 Apr 2026',
+            weekLabel: 'Week 21 of 26',
+            remote: true,
+            notes: 'Survey scores for Induction Check-Ins: 3 month check in : 4.5 / 5!! :)',
+          },
+          { name: 'Dr. William Fong', role: 'GP', dept: 'GP', coach: 'Mel Deery', firstDay: '24 June 2026', weekLabel: 'Week 9 of 26' },
+          { name: 'Dr. Hayden Henry', role: 'GP', dept: 'GP', coach: 'Mel Deery', firstDay: '14 May 2026', weekLabel: 'Week 15 of 26' },
+          { name: 'Jasmina Soldolovic', role: 'Medical Receptionist', dept: 'RECEPTION', coach: 'Megan Wright', firstDay: '29 June 2026', weekLabel: 'Week 9 of 26' },
+        ],
+        offboarding: [
+          {
+            name: 'Ella Blackamore',
+            role: 'Medical Receptionist',
+            dept: 'RECEPTION',
+            coach: 'Alexandra Cownie',
+            offboardStarted: '25 Aug 2026',
+            lastDay: '11 Sept 2026',
+            tasksDone: 0,
+            tasksTotal: 26,
+            pctDone: 0,
+          },
+          {
+            name: 'Neena Sood',
+            role: 'GP',
+            dept: 'GP',
+            coach: 'Mel Deery',
+            offboardStarted: '19 Aug 2026',
+            lastDay: '10 Aug 2026',
+            tasksDone: 0,
+            tasksTotal: 4,
+            pctDone: 0,
           },
         ],
       },

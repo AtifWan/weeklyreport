@@ -33,6 +33,43 @@
       },
     },
 
+    52: {
+      clinics: [
+        { name: 'YourGP@Crace', address: '5 Baratta St, Crace ACT 2911, Australia', rating: 4.8, reviewCount: 1271, rolling20Avg: 4.95, trend: 'unchanged' },
+        { name: 'YourGP@Denman', address: '1B Felstead Vis, Denman Prospect ACT 2611, Australia', rating: 4.8, reviewCount: 395, rolling20Avg: 5, trend: 'unchanged' },
+        { name: 'YourGP@Lyneham', address: '62 Brigalow St, Lyneham ACT 2602, Australia', rating: 4.8, reviewCount: 236, rolling20Avg: 4.8, trend: 'unchanged' },
+      ],
+      weekReviews: [
+        { author: 'Simon Hopwood', reviewerMeta: '10 reviews', rating: 5, when: '21 hours ago', isNew: true, text: 'Highly recommend, our family experience has been excellent. Compassionate, caring and professional.', ownerReply: 'Really appreciate the kind words Simon. Love that your family has had an excellent experience here at YourGP@Crace. Thank you for the 5 stars!' },
+        { author: 'Gaynor Hodder', reviewerMeta: null, rating: 5, when: '3 days ago', isNew: true, text: null, ownerReply: 'Thank you for the 5 stars Gaynor!' },
+        { author: 'Andrew Italiano', reviewerMeta: '1 review', rating: 5, when: '4 days ago', isNew: true, text: 'it was very good' },
+        { author: 'Alexander Kachalkow', reviewerMeta: 'Local Guide · 13 reviews · 235 photos', rating: 5, when: 'Edited 5 days ago', isNew: false, text: null, ownerReply: 'Appreciate the boost AGAIN, Alexander! Very thankful for the 5 star rating.' },
+        { author: 'Super M', reviewerMeta: '3 reviews', rating: 5, when: 'Edited 6 days ago', isNew: false, text: 'Very thorough. Thanks' },
+        {
+          author: 'Bill Donald',
+          reviewerMeta: '12 reviews',
+          rating: 5,
+          when: 'Edited 4 hours ago',
+          isNew: false,
+          text: 'My first visit with Dr Missen was most pleasant. He took sufficient time to cover all my needs and followed up with a number of referrals . His professionalism was excellent and his friendly manner confirmed my choice of a G.P.',
+          // The owner reply thanks "Bill" for a positive impression of "Dr
+          // Martin" — the review itself is about Dr Missen. Printed as-is.
+          ownerReply: "Thanks so much, Bill! We're really glad to hear Dr Martin made such a positive impression and that you felt well looked after. We'll be sure to pass on your kind words — he'll be so pleased to hear them.",
+        },
+        { author: 'A-Team Canberra', reviewerMeta: 'Local Guide · 14 reviews', rating: 5, when: 'a day ago', isNew: true, text: 'Skin check with Dr Chi So; super professional, very careful, thorough and deliberate; as well as being kind and empathetic. The whole practice, including reception, seems very well managed and professional. Highly recommended for general GP services, but especially for the high quality skin-related services.', ownerReply: 'Hi there, so glad Dr Chi So and the whole team could look after you so well! We’ll make sure he hears this. Thank you for the lovely recommendation, especially on the skin services.' },
+      ],
+      documentAudit: {
+        labels: [
+          'R34 (21 Apr)', 'R35 (29 Apr)', 'R36 (6 May)', 'R37 (13 May)', 'R38 (19 May)',
+          'R39 (26 May)', 'R40 (3 Jun)', 'R41 (10 Jun)', 'R42 (17 Jun)', 'R43 (23 Jun)',
+          'R44 (30 Jun)', 'R45 (7 Jul)', 'R46 (14 Jul)', 'R47 (21 Jul)', 'R48 (28 Jul)',
+          'R49 (4 Aug)', 'R50 (11 Aug)', 'R51 (18 Aug)', 'R52 (25 Aug)',
+        ],
+        values: [688, 598, 718, 596, 612, 709, 617, 783, 835, 778, 683, 669, 719, 655, 877, 732, 775, 790, 774],
+        note: 'Imported document volume. Older reports (e.g. Report #36) additionally break this down by upload method (Samantha Uploader / Email / Manual) — not carried into this trend in Phase 1.',
+      },
+    },
+
     53: {
       clinics: [
         { name: 'YourGP@Crace', address: '5 Baratta St, Crace ACT 2911, Australia', rating: 4.7, reviewCount: 1278, rolling20Avg: 4.75, trend: 'decreased' },
