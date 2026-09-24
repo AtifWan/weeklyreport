@@ -94,6 +94,16 @@
     pill, the same styling Induction cards use — kept as printed
     (`firstDay` still carries the real date) rather than reproducing
     the glitch.
+  - Report #42 (the earliest in this run) has the same Dr. Hayden Henry
+    card quirk one week earlier ("Week 5 of 26"), and only 3 Onboarding
+    cards — Dr Kathleen Tong hasn't appeared yet (she first shows up in
+    Report #43). It's also the first loaded report with an Offboarding
+    card since Report #36: Lisa Martin, the same Site Manager (coach
+    John Deery) who was dual-listed in Onboarding and Induction back in
+    Report #36, has since moved on to Offboarding here (88% tasks done,
+    Last Day of Work 5 June 2026) — a nice confirmation that these
+    per-report snapshots really do track the same people's journeys
+    over time.
 */
 (function () {
   window.DASHBOARD_DATA = window.DASHBOARD_DATA || {};
@@ -174,6 +184,35 @@
             pctDone: 4,
             remote: true,
           },
+        ],
+      },
+    },
+
+    42: {
+      asOf: 'Report #42 (17th June 2026)',
+      totals: { total: 8, onboarding: 3, induction: 4, offboarding: 1 },
+      linkToLiveDashboard: '#',
+      columns: {
+        onboarding: [
+          { name: 'Jasmina Sodolovic', role: 'Medical Receptionist', dept: 'RECEPTION', coach: 'Megan Wright', slideStarted: '12 June 2026', firstDay: '29 June 2026', tasksDone: 0, tasksTotal: 26, pctDone: 0, flag: 'Induction started — onboarding tasks still incomplete.' },
+          { name: 'Dr. William Fong', role: 'GP', dept: 'GP', coach: 'Mel Deery', slideStarted: '26 May 2026', firstDay: '24 June 2026', tasksDone: 17, tasksTotal: 40, pctDone: 43, flag: 'Induction started — onboarding tasks still incomplete.' },
+          // This card's own bottom pill reads "Week 5 of 26" (Induction
+          // styling) rather than "First Day: …", with a coloured "Coach"
+          // bullet — the same rendering quirk seen in Report #43.
+          { name: 'Dr. Hayden Henry', role: 'GP', dept: 'GP', coach: 'Mel Deery', slideStarted: '7 May 2026', firstDay: '14 May 2026', tasksDone: 19, tasksTotal: 40, pctDone: 48, flag: 'Induction started — onboarding tasks still incomplete.' },
+        ],
+        // Only Dr. Hayden Henry is dual-listed with Induction this week.
+        induction: [
+          { name: 'Emily Pettett', role: 'Medical Receptionist', dept: 'RECEPTION', coach: 'Megan Wright', firstDay: '13 Apr 2026', weekLabel: 'Week 10 of 26' },
+          { name: 'Lucinda Gonzalez', role: 'Medical Receptionist', dept: 'RECEPTION', coach: 'Megan Wright', firstDay: '13 Apr 2026', weekLabel: 'Week 10 of 26' },
+          { name: 'Dr. Hayden Henry', role: 'GP', dept: 'GP', coach: 'Mel Deery', firstDay: '14 May 2026', weekLabel: 'Week 5 of 26' },
+          { name: 'Joshua Saw', role: 'Junior Finance Executive', dept: 'FINANCE', coach: 'Aiden Chang', firstDay: '1 Apr 2026', weekLabel: 'Week 12 of 26', remote: true, notes: 'Survey scores for Induction Check-Ins: Week 4: 5 / 5!! :)' },
+          { name: 'Aman Singh', role: 'Product Manager', dept: 'PROJECTS & INNOVATION', coach: 'Kenneth Lobo', firstDay: '10 Mar 2026', weekLabel: 'Week 15 of 26', remote: true, notes: 'Three month check in : 4.75 out of 5' },
+        ],
+        // Lisa Martin — see the file header for her earlier appearance
+        // dual-listed in Report #36's Onboarding and Induction columns.
+        offboarding: [
+          { name: 'Lisa Martin', role: 'Site Manager', dept: 'BUSINESS', coach: 'John Deery', offboardStarted: '2 June 2026', lastDay: '5 June 2026', tasksDone: 23, tasksTotal: 26, pctDone: 88 },
         ],
       },
     },

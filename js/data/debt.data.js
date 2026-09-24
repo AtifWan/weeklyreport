@@ -21,10 +21,11 @@
   report's own `note` field.
 
   This section's presence isn't simply "every report from #37 onward":
-  Report #43 (23rd June 2026) — well after #37 — drops the whole section
-  again, exactly like Report #36 did. It resumes the following week in
-  Report #44. Treat each report's own presence/absence as independent
-  rather than assuming a clean cutover.
+  Reports #42 (17th June 2026) and #43 (23rd June 2026) — well after #37 —
+  drop the whole section for two weeks running, exactly like Report #36
+  did. It resumes the following week in Report #44. Treat each report's
+  own presence/absence as independent rather than assuming a clean
+  cutover.
 */
 (function () {
   window.DASHBOARD_DATA = window.DASHBOARD_DATA || {};
@@ -195,6 +196,11 @@
           ],
         },
       ],
+    },
+
+    42: {
+      available: false,
+      note: 'Report #42 (17th June 2026) also drops Debt Management, Payment Processing & Remittance, Doctor Disbursement and Payment Discrepancies entirely — the second week running without this section, alongside Report #43. It resumes in Report #44.',
     },
 
     43: {

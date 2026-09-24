@@ -7,7 +7,7 @@ rest of YourGP's internal tools.
 
 **Phase 1 (this build):** static/mock data display only, hand-extracted from
 real editions of the report — currently Report #56 (22nd September 2026)
-down through #43 (23rd June 2026), plus #36 (6th May 2026), with more
+down through #42 (17th June 2026), plus #36 (6th May 2026), with more
 being added — with a report picker to switch between them. No backend, no
 build step — open `index.html` through a local static server and it
 works.

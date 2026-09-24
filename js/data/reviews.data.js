@@ -33,6 +33,38 @@
       },
     },
 
+    42: {
+      clinics: [
+        { name: 'YourGP@Crace', address: '5 Baratta St, Crace ACT 2911, Australia', rating: 4.7, reviewCount: 1226, rolling20Avg: 4.95, trend: 'unchanged' },
+        { name: 'YourGP@Denman', address: '1B Felstead Vis, Denman Prospect ACT 2611, Australia', rating: 4.8, reviewCount: 384, rolling20Avg: 5, trend: 'unchanged' },
+        { name: 'YourGP@Lyneham', address: '62 Brigalow St, Lyneham ACT 2602, Australia', rating: 4.8, reviewCount: 235, rolling20Avg: 4.8, trend: 'unchanged' },
+      ],
+      weekReviews: [
+        { author: 'Jayshree k', reviewerMeta: 'Local Guide · 16 reviews · 7 photos', rating: 5, when: 'Edited just now', isNew: false, text: 'I have always had a good experience with Dr. Ranasinghe, over the several years in his care, he’s been incredibly knowledgeable and supportive.\n0 stars for the reception/ office staff \u{1F621} , so many unresolved queries, and staff … More', ownerReply: 'Hi Jayshree, thank you for the kind words about Dr Ranasinghe, we’ll make sure he hears them! We’re sorry to hear your experience with our reception team hasn’t matched that standard. Unresolved queries are something we take seriously and we’d really like to make it right. Please reach out to us at https://yourgp.group/contact-us and someone will follow up with you directly.' },
+        { author: 'Marisa', reviewerMeta: '6 reviews', rating: 5, when: 'Edited 2 days ago', isNew: false, text: null, ownerReply: 'Thanks Marisa for the 5 stars yet again! :)' },
+        { author: 'Natasha Neill', reviewerMeta: '3 reviews', rating: 5, when: '5 days ago', isNew: true, text: "Exceptional service . So caring and reassuring for Senior Women's Health" },
+        { author: 'Juliet Reeve', reviewerMeta: '7 reviews', rating: 5, when: '5 days ago', isNew: true, text: 'Have always had great experiences with YourGP@Crace, both with the admin and the medical staff. The premises are easy to find, easy to park (and lots of parking), pleasant waiting areas, and doctors who take good care of me.', ownerReply: 'Hi Juliet, always lovely to hear from a familiar face! So glad the whole experience continues to hit the mark, from parking through to care. Thank you for the kind words.' },
+        { author: 'Lozpeter Jonesbickerton', reviewerMeta: 'Local Guide · 27 reviews · 5 photos', rating: 5, when: '6 days ago', isNew: true, text: null },
+        { author: 'David Ferguson', reviewerMeta: '6 reviews', rating: 5, when: '6 days ago', isNew: true, text: 'Great service, happy and helpful staff made my visit fantastic.', ownerReply: 'Hi David, thank you for the lovely words! So glad the team made your visit a great one.' },
+        { author: 'Alex garnock', reviewerMeta: '2 reviews', rating: 4, when: '6 days ago', isNew: true, text: null },
+        { author: 'Indiana van Arkel', reviewerMeta: '5 reviews', rating: 5, when: '2 days ago', isNew: true, text: 'Thank you to Deb, the phlebotomist, for being the most kind, compassionate, and patient healthcare provider I have ever encountered. I have had my fair share of bad experiences with blood tests (horrible phobia that has always resulted in … More', ownerReply: 'Hi Indiana, what a wonderful thing to share! We’ll make sure Deb hears this - she will be so touched. Thank you for taking the time to write something so heartfelt. \u{1F60A}' },
+        { author: 'Russ Thomas', reviewerMeta: 'Local Guide · 312 reviews · 147 photos', rating: 5, when: '2 days ago', isNew: true, text: null },
+        { author: 'Pauline Wine', reviewerMeta: '5 reviews', rating: 5, when: '5 days ago', isNew: true, text: null, ownerReply: 'Cheers for the 5 stars Pauline! Much appreciated :D' },
+        { author: 'Francis Xavier', reviewerMeta: '1 review', rating: 5, when: '6 days ago', isNew: true, text: 'Compassion and understanding' },
+        { author: 'Jane Harding', reviewerMeta: '2 reviews', rating: 5, when: '6 days ago', isNew: true, text: null },
+      ],
+      documentAudit: {
+        labels: [
+          'R24 (10 Feb)', 'R25 (17 Feb)', 'R26 (24 Feb)', 'R27 (3 Mar)', 'R28 (11 Mar)',
+          'R29 (17 Mar)', 'R30 (27 Mar)', 'R31 (1 Apr)', 'R32 (9 Apr)', 'R33 (14 Apr)',
+          'R34 (21 Apr)', 'R35 (29 Apr)', 'R36 (6 May)', 'R37 (13 May)', 'R38 (19 May)',
+          'R39 (26 May)', 'R40 (3 Jun)', 'R41 (10 Jun)', 'R42 (17 Jun)',
+        ],
+        values: [829, 882, 769, 840, 593, 747, 805, 756, 490, 680, 688, 598, 718, 596, 612, 709, 617, 783, 835],
+        note: 'Imported document volume. Older reports (e.g. Report #36) additionally break this down by upload method (Samantha Uploader / Email / Manual) — not carried into this trend in Phase 1.',
+      },
+    },
+
     43: {
       clinics: [
         { name: 'YourGP@Crace', address: '5 Baratta St, Crace ACT 2911, Australia', rating: 4.8, reviewCount: 1232, rolling20Avg: 4.75, trend: 'decreased' },
