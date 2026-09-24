@@ -1077,25 +1077,53 @@
     closePicker();
     closeDrawer();
 
+    var reg = REG.byNumber[state.reportId];
+    var generatedOn = new Date().toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' });
+
     // A fresh, from-scratch render of every page for the current report —
     // this is also what clears any in-progress search text, status filter
     // or collapsed section, so the export always covers everything rather
     // than whatever was left filtered/collapsed on screen.
     state.overviewFilter = 'all';
-    PAGES.forEach(function (p) {
+    PAGES.forEach(function (p, i) {
       RENDERERS[p]();
       rendered[p] = state.reportId;
-      // Page titles normally live in the topbar, which print hides —
-      // each view needs its own heading so a reader can tell the
-      // sections apart once they're all stacked into one document.
-      document.getElementById('view-' + p).insertAdjacentHTML('afterbegin', '<h1 class="print-section-heading">' + esc(PAGE_TITLES[p][0]) + '</h1>');
+      // Page titles normally live in the topbar, which print hides — each
+      // view needs its own numbered heading (matching the cover page's
+      // contents list) plus a small report/date byline, so a reader
+      // dropped into the middle of the printed document can still tell
+      // which section and which week they're looking at.
+      document.getElementById('view-' + p).insertAdjacentHTML('afterbegin',
+        '<div class="print-section-heading">' +
+        '<span class="psh-num">' + String(i + 1).padStart(2, '0') + '</span>' +
+        '<div><h1>' + esc(PAGE_TITLES[p][0]) + '</h1>' +
+        '<div class="psh-byline">' + esc(reg.label) + ' · ' + esc(reg.dateLabel) + '</div></div>' +
+        '</div>');
     });
 
-    var reg = REG.byNumber[state.reportId];
-    document.getElementById('print-report-header').innerHTML =
-      '<div class="prh-brand">YourGP · Practice Performance Dashboard</div>' +
-      '<div class="prh-report">' + esc(reg.label) + ' · ' + esc(reg.dateLabel) + '</div>' +
-      '<div class="prh-generated">Exported ' + new Date().toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' }) + '</div>';
+    // A real cover page rather than a thin running header — title, report
+    // date, an at-a-glance status count (the same good/average/at-risk
+    // tally Overview's own health strip shows) and a contents list, so
+    // the export reads as a standalone document rather than a printed
+    // web page.
+    var counts = { good: 0, average: 0, atrisk: 0 };
+    D.overview.buildSections(state.reportId).forEach(function (s) {
+      s.cards.forEach(function (c) { if (c.status) counts[c.status]++; });
+    });
+    document.getElementById('print-cover-page').innerHTML =
+      '<div class="pc-brand">YourGP</div>' +
+      '<h1 class="pc-title">Practice Performance Dashboard</h1>' +
+      '<div class="pc-report">' + esc(reg.label) + '</div>' +
+      '<div class="pc-date">' + esc(reg.dateLabel) + '</div>' +
+      '<div class="pc-summary">' +
+      '<div class="pc-stat good"><b>' + counts.good + '</b><span>Good</span></div>' +
+      '<div class="pc-stat average"><b>' + counts.average + '</b><span>Average</span></div>' +
+      '<div class="pc-stat atrisk"><b>' + counts.atrisk + '</b><span>At risk</span></div>' +
+      '</div>' +
+      '<div class="pc-contents"><div class="pc-contents-label">Contents</div><ol>' +
+      PAGES.map(function (p, i) { return '<li><span>' + String(i + 1).padStart(2, '0') + '</span>' + esc(PAGE_TITLES[p][0]) + '</li>'; }).join('') +
+      '</ol></div>' +
+      '<div class="pc-footer">Exported ' + generatedOn + '</div>';
 
     document.body.classList.add('exporting');
     window.print();

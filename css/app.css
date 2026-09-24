@@ -43,7 +43,7 @@
 }
 .export-btn:hover { border-color: var(--accent); color: var(--accent-strong); }
 .export-btn svg { width: 17px; height: 17px; flex: none; }
-.print-report-header { display: none; }
+.print-cover-page { display: none; }
 
 /* ---------- section headers within a page ---------- */
 .section-head {
@@ -552,6 +552,8 @@ button.cal-report .cal-daynum { font-weight: 700; }
    window.print(). Only takes effect together with body.exporting, so an
    ad-hoc Ctrl/Cmd+P still just prints whichever single page is on screen. */
 @media print {
+  @page { size: A4; margin: 16mm 15mm; }
+
   * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
 
   body.exporting .sidebar,
@@ -563,25 +565,81 @@ button.cal-report .cal-daynum { font-weight: 700; }
   body.exporting .section-link,
   body.exporting .dr-chevron { display: none !important; }
 
-  body.exporting .app { display: block; }
+  body.exporting { background: #fff; }
+  body.exporting .app { display: block; background: #fff; }
   body.exporting .main { display: block; }
-  body.exporting .content { max-width: none; padding: 0; margin: 0; }
+  body.exporting .content { max-width: none; padding: 0; margin: 0; background: #fff; }
   body.exporting .section-toggle { cursor: default; }
 
   /* A section left collapsed on screen still has to print in full. */
   body.exporting .collapsible-body[hidden] { display: block !important; }
 
-  body.exporting .print-report-header {
-    display: block; margin-bottom: 24px; padding-bottom: 14px; border-bottom: 2px solid var(--ink);
-  }
-  .prh-brand { font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-muted); }
-  .prh-report { font-family: "Fraunces", serif; font-size: 24px; font-weight: 600; margin-top: 2px; }
-  .prh-generated { font-size: 12px; color: var(--ink-faint); margin-top: 4px; }
+  /* Flatten every card/panel across the whole export: a floating drop
+     shadow and heavily rounded corners read as "screenshot of a web
+     app", not a document. Both tokens cascade into every card style
+     already built on them, so this one override does the whole app. */
+  body.exporting { --shadow: none; --shadow-pop: none; --radius: 6px; --radius-sm: 4px; }
+  body.exporting .tracker-card, body.exporting .person-card, body.exporting .feature-card,
+  body.exporting .clinic-review-card, body.exporting .review-card, body.exporting .light-card,
+  body.exporting .kpi, body.exporting .tcard, body.exporting .panel { border-color: var(--hairline-strong); }
 
-  .print-section-heading {
-    display: block; font-family: "Fraunces", serif; font-size: 21px; font-weight: 600;
-    margin: 0 0 16px; padding-top: 8px;
+  /* Trend charts with more than 8 points switch to a fixed pixel width
+     that scrolls horizontally on screen (chartbox-scroll) — printed,
+     there's no scrolling, so the tail end of every wide chart would
+     otherwise get silently clipped at the page edge. Overriding the
+     inline width back to 100% lets the SVG's own viewBox scale it down
+     to fit, compressed but complete, the same as an 8-point chart. */
+  body.exporting .chartbox-scroll { overflow: visible; background-image: none; }
+  body.exporting .trendchart { width: 100% !important; max-width: 100% !important; }
+
+  /* The 3-bulb plastic traffic light is the single biggest "app UI"
+     tell — swap it for a flat colour swatch, the way a status column in
+     a real report would mark it. */
+  body.exporting .tlight { width: 14px; height: 14px; border-radius: 3px; padding: 0; background: var(--hairline-strong); }
+  body.exporting .tlight i { display: none; }
+  body.exporting .tlight.good { background: var(--tl-good); }
+  body.exporting .tlight.average { background: var(--tl-avg); }
+  body.exporting .tlight.atrisk { background: var(--tl-bad); }
+
+  /* ---------- cover page ---------- */
+  body.exporting .print-cover-page {
+    display: flex; flex-direction: column; height: 245mm; page-break-after: always;
   }
+  .pc-brand { font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-strong); }
+  .pc-title { font-family: "Fraunces", serif; font-size: 34px; font-weight: 600; margin: 10px 0 28px; max-width: 11em; }
+  .pc-report { font-family: "Fraunces", serif; font-size: 22px; font-weight: 600; }
+  .pc-date { font-size: 14px; color: var(--ink-muted); margin-top: 2px; }
+  .pc-summary { display: flex; gap: 12px; margin: 36px 0; }
+  .pc-stat {
+    flex: 1; border: 1px solid var(--hairline-strong); border-top: 3px solid var(--hairline-strong);
+    border-radius: 4px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px;
+  }
+  .pc-stat b { font-size: 30px; line-height: 1; font-variant-numeric: tabular-nums; }
+  .pc-stat span { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; color: var(--ink-muted); }
+  .pc-stat.good { border-top-color: var(--tl-good); }
+  .pc-stat.good b { color: var(--tl-good); }
+  .pc-stat.average { border-top-color: var(--tl-avg); }
+  .pc-stat.average b { color: var(--tl-avg); }
+  .pc-stat.atrisk { border-top-color: var(--tl-bad); }
+  .pc-stat.atrisk b { color: var(--tl-bad); }
+  .pc-contents { margin-top: 8px; }
+  .pc-contents-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-muted); margin-bottom: 10px; }
+  .pc-contents ol { list-style: none; margin: 0; padding: 0; }
+  .pc-contents li {
+    display: flex; gap: 14px; font-size: 15px; font-weight: 600; padding: 9px 0;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .pc-contents li span { color: var(--ink-faint); font-variant-numeric: tabular-nums; }
+  .pc-footer { margin-top: auto; padding-top: 24px; font-size: 12px; color: var(--ink-faint); }
+
+  /* ---------- per-section running heading ---------- */
+  .print-section-heading {
+    display: flex; align-items: baseline; gap: 14px; margin: 0 0 20px; padding-bottom: 14px;
+    border-bottom: 2px solid var(--ink);
+  }
+  .psh-num { font-family: "Fraunces", serif; font-size: 15px; font-weight: 600; color: var(--ink-faint); }
+  .print-section-heading h1 { font-family: "Fraunces", serif; font-size: 22px; font-weight: 600; margin: 0; }
+  .psh-byline { font-size: 12px; color: var(--ink-faint); margin-top: 2px; }
 
   /* All five pages stack into one document instead of only the active one. */
   body.exporting .view { display: block !important; page-break-after: always; }
