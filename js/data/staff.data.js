@@ -27,6 +27,13 @@
     mid-transition double-listing as Report #36's Lisa Martin. The
     Induction stat tile (7) excludes them; the column's own "9 people"
     badge counts all nine cards.
+  - Report #48 (the earliest of this run) already shows the same pattern
+    one level down: three of its five Onboarding cards — Alexandra
+    Cownie, Dr. William Fong, Dr. Hayden Henry — are also in Induction,
+    while Dr Sandeep Pratap and Dr. Kathleen Tong (both with a First Day
+    still a week away) are Onboarding-only. The Induction stat tile (4)
+    counts only the four Induction-only people; the column's own "7
+    people" badge counts all seven cards.
 */
 (function () {
   window.DASHBOARD_DATA = window.DASHBOARD_DATA || {};
@@ -107,6 +114,41 @@
             pctDone: 4,
             remote: true,
           },
+        ],
+      },
+    },
+
+    48: {
+      asOf: 'Report #48 (28th July 2026)',
+      totals: { total: 11, onboarding: 5, induction: 4, offboarding: 2 },
+      linkToLiveDashboard: '#',
+      columns: {
+        onboarding: [
+          { name: 'Dr Sandeep Pratap', role: 'Registrar', dept: 'GP', coach: 'Mel Deery', slideStarted: '15 July 2026', firstDay: '3 Aug 2026', tasksDone: 10, tasksTotal: 43, pctDone: 23, flag: 'Induction started — onboarding tasks still incomplete.' },
+          { name: 'Alexandra Cownie', role: 'Site Manager', dept: 'BUSINESS', coach: 'John Deery', slideStarted: '8 July 2026', firstDay: '15 July 2026', tasksDone: 16, tasksTotal: 33, pctDone: 48, flag: 'Induction started — onboarding tasks still incomplete.' },
+          { name: 'Dr. Kathleen Tong', role: 'JMO Doctor', dept: 'GP', coach: 'Mel Deery', slideStarted: '23 June 2026', firstDay: '3 Aug 2026', tasksDone: 4, tasksTotal: 21, pctDone: 19, flag: 'Induction started — onboarding tasks still incomplete.' },
+          { name: 'Dr. William Fong', role: 'GP', dept: 'GP', coach: 'Mel Deery', slideStarted: '26 May 2026', firstDay: '24 June 2026', tasksDone: 31, tasksTotal: 43, pctDone: 72, flag: 'Induction started — onboarding tasks still incomplete.' },
+          { name: 'Dr. Hayden Henry', role: 'GP', dept: 'GP', coach: 'Mel Deery', slideStarted: '7 May 2026', firstDay: '14 May 2026', tasksDone: 28, tasksTotal: 43, pctDone: 65, flag: 'Induction started — onboarding tasks still incomplete.' },
+        ],
+        // Alexandra Cownie, Dr. William Fong and Dr. Hayden Henry appear
+        // here AND in Onboarding above — same mid-transition double
+        // listing as Reports #36/#52. Dr Sandeep Pratap and Dr. Kathleen
+        // Tong don't join Induction until Report #49 (their First Day of
+        // Work is still a week away here). This column's own "7 people"
+        // badge counts all seven cards; the stat tile above counts only
+        // the four Induction-only people.
+        induction: [
+          { name: 'Emily Pettett', role: 'Medical Receptionist', dept: 'RECEPTION', coach: 'Megan Wright', firstDay: '13 Apr 2026', weekLabel: 'Week 16 of 26' },
+          { name: 'Alexandra Cownie', role: 'Site Manager', dept: 'BUSINESS', coach: 'John Deery', firstDay: '15 July 2026', weekLabel: 'Week 2 of 26' },
+          { name: 'Lucinda Gonzalez', role: 'Medical Receptionist', dept: 'RECEPTION', coach: 'Megan Wright', firstDay: '13 Apr 2026', weekLabel: 'Week 16 of 26' },
+          { name: 'Joshua Saw', role: 'Junior Finance Executive', dept: 'FINANCE', coach: 'Aiden Chang', firstDay: '1 Apr 2026', weekLabel: 'Week 17 of 26', remote: true, notes: 'Survey scores for Induction Check-Ins: 3 month check in : 4.5 / 5!! :)' },
+          { name: 'Dr. William Fong', role: 'GP', dept: 'GP', coach: 'Mel Deery', firstDay: '24 June 2026', weekLabel: 'Week 5 of 26' },
+          { name: 'Dr. Hayden Henry', role: 'GP', dept: 'GP', coach: 'Mel Deery', firstDay: '14 May 2026', weekLabel: 'Week 11 of 26' },
+          { name: 'Jasmina Soldolovic', role: 'Medical Receptionist', dept: 'RECEPTION', coach: 'Megan Wright', firstDay: '29 June 2026', weekLabel: 'Week 5 of 26' },
+        ],
+        offboarding: [
+          { name: 'Simon Sinclair', role: 'GP', dept: 'GP', coach: 'Mel Deery', offboardStarted: '9 July 2026', lastDay: '13 July 2026', tasksDone: 0, tasksTotal: 4, pctDone: 0 },
+          { name: 'Rachel Liang', role: 'GP', dept: 'GP', coach: 'Mel Deery', offboardStarted: '8 July 2026', lastDay: '13 June 2026', tasksDone: 2, tasksTotal: 4, pctDone: 50 },
         ],
       },
     },
