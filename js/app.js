@@ -708,10 +708,14 @@
           return '<tr><td class="strong">' + esc(c.clinic) + '</td><td class="r num">' + c.patients + '</td><td class="r num">' + money(c.amount) + '</td></tr>';
         }).join('') +
         '</tbody></table></div>' +
-        '<div class="grid2">' +
-        '<div><h3 class="chart-title">Total patients (last 4 reports)</h3>' + barChartSVG({ labels: pc.trend4.labels, values: pc.trend4.patients }, { width: 460 }) + '</div>' +
-        '<div><h3 class="chart-title">Total rebate amount (last 4 reports)</h3>' + barChartSVG({ labels: pc.trend4.labels, values: pc.trend4.amounts }, { width: 460, formatValue: moneyCompact }) + '</div>' +
-        '</div>' +
+        // Report #53 is missing this pair of 4-report trend charts
+        // entirely (its own deck only has the table above) — trend4 is
+        // optional, and its section is simply skipped when absent rather
+        // than rendering charts with no data.
+        (pc.trend4 ? '<div class="grid2">' +
+          '<div><h3 class="chart-title">Total patients (last 4 reports)</h3>' + barChartSVG({ labels: pc.trend4.labels, values: pc.trend4.patients }, { width: 460 }) + '</div>' +
+          '<div><h3 class="chart-title">Total rebate amount (last 4 reports)</h3>' + barChartSVG({ labels: pc.trend4.labels, values: pc.trend4.amounts }, { width: 460, formatValue: moneyCompact }) + '</div>' +
+          '</div>' : '') +
         (pc.note ? '<p class="foot-note">' + esc(pc.note) + '</p>' : '') +
         '</div>' + pcsh.closeTag;
     } else {
