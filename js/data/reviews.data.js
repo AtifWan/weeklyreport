@@ -33,6 +33,31 @@
       },
     },
 
+    51: {
+      clinics: [
+        { name: 'YourGP@Crace', address: '5 Baratta St, Crace ACT 2911, Australia', rating: 4.7, reviewCount: 1266, rolling20Avg: 4.95, trend: 'increased' },
+        { name: 'YourGP@Denman', address: '1B Felstead Vis, Denman Prospect ACT 2611, Australia', rating: 4.8, reviewCount: 393, rolling20Avg: 5, trend: 'unchanged' },
+        { name: 'YourGP@Lyneham', address: '62 Brigalow St, Lyneham ACT 2602, Australia', rating: 4.8, reviewCount: 236, rolling20Avg: 4.8, trend: 'unchanged' },
+      ],
+      weekReviews: [
+        { author: 'Helen Woittiez', reviewerMeta: 'Local Guide · 21 reviews', rating: 5, when: '6 minutes ago', isNew: true, text: 'I had an appointment with Dr Tom Wigglesworth. He was thorough, checked and explained everything, answered my questions and gave me plenty of time. He is kind and understanding.' },
+        { author: 'Susan Murray', reviewerMeta: '6 reviews', rating: 5, when: '3 days ago', isNew: true, text: null, ownerReply: 'Cheers for the 5 star review Susan! :)' },
+        { author: 'Kerry Boden', reviewerMeta: '2 reviews', rating: 4, when: '3 days ago', isNew: true, text: null, ownerReply: 'Hi Kerry, thank you for the 4 stars! We appreciate you taking the time.' },
+        { author: 'Sheree Bradley', reviewerMeta: '1 review', rating: 5, when: '4 days ago', isNew: true, text: 'Staff and doctors are friendly. I had a good experience with my visit \u{1F60A}', ownerReply: 'Hi Sheree, so glad your visit went well! Thank you for the kind words.' },
+        { author: 'Danielle Lamothe', reviewerMeta: '3 reviews', rating: 5, when: '4 days ago', isNew: true, text: null },
+      ],
+      documentAudit: {
+        labels: [
+          'R33 (14 Apr)', 'R34 (21 Apr)', 'R35 (29 Apr)', 'R36 (6 May)', 'R37 (13 May)',
+          'R38 (19 May)', 'R39 (26 May)', 'R40 (3 Jun)', 'R41 (10 Jun)', 'R42 (17 Jun)',
+          'R43 (23 Jun)', 'R44 (30 Jun)', 'R45 (7 Jul)', 'R46 (14 Jul)', 'R47 (21 Jul)',
+          'R48 (28 Jul)', 'R49 (4 Aug)', 'R50 (11 Aug)', 'R51 (18 Aug)',
+        ],
+        values: [680, 688, 598, 718, 596, 612, 709, 617, 783, 835, 778, 683, 669, 719, 655, 877, 732, 775, 790],
+        note: 'Imported document volume. Older reports (e.g. Report #36) additionally break this down by upload method (Samantha Uploader / Email / Manual) — not carried into this trend in Phase 1.',
+      },
+    },
+
     52: {
       clinics: [
         { name: 'YourGP@Crace', address: '5 Baratta St, Crace ACT 2911, Australia', rating: 4.8, reviewCount: 1271, rolling20Avg: 4.95, trend: 'unchanged' },
