@@ -46,6 +46,19 @@
     Aman Singh, Jasmina Soldolovic). Total staff is 12 here, one more
     than every other report in this run, purely because Aman Singh is
     still present.
+  - Report #46 (one report before #47, the earliest in this run) has a
+    different Onboarding/Induction combination again: Dr Sandeep Pratap
+    isn't there at all yet (his own SLIDE Started date, 15 July 2026, is
+    the day after this 14th July snapshot), while Jasmina Sodolovic
+    (spelled without the "l" in this edition's own printed card, unlike
+    every other report's "Soldolovic") is dual-listed at 96% onboarding
+    tasks done — she graduates out of Onboarding by Report #47, the
+    mirror image of Dr Sandeep Pratap and Dr. Kathleen Tong joining it a
+    week later. The three dual-listed people here are Jasmina Sodolovic,
+    Dr. William Fong and Dr. Hayden Henry; Alexandra Cownie and
+    Dr. Kathleen Tong are Onboarding-only. Induction column badge: "7
+    people"; stat tile (4) counts the four Induction-only people (Emily
+    Pettett, Lucinda Gonzalez, Joshua Saw, Aman Singh).
 */
 (function () {
   window.DASHBOARD_DATA = window.DASHBOARD_DATA || {};
@@ -126,6 +139,39 @@
             pctDone: 4,
             remote: true,
           },
+        ],
+      },
+    },
+
+    46: {
+      asOf: 'Report #46 (14th July 2026)',
+      totals: { total: 11, onboarding: 5, induction: 4, offboarding: 2 },
+      linkToLiveDashboard: '#',
+      columns: {
+        onboarding: [
+          { name: 'Alexandra Cownie', role: 'Site Manager', dept: 'BUSINESS', coach: 'John Deery', slideStarted: '8 July 2026', firstDay: '15 July 2026', tasksDone: 12, tasksTotal: 33, pctDone: 36, flag: 'Induction started — onboarding tasks still incomplete.' },
+          { name: 'Dr. Kathleen Tong', role: 'JMO Doctor', dept: 'GP', coach: 'Mel Deery', slideStarted: '23 June 2026', firstDay: '3 Aug 2026', tasksDone: 0, tasksTotal: 21, pctDone: 0, flag: 'Induction started — onboarding tasks still incomplete.' },
+          { name: 'Jasmina Sodolovic', role: 'Medical Receptionist', dept: 'RECEPTION', coach: 'Megan Wright', slideStarted: '12 June 2026', firstDay: '29 June 2026', tasksDone: 25, tasksTotal: 26, pctDone: 96, flag: 'Induction started — onboarding tasks still incomplete.' },
+          { name: 'Dr. William Fong', role: 'GP', dept: 'GP', coach: 'Mel Deery', slideStarted: '26 May 2026', firstDay: '24 June 2026', tasksDone: 31, tasksTotal: 43, pctDone: 72, flag: 'Induction started — onboarding tasks still incomplete.' },
+          { name: 'Dr. Hayden Henry', role: 'GP', dept: 'GP', coach: 'Mel Deery', slideStarted: '7 May 2026', firstDay: '14 May 2026', tasksDone: 28, tasksTotal: 43, pctDone: 65, flag: 'Induction started — onboarding tasks still incomplete.' },
+        ],
+        // Jasmina Sodolovic, Dr. William Fong and Dr. Hayden Henry appear
+        // here AND in Induction below — see the file header for how this
+        // report's own dual-listed combination differs from Report #47's.
+        // This column's own "7 people" badge counts all seven cards; the
+        // stat tile above counts only the four Induction-only people.
+        induction: [
+          { name: 'Emily Pettett', role: 'Medical Receptionist', dept: 'RECEPTION', coach: 'Megan Wright', firstDay: '13 Apr 2026', weekLabel: 'Week 14 of 26' },
+          { name: 'Lucinda Gonzalez', role: 'Medical Receptionist', dept: 'RECEPTION', coach: 'Megan Wright', firstDay: '13 Apr 2026', weekLabel: 'Week 14 of 26' },
+          { name: 'Jasmina Sodolovic', role: 'Medical Receptionist', dept: 'RECEPTION', coach: 'Megan Wright', firstDay: '29 June 2026', weekLabel: 'Week 3 of 26', notes: 'Coach-Created: Xero account access has been created for the employee.' },
+          { name: 'Joshua Saw', role: 'Junior Finance Executive', dept: 'FINANCE', coach: 'Aiden Chang', firstDay: '1 Apr 2026', weekLabel: 'Week 15 of 26', remote: true, notes: 'Survey scores for Induction Check-Ins: 3 month check in : 4.5 / 5!! :)' },
+          { name: 'Dr. William Fong', role: 'GP', dept: 'GP', coach: 'Mel Deery', firstDay: '24 June 2026', weekLabel: 'Week 3 of 26' },
+          { name: 'Aman Singh', role: 'Product Manager', dept: 'PROJECTS & INNOVATION', coach: 'Kenneth Lobo', firstDay: '10 Mar 2026', weekLabel: 'Week 19 of 26', remote: true, notes: 'Three month check in : 4.75 out of 5' },
+          { name: 'Dr. Hayden Henry', role: 'GP', dept: 'GP', coach: 'Mel Deery', firstDay: '14 May 2026', weekLabel: 'Week 9 of 26' },
+        ],
+        offboarding: [
+          { name: 'Simon Sinclair', role: 'GP', dept: 'GP', coach: 'Mel Deery', offboardStarted: '9 July 2026', lastDay: '13 July 2026', tasksDone: 0, tasksTotal: 4, pctDone: 0 },
+          { name: 'Rachel Liang', role: 'GP', dept: 'GP', coach: 'Mel Deery', offboardStarted: '8 July 2026', lastDay: '13 June 2026', tasksDone: 0, tasksTotal: 4, pctDone: 0 },
         ],
       },
     },

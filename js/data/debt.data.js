@@ -191,6 +191,180 @@
       ],
     },
 
+    46: {
+      available: true,
+      asOf: 'Report #46 (14th July 2026)',
+      note: 'Debt Management, Payment Processing & Remittance, Doctor Disbursement and Payment Discrepancies are a newer addition to this report — they do not appear in editions before Report #37 (13th May 2026); Report #36 (6th May 2026) has none of this section.',
+      // This edition's own cards print a "2 weeks ago … Last week" strip
+      // (2 historical icons + current) — one week narrower again than
+      // Report #47's 3-icon strip, following the same growing-window
+      // pattern documented on Report #47's own block. Transcribed as
+      // printed (3-element history arrays here).
+      groups: [
+        {
+          id: 'debt-management',
+          title: 'Debt Management (3rd Party Debt)',
+          trackers: [
+            {
+              id: 'debt-90-trend',
+              label: '90+ Day Debt Trend',
+              status: 'average',
+              current: 'Stable',
+              previous: null,
+              target: 'Reduced',
+              description: 'Tracks if 90+ day debt is growing or shrinking week on week. Rising debt means we need to collect harder.',
+              history5: ['good', 'atrisk', 'average'],
+            },
+            {
+              id: 'debt-90-cleanup',
+              label: '90+ Day Pending Practice Team Cleanup',
+              status: 'atrisk',
+              current: 'More than 50%',
+              previous: null,
+              target: 'Less than 20%',
+              description: '90+ day invoices stuck waiting on other teams (docs or write-off approvals).',
+              history5: ['atrisk', 'atrisk', 'atrisk'],
+            },
+            {
+              id: 'debt-90-actioned',
+              label: '90+ Day Invoices Actioned with last follow up not more than 1 month',
+              status: 'average',
+              current: '80%-95%',
+              previous: null,
+              target: 'More than 95%.',
+              description: "Checks every 90+ day invoice has been followed up in the last month. No recent contact = at risk of becoming unrecoverable.",
+              history5: ['average', 'average', 'average'],
+            },
+          ],
+        },
+        {
+          id: 'payment-processing',
+          title: 'Payment Processing & Remittance',
+          trackers: [
+            {
+              id: 'remittance-attend-to-time',
+              label: 'All Remittance Attend-To Time',
+              status: 'good',
+              current: '< 2 Days',
+              previous: null,
+              target: 'Less than 2 Days',
+              description: 'How fast remittances get actioned. Must start within 2 days, even if full resolution takes longer.',
+              history5: ['good', 'good', 'good'],
+            },
+            {
+              id: 'pending-investigation-remittances',
+              label: 'Pending Investigation Remittances',
+              status: 'atrisk',
+              current: '> 20',
+              previous: null,
+              target: 'Less than 10',
+              description: 'Remittances still under investigation and not yet cleared.',
+              history5: ['atrisk', 'atrisk', 'atrisk'],
+            },
+            {
+              id: 'payment-sources-actioned',
+              label: 'All Payment sources actioned (Cloop, GP Xero, Tyro Health)',
+              status: 'good',
+              current: '100%',
+              previous: null,
+              target: '100%',
+              description: 'Confirms all payment channels (Cloop, GP Xero, Tyro Health) were processed this period. Red means one was missed or is behind.',
+              history5: ['good', 'good', 'good'],
+            },
+            {
+              id: 'upstream-errors-rework',
+              label: 'Upstream Errors – Rework Items',
+              status: 'atrisk',
+              current: '> 5',
+              previous: null,
+              target: '0-2',
+              description: 'Errors from the source (duplicate billing, wrong invoices) causing extra rework. High numbers mean root cause needs fixing.',
+              history5: ['atrisk', 'atrisk', 'atrisk'],
+            },
+          ],
+        },
+        {
+          id: 'doctor-disbursement',
+          title: 'Doctor Disbursement',
+          trackers: [
+            {
+              id: 'doctor-payments-on-schedule',
+              label: 'Doctor Payments Disbursed on Schedule with No Critical Issues',
+              status: 'average',
+              current: 'Minor hiccup(s), resolved post-payment',
+              previous: null,
+              target: '100%',
+              description: 'Doctors get paid on time with no major issues. Small hiccups are fine if fixed after payment, but we still flag them to stop them recurring.',
+              history5: ['atrisk', 'average', 'average'],
+            },
+            {
+              id: 'payment-errors-discovered',
+              label: 'Payment Errors Discovered',
+              status: 'average',
+              current: '6-14',
+              previous: null,
+              target: 'Less than 5',
+              description: 'Payment mistakes found after money is sent (wrong amount/account). Even one needs fixing, so we keep this near zero.',
+              history5: ['atrisk', 'atrisk', 'average'],
+            },
+            {
+              id: 'critical-payment-errors',
+              label: 'Critical Payment Errors',
+              status: 'average',
+              current: '1-5',
+              previous: null,
+              target: '0',
+              description: "The worst mistakes: wrong account, missing details we can't trace, or double-charged patients. High risk to trust and finances.",
+              // Report #47's own reading of this same historical window
+              // shows its "3 weeks ago" slot (this report's own oldest
+              // week) as at-risk rather than average — a genuine
+              // source-level inconsistency between the two reports, kept
+              // as each report printed it rather than reconciled (see the
+              // Payment Errors Discovered discrepancy already documented
+              // between Reports #53/#54 for the same kind of case).
+              history5: ['average', 'average', 'average'],
+            },
+          ],
+        },
+        {
+          id: 'payment-discrepancies',
+          title: 'Payment Discrepancies',
+          trackers: [
+            {
+              id: 'open-cases-outstanding',
+              label: 'Open Cases Outstanding',
+              status: 'average',
+              current: '10-19',
+              previous: null,
+              target: 'Less than 10',
+              description: 'Number of unresolved payment issues. Too many = growing backlog, affecting cash records and doctor trust.',
+              history5: ['atrisk', 'average', 'average'],
+            },
+            {
+              id: 'average-age-open-cases',
+              label: 'Average Age of Open Cases',
+              status: 'atrisk',
+              current: '>14 Days',
+              previous: null,
+              target: 'Less than 7 days',
+              description: 'How long cases stay unresolved on average. Older cases = harder fixes, slower investigations.',
+              history5: ['atrisk', 'atrisk', 'atrisk'],
+            },
+            {
+              id: 'backlog-trend',
+              label: 'Backlog Trend',
+              status: 'good',
+              current: 'Reducing',
+              previous: null,
+              target: 'Reducing',
+              description: 'Whether the backlog is growing or shrinking. Should always trend down.',
+              history5: ['good', 'good', 'good'],
+            },
+          ],
+        },
+      ],
+    },
+
     47: {
       available: true,
       asOf: 'Report #47 (21st July 2026)',

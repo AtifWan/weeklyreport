@@ -219,6 +219,172 @@
       hotdocCommentary: null,
     },
 
+    46: {
+      queueTrackers: [
+        {
+          id: 'medicare-rejections',
+          label: 'Medicare Rejections',
+          status: 'good',
+          current: 2,
+          previous: 0,
+          target: '0 claims older than 7 days.',
+          description: null,
+          history5: ['average', 'average', 'good', 'average', 'good'],
+          trend: trend(weekLabels(28, 46), [4, 2, 9, 6, 4, 2, 11, 13, 13, 24, 26, 2, 2, 3, 2, 0, 4, 0, 2]),
+        },
+        {
+          id: 'uncompleted-appointments',
+          label: 'Uncompleted Appointments',
+          status: 'good',
+          current: 0,
+          previous: 1,
+          target: '0.',
+          description: null,
+          history5: ['average', 'average', 'good', 'average', 'average'],
+          trend: trend(weekLabels(28, 46), [3, 6, 6, 2, 0, 0, 3, 6, 3, 22, 3, 0, 2, 3, 4, 0, 1, 1, 0]),
+        },
+        {
+          id: 'held-billings',
+          label: 'Held Billings',
+          status: 'good',
+          current: 3,
+          previous: 5,
+          target: 'None over 14 days.',
+          description: null,
+          history5: ['average', 'average', 'good', 'good', 'good'],
+          trend: trend(weekLabels(28, 46), [12, 9, 21, 9, 9, 14, 15, 11, 14, 12, 6, 11, 8, 6, 6, 6, 3, 5, 3]),
+        },
+        {
+          id: 'reception-to-advise',
+          label: 'Reception to Advise',
+          status: 'good',
+          current: 0,
+          previous: 0,
+          target: 'All entries should have a call daily. No RTAs older than a week.',
+          description: null,
+          history5: ['average', 'good', 'average', 'good', 'good'],
+          trend: trend(weekLabels(28, 46), [5, 17, 6, 8, 5, 0, 2, 2, 4, 2, 1, 3, 2, 5, 2, 2, 1, 0, 0]),
+        },
+        {
+          id: 'unallocated-reports',
+          label: 'Unallocated Reports',
+          status: 'good',
+          current: 0,
+          previous: 0,
+          target: 'Nothing should be over 1 day old.',
+          description: null,
+          history5: ['average', 'average', 'good', 'good', 'good'],
+          // The source chart also plots a second "Age of oldest report"
+          // series alongside this one on the same colour-cycling-legend
+          // layout as Report #36's own Unallocated Reports chart — not
+          // carried into this trend (no other loaded report tracks that
+          // second series for this tracker either).
+          trend: trend(weekLabels(28, 46), [56, 23, 1, 44, 66, 20, 70, 80, 67, 0, 0, 0, 0, 2, 1, 0, 0, 0, 0]),
+        },
+        {
+          id: 'ereferrals-out',
+          label: 'eReferrals Out',
+          status: 'good',
+          current: 0,
+          previous: 0,
+          target: 'All need to be actioned within 7 days.',
+          description: null,
+          history5: ['good', 'good', 'good', 'good', 'good'],
+          trend: trend(weekLabels(28, 46), [0, 0, 3, 7, 14, 0, 7, 18, 26, 25, 0, 0, 0, 2, 3, 0, 0, 0, 0]),
+          trendSecondary: {
+            name: 'Age of oldest eReferral (days)',
+            values: [0, 0, 10, 15, 23, 0, 8, 16, 23, 30, 0, 0, 0, 7, 6, 0, 0, 0, 0],
+          },
+        },
+      ],
+
+      perClinicFolders: [
+        {
+          id: 'faxes-out-folder',
+          label: 'Faxes Out Folder',
+          current: 0,
+          previous: 0,
+          target: 0,
+          status: 'good',
+          history5: ['average', 'average', 'good', 'good', 'good'],
+          clinics: [
+            { clinic: 'Crace', current: 0, previous: 0, status: 'good', history4: ['good', 'good', 'good', 'good'] },
+            { clinic: 'Denman', current: 0, previous: 0, status: 'good', history4: ['average', 'good', 'good', 'good'] },
+            { clinic: 'Lyneham', current: 0, previous: 0, status: 'good', history4: ['good', 'good', 'good', 'good'] },
+          ],
+        },
+        {
+          id: 'direct-to-patient-file-folder',
+          label: 'Direct to Patient File Folder',
+          current: 0,
+          previous: 0,
+          target: 0,
+          clinics: [
+            { clinic: 'Crace', current: 0, previous: 2, status: 'good', history4: ['average', 'average', 'average', 'good'] },
+            { clinic: 'Denman', current: 0, previous: 0, status: 'good', history4: ['average', 'good', 'good', 'good'] },
+            { clinic: 'Lyneham', current: 0, previous: 0, status: 'good', history4: ['good', 'good', 'good', 'good'] },
+          ],
+        },
+      ],
+
+      // No Patient Claiming section in this edition either — same as
+      // Reports #47/#48/#49/#50/#51.
+      patientClaiming: null,
+
+      atAGlance: [
+        { id: 'doctor-to-advise', label: 'Doctor to Advise (Nil)', value: 0, status: 'good' },
+        { id: 'urgent-unbooked', label: 'Urgent (Unbooked) Appointments (Nil)', value: 0, status: 'good' },
+        { id: 'receptionist-to-advise', label: 'Receptionist to Advise (Contacted)', value: 0, status: 'good' },
+        {
+          id: 'healthlink-forms-parked',
+          label: 'Healthlink Forms in Parked',
+          value: null,
+          status: null,
+          olderReportOnly: true,
+          note: 'Shown in Report #36 (6th May 2026) as 12; dropped from the "At a Glance" tile by Report #46 and every report since.',
+        },
+      ],
+
+      hotdocNuas: [
+        {
+          id: 'hotdoc-to-action',
+          label: 'To Action',
+          status: 'atrisk',
+          current: 28,
+          previous: null,
+          target: 'Less than 5.',
+          trend: trend(weekLabels(28, 46), [2, 10, 2, 20, 1, 4, 1, 0, 5, 7, 0, 0, 25, 5, 9, 6, 6, 1, 28]),
+        },
+        {
+          id: 'hotdoc-to-call',
+          label: 'To Call',
+          status: 'atrisk',
+          current: 107,
+          previous: null,
+          target: 'Less than 50.',
+          trend: trend(weekLabels(28, 46), [176, 120, 149, 165, 178, 131, 58, 70, 76, 87, 98, 112, 140, 138, 78, 79, 111, 113, 107]),
+        },
+        {
+          id: 'hotdoc-unresolved',
+          label: 'Unresolved',
+          status: 'good',
+          current: 3,
+          previous: null,
+          target: 'Less than 40.',
+          // This report's own "Unresolved" trend chart is one week
+          // stale in the source itself — it plots Report #27 through
+          // #45 rather than #28 through #46 (there's even a duplicate,
+          // identically-stale copy of the same chart on its own page,
+          // mislabelled with the "Keeping an eye…" header used
+          // elsewhere in this deck for the Document Audit and Staff
+          // screenshots). Transcribed as printed rather than appending a
+          // guessed value for Report #46 itself.
+          trend: trend(weekLabels(27, 45), [21, 18, 11, 18, 23, 24, 11, 8, 14, 19, 23, 33, 30, 21, 21, 29, 32, 0, 1]),
+        },
+      ],
+      hotdocCommentary: 'The trend requires some attention.',
+    },
+
     47: {
       queueTrackers: [
         {
