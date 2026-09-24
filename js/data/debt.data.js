@@ -191,6 +191,176 @@
       ],
     },
 
+    44: {
+      available: true,
+      asOf: 'Report #44 (30th June 2026)',
+      note: 'Debt Management, Payment Processing & Remittance, Doctor Disbursement and Payment Discrepancies are a newer addition to this report — they do not appear in editions before Report #37 (13th May 2026); Report #36 (6th May 2026) has none of this section.',
+      // The earliest edition of this section in the loaded set: these
+      // cards print no historical reference at all, just the current
+      // traffic light — one narrower again than Report #45's own single
+      // "Last week" circle, continuing that report's own documented
+      // narrowing-window pattern back to its start. Transcribed as a
+      // single-element history (this report's own current only). All 13
+      // trackers verified exactly against Report #45's own first history
+      // element.
+      groups: [
+        {
+          id: 'debt-management',
+          title: 'Debt Management (3rd Party Debt)',
+          trackers: [
+            {
+              id: 'debt-90-trend',
+              label: '90+ Day Debt Trend',
+              status: 'good',
+              current: 'Reduced from prior week',
+              previous: null,
+              target: 'Reduced',
+              description: 'Tracks whether the 90+ day debt balance is growing or shrinking week on week. Rising debt signals collection effort needs to increase or changed.',
+              history5: ['good'],
+            },
+            {
+              id: 'debt-90-cleanup',
+              label: '90+ Day Pending Practice Team Cleanup',
+              status: 'atrisk',
+              current: 'More than 50%',
+              previous: null,
+              target: 'Less than 20%',
+              description: 'Counts 90+ day invoices waiting on other teams to action (e.g. provide documentation or approve write-offs).',
+              history5: ['atrisk'],
+            },
+            {
+              id: 'debt-90-actioned',
+              label: '90+ Day Invoices Actioned with last follow up not more than 1 month',
+              status: 'average',
+              current: '80%-95%',
+              previous: null,
+              target: 'More than 95%.',
+              description: 'Checks that every invoice aged 90+ days has had a follow-up within the last month. Invoices with no recent contact are at risk of becoming unrecoverable.',
+              history5: ['average'],
+            },
+          ],
+        },
+        {
+          id: 'payment-processing',
+          title: 'Payment Processing & Remittance',
+          trackers: [
+            {
+              id: 'remittance-attend-to-time',
+              label: 'All Remittance Attend-To Time',
+              status: 'good',
+              current: '< 2 Days',
+              previous: null,
+              target: 'Less than 2 Days',
+              description: 'Measures how quickly Leh Peng attends to (actions, allocates, or flags) each incoming remittance. A remittance can take longer to fully resolve but must be attended to within 2 days of receipt.',
+              history5: ['good'],
+            },
+            {
+              id: 'pending-investigation-remittances',
+              label: 'Pending Investigation Remittances',
+              status: 'atrisk',
+              current: '> 20',
+              previous: null,
+              target: 'Less than 10',
+              description: 'Number of remittances currently sitting in investigation (unidentified payer, missing advice, queried with insurer). These are expected; the threshold ensures the backlog stays manageable.',
+              history5: ['atrisk'],
+            },
+            {
+              id: 'payment-sources-actioned',
+              label: 'All Payment sources actioned (Cloop, GP Xero, Tyro Health)',
+              status: 'good',
+              current: '100%',
+              previous: null,
+              target: '100%',
+              description: 'Confirms all payment sources — Cloop, all GP Xero accounts, and Tyro Health — have been actioned each period. A red here means at least one payment channel has been missed or is behind.',
+              history5: ['good'],
+            },
+            {
+              id: 'upstream-errors-rework',
+              label: 'Upstream Errors – Rework Items',
+              status: 'atrisk',
+              current: '>5',
+              previous: null,
+              target: '0-2',
+              description: 'Counts errors originating from the source (e.g. duplicate billing, incorrect invoicing) that create extra work such as refunds, credits, or corrections. High numbers signal the need to address root causes upstream.',
+              history5: ['atrisk'],
+            },
+          ],
+        },
+        {
+          id: 'doctor-disbursement',
+          title: 'Doctor Disbursement',
+          trackers: [
+            {
+              id: 'doctor-payments-on-schedule',
+              label: 'Doctor Payments Disbursed on Schedule with No Critical Issues',
+              status: 'atrisk',
+              current: 'Critical Issue / Error affected doctor payment',
+              previous: null,
+              target: '100%',
+              description: 'This metric tracks whether disbursements went out on schedule and without critical problems. Minor hiccups are acceptable if investigated and resolved post-payment with no impact to the doctor but should be highlighted and prevented in the future.',
+              history5: ['atrisk'],
+            },
+            {
+              id: 'payment-errors-discovered',
+              label: 'Payment Errors Discovered',
+              status: 'atrisk',
+              current: '>15',
+              previous: null,
+              target: 'Less than 5',
+              description: 'Counts payment errors identified after disbursement (e.g. incorrect amount, wrong account). Even one error requires investigation and correction, so the threshold is very tight.',
+              history5: ['atrisk'],
+            },
+            {
+              id: 'critical-payment-errors',
+              label: 'Critical Payment Errors',
+              status: 'average',
+              current: '1-5',
+              previous: null,
+              target: '0',
+              description: "Tracks the most serious payment failures: payments sent to the wrong account (e.g. receptionist error entering wrong MID), a transaction cannot be investigated due to missing payment references, or patients double-charged. These carry compliance, financial, and patient trust risk.",
+              history5: ['average'],
+            },
+          ],
+        },
+        {
+          id: 'payment-discrepancies',
+          title: 'Payment Discrepancies',
+          trackers: [
+            {
+              id: 'open-cases-outstanding',
+              label: 'Open Cases Outstanding',
+              status: 'atrisk',
+              current: '>20',
+              previous: null,
+              target: 'Less than 10',
+              description: 'Total number of open payment discrepancy cases being worked. A high count means a growing backlog that may affect cash reconciliation and doctor relationships.',
+              history5: ['atrisk'],
+            },
+            {
+              id: 'average-age-open-cases',
+              label: 'Average Age of Open Cases',
+              status: 'atrisk',
+              current: '>14 Days',
+              previous: null,
+              target: 'Less than 7 days',
+              description: 'Average number of days open cases have been sitting unresolved. Older cases are harder to resolve and signal that investigations are stalling.',
+              history5: ['atrisk'],
+            },
+            {
+              id: 'backlog-trend',
+              label: 'Backlog Trend',
+              status: 'good',
+              current: 'Reducing',
+              previous: null,
+              target: 'Reducing',
+              description: 'Whether the overall discrepancy backlog is growing or shrinking. Even if individual cases take time, the trend should always be moving toward resolution.',
+              history5: ['good'],
+            },
+          ],
+        },
+      ],
+    },
+
     45: {
       available: true,
       asOf: 'Report #45 (7th July 2026)',

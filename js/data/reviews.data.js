@@ -33,6 +33,38 @@
       },
     },
 
+    44: {
+      clinics: [
+        { name: 'YourGP@Crace', address: '5 Baratta St, Crace ACT 2911, Australia', rating: 4.8, reviewCount: 1239, rolling20Avg: 4.75, trend: 'unchanged' },
+        { name: 'YourGP@Denman', address: '1B Felstead Vis, Denman Prospect ACT 2611, Australia', rating: 4.8, reviewCount: 385, rolling20Avg: 5, trend: 'unchanged' },
+        { name: 'YourGP@Lyneham', address: '62 Brigalow St, Lyneham ACT 2602, Australia', rating: 4.8, reviewCount: 235, rolling20Avg: 4.8, trend: 'unchanged' },
+      ],
+      weekReviews: [
+        { author: 'Gabrielle Adamow', reviewerMeta: '4 reviews', rating: 5, when: 'Edited an hour ago', isNew: false, text: null, ownerReply: 'Thanks for the 5 stars again Gabrielle! :D Appreciate~' },
+        { author: 'Christopher Wall', reviewerMeta: 'Local Guide · 8 reviews · 16 photos', rating: 5, when: '2 hours ago', isNew: true, text: 'This is my second appointment with Dr Krystel Chin and I have found both the practice and Dr Chin to be excellent in all respects giving you the time you need to discuss your medical issues. Highly Professional and empathetic also describes my initial experiences.' },
+        { author: 'David Jones', reviewerMeta: 'Local Guide · 19 reviews · 1 photo', rating: 5, when: 'Edited a day ago', isNew: false, text: "Excellent experience with Dr Chan\nRunning a little late but that's standard for doctors these days", ownerReply: 'Hi David, thank you for the understanding on timing, and so glad Dr Chan still made it an excellent experience! We’ll pass your kind words on to him. \u{1F60A}\u{1F499}' },
+        { author: 'Wesley Kilham', reviewerMeta: 'Local Guide · 18 reviews · 8 photos', rating: 4, when: '3 days ago', isNew: true, text: "On time, friendly and competent. You don't need more than that." },
+        { author: "Jake O'Mally", reviewerMeta: null, rating: 5, when: '4 days ago', isNew: true, text: null, ownerReply: 'Cheers for the 5 stars Jake!' },
+        { author: 'Sali Barilla', reviewerMeta: '2 reviews · 4 photos', rating: 5, when: '4 days ago', isNew: true, text: null, ownerReply: 'Thank you for the 5 stars Sali! :D' },
+        { author: 'shavaiz pervaiz', reviewerMeta: '3 reviews · 1 photo', rating: 5, when: '6 days ago', isNew: true, text: null, ownerReply: 'Hi Shavaiz! Thanks for the 5 stars. Cheers!' },
+        { author: 'Julie', reviewerMeta: '10 reviews · 6 photos', rating: 5, when: '6 days ago', isNew: true, text: 'Dr Kean (Dr in training) was highly professional, confident and knowledgeable. I felt very comfortable in her care.' },
+        { author: 'Wally Bish', reviewerMeta: '2 reviews', rating: 5, when: '6 days ago', isNew: true, text: 'My experience with both the Nurse and Doctor were at their usual exceptional standard.' },
+        { author: 'Andrew Brown', reviewerMeta: '8 reviews · 6 photos', rating: 5, when: '4 days ago', isNew: true, text: 'Always a good experience, staff are great!', ownerReply: 'Thanks for the wonderful rating and review Andrew! Much appreciated :)' },
+        { author: 'Francis Xavier', reviewerMeta: '1 review', rating: 5, when: 'Edited 5 days ago', isNew: true, text: 'Compassionate and understanding. Dr Hayden Henry goes above and beyond for his patients.' },
+        { author: 'Lael Burke', reviewerMeta: '2 reviews', rating: 5, when: '5 days ago', isNew: true, text: "Always the best experience when I'm there. Super friendly staff with great memory. All the staff there are awesome and welcoming." },
+      ],
+      documentAudit: {
+        labels: [
+          'R26 (24 Feb)', 'R27 (3 Mar)', 'R28 (11 Mar)', 'R29 (17 Mar)', 'R30 (27 Mar)',
+          'R31 (1 Apr)', 'R32 (9 Apr)', 'R33 (14 Apr)', 'R34 (21 Apr)', 'R35 (29 Apr)',
+          'R36 (6 May)', 'R37 (13 May)', 'R38 (19 May)', 'R39 (26 May)', 'R40 (3 Jun)',
+          'R41 (10 Jun)', 'R42 (17 Jun)', 'R43 (23 Jun)', 'R44 (30 Jun)',
+        ],
+        values: [769, 840, 593, 747, 805, 756, 490, 680, 688, 598, 718, 596, 612, 709, 617, 783, 835, 778, 683],
+        note: 'Imported document volume. Older reports (e.g. Report #36) additionally break this down by upload method (Samantha Uploader / Email / Manual) — not carried into this trend in Phase 1.',
+      },
+    },
+
     45: {
       clinics: [
         { name: 'YourGP@Crace', address: '5 Baratta St, Crace ACT 2911, Australia', rating: 4.7, reviewCount: 1241, rolling20Avg: 4.55, trend: 'decreased' },

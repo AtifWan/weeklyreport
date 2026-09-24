@@ -219,6 +219,152 @@
       hotdocCommentary: null,
     },
 
+    44: {
+      queueTrackers: [
+        {
+          id: 'medicare-rejections',
+          label: 'Medicare Rejections',
+          status: 'average',
+          current: 4,
+          previous: 0,
+          target: '0 claims older than 7 days.',
+          description: 'There is 1 claim older than 7 days.',
+          history5: ['good', 'average', 'average', 'average', 'good'],
+          trend: trend(weekLabels(26, 44), [2, 0, 4, 2, 9, 6, 4, 2, 11, 13, 13, 24, 26, 2, 2, 3, 2, 0, 4]),
+        },
+        {
+          id: 'uncompleted-appointments',
+          label: 'Uncompleted Appointments',
+          status: 'average',
+          current: 1,
+          previous: 0,
+          target: '0.',
+          description: null,
+          history5: ['good', 'average', 'average', 'average', 'good'],
+          trend: trend(weekLabels(26, 44), [3, 7, 3, 6, 6, 2, 0, 0, 3, 6, 3, 22, 3, 0, 2, 3, 4, 0, 1]),
+        },
+        {
+          id: 'held-billings',
+          label: 'Held Billings',
+          status: 'good',
+          current: 3,
+          previous: 6,
+          target: 'None over 14 days.',
+          description: 'There are 0 Held Billings older than 14 days.',
+          history5: ['average', 'average', 'average', 'average', 'good'],
+          trend: trend(weekLabels(26, 44), [22, 9, 12, 9, 21, 9, 9, 14, 15, 11, 14, 12, 6, 11, 8, 6, 6, 6, 3]),
+        },
+        {
+          id: 'reception-to-advise',
+          label: 'Reception to Advise',
+          status: 'good',
+          current: 1,
+          previous: 2,
+          target: 'All entries should have a call daily. No RTAs older than a week.',
+          description: 'There are 0 RTAs older than 7 days old.',
+          history5: ['average', 'average', 'average', 'good', 'average'],
+          trend: trend(weekLabels(26, 44), [8, 7, 5, 17, 6, 8, 5, 0, 2, 2, 4, 2, 1, 3, 2, 5, 2, 2, 1]),
+        },
+        {
+          id: 'unallocated-reports',
+          label: 'Unallocated Reports',
+          status: 'good',
+          current: 0,
+          previous: 0,
+          target: 'Nothing should be over 1 day old.',
+          description: null,
+          history5: ['good', 'good', 'average', 'average', 'good'],
+          trend: trend(weekLabels(26, 44), [65, 0, 56, 23, 1, 44, 66, 20, 70, 80, 67, 0, 0, 0, 0, 2, 1, 0, 0]),
+        },
+        {
+          id: 'ereferrals-out',
+          label: 'eReferrals Out',
+          status: 'good',
+          current: 0,
+          previous: 0,
+          target: 'All need to be actioned within 7 days.',
+          description: null,
+          history5: ['good', 'good', 'good', 'good', 'good'],
+          trend: trend(weekLabels(26, 44), [1, 0, 0, 0, 3, 7, 14, 0, 7, 18, 26, 25, 0, 0, 0, 2, 3, 0, 0]),
+          trendSecondary: {
+            name: 'Age of oldest eReferral (days)',
+            values: [13, 0, 0, 0, 10, 15, 23, 0, 8, 16, 23, 30, 0, 0, 0, 7, 6, 0, 0],
+          },
+        },
+      ],
+
+      perClinicFolders: [
+        {
+          id: 'faxes-out-folder',
+          label: 'Faxes Out Folder',
+          current: 0,
+          previous: 0,
+          target: 0,
+          status: 'good',
+          history5: ['average', 'average', 'average', 'average', 'good'],
+          clinics: [
+            { clinic: 'Crace', current: 0, previous: 0, status: 'good', history4: ['average', 'average', 'good', 'good'] },
+            { clinic: 'Denman', current: 0, previous: 0, status: 'good', history4: ['good', 'good', 'average', 'good'] },
+            { clinic: 'Lyneham', current: 0, previous: 0, status: 'good', history4: ['good', 'average', 'good', 'good'] },
+          ],
+        },
+        {
+          id: 'direct-to-patient-file-folder',
+          label: 'Direct to Patient File Folder',
+          current: 2,
+          previous: 5,
+          target: 0,
+          clinics: [
+            { clinic: 'Crace', current: 2, previous: 5, status: 'average', history4: ['average', 'good', 'average', 'average'] },
+            { clinic: 'Denman', current: 0, previous: 0, status: 'good', history4: ['good', 'good', 'average', 'good'] },
+            { clinic: 'Lyneham', current: 0, previous: 0, status: 'good', history4: ['good', 'good', 'good', 'good'] },
+          ],
+        },
+      ],
+
+      // No Patient Claiming section in this edition either — same as
+      // Reports #45/#46/#47/#48/#49/#50/#51.
+      patientClaiming: null,
+
+      atAGlance: [
+        { id: 'doctor-to-advise', label: 'Doctor to Advise (Nil)', value: 0, status: 'good' },
+        { id: 'urgent-unbooked', label: 'Urgent (Unbooked) Appointments (Nil)', value: 0, status: 'good' },
+        { id: 'receptionist-to-advise', label: 'Receptionist to Advise (Contacted)', value: 9, status: 'atrisk' },
+        { id: 'healthlink-forms-parked', label: 'Healthlink Forms in Parked', value: 5, status: 'atrisk' },
+      ],
+
+      hotdocNuas: [
+        {
+          id: 'hotdoc-to-action',
+          label: 'To Action',
+          status: 'average',
+          current: 6,
+          previous: null,
+          target: 'Less than 5.',
+          trend: trend(weekLabels(26, 44), [8, 2, 2, 10, 2, 20, 1, 4, 1, 0, 5, 7, 0, 0, 25, 5, 9, 6, 6]),
+        },
+        {
+          id: 'hotdoc-to-call',
+          label: 'To Call',
+          status: 'atrisk',
+          current: 111,
+          previous: null,
+          target: 'Less than 50.',
+          trend: trend(weekLabels(26, 44), [129, 148, 176, 120, 149, 165, 178, 131, 58, 70, 76, 87, 98, 112, 140, 138, 78, 79, 111]),
+        },
+        {
+          id: 'hotdoc-unresolved',
+          label: 'Unresolved',
+          status: 'good',
+          current: 0,
+          previous: null,
+          target: 'Less than 40.',
+          trend: trend(weekLabels(26, 44), [29, 21, 18, 11, 18, 23, 24, 11, 8, 14, 19, 23, 33, 30, 21, 21, 29, 32, 0]),
+        },
+      ],
+      hotdocCommentary: 'The trend requires some attention.',
+    },
+
     45: {
       queueTrackers: [
         {
