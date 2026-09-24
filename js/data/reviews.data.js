@@ -33,6 +33,35 @@
       },
     },
 
+    47: {
+      clinics: [
+        { name: 'YourGP@Crace', address: '5 Baratta St, Crace ACT 2911, Australia', rating: 4.7, reviewCount: 1243, rolling20Avg: 4.55, trend: 'unchanged' },
+        { name: 'YourGP@Denman', address: '1B Felstead Vis, Denman Prospect ACT 2611, Australia', rating: 4.8, reviewCount: 388, rolling20Avg: 5, trend: 'unchanged' },
+        { name: 'YourGP@Lyneham', address: '62 Brigalow St, Lyneham ACT 2602, Australia', rating: 4.8, reviewCount: 236, rolling20Avg: 4.8, trend: 'unchanged' },
+      ],
+      weekReviews: [
+        { author: 'Darryl -', reviewerMeta: '4 reviews', rating: 5, when: '22 hours ago', isNew: true, text: null },
+        { author: 'Shirley Tonkin', reviewerMeta: 'Local Guide · 11 reviews · 3 photos', rating: 5, when: 'Edited 3 days ago', isNew: false, text: 'Great service today', ownerReply: 'Hi Shirley, thank you, glad to hear it! \u{1F60A}\u{1F499}' },
+        { author: 'Alli Duncan', reviewerMeta: '2 reviews', rating: 5, when: 'Edited 3 days ago', isNew: false, text: 'Our nurses were efficient, professional and friendly. They have us plenty of information. All the receptionists we spoke with were incredibly helpful and a total pleasure. I would highly recommend getting vaccinated at YourGP@ Crace.' },
+        { author: 'Lynne McWilliam', reviewerMeta: '1 review', rating: 5, when: 'Edited 5 days ago', isNew: false, text: 'The clinic supports urgent appointments easing patient distress.\nPersonal medical issues are well managed and all concerns addressed by the doctors. … More' },
+        { author: 'Dave Lazzari', reviewerMeta: 'Local Guide · 25 reviews · 9 photos', rating: 5, when: 'Edited 23 hours ago', isNew: false, text: 'Highly professional, caring, cheerful and friendly medical staff, both doctors and nurses. The support staff are excellent similar attributes to the medicos, patient conscientious, and very friendly. Highly recommended.' },
+        { author: 'Jeremy “JJ” Jensen', reviewerMeta: '5 reviews', rating: 5, when: '3 days ago', isNew: true, text: null, ownerReply: 'Cheers for the 5 stars JJ! :)' },
+        { author: 'Alan Roberts', reviewerMeta: null, rating: 5, when: '5 days ago', isNew: true, text: null, ownerReply: 'Thank you for the 5 star rating Alan!' },
+        { author: 'Helen Roberts', reviewerMeta: '5 reviews', rating: 5, when: '5 days ago', isNew: true, text: null, ownerReply: 'Cheers for the 5 stars Helen! Thank you :D' },
+        { author: 'Alan Roberts', reviewerMeta: null, rating: 5, when: '5 days ago', isNew: true, text: null, ownerReply: 'Thanks for the 5 stars Alan! Much appreciate~ :)' },
+      ],
+      documentAudit: {
+        labels: [
+          'R29 (17 Mar)', 'R30 (27 Mar)', 'R31 (1 Apr)', 'R32 (9 Apr)', 'R33 (14 Apr)',
+          'R34 (21 Apr)', 'R35 (29 Apr)', 'R36 (6 May)', 'R37 (13 May)', 'R38 (19 May)',
+          'R39 (26 May)', 'R40 (3 Jun)', 'R41 (10 Jun)', 'R42 (17 Jun)', 'R43 (23 Jun)',
+          'R44 (30 Jun)', 'R45 (7 Jul)', 'R46 (14 Jul)', 'R47 (21 Jul)',
+        ],
+        values: [747, 805, 756, 490, 680, 688, 598, 718, 596, 612, 709, 617, 783, 835, 778, 683, 669, 719, 655],
+        note: 'Imported document volume. Older reports (e.g. Report #36) additionally break this down by upload method (Samantha Uploader / Email / Manual) — not carried into this trend in Phase 1.',
+      },
+    },
+
     48: {
       clinics: [
         { name: 'YourGP@Crace', address: '5 Baratta St, Crace ACT 2911, Australia', rating: 4.7, reviewCount: 1252, rolling20Avg: 4.6, trend: 'increased' },
