@@ -329,7 +329,10 @@
 
   // ---------- Overview: featured at-risk card (top 5, larger than a normal row) ----------
   function featureCardHtml(m) {
-    var spark = m.trend ? sparklineSVG(m.trend, m.status) : sparklineFromHistory(m.sparklineHistory, m.status);
+    // Capped at 5 weeks the same way lightCardHtml is, just above —
+    // Overview stays a compact at-a-glance page; the fuller up-to-8-week
+    // history is on each tracker's own detail page.
+    var spark = m.trend ? sparklineSVG(m.trend, m.status) : sparklineFromHistory(m.sparklineHistory ? m.sparklineHistory.slice(-5) : null, m.status);
     return (
       '<div class="feature-card" data-goto="' + m.pageId + '" data-anchor="tr-' + m.id + '" tabindex="0" role="button"' + tipAttr(m) + '>' +
       '<div class="stat-top"><span class="stat-label">' + esc(m.label) + '</span><span class="tl-dot atrisk"></span></div>' +
@@ -340,12 +343,14 @@
   }
 
   // ---------- Overview: traffic-light card (Follow-Up + Debt & Payment) ----------
-  // Title, the current traffic light, and however many weeks of history
-  // the tracker has — no current/target box, description or chart; each
-  // tracker's own detail page already has all of that in full. Debt &
-  // Payment additionally shows the status word (opts.showLabel) since it
-  // has no other on-card colour-independent status signal, the way
-  // Follow-Up's number-carrying label already implies status elsewhere.
+  // Title, the current traffic light, and up to 5 weeks of history — no
+  // current/target box, description or chart; each tracker's own detail
+  // page already has all of that in full, including the fuller up-to-8-
+  // week strip. Overview stays capped at 5 to keep this at-a-glance page
+  // compact. Debt & Payment additionally shows the status word
+  // (opts.showLabel) since it has no other on-card colour-independent
+  // status signal, the way Follow-Up's number-carrying label already
+  // implies status elsewhere.
   function lightCardHtml(m, opts) {
     opts = opts || {};
     return (
@@ -353,7 +358,7 @@
       '<h4>' + esc(m.label) + '</h4>' +
       (opts.showLabel ? '<span class="tl-label ' + (m.status || 'none') + '">' + statusWord(m.status) + '</span>' : '') +
       tlightHtml(m.status) +
-      (m.history ? histStripHtml(m.history) : '') +
+      (m.history ? histStripHtml(m.history.slice(-5)) : '') +
       '</div>'
     );
   }
