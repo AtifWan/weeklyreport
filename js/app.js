@@ -329,7 +329,7 @@
 
   // ---------- Overview: featured at-risk card (top 5, larger than a normal row) ----------
   function featureCardHtml(m) {
-    var spark = m.trend ? sparklineSVG(m.trend, m.status) : sparklineFromHistory(m.history, m.status);
+    var spark = m.trend ? sparklineSVG(m.trend, m.status) : sparklineFromHistory(m.sparklineHistory, m.status);
     return (
       '<div class="feature-card" data-goto="' + m.pageId + '" data-anchor="tr-' + m.id + '" tabindex="0" role="button"' + tipAttr(m) + '>' +
       '<div class="stat-top"><span class="stat-label">' + esc(m.label) + '</span><span class="tl-dot atrisk"></span></div>' +
@@ -353,7 +353,7 @@
       '<h4>' + esc(m.label) + '</h4>' +
       (opts.showLabel ? '<span class="tl-label ' + (m.status || 'none') + '">' + statusWord(m.status) + '</span>' : '') +
       tlightHtml(m.status) +
-      (m.history5 ? histStripHtml(m.history5) : '') +
+      (m.history ? histStripHtml(m.history) : '') +
       '</div>'
     );
   }
@@ -625,10 +625,10 @@
       '<span class="tl-label ' + (t.status || 'none') + '">' + statusWord(t.status) + '</span></div></div>' +
       '<div class="tracker-current ' + (t.status || 'none') + '"><b>Current: ' + esc(t.current) + '</b>Target: ' + esc(t.target) + '</div>' +
       (t.description ? '<p class="tracker-desc">' + esc(t.description) + '</p>' : '') +
-      (t.trend ? trendChartSVG(t.trend, { secondary: t.trendSecondary }) : (t.trend === null && t.history5 ? '<p class="tracker-desc muted-note">Trend chart not available for this report — see the README for why.</p>' : '')) +
+      (t.trend ? trendChartSVG(t.trend, { secondary: t.trendSecondary }) : (t.trend === null && t.history ? '<p class="tracker-desc muted-note">Trend chart not available for this report — see the README for why.</p>' : '')) +
       '<div class="tracker-foot">' +
       (t.previous != null ? '<span class="tracker-vs">Was ' + esc(t.previous) + '</span>' : '<span></span>') +
-      histStripHtml(t.history5) +
+      histStripHtml(t.history) +
       '</div></div>'
     );
   }

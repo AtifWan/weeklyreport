@@ -9,7 +9,11 @@
     previous      the "(was X)" comparison value, or null if not shown
     target        target text, as printed
     description   plain-language explanation, as printed (may be omitted)
-    history5      5-week traffic-light strip, oldest -> last week (optional)
+    history      traffic-light strip, oldest -> last week (optional) — up to
+                 8 weeks, reconstructed from this and earlier already-loaded
+                 reports' own printed strips (each report only ever prints
+                 5); shorter where an 8-week run isn't reconstructable, see
+                 the note below
     trend         { labels:[...], values:[...] } up-to-19-report series (optional)
 
   The report's own trend charts don't all cover the same window every
@@ -17,6 +21,26 @@
   in reviews.data.js — shows every report since #1) — a shorter or longer
   array is expected and fine; `trend` is simply whatever the source chart
   showed for this report.
+
+  `history` used to be a straight 5-element transcription of each
+  report's own printed strip (hence the old field name `history5`,
+  renamed once this stopped always being true). It's now extended
+  backward using the overlap between adjacent already-loaded reports'
+  own 5-week strips — report N's own printed 5 weeks are never touched;
+  only weeks before that get filled in, from the closest already-loaded
+  report that covers them. Reports #37 and #40 aren't loaded, but that
+  gap doesn't actually cost any report a full 8 weeks here — Report #43
+  (which would naturally reach back through the missing #40) still
+  finds everything it needs in #39 instead. The only two trackers short
+  of 8 weeks are the two earliest loaded reports themselves, which
+  simply have nothing earlier to reach back into: Report #36 (no
+  earlier report loaded at all — stays at 5) and Report #38 (can only
+  reach back to Report #36 — 7 weeks). Faxes Out Folder's own top-level
+  `history` (on its `perClinicFolders` entry, not a `queueTrackers` one)
+  falls a little further behind the same way: Report #36 never printed
+  one for this tracker at all, so Report #38 has nothing to reach back
+  into (stays at 5) and Report #39 can only reach back to Report #38
+  (6 weeks).
 
   Report #56's own Patient Claiming table gave a way to catch a
   transcription error in Report #55's: Crace4Kids' unreceived-rebate
@@ -81,7 +105,7 @@
           previous: 13,
           target: '0 claims older than 7 days.',
           description: 'Current position: Off Track. There are 10 claim older than 7 days.',
-          history5: ['atrisk', 'average', 'average', 'average', 'atrisk'],
+          history: ['atrisk', 'average', 'average', 'average', 'atrisk'],
           trend: trend(LABELS_18_36, [19, 18, 19, 28, 4, 3, 5, 22, 2, 0, 4, 2, 9, 6, 4, 2, 11, 13, 13]),
         },
         {
@@ -92,7 +116,7 @@
           previous: 6,
           target: '0.',
           description: 'Current position: Off Track.',
-          history5: ['average', 'good', 'good', 'average', 'average'],
+          history: ['average', 'good', 'good', 'average', 'average'],
           trend: trend(LABELS_18_36, [1, 7, 0, 3, 28, 6, 0, 2, 3, 7, 3, 6, 6, 2, 0, 0, 3, 6, 3]),
         },
         {
@@ -103,7 +127,7 @@
           previous: 11,
           target: 'None over 14 days',
           description: 'Current position: Off Track. There are 7 aged Held Billings over 14 days old.',
-          history5: ['average', 'average', 'average', 'average', 'average'],
+          history: ['average', 'average', 'average', 'average', 'average'],
           trend: trend(LABELS_18_36, [11, 9, 13, 16, 20, 14, 12, 18, 22, 9, 12, 9, 21, 9, 9, 14, 15, 11, 14]),
         },
         {
@@ -114,7 +138,7 @@
           previous: 3,
           target: 'All entries should have a call daily. No RTAs older than a week.',
           description: 'Current position: On Track. There are 0 RTAs older than 7 days old.',
-          history5: ['average', 'average', 'good', 'good', 'average'],
+          history: ['average', 'average', 'good', 'good', 'average'],
           trend: trend(LABELS_18_36, [7, 7, 6, 9, 19, 3, 3, 12, 8, 7, 5, 17, 6, 8, 5, 0, 2, 2, 4]),
         },
         {
@@ -125,7 +149,7 @@
           previous: 80,
           target: 'Nothing should be over 1 day old.',
           description: 'Current position: On track. There are 4 reports that are over 1 day old.',
-          history5: ['good', 'good', 'good', 'good', 'good'],
+          history: ['good', 'good', 'good', 'good', 'good'],
           // The source chart for this one uses a per-point colour-cycling
           // legend that doesn't line up cleanly with a left-to-right
           // reading order — rather than guess at 19 numbers, this is
@@ -140,7 +164,7 @@
           previous: 18,
           target: 'All need to be actioned within 7 days.',
           description: 'Current position: Off Track. Age of Oldest eReferral = 23 days.',
-          history5: ['average', 'atrisk', 'good', 'average', 'atrisk'],
+          history: ['average', 'atrisk', 'good', 'average', 'atrisk'],
           trend: trend(LABELS_18_36, [6, 3, 3, 13, 14, 0, 0, 4, 1, 0, 0, 0, 3, 7, 14, 0, 7, 18, 26]),
           trendSecondary: {
             name: 'Age of oldest eReferral (days)',
@@ -229,7 +253,7 @@
           previous: 24,
           target: '0 claims older than 7 days.',
           description: 'There are 20 claim older than 7 days.',
-          history5: ['average', 'average', 'atrisk', 'atrisk', 'atrisk'],
+          history: ['atrisk', 'average', 'average', 'average', 'atrisk', 'atrisk', 'atrisk'],
           trend: trend(weekLabels(20, 38), [19, 28, 4, 3, 5, 22, 2, 0, 4, 2, 9, 6, 4, 2, 11, 13, 13, 24, 26]),
         },
         {
@@ -240,7 +264,7 @@
           previous: 22,
           target: '0.',
           description: null,
-          history5: ['good', 'average', 'average', 'average', 'atrisk'],
+          history: ['average', 'good', 'good', 'average', 'average', 'average', 'atrisk'],
           trend: trend(weekLabels(20, 38), [0, 3, 28, 6, 0, 2, 3, 7, 3, 6, 6, 2, 0, 0, 3, 6, 3, 22, 3]),
         },
         {
@@ -251,7 +275,7 @@
           previous: 12,
           target: 'None over 14 days.',
           description: 'There are 4 Held Billings older than 14 days.',
-          history5: ['average', 'average', 'average', 'average', 'average'],
+          history: ['average', 'average', 'average', 'average', 'average', 'average', 'average'],
           trend: trend(weekLabels(20, 38), [13, 16, 20, 14, 12, 18, 22, 9, 12, 9, 21, 9, 9, 14, 15, 11, 14, 12, 6]),
         },
         {
@@ -262,7 +286,7 @@
           previous: 2,
           target: 'All entries should have a call daily. No RTAs older than a week.',
           description: 'There are 0 RTAs older than 7 days old.',
-          history5: ['good', 'good', 'average', 'good', 'average'],
+          history: ['average', 'average', 'good', 'good', 'average', 'good', 'average'],
           trend: trend(weekLabels(20, 38), [6, 9, 19, 3, 3, 12, 8, 7, 5, 17, 6, 8, 5, 0, 2, 2, 4, 2, 1]),
         },
         {
@@ -273,7 +297,7 @@
           previous: 0,
           target: 'Nothing should be over 1 day old.',
           description: 'There are 0 reports that are over 1 day old.',
-          history5: ['good', 'good', 'good', 'good', 'good'],
+          history: ['good', 'good', 'good', 'good', 'good', 'good', 'good'],
           // Report #20 = 7 and Report #21 = 14 here (both otherwise
           // unlabelled slivers on this chart, same "colour-cycling-legend
           // vs. crushed axis" limitation described on Report #39's own
@@ -295,7 +319,7 @@
           previous: 25,
           target: 'All need to be actioned within 7 days.',
           description: null,
-          history5: ['good', 'average', 'atrisk', 'atrisk', 'atrisk'],
+          history: ['average', 'atrisk', 'good', 'average', 'atrisk', 'atrisk', 'atrisk'],
           trend: trend(weekLabels(20, 38), [3, 13, 14, 0, 0, 4, 1, 0, 0, 0, 3, 7, 14, 0, 7, 18, 26, 25, 0]),
           trendSecondary: {
             name: 'Age of oldest eReferral (days)',
@@ -312,7 +336,7 @@
           previous: 5,
           target: 0,
           status: 'average',
-          history5: ['atrisk', 'average', 'average', 'average', 'average'],
+          history: ['atrisk', 'average', 'average', 'average', 'average'],
           clinics: [
             { clinic: 'Crace', current: 1, previous: 2, status: 'average', history4: ['atrisk', 'average', 'average', 'average'] },
             { clinic: 'Denman', current: 0, previous: 1, status: 'good', history4: ['average', 'average', 'good', 'average'] },
@@ -397,7 +421,7 @@
           previous: 26,
           target: '0 claims older than 7 days.',
           description: 'There are 0 claim older than 7 days.',
-          history5: ['average', 'atrisk', 'atrisk', 'atrisk', 'atrisk'],
+          history: ['atrisk', 'average', 'average', 'average', 'atrisk', 'atrisk', 'atrisk', 'atrisk'],
           trend: trend(weekLabels(21, 39), [28, 4, 3, 5, 22, 2, 0, 4, 2, 9, 6, 4, 2, 11, 13, 13, 24, 26, 2]),
         },
         {
@@ -408,7 +432,7 @@
           previous: 3,
           target: '0.',
           description: null,
-          history5: ['average', 'average', 'average', 'atrisk', 'average'],
+          history: ['average', 'good', 'good', 'average', 'average', 'average', 'atrisk', 'average'],
           trend: trend(weekLabels(21, 39), [3, 28, 6, 0, 2, 3, 7, 3, 6, 6, 2, 0, 0, 3, 6, 3, 22, 3, 0]),
         },
         {
@@ -419,7 +443,7 @@
           previous: 6,
           target: 'None over 14 days.',
           description: 'There are 5 Held Billings older than 14 days.',
-          history5: ['average', 'average', 'average', 'average', 'average'],
+          history: ['average', 'average', 'average', 'average', 'average', 'average', 'average', 'average'],
           trend: trend(weekLabels(21, 39), [16, 20, 14, 12, 18, 22, 9, 12, 9, 21, 9, 9, 14, 15, 11, 14, 12, 6, 11]),
         },
         {
@@ -430,7 +454,7 @@
           previous: 1,
           target: 'All entries should have a call daily. No RTAs older than a week.',
           description: 'There is 1 RTA older than 7 days old.',
-          history5: ['good', 'average', 'good', 'average', 'good'],
+          history: ['average', 'average', 'good', 'good', 'average', 'good', 'average', 'good'],
           trend: trend(weekLabels(21, 39), [9, 19, 3, 3, 12, 8, 7, 5, 17, 6, 8, 5, 0, 2, 2, 4, 2, 1, 3]),
         },
         {
@@ -441,7 +465,7 @@
           previous: 0,
           target: 'Nothing should be over 1 day old.',
           description: 'There are 0 reports that are over 1 day old.',
-          history5: ['good', 'good', 'good', 'good', 'good'],
+          history: ['good', 'good', 'good', 'good', 'good', 'good', 'good', 'good'],
           // Report #21's own value (the oldest point in this window) isn't
           // legible from this chart — its bars share an axis with the
           // "Age of oldest report" series, which reaches into the
@@ -467,7 +491,7 @@
           previous: 0,
           target: 'All need to be actioned within 7 days.',
           description: null,
-          history5: ['average', 'atrisk', 'atrisk', 'atrisk', 'good'],
+          history: ['average', 'atrisk', 'good', 'average', 'atrisk', 'atrisk', 'atrisk', 'good'],
           trend: trend(weekLabels(21, 39), [13, 14, 0, 0, 4, 1, 0, 0, 0, 3, 7, 14, 0, 7, 18, 26, 25, 0, 0]),
           trendSecondary: {
             name: 'Age of oldest eReferral (days)',
@@ -484,7 +508,7 @@
           previous: 1,
           target: 0,
           status: 'average',
-          history5: ['atrisk', 'average', 'average', 'average', 'average'],
+          history: ['atrisk', 'atrisk', 'average', 'average', 'average', 'average'],
           clinics: [
             { clinic: 'Crace', current: 2, previous: 1, status: 'average', history4: ['average', 'average', 'average', 'average'] },
             { clinic: 'Denman', current: 1, previous: 0, status: 'average', history4: ['average', 'good', 'average', 'good'] },
@@ -558,8 +582,8 @@
           previous: 2,
           target: '0 claims older than 7 days.',
           description: 'There is 1 claim older than 7 days.',
-          history5: ['atrisk', 'atrisk', 'atrisk', 'good', 'average'],
-          // Doesn't shift cleanly into Report #42's own history5
+          history: ['average', 'average', 'atrisk', 'atrisk', 'atrisk', 'atrisk', 'good', 'average'],
+          // Doesn't shift cleanly into Report #42's own history
           // (['atrisk', 'good', 'good', 'average', 'average']) — the
           // second element disagrees (atrisk here vs good there), even
           // after re-cropping both reports' icon rows at high resolution
@@ -576,7 +600,7 @@
           previous: 2,
           target: '0.',
           description: null,
-          history5: ['average', 'atrisk', 'average', 'good', 'average'],
+          history: ['good', 'average', 'average', 'average', 'atrisk', 'average', 'good', 'average'],
           trend: trend(weekLabels(23, 41), [6, 0, 2, 3, 7, 3, 6, 6, 2, 0, 0, 3, 6, 3, 22, 3, 0, 2, 3]),
         },
         {
@@ -587,7 +611,7 @@
           previous: 8,
           target: 'None over 14 days.',
           description: 'There are 2 Held Billings older than 14 days.',
-          history5: ['average', 'average', 'average', 'average', 'average'],
+          history: ['average', 'average', 'average', 'average', 'average', 'average', 'average', 'average'],
           trend: trend(weekLabels(23, 41), [14, 12, 18, 22, 9, 12, 9, 21, 9, 9, 14, 15, 11, 14, 12, 6, 11, 8, 6]),
         },
         {
@@ -598,7 +622,7 @@
           previous: 2,
           target: 'All entries should have a call daily. No RTAs older than a week.',
           description: 'There is 5 RTAs older than 7 days old.',
-          history5: ['good', 'average', 'good', 'average', 'average'],
+          history: ['good', 'good', 'average', 'good', 'average', 'good', 'average', 'average'],
           trend: trend(weekLabels(23, 41), [3, 3, 12, 8, 7, 5, 17, 6, 8, 5, 0, 2, 2, 4, 2, 1, 3, 2, 5]),
         },
         {
@@ -609,7 +633,7 @@
           previous: 0,
           target: 'Nothing should be over 1 day old.',
           description: 'There are 2 reports that are over 1 day old.',
-          history5: ['good', 'good', 'good', 'good', 'good'],
+          history: ['good', 'good', 'good', 'good', 'good', 'good', 'good', 'good'],
           trend: trend(weekLabels(23, 41), [81, 1, 1, 65, 0, 56, 23, 1, 44, 66, 20, 70, 80, 67, 0, 0, 0, 0, 2]),
         },
         {
@@ -620,7 +644,7 @@
           previous: 0,
           target: 'All need to be actioned within 7 days.',
           description: null,
-          history5: ['atrisk', 'atrisk', 'good', 'good', 'good'],
+          history: ['good', 'average', 'atrisk', 'atrisk', 'atrisk', 'good', 'good', 'good'],
           trend: trend(weekLabels(23, 41), [0, 0, 4, 1, 0, 0, 0, 3, 7, 14, 0, 7, 18, 26, 25, 0, 0, 0, 2]),
           trendSecondary: {
             name: 'Age of oldest eReferral (days)',
@@ -637,7 +661,7 @@
           previous: 2,
           target: 0,
           status: 'average',
-          history5: ['average', 'average', 'average', 'average', 'average'],
+          history: ['atrisk', 'atrisk', 'average', 'average', 'average', 'average', 'average', 'average'],
           clinics: [
             { clinic: 'Crace', current: 7, previous: 2, status: 'average', history4: ['average', 'average', 'average', 'average'] },
             { clinic: 'Denman', current: 0, previous: 0, status: 'good', history4: ['average', 'good', 'average', 'good'] },
@@ -711,7 +735,7 @@
           previous: 3,
           target: '0 claims older than 7 days.',
           description: 'There are 2 claim older than 7 days.',
-          history5: ['atrisk', 'good', 'good', 'average', 'average'],
+          history: ['average', 'atrisk', 'atrisk', 'atrisk', 'good', 'good', 'average', 'average'],
           trend: trend(weekLabels(24, 42), [5, 22, 2, 0, 4, 2, 9, 6, 4, 2, 11, 13, 13, 24, 26, 2, 2, 3, 2]),
         },
         {
@@ -722,7 +746,7 @@
           previous: 3,
           target: '0.',
           description: null,
-          history5: ['atrisk', 'average', 'good', 'average', 'average'],
+          history: ['average', 'average', 'average', 'atrisk', 'average', 'good', 'average', 'average'],
           trend: trend(weekLabels(24, 42), [0, 2, 3, 7, 3, 6, 6, 2, 0, 0, 3, 6, 3, 22, 3, 0, 2, 3, 4]),
         },
         {
@@ -733,7 +757,7 @@
           previous: 6,
           target: 'None over 14 days.',
           description: 'There is 1 Held Billings older than 14 days.',
-          history5: ['average', 'average', 'average', 'average', 'average'],
+          history: ['average', 'average', 'average', 'average', 'average', 'average', 'average', 'average'],
           trend: trend(weekLabels(24, 42), [12, 18, 22, 9, 12, 9, 21, 9, 9, 14, 15, 11, 14, 12, 6, 11, 8, 6, 6]),
         },
         {
@@ -744,7 +768,7 @@
           previous: 5,
           target: 'All entries should have a call daily. No RTAs older than a week.',
           description: 'There are 0 RTAs older than 7 days old.',
-          history5: ['average', 'good', 'average', 'average', 'average'],
+          history: ['good', 'average', 'good', 'average', 'good', 'average', 'average', 'average'],
           trend: trend(weekLabels(24, 42), [3, 12, 8, 7, 5, 17, 6, 8, 5, 0, 2, 2, 4, 2, 1, 3, 2, 5, 2]),
         },
         {
@@ -755,7 +779,7 @@
           previous: 2,
           target: 'Nothing should be over 1 day old.',
           description: null,
-          history5: ['good', 'good', 'good', 'good', 'average'],
+          history: ['good', 'good', 'good', 'good', 'good', 'good', 'good', 'average'],
           trend: trend(weekLabels(24, 42), [1, 1, 65, 0, 56, 23, 1, 44, 66, 20, 70, 80, 67, 0, 0, 0, 0, 2, 1]),
         },
         {
@@ -766,7 +790,7 @@
           previous: 2,
           target: 'All need to be actioned within 7 days.',
           description: null,
-          history5: ['atrisk', 'good', 'good', 'good', 'good'],
+          history: ['average', 'atrisk', 'atrisk', 'atrisk', 'good', 'good', 'good', 'good'],
           trend: trend(weekLabels(24, 42), [0, 4, 1, 0, 0, 0, 3, 7, 14, 0, 7, 18, 26, 25, 0, 0, 0, 2, 3]),
           trendSecondary: {
             name: 'Age of oldest eReferral (days)',
@@ -783,7 +807,7 @@
           previous: 8,
           target: 0,
           status: 'average',
-          history5: ['average', 'average', 'average', 'average', 'average'],
+          history: ['atrisk', 'average', 'average', 'average', 'average', 'average', 'average', 'average'],
           clinics: [
             { clinic: 'Crace', current: 0, previous: 7, status: 'good', history4: ['average', 'average', 'average', 'average'] },
             { clinic: 'Denman', current: 3, previous: 0, status: 'average', history4: ['good', 'average', 'good', 'good'] },
@@ -857,7 +881,7 @@
           previous: 2,
           target: '0 claims older than 7 days.',
           description: 'There are 0 claims older than 7 days.',
-          history5: ['good', 'good', 'average', 'average', 'average'],
+          history: ['atrisk', 'atrisk', 'atrisk', 'good', 'good', 'average', 'average', 'average'],
           trend: trend(weekLabels(25, 43), [22, 2, 0, 4, 2, 9, 6, 4, 2, 11, 13, 13, 24, 26, 2, 2, 3, 2, 0]),
         },
         {
@@ -868,7 +892,7 @@
           previous: 4,
           target: '0.',
           description: null,
-          history5: ['average', 'good', 'average', 'average', 'average'],
+          history: ['average', 'average', 'atrisk', 'average', 'good', 'average', 'average', 'average'],
           trend: trend(weekLabels(25, 43), [2, 3, 7, 3, 6, 6, 2, 0, 0, 3, 6, 3, 22, 3, 0, 2, 3, 4, 0]),
         },
         {
@@ -879,7 +903,7 @@
           previous: 6,
           target: 'None over 14 days.',
           description: 'There are 0 Held Billings older than 14 days.',
-          history5: ['average', 'average', 'average', 'average', 'average'],
+          history: ['average', 'average', 'average', 'average', 'average', 'average', 'average', 'average'],
           trend: trend(weekLabels(25, 43), [18, 22, 9, 12, 9, 21, 9, 9, 14, 15, 11, 14, 12, 6, 11, 8, 6, 6, 6]),
         },
         {
@@ -890,7 +914,7 @@
           previous: 2,
           target: 'All entries should have a call daily. No RTAs older than a week.',
           description: 'There is 1 RTA older than 7 days old.',
-          history5: ['good', 'average', 'average', 'average', 'good'],
+          history: ['average', 'good', 'average', 'good', 'average', 'average', 'average', 'good'],
           trend: trend(weekLabels(25, 43), [12, 8, 7, 5, 17, 6, 8, 5, 0, 2, 2, 4, 2, 1, 3, 2, 5, 2, 2]),
         },
         {
@@ -901,7 +925,7 @@
           previous: 1,
           target: 'Nothing should be over 1 day old.',
           description: null,
-          history5: ['good', 'good', 'good', 'average', 'average'],
+          history: ['good', 'good', 'good', 'good', 'good', 'good', 'average', 'average'],
           trend: trend(weekLabels(25, 43), [1, 65, 0, 56, 23, 1, 44, 66, 20, 70, 80, 67, 0, 0, 0, 0, 2, 1, 0]),
         },
         {
@@ -912,7 +936,7 @@
           previous: 3,
           target: 'All need to be actioned within 7 days.',
           description: null,
-          history5: ['good', 'good', 'good', 'good', 'good'],
+          history: ['atrisk', 'atrisk', 'atrisk', 'good', 'good', 'good', 'good', 'good'],
           trend: trend(weekLabels(25, 43), [4, 1, 0, 0, 0, 3, 7, 14, 0, 7, 18, 26, 25, 0, 0, 0, 2, 3, 0]),
           trendSecondary: {
             name: 'Age of oldest eReferral (days)',
@@ -929,7 +953,7 @@
           previous: 3,
           target: 0,
           status: 'good',
-          history5: ['average', 'average', 'average', 'average', 'average'],
+          history: ['average', 'average', 'average', 'average', 'average', 'average', 'average', 'average'],
           clinics: [
             { clinic: 'Crace', current: 0, previous: 0, status: 'good', history4: ['average', 'average', 'average', 'good'] },
             { clinic: 'Denman', current: 0, previous: 3, status: 'good', history4: ['average', 'good', 'good', 'average'] },
@@ -1003,7 +1027,7 @@
           previous: 0,
           target: '0 claims older than 7 days.',
           description: 'There is 1 claim older than 7 days.',
-          history5: ['good', 'average', 'average', 'average', 'good'],
+          history: ['atrisk', 'atrisk', 'good', 'good', 'average', 'average', 'average', 'good'],
           trend: trend(weekLabels(26, 44), [2, 0, 4, 2, 9, 6, 4, 2, 11, 13, 13, 24, 26, 2, 2, 3, 2, 0, 4]),
         },
         {
@@ -1014,7 +1038,7 @@
           previous: 0,
           target: '0.',
           description: null,
-          history5: ['good', 'average', 'average', 'average', 'good'],
+          history: ['average', 'atrisk', 'average', 'good', 'average', 'average', 'average', 'good'],
           trend: trend(weekLabels(26, 44), [3, 7, 3, 6, 6, 2, 0, 0, 3, 6, 3, 22, 3, 0, 2, 3, 4, 0, 1]),
         },
         {
@@ -1025,7 +1049,7 @@
           previous: 6,
           target: 'None over 14 days.',
           description: 'There are 0 Held Billings older than 14 days.',
-          history5: ['average', 'average', 'average', 'average', 'good'],
+          history: ['average', 'average', 'average', 'average', 'average', 'average', 'average', 'good'],
           trend: trend(weekLabels(26, 44), [22, 9, 12, 9, 21, 9, 9, 14, 15, 11, 14, 12, 6, 11, 8, 6, 6, 6, 3]),
         },
         {
@@ -1036,7 +1060,7 @@
           previous: 2,
           target: 'All entries should have a call daily. No RTAs older than a week.',
           description: 'There are 0 RTAs older than 7 days old.',
-          history5: ['average', 'average', 'average', 'good', 'average'],
+          history: ['good', 'average', 'good', 'average', 'average', 'average', 'good', 'average'],
           trend: trend(weekLabels(26, 44), [8, 7, 5, 17, 6, 8, 5, 0, 2, 2, 4, 2, 1, 3, 2, 5, 2, 2, 1]),
         },
         {
@@ -1047,7 +1071,7 @@
           previous: 0,
           target: 'Nothing should be over 1 day old.',
           description: null,
-          history5: ['good', 'good', 'average', 'average', 'good'],
+          history: ['good', 'good', 'good', 'good', 'good', 'average', 'average', 'good'],
           trend: trend(weekLabels(26, 44), [65, 0, 56, 23, 1, 44, 66, 20, 70, 80, 67, 0, 0, 0, 0, 2, 1, 0, 0]),
         },
         {
@@ -1058,7 +1082,7 @@
           previous: 0,
           target: 'All need to be actioned within 7 days.',
           description: null,
-          history5: ['good', 'good', 'good', 'good', 'good'],
+          history: ['atrisk', 'atrisk', 'good', 'good', 'good', 'good', 'good', 'good'],
           trend: trend(weekLabels(26, 44), [1, 0, 0, 0, 3, 7, 14, 0, 7, 18, 26, 25, 0, 0, 0, 2, 3, 0, 0]),
           trendSecondary: {
             name: 'Age of oldest eReferral (days)',
@@ -1075,7 +1099,7 @@
           previous: 0,
           target: 0,
           status: 'good',
-          history5: ['average', 'average', 'average', 'average', 'good'],
+          history: ['average', 'average', 'average', 'average', 'average', 'average', 'average', 'good'],
           clinics: [
             { clinic: 'Crace', current: 0, previous: 0, status: 'good', history4: ['average', 'average', 'good', 'good'] },
             { clinic: 'Denman', current: 0, previous: 0, status: 'good', history4: ['good', 'good', 'average', 'good'] },
@@ -1149,7 +1173,7 @@
           previous: 4,
           target: '0 claims older than 7 days.',
           description: 'There are 0 claims older than 7 days.',
-          history5: ['average', 'average', 'average', 'good', 'average'],
+          history: ['atrisk', 'good', 'good', 'average', 'average', 'average', 'good', 'average'],
           trend: trend(weekLabels(27, 45), [0, 4, 2, 9, 6, 4, 2, 11, 13, 13, 24, 26, 2, 2, 3, 2, 0, 4, 0]),
         },
         {
@@ -1160,7 +1184,7 @@
           previous: 1,
           target: '0.',
           description: null,
-          history5: ['average', 'average', 'average', 'good', 'average'],
+          history: ['atrisk', 'average', 'good', 'average', 'average', 'average', 'good', 'average'],
           trend: trend(weekLabels(27, 45), [7, 3, 6, 6, 2, 0, 0, 3, 6, 3, 22, 3, 0, 2, 3, 4, 0, 1, 1]),
         },
         {
@@ -1171,7 +1195,7 @@
           previous: 3,
           target: 'None over 14 days.',
           description: 'There are 0 aged Held Billing over 14 days old.',
-          history5: ['average', 'average', 'average', 'good', 'good'],
+          history: ['average', 'average', 'average', 'average', 'average', 'average', 'good', 'good'],
           trend: trend(weekLabels(27, 45), [9, 12, 9, 21, 9, 9, 14, 15, 11, 14, 12, 6, 11, 8, 6, 6, 6, 3, 5]),
         },
         {
@@ -1182,7 +1206,7 @@
           previous: 1,
           target: 'All entries should have a call daily. No RTAs older than a week.',
           description: 'There are 0 RTAs older than 7 days old.',
-          history5: ['average', 'average', 'good', 'average', 'good'],
+          history: ['average', 'good', 'average', 'average', 'average', 'good', 'average', 'good'],
           trend: trend(weekLabels(27, 45), [7, 5, 17, 6, 8, 5, 0, 2, 2, 4, 2, 1, 3, 2, 5, 2, 2, 1, 0]),
         },
         {
@@ -1193,7 +1217,7 @@
           previous: 0,
           target: 'Nothing should be over 1 day old.',
           description: null,
-          history5: ['good', 'average', 'average', 'good', 'good'],
+          history: ['good', 'good', 'good', 'good', 'average', 'average', 'good', 'good'],
           trend: trend(weekLabels(27, 45), [0, 56, 23, 1, 44, 66, 20, 70, 80, 67, 0, 0, 0, 0, 2, 1, 0, 0, 0]),
         },
         {
@@ -1204,7 +1228,7 @@
           previous: 0,
           target: 'All need to be actioned within 7 days.',
           description: null,
-          history5: ['good', 'good', 'good', 'good', 'good'],
+          history: ['atrisk', 'good', 'good', 'good', 'good', 'good', 'good', 'good'],
           trend: trend(weekLabels(27, 45), [0, 0, 0, 3, 7, 14, 0, 7, 18, 26, 25, 0, 0, 0, 2, 3, 0, 0, 0]),
           trendSecondary: {
             name: 'Age of oldest eReferral (days)',
@@ -1221,7 +1245,7 @@
           previous: 0,
           target: 0,
           status: 'good',
-          history5: ['average', 'average', 'average', 'good', 'good'],
+          history: ['average', 'average', 'average', 'average', 'average', 'average', 'good', 'good'],
           clinics: [
             { clinic: 'Crace', current: 0, previous: 0, status: 'good', history4: ['average', 'good', 'good', 'good'] },
             { clinic: 'Denman', current: 0, previous: 0, status: 'good', history4: ['good', 'average', 'good', 'good'] },
@@ -1299,7 +1323,7 @@
           previous: 0,
           target: '0 claims older than 7 days.',
           description: null,
-          history5: ['average', 'average', 'good', 'average', 'good'],
+          history: ['good', 'good', 'average', 'average', 'average', 'good', 'average', 'good'],
           trend: trend(weekLabels(28, 46), [4, 2, 9, 6, 4, 2, 11, 13, 13, 24, 26, 2, 2, 3, 2, 0, 4, 0, 2]),
         },
         {
@@ -1310,7 +1334,7 @@
           previous: 1,
           target: '0.',
           description: null,
-          history5: ['average', 'average', 'good', 'average', 'average'],
+          history: ['average', 'good', 'average', 'average', 'average', 'good', 'average', 'average'],
           trend: trend(weekLabels(28, 46), [3, 6, 6, 2, 0, 0, 3, 6, 3, 22, 3, 0, 2, 3, 4, 0, 1, 1, 0]),
         },
         {
@@ -1321,7 +1345,7 @@
           previous: 5,
           target: 'None over 14 days.',
           description: null,
-          history5: ['average', 'average', 'good', 'good', 'good'],
+          history: ['average', 'average', 'average', 'average', 'average', 'good', 'good', 'good'],
           trend: trend(weekLabels(28, 46), [12, 9, 21, 9, 9, 14, 15, 11, 14, 12, 6, 11, 8, 6, 6, 6, 3, 5, 3]),
         },
         {
@@ -1332,7 +1356,7 @@
           previous: 0,
           target: 'All entries should have a call daily. No RTAs older than a week.',
           description: null,
-          history5: ['average', 'good', 'average', 'good', 'good'],
+          history: ['good', 'average', 'average', 'average', 'good', 'average', 'good', 'good'],
           trend: trend(weekLabels(28, 46), [5, 17, 6, 8, 5, 0, 2, 2, 4, 2, 1, 3, 2, 5, 2, 2, 1, 0, 0]),
         },
         {
@@ -1343,7 +1367,7 @@
           previous: 0,
           target: 'Nothing should be over 1 day old.',
           description: null,
-          history5: ['average', 'average', 'good', 'good', 'good'],
+          history: ['good', 'good', 'good', 'average', 'average', 'good', 'good', 'good'],
           // The source chart also plots a second "Age of oldest report"
           // series alongside this one on the same colour-cycling-legend
           // layout as Report #36's own Unallocated Reports chart — not
@@ -1359,7 +1383,7 @@
           previous: 0,
           target: 'All need to be actioned within 7 days.',
           description: null,
-          history5: ['good', 'good', 'good', 'good', 'good'],
+          history: ['good', 'good', 'good', 'good', 'good', 'good', 'good', 'good'],
           trend: trend(weekLabels(28, 46), [0, 0, 3, 7, 14, 0, 7, 18, 26, 25, 0, 0, 0, 2, 3, 0, 0, 0, 0]),
           trendSecondary: {
             name: 'Age of oldest eReferral (days)',
@@ -1376,7 +1400,7 @@
           previous: 0,
           target: 0,
           status: 'good',
-          history5: ['average', 'average', 'good', 'good', 'good'],
+          history: ['average', 'average', 'average', 'average', 'average', 'good', 'good', 'good'],
           clinics: [
             { clinic: 'Crace', current: 0, previous: 0, status: 'good', history4: ['good', 'good', 'good', 'good'] },
             { clinic: 'Denman', current: 0, previous: 0, status: 'good', history4: ['average', 'good', 'good', 'good'] },
@@ -1465,7 +1489,7 @@
           previous: 2,
           target: '0 claims older than 7 days.',
           description: 'There are 2 claims older than 7 days.',
-          history5: ['average', 'good', 'average', 'good', 'good'],
+          history: ['good', 'average', 'average', 'average', 'good', 'average', 'good', 'good'],
           trend: trend(weekLabels(29, 47), [2, 9, 6, 4, 2, 11, 13, 13, 24, 26, 2, 2, 3, 2, 0, 4, 0, 2, 3]),
         },
         {
@@ -1476,7 +1500,7 @@
           previous: 0,
           target: '0.',
           description: null,
-          history5: ['average', 'good', 'average', 'average', 'good'],
+          history: ['good', 'average', 'average', 'average', 'good', 'average', 'average', 'good'],
           trend: trend(weekLabels(29, 47), [6, 6, 2, 0, 0, 3, 6, 3, 22, 3, 0, 2, 3, 4, 0, 1, 1, 0, 0]),
         },
         {
@@ -1487,7 +1511,7 @@
           previous: 3,
           target: 'None over 14 days.',
           description: 'There are 2 held billings older than 14 days.',
-          history5: ['average', 'good', 'good', 'good', 'good'],
+          history: ['average', 'average', 'average', 'average', 'good', 'good', 'good', 'good'],
           trend: trend(weekLabels(29, 47), [9, 21, 9, 9, 14, 15, 11, 14, 12, 6, 11, 8, 6, 6, 6, 3, 5, 3, 6]),
         },
         {
@@ -1498,7 +1522,7 @@
           previous: 0,
           target: 'All entries should have a call daily. No RTAs older than a week.',
           description: null,
-          history5: ['good', 'average', 'good', 'good', 'good'],
+          history: ['average', 'average', 'average', 'good', 'average', 'good', 'good', 'good'],
           trend: trend(weekLabels(29, 47), [17, 6, 8, 5, 0, 2, 2, 4, 2, 1, 3, 2, 5, 2, 2, 1, 0, 0, 1]),
         },
         {
@@ -1509,7 +1533,7 @@
           previous: 0,
           target: 'Nothing should be over 1 day old.',
           description: null,
-          history5: ['average', 'good', 'good', 'good', 'good'],
+          history: ['good', 'good', 'average', 'average', 'good', 'good', 'good', 'good'],
           trend: trend(weekLabels(29, 47), [23, 1, 44, 66, 20, 70, 80, 67, 0, 0, 0, 0, 2, 1, 0, 0, 0, 0, 0]),
         },
         {
@@ -1520,7 +1544,7 @@
           previous: 0,
           target: 'All need to be actioned within 7 days.',
           description: null,
-          history5: ['good', 'good', 'good', 'good', 'good'],
+          history: ['good', 'good', 'good', 'good', 'good', 'good', 'good', 'good'],
           trend: trend(weekLabels(29, 47), [0, 3, 7, 14, 0, 7, 18, 26, 25, 0, 0, 0, 2, 3, 0, 0, 0, 0, 0]),
           trendSecondary: {
             name: 'Age of oldest eReferral (days)',
@@ -1537,7 +1561,7 @@
           previous: 0,
           target: 0,
           status: 'average',
-          history5: ['average', 'good', 'good', 'good', 'good'],
+          history: ['average', 'average', 'average', 'average', 'good', 'good', 'good', 'good'],
           clinics: [
             { clinic: 'Crace', current: 0, previous: 0, status: 'good', history4: ['good', 'good', 'good', 'good'] },
             { clinic: 'Denman', current: 0, previous: 0, status: 'good', history4: ['good', 'good', 'good', 'good'] },
@@ -1618,7 +1642,7 @@
           previous: 3,
           target: '0 claims older than 7 days.',
           description: 'There are 2 claims older than 7 days.',
-          history5: ['good', 'average', 'good', 'good', 'average'],
+          history: ['average', 'average', 'average', 'good', 'average', 'good', 'good', 'average'],
           trend: trend(weekLabels(30, 48), [9, 6, 4, 2, 11, 13, 13, 24, 26, 2, 2, 3, 2, 0, 4, 0, 2, 3, 11]),
         },
         {
@@ -1629,7 +1653,7 @@
           previous: 0,
           target: '0.',
           description: null,
-          history5: ['good', 'average', 'average', 'good', 'good'],
+          history: ['average', 'average', 'average', 'good', 'average', 'average', 'good', 'good'],
           trend: trend(weekLabels(30, 48), [6, 2, 0, 0, 3, 6, 3, 22, 3, 0, 2, 3, 4, 0, 1, 1, 0, 0, 0]),
         },
         {
@@ -1640,7 +1664,7 @@
           previous: 6,
           target: 'None over 14 days.',
           description: 'There is 1 held billing older than 14 days.',
-          history5: ['good', 'good', 'good', 'good', 'average'],
+          history: ['average', 'average', 'average', 'good', 'good', 'good', 'good', 'average'],
           trend: trend(weekLabels(30, 48), [21, 9, 9, 14, 15, 11, 14, 12, 6, 11, 8, 6, 6, 6, 3, 5, 3, 6, 6]),
         },
         {
@@ -1651,7 +1675,7 @@
           previous: 1,
           target: 'All entries should have a call daily. No RTAs older than a week.',
           description: null,
-          history5: ['average', 'good', 'good', 'good', 'good'],
+          history: ['average', 'average', 'good', 'average', 'good', 'good', 'good', 'good'],
           trend: trend(weekLabels(30, 48), [6, 8, 5, 0, 2, 2, 4, 2, 1, 3, 2, 5, 2, 2, 1, 0, 0, 1, 0]),
         },
         {
@@ -1662,7 +1686,7 @@
           previous: 0,
           target: 'Nothing should be over 1 day old.',
           description: null,
-          history5: ['good', 'good', 'good', 'good', 'good'],
+          history: ['good', 'average', 'average', 'good', 'good', 'good', 'good', 'good'],
           trend: trend(weekLabels(30, 48), [1, 44, 66, 20, 70, 80, 67, 0, 0, 0, 0, 2, 1, 0, 0, 0, 0, 0, 1]),
         },
         {
@@ -1673,7 +1697,7 @@
           previous: 0,
           target: 'All need to be actioned within 7 days.',
           description: null,
-          history5: ['good', 'good', 'good', 'good', 'good'],
+          history: ['good', 'good', 'good', 'good', 'good', 'good', 'good', 'good'],
           trend: trend(weekLabels(30, 48), [3, 7, 14, 0, 7, 18, 26, 25, 0, 0, 0, 2, 3, 0, 0, 0, 0, 0, 0]),
           trendSecondary: {
             name: 'Age of oldest eReferral (days)',
@@ -1690,7 +1714,7 @@
           previous: 2,
           target: 0,
           status: 'good',
-          history5: ['good', 'good', 'good', 'good', 'average'],
+          history: ['average', 'average', 'average', 'good', 'good', 'good', 'good', 'average'],
           clinics: [
             { clinic: 'Crace', current: 0, previous: 0, status: 'good', history4: ['good', 'good', 'good', 'good'] },
             { clinic: 'Denman', current: 0, previous: 0, status: 'good', history4: ['good', 'good', 'good', 'good'] },
@@ -1775,7 +1799,7 @@
           previous: 11,
           target: '0 claims older than 7 days.',
           description: 'There are 11 claims older than 7 days.',
-          history5: ['average', 'good', 'good', 'average', 'average'],
+          history: ['average', 'average', 'good', 'average', 'good', 'good', 'average', 'average'],
           trend: trend(weekLabels(31, 49), [6, 4, 2, 11, 13, 13, 24, 26, 2, 2, 3, 2, 0, 4, 0, 2, 3, 11, 17]),
         },
         {
@@ -1786,7 +1810,7 @@
           previous: 0,
           target: '0.',
           description: 'There is 1 appointment.',
-          history5: ['average', 'average', 'good', 'good', 'good'],
+          history: ['average', 'average', 'good', 'average', 'average', 'good', 'good', 'good'],
           trend: trend(weekLabels(31, 49), [2, 0, 0, 3, 6, 3, 22, 3, 0, 2, 3, 4, 0, 1, 1, 0, 0, 0, 1]),
         },
         {
@@ -1797,7 +1821,7 @@
           previous: 6,
           target: 'None over 14 days.',
           description: null,
-          history5: ['good', 'good', 'good', 'average', 'average'],
+          history: ['average', 'average', 'good', 'good', 'good', 'good', 'average', 'average'],
           trend: trend(weekLabels(31, 49), [9, 9, 14, 15, 11, 14, 12, 6, 11, 8, 6, 6, 6, 3, 5, 3, 6, 6, 8]),
         },
         {
@@ -1808,7 +1832,7 @@
           previous: 0,
           target: 'All entries should have a call daily. No RTAs older than a week.',
           description: 'There is 1 RTA older than 7 days.',
-          history5: ['good', 'good', 'good', 'good', 'good'],
+          history: ['average', 'good', 'average', 'good', 'good', 'good', 'good', 'good'],
           trend: trend(weekLabels(31, 49), [8, 5, 0, 2, 2, 4, 2, 1, 3, 2, 5, 2, 2, 1, 0, 0, 1, 0, 1]),
         },
         {
@@ -1819,7 +1843,7 @@
           previous: 1,
           target: 'Nothing should be over 1 day old.',
           description: null,
-          history5: ['good', 'good', 'good', 'good', 'good'],
+          history: ['average', 'average', 'good', 'good', 'good', 'good', 'good', 'good'],
           trend: trend(weekLabels(31, 49), [44, 66, 20, 70, 80, 67, 0, 0, 0, 0, 2, 1, 0, 0, 0, 0, 0, 1, 0]),
         },
         {
@@ -1830,7 +1854,7 @@
           previous: 0,
           target: 'All need to be actioned within 7 days.',
           description: null,
-          history5: ['good', 'good', 'good', 'good', 'good'],
+          history: ['good', 'good', 'good', 'good', 'good', 'good', 'good', 'good'],
           trend: trend(weekLabels(31, 49), [7, 14, 0, 7, 18, 26, 25, 0, 0, 0, 2, 3, 0, 0, 0, 0, 0, 0, 0]),
           trendSecondary: {
             name: 'Age of oldest eReferral (days)',
@@ -1847,7 +1871,7 @@
           previous: 0,
           target: 0,
           status: 'average',
-          history5: ['good', 'good', 'good', 'average', 'good'],
+          history: ['average', 'average', 'good', 'good', 'good', 'good', 'average', 'good'],
           clinics: [
             { clinic: 'Crace', current: 1, previous: 0, status: 'average', history4: ['good', 'good', 'good', 'good'] },
             { clinic: 'Denman', current: 0, previous: 0, status: 'good', history4: ['good', 'good', 'good', 'good'] },
@@ -1928,7 +1952,7 @@
           previous: 17,
           target: '0 claims older than 7 days.',
           description: 'There are 5 claims older than 7 days.',
-          history5: ['good', 'good', 'average', 'average', 'atrisk'],
+          history: ['average', 'good', 'average', 'good', 'good', 'average', 'average', 'atrisk'],
           trend: trend(weekLabels(32, 50), [4, 2, 11, 13, 13, 24, 26, 2, 2, 3, 2, 0, 4, 0, 2, 3, 11, 17, 6]),
         },
         {
@@ -1939,7 +1963,7 @@
           previous: 1,
           target: '0.',
           description: 'There are 4 uncompleted appointments.',
-          history5: ['average', 'good', 'good', 'good', 'average'],
+          history: ['average', 'good', 'average', 'average', 'good', 'good', 'good', 'average'],
           trend: trend(weekLabels(32, 50), [0, 0, 3, 6, 3, 22, 3, 0, 2, 3, 4, 0, 1, 1, 0, 0, 0, 1, 4]),
         },
         {
@@ -1950,7 +1974,7 @@
           previous: 8,
           target: 'None over 14 days.',
           description: 'There is 1 held billing over 14 days.',
-          history5: ['good', 'good', 'average', 'average', 'good'],
+          history: ['average', 'good', 'good', 'good', 'good', 'average', 'average', 'good'],
           trend: trend(weekLabels(32, 50), [9, 14, 15, 11, 14, 12, 6, 11, 8, 6, 6, 6, 3, 5, 3, 6, 6, 8, 7]),
         },
         {
@@ -1961,7 +1985,7 @@
           previous: 1,
           target: 'All entries should have a call daily. No RTAs older than a week.',
           description: null,
-          history5: ['good', 'good', 'good', 'good', 'average'],
+          history: ['good', 'average', 'good', 'good', 'good', 'good', 'good', 'average'],
           trend: trend(weekLabels(32, 50), [5, 0, 2, 2, 4, 2, 1, 3, 2, 5, 2, 2, 1, 0, 0, 1, 0, 1, 2]),
         },
         {
@@ -1972,7 +1996,7 @@
           previous: 0,
           target: 'Nothing should be over 1 day old.',
           description: null,
-          history5: ['good', 'good', 'good', 'good', 'good'],
+          history: ['average', 'good', 'good', 'good', 'good', 'good', 'good', 'good'],
           trend: trend(weekLabels(32, 50), [66, 20, 70, 80, 67, 0, 0, 0, 0, 2, 1, 0, 0, 0, 0, 0, 1, 0, 0]),
         },
         {
@@ -1983,7 +2007,7 @@
           previous: 0,
           target: 'All need to be actioned within 7 days.',
           description: null,
-          history5: ['good', 'good', 'good', 'good', 'good'],
+          history: ['good', 'good', 'good', 'good', 'good', 'good', 'good', 'good'],
           trend: trend(weekLabels(32, 50), [14, 0, 7, 18, 26, 25, 0, 0, 0, 2, 3, 0, 0, 0, 0, 0, 0, 0, 0]),
           trendSecondary: {
             name: 'Age of oldest eReferral (days)',
@@ -2000,7 +2024,7 @@
           previous: 1,
           target: 0,
           status: 'good',
-          history5: ['good', 'good', 'average', 'good', 'average'],
+          history: ['average', 'good', 'good', 'good', 'good', 'average', 'good', 'average'],
           clinics: [
             { clinic: 'Crace', current: 0, previous: 1, status: 'good', history4: ['good', 'good', 'good', 'average'] },
             { clinic: 'Denman', current: 0, previous: 0, status: 'good', history4: ['good', 'good', 'good', 'good'] },
@@ -2081,7 +2105,7 @@
           previous: 6,
           target: '0 claims older than 7 days.',
           description: 'There are 5 claims older than 7 days.',
-          history5: ['good', 'average', 'average', 'atrisk', 'average'],
+          history: ['good', 'average', 'good', 'good', 'average', 'average', 'atrisk', 'average'],
           trend: trend(weekLabels(33, 51), [2, 11, 13, 13, 24, 26, 2, 2, 3, 2, 0, 4, 0, 2, 3, 11, 17, 6, 8]),
         },
         {
@@ -2092,7 +2116,7 @@
           previous: 4,
           target: '0.',
           description: 'There are 0 uncompleted appointments.',
-          history5: ['good', 'good', 'good', 'average', 'average'],
+          history: ['good', 'average', 'average', 'good', 'good', 'good', 'average', 'average'],
           trend: trend(weekLabels(33, 51), [0, 3, 6, 3, 22, 3, 0, 2, 3, 4, 0, 1, 1, 0, 0, 0, 1, 4, 0]),
         },
         {
@@ -2103,7 +2127,7 @@
           previous: 7,
           target: 'None over 14 days.',
           description: 'There is 1 held billing over 14 days.',
-          history5: ['good', 'average', 'average', 'good', 'average'],
+          history: ['good', 'good', 'good', 'good', 'average', 'average', 'good', 'average'],
           trend: trend(weekLabels(33, 51), [14, 15, 11, 14, 12, 6, 11, 8, 6, 6, 6, 3, 5, 3, 6, 6, 8, 7, 5]),
         },
         {
@@ -2114,7 +2138,7 @@
           previous: 2,
           target: 'All entries should have a call daily. No RTAs older than a week.',
           description: 'There are 2 RTAs older than 7 days.',
-          history5: ['good', 'good', 'good', 'average', 'good'],
+          history: ['average', 'good', 'good', 'good', 'good', 'good', 'average', 'good'],
           trend: trend(weekLabels(33, 51), [0, 2, 2, 4, 2, 1, 3, 2, 5, 2, 2, 1, 0, 0, 1, 0, 1, 2, 7]),
         },
         {
@@ -2125,7 +2149,7 @@
           previous: 0,
           target: 'Nothing should be over 1 day old.',
           description: null,
-          history5: ['good', 'good', 'good', 'good', 'good'],
+          history: ['good', 'good', 'good', 'good', 'good', 'good', 'good', 'good'],
           trend: trend(weekLabels(33, 51), [20, 70, 80, 67, 0, 0, 0, 0, 2, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0]),
         },
         {
@@ -2136,7 +2160,7 @@
           previous: 0,
           target: 'All need to be actioned within 7 days.',
           description: null,
-          history5: ['good', 'good', 'good', 'good', 'good'],
+          history: ['good', 'good', 'good', 'good', 'good', 'good', 'good', 'good'],
           trend: trend(weekLabels(33, 51), [0, 7, 18, 26, 25, 0, 0, 0, 2, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0]),
           trendSecondary: {
             name: 'Age of oldest eReferral (days)',
@@ -2153,7 +2177,7 @@
           previous: 0,
           target: 0,
           status: 'average',
-          history5: ['good', 'average', 'good', 'average', 'good'],
+          history: ['good', 'good', 'good', 'good', 'average', 'good', 'average', 'good'],
           clinics: [
             { clinic: 'Crace', current: 0, previous: 0, status: 'good', history4: ['good', 'good', 'average', 'good'] },
             { clinic: 'Denman', current: 0, previous: 0, status: 'good', history4: ['good', 'good', 'good', 'good'] },
@@ -2238,7 +2262,7 @@
           previous: 6,
           target: '0 claims older than 7 days.',
           description: 'There are 3 claims older than 7 days.',
-          history5: ['average', 'average', 'atrisk', 'average', 'average'],
+          history: ['average', 'good', 'good', 'average', 'average', 'atrisk', 'average', 'average'],
           trend: trend(weekLabels(34, 52), [11, 13, 13, 24, 26, 2, 2, 3, 2, 0, 4, 0, 2, 3, 11, 17, 6, 8, 6]),
         },
         {
@@ -2249,7 +2273,7 @@
           previous: 0,
           target: '0.',
           description: 'There are 0 uncompleted appointments.',
-          history5: ['good', 'good', 'average', 'average', 'good'],
+          history: ['average', 'average', 'good', 'good', 'good', 'average', 'average', 'good'],
           trend: trend(weekLabels(34, 52), [3, 6, 3, 22, 3, 0, 2, 3, 4, 0, 1, 1, 0, 0, 0, 1, 4, 0, 0]),
         },
         {
@@ -2260,7 +2284,7 @@
           previous: 5,
           target: 'None over 14 days.',
           description: 'There are 0 held billings over 14 days.',
-          history5: ['average', 'average', 'good', 'average', 'average'],
+          history: ['good', 'good', 'good', 'average', 'average', 'good', 'average', 'average'],
           trend: trend(weekLabels(34, 52), [15, 11, 14, 12, 6, 11, 8, 6, 6, 6, 3, 5, 3, 6, 6, 8, 7, 5, 3]),
         },
         {
@@ -2271,7 +2295,7 @@
           previous: 7,
           target: 'All entries should have a call daily. No RTAs older than a week.',
           description: 'There are 0 RTAs older than 7 days.',
-          history5: ['good', 'good', 'average', 'good', 'average'],
+          history: ['good', 'good', 'good', 'good', 'good', 'average', 'good', 'average'],
           trend: trend(weekLabels(34, 52), [2, 2, 4, 2, 1, 3, 2, 5, 2, 2, 1, 0, 0, 1, 0, 1, 2, 7, 6]),
         },
         {
@@ -2282,7 +2306,7 @@
           previous: 0,
           target: 'Nothing should be over 1 day old.',
           description: null,
-          history5: ['good', 'good', 'good', 'good', 'good'],
+          history: ['good', 'good', 'good', 'good', 'good', 'good', 'good', 'good'],
           trend: trend(weekLabels(34, 52), [70, 80, 67, 0, 0, 0, 0, 2, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0]),
         },
         {
@@ -2293,7 +2317,7 @@
           previous: 0,
           target: 'All need to be actioned within 7 days.',
           description: null,
-          history5: ['good', 'good', 'good', 'good', 'good'],
+          history: ['good', 'good', 'good', 'good', 'good', 'good', 'good', 'good'],
           trend: trend(weekLabels(34, 52), [7, 18, 26, 25, 0, 0, 0, 2, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]),
           trendSecondary: {
             name: 'Age of oldest eReferral (days)',
@@ -2310,7 +2334,7 @@
           previous: 2,
           target: 0,
           status: 'average',
-          history5: ['average', 'good', 'average', 'good', 'average'],
+          history: ['good', 'good', 'good', 'average', 'good', 'average', 'good', 'average'],
           clinics: [
             { clinic: 'Crace', current: 1, previous: 0, status: 'average', history4: ['good', 'average', 'good', 'good'] },
             { clinic: 'Denman', current: 0, previous: 0, status: 'good', history4: ['good', 'good', 'good', 'good'] },
@@ -2401,7 +2425,7 @@
           previous: 6,
           target: '0 claims older than 7 days.',
           description: 'There is 1 claim older than 7 days.',
-          history5: ['average', 'atrisk', 'average', 'average', 'average'],
+          history: ['good', 'good', 'average', 'average', 'atrisk', 'average', 'average', 'average'],
           trend: trend(weekLabels(35, 53), [13, 13, 24, 26, 2, 2, 3, 2, 0, 4, 0, 2, 3, 11, 17, 6, 8, 6, 8]),
         },
         {
@@ -2412,7 +2436,7 @@
           previous: 0,
           target: '0.',
           description: 'There is 1 uncompleted appointment.',
-          history5: ['good', 'average', 'average', 'good', 'good'],
+          history: ['average', 'good', 'good', 'good', 'average', 'average', 'good', 'good'],
           trend: trend(weekLabels(35, 53), [6, 3, 22, 3, 0, 2, 3, 4, 0, 1, 1, 0, 0, 0, 1, 4, 0, 0, 1]),
         },
         {
@@ -2423,7 +2447,7 @@
           previous: 3,
           target: 'None over 14 days.',
           description: 'There is 1 held billing over 14 days.',
-          history5: ['average', 'good', 'average', 'average', 'good'],
+          history: ['good', 'good', 'average', 'average', 'good', 'average', 'average', 'good'],
           trend: trend(weekLabels(35, 53), [11, 14, 12, 6, 11, 8, 6, 6, 6, 3, 5, 3, 6, 6, 8, 7, 5, 3, 4]),
         },
         {
@@ -2434,7 +2458,7 @@
           previous: 6,
           target: 'All entries should have a call daily. No RTAs older than a week.',
           description: 'There are 2 RTAs older than 7 days.',
-          history5: ['good', 'average', 'good', 'average', 'good'],
+          history: ['good', 'good', 'good', 'good', 'average', 'good', 'average', 'good'],
           trend: trend(weekLabels(35, 53), [2, 4, 2, 1, 3, 2, 5, 2, 2, 1, 0, 0, 1, 0, 1, 2, 7, 6, 4]),
         },
         {
@@ -2445,7 +2469,7 @@
           previous: 0,
           target: 'Nothing should be over 1 day old.',
           description: null,
-          history5: ['good', 'good', 'good', 'good', 'good'],
+          history: ['good', 'good', 'good', 'good', 'good', 'good', 'good', 'good'],
           trend: trend(weekLabels(35, 53), [80, 67, 0, 0, 0, 0, 2, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0]),
         },
         {
@@ -2456,7 +2480,7 @@
           previous: 0,
           target: 'All need to be actioned within 7 days.',
           description: null,
-          history5: ['good', 'good', 'good', 'good', 'good'],
+          history: ['good', 'good', 'good', 'good', 'good', 'good', 'good', 'good'],
           trend: trend(weekLabels(35, 53), [18, 26, 25, 0, 0, 0, 2, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]),
           trendSecondary: {
             name: 'Age of oldest eReferral (days)',
@@ -2473,7 +2497,7 @@
           previous: 1,
           target: 0,
           status: 'good',
-          history5: ['good', 'average', 'good', 'average', 'average'],
+          history: ['good', 'good', 'average', 'good', 'average', 'good', 'average', 'average'],
           clinics: [
             { clinic: 'Crace', current: 0, previous: 0, status: 'good', history4: ['average', 'good', 'good', 'average'] },
             { clinic: 'Denman', current: 0, previous: 0, status: 'good', history4: ['good', 'good', 'good', 'good'] },
@@ -2571,7 +2595,7 @@
           previous: 8,
           target: '0 claims older than 7 days.',
           description: 'There are 7 claim older than 7 days.',
-          history5: ['atrisk', 'average', 'average', 'average', 'average'],
+          history: ['good', 'average', 'average', 'atrisk', 'average', 'average', 'average', 'average'],
           trend: trend(weekLabels(36, 54), [13, 24, 26, 2, 2, 3, 2, 0, 4, 0, 2, 3, 11, 17, 6, 8, 6, 8, 13]),
         },
         {
@@ -2582,7 +2606,7 @@
           previous: 1,
           target: '0.',
           description: 'There are 2 uncompleted appointments.',
-          history5: ['average', 'average', 'good', 'good', 'average'],
+          history: ['good', 'good', 'good', 'average', 'average', 'good', 'good', 'average'],
           trend: trend(weekLabels(36, 54), [3, 22, 3, 0, 2, 3, 4, 0, 1, 1, 0, 0, 0, 1, 4, 0, 0, 1, 2]),
         },
         {
@@ -2593,7 +2617,7 @@
           previous: 4,
           target: 'None over 14 days.',
           description: 'There is 1 held billing over 14 days.',
-          history5: ['good', 'average', 'average', 'good', 'average'],
+          history: ['good', 'average', 'average', 'good', 'average', 'average', 'good', 'average'],
           trend: trend(weekLabels(36, 54), [14, 12, 6, 11, 8, 6, 6, 6, 3, 5, 3, 6, 6, 8, 7, 5, 3, 4, 6]),
         },
         {
@@ -2604,7 +2628,7 @@
           previous: 4,
           target: 'All entries should have a call daily. No RTAs older than a week.',
           description: 'There are 0 RTAs older than 7 days.',
-          history5: ['average', 'good', 'average', 'good', 'average'],
+          history: ['good', 'good', 'good', 'average', 'good', 'average', 'good', 'average'],
           trend: trend(weekLabels(36, 54), [4, 2, 1, 3, 2, 5, 2, 2, 1, 0, 0, 1, 0, 1, 2, 7, 6, 4, 2]),
         },
         {
@@ -2615,7 +2639,7 @@
           previous: 0,
           target: 'Nothing should be over 1 day old.',
           description: null,
-          history5: ['good', 'good', 'good', 'good', 'good'],
+          history: ['good', 'good', 'good', 'good', 'good', 'good', 'good', 'good'],
           // The source chart re-plots this same window every week with a
           // per-report colour-cycling legend rather than a left-to-right
           // gradient — still readable by matching each bar's colour back
@@ -2630,7 +2654,7 @@
           previous: 0,
           target: 'All need to be actioned within 7 days.',
           description: null,
-          history5: ['good', 'good', 'good', 'good', 'good'],
+          history: ['good', 'good', 'good', 'good', 'good', 'good', 'good', 'good'],
           trend: trend(weekLabels(36, 54), [26, 25, 0, 0, 0, 2, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]),
           trendSecondary: {
             name: 'Age of oldest eReferral (days)',
@@ -2647,7 +2671,7 @@
           previous: 0,
           target: 0,
           status: 'good',
-          history5: ['average', 'good', 'average', 'average', 'good'],
+          history: ['good', 'average', 'good', 'average', 'good', 'average', 'average', 'good'],
           clinics: [
             { clinic: 'Crace', current: 0, previous: 0, status: 'good', history4: ['good', 'good', 'average', 'good'] },
             { clinic: 'Denman', current: 0, previous: 0, status: 'good', history4: ['good', 'good', 'good', 'good'] },
@@ -2743,7 +2767,7 @@
           previous: 13,
           target: '0 claims older than 7 days.',
           description: 'There is 1 claim older than 7 days.',
-          history5: ['average', 'average', 'average', 'average', 'average'],
+          history: ['average', 'average', 'atrisk', 'average', 'average', 'average', 'average', 'average'],
           trend: trend(LABELS_37_55, [24, 26, 2, 2, 3, 2, 0, 4, 0, 2, 3, 11, 17, 6, 8, 6, 8, 13, 2]),
         },
         {
@@ -2754,7 +2778,7 @@
           previous: 2,
           target: '0.',
           description: 'There are 0 uncompleted appointments.',
-          history5: ['average', 'good', 'good', 'average', 'average'],
+          history: ['good', 'good', 'average', 'average', 'good', 'good', 'average', 'average'],
           trend: trend(LABELS_37_55, [22, 3, 0, 2, 3, 4, 0, 1, 1, 0, 0, 0, 1, 4, 0, 0, 1, 2, 0]),
         },
         {
@@ -2765,7 +2789,7 @@
           previous: 4,
           target: 'None over 14 days.',
           description: 'There are 3 held billings over 14 days.',
-          history5: ['average', 'average', 'good', 'average', 'average'],
+          history: ['average', 'average', 'good', 'average', 'average', 'good', 'average', 'average'],
           trend: trend(LABELS_37_55, [12, 6, 11, 8, 6, 6, 6, 3, 5, 3, 6, 6, 8, 7, 5, 3, 4, 6, 5]),
         },
         {
@@ -2776,7 +2800,7 @@
           previous: 2,
           target: 'All entries should have a call daily. No RTAs older than a week.',
           description: 'There are 0 RTAs older than 7 days.',
-          history5: ['good', 'average', 'good', 'average', 'good'],
+          history: ['good', 'good', 'average', 'good', 'average', 'good', 'average', 'good'],
           trend: trend(LABELS_37_55, [2, 1, 3, 2, 5, 2, 2, 1, 0, 0, 1, 0, 1, 2, 7, 6, 4, 2, 0]),
         },
         {
@@ -2787,7 +2811,7 @@
           previous: 0,
           target: 'Nothing should be over 1 day old.',
           description: null,
-          history5: ['good', 'good', 'good', 'good', 'good'],
+          history: ['good', 'good', 'good', 'good', 'good', 'good', 'good', 'good'],
           // Corrected against Report #54's own re-plot of this window: the
           // value 1 (really Report #48's) had been entered two slots too
           // late, at Report #53/#54 instead of #48 — see the file header.
@@ -2801,7 +2825,7 @@
           previous: 0,
           target: 'All need to be actioned within 7 days.',
           description: null,
-          history5: ['good', 'good', 'good', 'good', 'good'],
+          history: ['good', 'good', 'good', 'good', 'good', 'good', 'good', 'good'],
           trend: trend(LABELS_37_55, [25, 0, 0, 0, 2, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]),
           trendSecondary: {
             name: 'Age of oldest eReferral (days)',
@@ -2817,12 +2841,12 @@
           current: 0,
           previous: 0,
           target: 0,
-          // The folder's own overall traffic light and 5-week history, as
+          // The folder's own overall traffic light and weekly history, as
           // printed on its own summary card — a genuinely separate figure
           // from the per-clinic breakdown below, not derivable from it
           // (different week count, and not just "worst of the 3 clinics").
           status: 'good',
-          history5: ['good', 'average', 'average', 'good', 'good'],
+          history: ['average', 'good', 'average', 'good', 'average', 'average', 'good', 'good'],
           clinics: [
             { clinic: 'Crace', current: 0, previous: 0, status: 'good', history4: ['good', 'average', 'good', 'good'] },
             { clinic: 'Denman', current: 0, previous: 0, status: 'good', history4: ['good', 'good', 'good', 'good'] },
@@ -2924,7 +2948,7 @@
           // current/previous mirror the chart, the narrower number is only
           // ever carried in this description text.
           description: 'There are 0 claims older than 7 days.',
-          history5: ['average', 'average', 'average', 'average', 'average'],
+          history: ['average', 'atrisk', 'average', 'average', 'average', 'average', 'average', 'average'],
           trend: trend(LABELS_38_56, [26, 2, 2, 3, 2, 0, 4, 0, 2, 3, 11, 17, 6, 8, 6, 8, 13, 2, 2]),
         },
         {
@@ -2935,7 +2959,7 @@
           previous: 0,
           target: '0.',
           description: 'There are 0 uncompleted appointments.',
-          history5: ['good', 'good', 'average', 'average', 'good'],
+          history: ['good', 'average', 'average', 'good', 'good', 'average', 'average', 'good'],
           trend: trend(LABELS_38_56, [3, 0, 2, 3, 4, 0, 1, 1, 0, 0, 0, 1, 4, 0, 0, 1, 2, 0, 0]),
         },
         {
@@ -2946,7 +2970,7 @@
           previous: 5,
           target: 'None over 14 days.',
           description: 'There are 0 held billings over 14 days.',
-          history5: ['average', 'good', 'average', 'average', 'average'],
+          history: ['average', 'good', 'average', 'average', 'good', 'average', 'average', 'average'],
           trend: trend(LABELS_38_56, [6, 11, 8, 6, 6, 6, 3, 5, 3, 6, 6, 8, 7, 5, 3, 4, 6, 5, 4]),
         },
         {
@@ -2957,7 +2981,7 @@
           previous: 0,
           target: 'All entries should have a call daily. No RTAs older than a week.',
           description: 'There are 0 RTAs older than 7 days.',
-          history5: ['average', 'good', 'average', 'good', 'good'],
+          history: ['good', 'average', 'good', 'average', 'good', 'average', 'good', 'good'],
           trend: trend(LABELS_38_56, [1, 3, 2, 5, 2, 2, 1, 0, 0, 1, 0, 1, 2, 7, 6, 4, 2, 0, 3]),
         },
         {
@@ -2968,7 +2992,7 @@
           previous: 0,
           target: 'Nothing should be over 1 day old.',
           description: null,
-          history5: ['good', 'good', 'good', 'good', 'good'],
+          history: ['good', 'good', 'good', 'good', 'good', 'good', 'good', 'good'],
           // Corrected the same way as Report #55's own entry above (see
           // that tracker's comment) — the 1 belongs at Report #48, not
           // #53/#54.
@@ -2982,7 +3006,7 @@
           previous: 0,
           target: 'All need to be actioned within 7 days.',
           description: null,
-          history5: ['good', 'good', 'good', 'good', 'good'],
+          history: ['good', 'good', 'good', 'good', 'good', 'good', 'good', 'good'],
           trend: trend(LABELS_38_56, [0, 0, 0, 2, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]),
           trendSecondary: {
             name: 'Age of oldest eReferral (days)',
@@ -2999,7 +3023,7 @@
           previous: 0,
           target: 0,
           status: 'good',
-          history5: ['average', 'average', 'good', 'good', 'good'],
+          history: ['good', 'average', 'good', 'average', 'average', 'good', 'good', 'good'],
           clinics: [
             { clinic: 'Crace', current: 0, previous: 0, status: 'good', history4: ['average', 'good', 'good', 'good'] },
             { clinic: 'Denman', current: 0, previous: 0, status: 'good', history4: ['good', 'good', 'good', 'good'] },

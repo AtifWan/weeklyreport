@@ -56,7 +56,7 @@ routed client-side via the URL hash (`#/overview`, `#/debt`, `#/followup`,
 2. **Debt & Payment Processing** — 3rd Party Debt, Payment Processing &
    Remittance, Doctor Disbursement, Payment Discrepancies. Full tracker
    cards: traffic light, current vs. target, plain-language description,
-   5-week status history, each section collapsible. Guarded by an
+   up-to-8-week status history, each section collapsible. Guarded by an
    `available` flag since this whole section doesn't exist before
    Report #37.
 3. **Follow-Up & Action Queues** — Medicare Rejections, then Patient
@@ -224,11 +224,11 @@ or brand elements.
   light as "worst status across its 3 clinics" and derived a history the
   same way, on the assumption the folder had no such figure of its own.
   Checked against the actual source PDF: it does — its own card there
-  shows a status and a 5-week history distinct from (and not
+  shows a status and a weekly history distinct from (and not
   reconstructable from) the per-clinic breakdown, which runs a different
   week count and doesn't roll up by "worst clinic" either. `Faxes Out
   Folder` in `followup.data.js` now carries hand-transcribed `status`/
-  `history5` fields read directly off that card; `overview.data.js` uses
+  `history` fields read directly off that card; `overview.data.js` uses
   them when present and only falls back to the worst-of-clinics guess
   (status only, no history) for a folder that doesn't have them yet
   (Direct to Patient File Folder). The per-clinic breakdown itself
@@ -258,9 +258,25 @@ or brand elements.
 - **One shared sparkline** (`sparklineSVG()`, building on `sparkSVG()` —
   already written in this file but never actually called until this
   pass) replaces the old per-card trend arrow's lack of any shape: a
-  numeric trend draws directly; a qualitative 5-week history (good/
+  numeric trend draws directly; a qualitative weekly history (good/
   average/atrisk dots) maps onto an ordinal scale (`sparklineFromHistory()`:
   atrisk=0, average=1, good=2) so it draws through the same component.
+- **Tracker history strips show up to 8 weeks, not 5** — each source
+  report only ever prints its own most recent 5 weeks, so the extra
+  weeks are reconstructed from the overlap between adjacent
+  already-loaded reports' own printed strips (report N's own 5 are
+  never touched; only weeks before that get filled in, from the closest
+  loaded report that covers them). Two things still leave some trackers
+  shorter than 8: the two earliest loaded reports (#36, #38) have too
+  little already-loaded history behind them to reach back further (5
+  and 7 weeks respectively — Faxes Out Folder specifically falls even
+  further behind, since Report #36 never printed one for that tracker
+  at all); and Debt & Payment's own trackers are new enough that fewer
+  than 8 real weeks exist yet for Reports #44-#50 (a genuine
+  growing-window shortfall, not a reconstruction limit — Report #51 is
+  the first edition old enough for a real 8 weeks to exist). Every
+  tracker's caption reads its own history array's actual length rather
+  than assuming 8, so a shorter strip always says so accurately.
 - **Text a compact row/pill has no room for** (target, "was X") moved to
   the same hover-tooltip mechanism the charts already use (`tipAttr()`)
   rather than being dropped outright.

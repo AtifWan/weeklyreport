@@ -44,15 +44,15 @@
       target: tracker.target,
       // Carried through so Overview's cards can draw the same sparkline
       // as the detail page: a numeric trend where one exists, otherwise
-      // the qualitative 5-week history (mapped onto an ordinal scale by
+      // the qualitative weekly history (mapped onto an ordinal scale by
       // the sparkline helper itself).
       trend: tracker.trend ? tracker.trend.values : null,
-      history: tracker.trend ? null : (tracker.history5 || null),
+      sparklineHistory: tracker.trend ? null : (tracker.history || null),
       // The raw weekly good/average/atrisk history, unconditionally (not
       // just when there's no numeric trend) — Follow-Up & Action Queues'
       // traffic-light card on Overview shows this strip directly rather
       // than a sparkline derived from it.
-      history5: tracker.history5 || null,
+      history: tracker.history || null,
     };
   }
 
@@ -98,7 +98,7 @@
           previous: folder.previous,
           arrow: arrowFromNumbers(folder.current, folder.previous),
           target: folder.target + '.',
-          history5: folder.history5 || null,
+          history: folder.history || null,
         });
       });
 

@@ -11,9 +11,17 @@
 
   Each tracker follows the shared tracker shape (see followup.data.js for
   the full field list): status is one of 'good' | 'average' | 'atrisk',
-  history5 is the 5-week traffic-light strip printed on the report
-  (oldest -> newest, ending last week), current/target/description are the
-  report's own wording verbatim.
+  history is the traffic-light strip (oldest -> newest, ending last week),
+  reconstructed up to 8 weeks from this and earlier reports' own printed
+  5-week strips where enough consecutive editions are loaded — shorter
+  where they aren't (see each report's own `history` length below and
+  followup.data.js's header for how the reconstruction works). Every
+  report from #44 onward additionally has its own genuine growing-window
+  shortfall on top of that: the section is new enough there that fewer
+  than 8 real weeks exist yet at all (Report #44 has lived through
+  exactly 1 week of it, Report #45 through 2, and so on) — Report #51 is
+  the first edition old enough for a real 8-week history to exist.
+  current/target/description are the report's own wording verbatim.
 
   The two groups can vary independently, too: Report #56 (22nd Sep 2026)
   carries Debt Management and Payment Processing & Remittance but drops
@@ -55,7 +63,7 @@
               previous: null,
               target: 'Reduced',
               description: 'Tracks if 90+ day debt is growing or shrinking week on week. Rising debt means we need to collect harder.',
-              history5: ['good', 'good', 'average', 'good', 'good'],
+              history: ['good', 'good', 'good', 'good', 'good', 'average', 'good', 'good'],
             },
             {
               id: 'debt-90-cleanup',
@@ -65,7 +73,7 @@
               previous: null,
               target: 'Less than 20%',
               description: '90+ day invoices stuck waiting on other teams (docs or write-off approvals).',
-              history5: ['atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk'],
+              history: ['atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk'],
             },
             {
               id: 'debt-90-actioned',
@@ -75,7 +83,7 @@
               previous: null,
               target: 'More than 95%.',
               description: "Checks every 90+ day invoice has been followed up in the last month. No recent contact = at risk of becoming unrecoverable.",
-              history5: ['average', 'good', 'good', 'good', 'good'],
+              history: ['average', 'average', 'average', 'average', 'good', 'good', 'good', 'good'],
             },
           ],
         },
@@ -91,7 +99,7 @@
               previous: null,
               target: 'Less than 2 Days',
               description: 'How fast remittances get actioned. Must start within 2 days, even if full resolution takes longer.',
-              history5: ['good', 'good', 'good', 'good', 'good'],
+              history: ['good', 'good', 'good', 'good', 'good', 'good', 'good', 'good'],
             },
             {
               id: 'pending-investigation-remittances',
@@ -101,7 +109,7 @@
               previous: null,
               target: 'Less than 10',
               description: 'Remittances still under investigation and not yet cleared.',
-              history5: ['good', 'good', 'good', 'good', 'good'],
+              history: ['good', 'good', 'good', 'good', 'good', 'good', 'good', 'good'],
             },
             {
               id: 'payment-sources-actioned',
@@ -111,7 +119,7 @@
               previous: null,
               target: '100%',
               description: 'Confirms all payment channels (Cloop, GP Xero, Tyro Health) were processed this period. Red means one was missed or is behind.',
-              history5: ['good', 'good', 'good', 'good', 'good'],
+              history: ['good', 'good', 'good', 'good', 'good', 'good', 'good', 'good'],
             },
             {
               id: 'upstream-errors-rework',
@@ -121,7 +129,7 @@
               previous: null,
               target: '0-2',
               description: 'Errors from the source (duplicate billing, wrong invoices) causing extra rework. High numbers mean root cause needs fixing.',
-              history5: ['atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk'],
+              history: ['atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk'],
             },
           ],
         },
@@ -137,7 +145,7 @@
               previous: null,
               target: '100%',
               description: 'Doctors get paid on time with no major issues. Small hiccups are fine if fixed after payment, but we still flag them to stop them recurring.',
-              history5: ['average', 'good', 'good', 'good', 'good'],
+              history: ['average', 'average', 'good', 'average', 'good', 'good', 'good', 'good'],
             },
             {
               id: 'payment-errors-discovered',
@@ -147,7 +155,7 @@
               previous: null,
               target: 'Less than 5',
               description: 'Payment mistakes found after money is sent (wrong amount/account). Even one needs fixing, so we keep this near zero.',
-              history5: ['average', 'average', 'atrisk', 'atrisk', 'atrisk'],
+              history: ['average', 'average', 'average', 'average', 'average', 'atrisk', 'atrisk', 'atrisk'],
             },
             {
               id: 'critical-payment-errors',
@@ -157,7 +165,7 @@
               previous: null,
               target: '0',
               description: "The worst mistakes: wrong account, missing details we can't trace, or double-charged patients. High risk to trust and finances.",
-              history5: ['average', 'average', 'atrisk', 'atrisk', 'atrisk'],
+              history: ['average', 'average', 'average', 'average', 'average', 'atrisk', 'atrisk', 'atrisk'],
             },
           ],
         },
@@ -173,7 +181,7 @@
               previous: null,
               target: 'Less than 10',
               description: 'Number of unresolved payment issues. Too many = growing backlog, affecting cash records and doctor trust.',
-              history5: ['average', 'average', 'atrisk', 'atrisk', 'atrisk'],
+              history: ['average', 'average', 'average', 'average', 'average', 'atrisk', 'atrisk', 'atrisk'],
             },
             {
               id: 'average-age-open-cases',
@@ -183,7 +191,7 @@
               previous: null,
               target: 'Less than 7 days',
               description: 'How long cases stay unresolved on average. Older cases = harder fixes, slower investigations.',
-              history5: ['atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk'],
+              history: ['atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk'],
             },
             {
               id: 'backlog-trend',
@@ -193,7 +201,7 @@
               previous: null,
               target: 'Reducing',
               description: 'Whether the backlog is growing or shrinking. Should always trend down.',
-              history5: ['good', 'good', 'good', 'atrisk', 'atrisk'],
+              history: ['good', 'good', 'good', 'good', 'good', 'good', 'atrisk', 'atrisk'],
             },
           ],
         },
@@ -250,7 +258,7 @@
               previous: null,
               target: 'Reduced',
               description: 'Tracks whether the 90+ day debt balance is growing or shrinking week on week. Rising debt signals collection effort needs to increase or changed.',
-              history5: ['good'],
+              history: ['good'],
             },
             {
               id: 'debt-90-cleanup',
@@ -260,7 +268,7 @@
               previous: null,
               target: 'Less than 20%',
               description: 'Counts 90+ day invoices waiting on other teams to action (e.g. provide documentation or approve write-offs).',
-              history5: ['atrisk'],
+              history: ['atrisk'],
             },
             {
               id: 'debt-90-actioned',
@@ -270,7 +278,7 @@
               previous: null,
               target: 'More than 95%.',
               description: 'Checks that every invoice aged 90+ days has had a follow-up within the last month. Invoices with no recent contact are at risk of becoming unrecoverable.',
-              history5: ['average'],
+              history: ['average'],
             },
           ],
         },
@@ -286,7 +294,7 @@
               previous: null,
               target: 'Less than 2 Days',
               description: 'Measures how quickly Leh Peng attends to (actions, allocates, or flags) each incoming remittance. A remittance can take longer to fully resolve but must be attended to within 2 days of receipt.',
-              history5: ['good'],
+              history: ['good'],
             },
             {
               id: 'pending-investigation-remittances',
@@ -296,7 +304,7 @@
               previous: null,
               target: 'Less than 10',
               description: 'Number of remittances currently sitting in investigation (unidentified payer, missing advice, queried with insurer). These are expected; the threshold ensures the backlog stays manageable.',
-              history5: ['atrisk'],
+              history: ['atrisk'],
             },
             {
               id: 'payment-sources-actioned',
@@ -306,7 +314,7 @@
               previous: null,
               target: '100%',
               description: 'Confirms all payment sources — Cloop, all GP Xero accounts, and Tyro Health — have been actioned each period. A red here means at least one payment channel has been missed or is behind.',
-              history5: ['good'],
+              history: ['good'],
             },
             {
               id: 'upstream-errors-rework',
@@ -316,7 +324,7 @@
               previous: null,
               target: '0-2',
               description: 'Counts errors originating from the source (e.g. duplicate billing, incorrect invoicing) that create extra work such as refunds, credits, or corrections. High numbers signal the need to address root causes upstream.',
-              history5: ['atrisk'],
+              history: ['atrisk'],
             },
           ],
         },
@@ -332,7 +340,7 @@
               previous: null,
               target: '100%',
               description: 'This metric tracks whether disbursements went out on schedule and without critical problems. Minor hiccups are acceptable if investigated and resolved post-payment with no impact to the doctor but should be highlighted and prevented in the future.',
-              history5: ['atrisk'],
+              history: ['atrisk'],
             },
             {
               id: 'payment-errors-discovered',
@@ -342,7 +350,7 @@
               previous: null,
               target: 'Less than 5',
               description: 'Counts payment errors identified after disbursement (e.g. incorrect amount, wrong account). Even one error requires investigation and correction, so the threshold is very tight.',
-              history5: ['atrisk'],
+              history: ['atrisk'],
             },
             {
               id: 'critical-payment-errors',
@@ -352,7 +360,7 @@
               previous: null,
               target: '0',
               description: "Tracks the most serious payment failures: payments sent to the wrong account (e.g. receptionist error entering wrong MID), a transaction cannot be investigated due to missing payment references, or patients double-charged. These carry compliance, financial, and patient trust risk.",
-              history5: ['average'],
+              history: ['average'],
             },
           ],
         },
@@ -368,7 +376,7 @@
               previous: null,
               target: 'Less than 10',
               description: 'Total number of open payment discrepancy cases being worked. A high count means a growing backlog that may affect cash reconciliation and doctor relationships.',
-              history5: ['atrisk'],
+              history: ['atrisk'],
             },
             {
               id: 'average-age-open-cases',
@@ -378,7 +386,7 @@
               previous: null,
               target: 'Less than 7 days',
               description: 'Average number of days open cases have been sitting unresolved. Older cases are harder to resolve and signal that investigations are stalling.',
-              history5: ['atrisk'],
+              history: ['atrisk'],
             },
             {
               id: 'backlog-trend',
@@ -388,7 +396,7 @@
               previous: null,
               target: 'Reducing',
               description: 'Whether the overall discrepancy backlog is growing or shrinking. Even if individual cases take time, the trend should always be moving toward resolution.',
-              history5: ['good'],
+              history: ['good'],
             },
           ],
         },
@@ -421,7 +429,7 @@
               previous: null,
               target: 'Reduced',
               description: 'Tracks whether the 90+ day debt balance is growing or shrinking week on week. Rising debt signals collection effort needs to increase or changed.',
-              history5: ['good', 'atrisk'],
+              history: ['good', 'atrisk'],
             },
             {
               id: 'debt-90-cleanup',
@@ -431,7 +439,7 @@
               previous: null,
               target: 'Less than 20%',
               description: 'Counts 90+ day invoices waiting on other teams to action (e.g. provide documentation or approve write-offs).',
-              history5: ['atrisk', 'atrisk'],
+              history: ['atrisk', 'atrisk'],
             },
             {
               id: 'debt-90-actioned',
@@ -441,7 +449,7 @@
               previous: null,
               target: 'More than 95%.',
               description: 'Checks that every invoice aged 90+ days has had a follow-up within the last month. Invoices with no recent contact are at risk of becoming unrecoverable.',
-              history5: ['average', 'average'],
+              history: ['average', 'average'],
             },
           ],
         },
@@ -457,7 +465,7 @@
               previous: null,
               target: 'Less than 2 Days',
               description: 'Measures how quickly Leh Peng attends to (actions, allocates, or flags) each incoming remittance. A remittance can take longer to fully resolve but must be attended to within 2 days of receipt.',
-              history5: ['good', 'good'],
+              history: ['good', 'good'],
             },
             {
               id: 'pending-investigation-remittances',
@@ -467,7 +475,7 @@
               previous: null,
               target: 'Less than 10',
               description: 'Number of remittances currently sitting in investigation (unidentified payer, missing advice, queried with insurer). These are expected; the threshold ensures the backlog stays manageable.',
-              history5: ['atrisk', 'atrisk'],
+              history: ['atrisk', 'atrisk'],
             },
             {
               id: 'payment-sources-actioned',
@@ -477,7 +485,7 @@
               previous: null,
               target: '100%',
               description: 'Confirms all payment sources — Cloop, all GP Xero accounts, and Tyro Health — have been actioned each period. A red here means at least one payment channel has been missed or is behind.',
-              history5: ['good', 'good'],
+              history: ['good', 'good'],
             },
             {
               id: 'upstream-errors-rework',
@@ -487,7 +495,7 @@
               previous: null,
               target: '0-2',
               description: 'Counts errors originating from the source (e.g. duplicate billing, incorrect invoicing) that create extra work such as refunds, credits, or corrections. High numbers signal the need to address root causes upstream.',
-              history5: ['atrisk', 'atrisk'],
+              history: ['atrisk', 'atrisk'],
             },
           ],
         },
@@ -503,7 +511,7 @@
               previous: null,
               target: '100%',
               description: 'This metric tracks whether disbursements went out on schedule and without critical problems. Minor hiccups are acceptable if investigated and resolved post-payment with no impact to the doctor but should be highlighted and prevented in the future.',
-              history5: ['atrisk', 'average'],
+              history: ['atrisk', 'average'],
             },
             {
               id: 'payment-errors-discovered',
@@ -520,7 +528,7 @@
               // kept as each report printed it rather than reconciled
               // (same kind of case as the Critical Payment Errors
               // discrepancy already documented between Reports #46/#47).
-              history5: ['atrisk', 'average'],
+              history: ['atrisk', 'average'],
             },
             {
               id: 'critical-payment-errors',
@@ -530,7 +538,7 @@
               previous: null,
               target: '0',
               description: "Tracks the most serious payment failures: payments sent to the wrong account (e.g. receptionist error entering wrong MID), a transaction cannot be investigated due to missing payment references, or patients double-charged. These carry compliance, financial, and patient trust risk.",
-              history5: ['average', 'average'],
+              history: ['average', 'average'],
             },
           ],
         },
@@ -546,7 +554,7 @@
               previous: null,
               target: 'Less than 10',
               description: 'Total number of open payment discrepancy cases being worked. A high count means a growing backlog that may affect cash reconciliation and doctor relationships.',
-              history5: ['atrisk', 'average'],
+              history: ['atrisk', 'average'],
             },
             {
               id: 'average-age-open-cases',
@@ -556,7 +564,7 @@
               previous: null,
               target: 'Less than 7 days',
               description: 'Average number of days open cases have been sitting unresolved. Older cases are harder to resolve and signal that investigations are stalling.',
-              history5: ['atrisk', 'atrisk'],
+              history: ['atrisk', 'atrisk'],
             },
             {
               id: 'backlog-trend',
@@ -566,7 +574,7 @@
               previous: null,
               target: 'Reducing',
               description: 'Whether the overall discrepancy backlog is growing or shrinking. Even if individual cases take time, the trend should always be moving toward resolution.',
-              history5: ['good', 'good'],
+              history: ['good', 'good'],
             },
           ],
         },
@@ -595,7 +603,7 @@
               previous: null,
               target: 'Reduced',
               description: 'Tracks if 90+ day debt is growing or shrinking week on week. Rising debt means we need to collect harder.',
-              history5: ['good', 'atrisk', 'average'],
+              history: ['good', 'atrisk', 'average'],
             },
             {
               id: 'debt-90-cleanup',
@@ -605,7 +613,7 @@
               previous: null,
               target: 'Less than 20%',
               description: '90+ day invoices stuck waiting on other teams (docs or write-off approvals).',
-              history5: ['atrisk', 'atrisk', 'atrisk'],
+              history: ['atrisk', 'atrisk', 'atrisk'],
             },
             {
               id: 'debt-90-actioned',
@@ -615,7 +623,7 @@
               previous: null,
               target: 'More than 95%.',
               description: "Checks every 90+ day invoice has been followed up in the last month. No recent contact = at risk of becoming unrecoverable.",
-              history5: ['average', 'average', 'average'],
+              history: ['average', 'average', 'average'],
             },
           ],
         },
@@ -631,7 +639,7 @@
               previous: null,
               target: 'Less than 2 Days',
               description: 'How fast remittances get actioned. Must start within 2 days, even if full resolution takes longer.',
-              history5: ['good', 'good', 'good'],
+              history: ['good', 'good', 'good'],
             },
             {
               id: 'pending-investigation-remittances',
@@ -641,7 +649,7 @@
               previous: null,
               target: 'Less than 10',
               description: 'Remittances still under investigation and not yet cleared.',
-              history5: ['atrisk', 'atrisk', 'atrisk'],
+              history: ['atrisk', 'atrisk', 'atrisk'],
             },
             {
               id: 'payment-sources-actioned',
@@ -651,7 +659,7 @@
               previous: null,
               target: '100%',
               description: 'Confirms all payment channels (Cloop, GP Xero, Tyro Health) were processed this period. Red means one was missed or is behind.',
-              history5: ['good', 'good', 'good'],
+              history: ['good', 'good', 'good'],
             },
             {
               id: 'upstream-errors-rework',
@@ -661,7 +669,7 @@
               previous: null,
               target: '0-2',
               description: 'Errors from the source (duplicate billing, wrong invoices) causing extra rework. High numbers mean root cause needs fixing.',
-              history5: ['atrisk', 'atrisk', 'atrisk'],
+              history: ['atrisk', 'atrisk', 'atrisk'],
             },
           ],
         },
@@ -677,7 +685,7 @@
               previous: null,
               target: '100%',
               description: 'Doctors get paid on time with no major issues. Small hiccups are fine if fixed after payment, but we still flag them to stop them recurring.',
-              history5: ['atrisk', 'average', 'average'],
+              history: ['atrisk', 'average', 'average'],
             },
             {
               id: 'payment-errors-discovered',
@@ -687,7 +695,7 @@
               previous: null,
               target: 'Less than 5',
               description: 'Payment mistakes found after money is sent (wrong amount/account). Even one needs fixing, so we keep this near zero.',
-              history5: ['atrisk', 'atrisk', 'average'],
+              history: ['atrisk', 'atrisk', 'average'],
             },
             {
               id: 'critical-payment-errors',
@@ -704,7 +712,7 @@
               // as each report printed it rather than reconciled (see the
               // Payment Errors Discovered discrepancy already documented
               // between Reports #53/#54 for the same kind of case).
-              history5: ['average', 'average', 'average'],
+              history: ['average', 'average', 'average'],
             },
           ],
         },
@@ -720,7 +728,7 @@
               previous: null,
               target: 'Less than 10',
               description: 'Number of unresolved payment issues. Too many = growing backlog, affecting cash records and doctor trust.',
-              history5: ['atrisk', 'average', 'average'],
+              history: ['atrisk', 'average', 'average'],
             },
             {
               id: 'average-age-open-cases',
@@ -730,7 +738,7 @@
               previous: null,
               target: 'Less than 7 days',
               description: 'How long cases stay unresolved on average. Older cases = harder fixes, slower investigations.',
-              history5: ['atrisk', 'atrisk', 'atrisk'],
+              history: ['atrisk', 'atrisk', 'atrisk'],
             },
             {
               id: 'backlog-trend',
@@ -740,7 +748,7 @@
               previous: null,
               target: 'Reducing',
               description: 'Whether the backlog is growing or shrinking. Should always trend down.',
-              history5: ['good', 'good', 'good'],
+              history: ['good', 'good', 'good'],
             },
           ],
         },
@@ -772,7 +780,7 @@
               previous: null,
               target: 'Reduced',
               description: 'Tracks if 90+ day debt is growing or shrinking week on week. Rising debt means we need to collect harder.',
-              history5: ['good', 'atrisk', 'average', 'good'],
+              history: ['good', 'atrisk', 'average', 'good'],
             },
             {
               id: 'debt-90-cleanup',
@@ -782,7 +790,7 @@
               previous: null,
               target: 'Less than 20%',
               description: '90+ day invoices stuck waiting on other teams (docs or write-off approvals).',
-              history5: ['atrisk', 'atrisk', 'atrisk', 'atrisk'],
+              history: ['atrisk', 'atrisk', 'atrisk', 'atrisk'],
             },
             {
               id: 'debt-90-actioned',
@@ -792,7 +800,7 @@
               previous: null,
               target: 'More than 95%.',
               description: "Checks every 90+ day invoice has been followed up in the last month. No recent contact = at risk of becoming unrecoverable.",
-              history5: ['average', 'average', 'average', 'average'],
+              history: ['average', 'average', 'average', 'average'],
             },
           ],
         },
@@ -808,7 +816,7 @@
               previous: null,
               target: 'Less than 2 Days',
               description: 'How fast remittances get actioned. Must start within 2 days, even if full resolution takes longer.',
-              history5: ['good', 'good', 'good', 'good'],
+              history: ['good', 'good', 'good', 'good'],
             },
             {
               id: 'pending-investigation-remittances',
@@ -818,7 +826,7 @@
               previous: null,
               target: 'Less than 10',
               description: 'Remittances still under investigation and not yet cleared.',
-              history5: ['atrisk', 'atrisk', 'atrisk', 'atrisk'],
+              history: ['atrisk', 'atrisk', 'atrisk', 'atrisk'],
             },
             {
               id: 'payment-sources-actioned',
@@ -828,7 +836,7 @@
               previous: null,
               target: '100%',
               description: 'Confirms all payment channels (Cloop, GP Xero, Tyro Health) were processed this period. Red means one was missed or is behind.',
-              history5: ['good', 'good', 'good', 'good'],
+              history: ['good', 'good', 'good', 'good'],
             },
             {
               id: 'upstream-errors-rework',
@@ -838,7 +846,7 @@
               previous: null,
               target: '0-2',
               description: 'Errors from the source (duplicate billing, wrong invoices) causing extra rework. High numbers mean root cause needs fixing.',
-              history5: ['atrisk', 'atrisk', 'atrisk', 'atrisk'],
+              history: ['atrisk', 'atrisk', 'atrisk', 'atrisk'],
             },
           ],
         },
@@ -854,7 +862,7 @@
               previous: null,
               target: '100%',
               description: 'Doctors get paid on time with no major issues. Small hiccups are fine if fixed after payment, but we still flag them to stop them recurring.',
-              history5: ['atrisk', 'average', 'average', 'average'],
+              history: ['atrisk', 'average', 'average', 'average'],
             },
             {
               id: 'payment-errors-discovered',
@@ -864,7 +872,7 @@
               previous: null,
               target: 'Less than 5',
               description: 'Payment mistakes found after money is sent (wrong amount/account). Even one needs fixing, so we keep this near zero.',
-              history5: ['atrisk', 'atrisk', 'average', 'average'],
+              history: ['atrisk', 'atrisk', 'average', 'average'],
             },
             {
               id: 'critical-payment-errors',
@@ -874,7 +882,7 @@
               previous: null,
               target: '0',
               description: "The worst mistakes: wrong account, missing details we can't trace, or double-charged patients. High risk to trust and finances.",
-              history5: ['atrisk', 'average', 'average', 'average'],
+              history: ['atrisk', 'average', 'average', 'average'],
             },
           ],
         },
@@ -890,7 +898,7 @@
               previous: null,
               target: 'Less than 10',
               description: 'Number of unresolved payment issues. Too many = growing backlog, affecting cash records and doctor trust.',
-              history5: ['atrisk', 'average', 'average', 'average'],
+              history: ['atrisk', 'average', 'average', 'average'],
             },
             {
               id: 'average-age-open-cases',
@@ -900,7 +908,7 @@
               previous: null,
               target: 'Less than 7 days',
               description: 'How long cases stay unresolved on average. Older cases = harder fixes, slower investigations.',
-              history5: ['atrisk', 'atrisk', 'atrisk', 'atrisk'],
+              history: ['atrisk', 'atrisk', 'atrisk', 'atrisk'],
             },
             {
               id: 'backlog-trend',
@@ -910,7 +918,7 @@
               previous: null,
               target: 'Reducing',
               description: 'Whether the backlog is growing or shrinking. Should always trend down.',
-              history5: ['good', 'good', 'good', 'good'],
+              history: ['good', 'good', 'good', 'good'],
             },
           ],
         },
@@ -934,7 +942,7 @@
               previous: null,
               target: 'Reduced',
               description: 'Tracks if 90+ day debt is growing or shrinking week on week. Rising debt means we need to collect harder.',
-              history5: ['good', 'atrisk', 'average', 'good', 'good'],
+              history: ['good', 'atrisk', 'average', 'good', 'good'],
             },
             {
               id: 'debt-90-cleanup',
@@ -944,7 +952,7 @@
               previous: null,
               target: 'Less than 20%',
               description: '90+ day invoices stuck waiting on other teams (docs or write-off approvals).',
-              history5: ['atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk'],
+              history: ['atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk'],
             },
             {
               id: 'debt-90-actioned',
@@ -954,7 +962,7 @@
               previous: null,
               target: 'More than 95%.',
               description: "Checks every 90+ day invoice has been followed up in the last month. No recent contact = at risk of becoming unrecoverable.",
-              history5: ['average', 'average', 'average', 'average', 'average'],
+              history: ['average', 'average', 'average', 'average', 'average'],
             },
           ],
         },
@@ -970,7 +978,7 @@
               previous: null,
               target: 'Less than 2 Days',
               description: 'How fast remittances get actioned. Must start within 2 days, even if full resolution takes longer.',
-              history5: ['good', 'good', 'good', 'good', 'good'],
+              history: ['good', 'good', 'good', 'good', 'good'],
             },
             {
               id: 'pending-investigation-remittances',
@@ -980,7 +988,7 @@
               previous: null,
               target: 'Less than 10',
               description: 'Remittances still under investigation and not yet cleared.',
-              history5: ['atrisk', 'atrisk', 'atrisk', 'atrisk', 'good'],
+              history: ['atrisk', 'atrisk', 'atrisk', 'atrisk', 'good'],
             },
             {
               id: 'payment-sources-actioned',
@@ -990,7 +998,7 @@
               previous: null,
               target: '100%',
               description: 'Confirms all payment channels (Cloop, GP Xero, Tyro Health) were processed this period. Red means one was missed or is behind.',
-              history5: ['good', 'good', 'good', 'good', 'good'],
+              history: ['good', 'good', 'good', 'good', 'good'],
             },
             {
               id: 'upstream-errors-rework',
@@ -1000,7 +1008,7 @@
               previous: null,
               target: '0-2',
               description: 'Errors from the source (duplicate billing, wrong invoices) causing extra rework. High numbers mean root cause needs fixing.',
-              history5: ['atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk'],
+              history: ['atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk'],
             },
           ],
         },
@@ -1016,7 +1024,7 @@
               previous: null,
               target: '100%',
               description: 'Doctors get paid on time with no major issues. Small hiccups are fine if fixed after payment, but we still flag them to stop them recurring.',
-              history5: ['atrisk', 'average', 'average', 'average', 'average'],
+              history: ['atrisk', 'average', 'average', 'average', 'average'],
             },
             {
               id: 'payment-errors-discovered',
@@ -1026,7 +1034,7 @@
               previous: null,
               target: 'Less than 5',
               description: 'Payment mistakes found after money is sent (wrong amount/account). Even one needs fixing, so we keep this near zero.',
-              history5: ['atrisk', 'atrisk', 'average', 'average', 'average'],
+              history: ['atrisk', 'atrisk', 'average', 'average', 'average'],
             },
             {
               id: 'critical-payment-errors',
@@ -1036,7 +1044,7 @@
               previous: null,
               target: '0',
               description: "The worst mistakes: wrong account, missing details we can't trace, or double-charged patients. High risk to trust and finances.",
-              history5: ['atrisk', 'average', 'average', 'average', 'average'],
+              history: ['atrisk', 'average', 'average', 'average', 'average'],
             },
           ],
         },
@@ -1052,7 +1060,7 @@
               previous: null,
               target: 'Less than 10',
               description: 'Number of unresolved payment issues. Too many = growing backlog, affecting cash records and doctor trust.',
-              history5: ['atrisk', 'average', 'average', 'average', 'average'],
+              history: ['atrisk', 'average', 'average', 'average', 'average'],
             },
             {
               id: 'average-age-open-cases',
@@ -1062,7 +1070,7 @@
               previous: null,
               target: 'Less than 7 days',
               description: 'How long cases stay unresolved on average. Older cases = harder fixes, slower investigations.',
-              history5: ['atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk'],
+              history: ['atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk'],
             },
             {
               id: 'backlog-trend',
@@ -1072,7 +1080,7 @@
               previous: null,
               target: 'Reducing',
               description: 'Whether the backlog is growing or shrinking. Should always trend down.',
-              history5: ['good', 'good', 'good', 'good', 'good'],
+              history: ['good', 'good', 'good', 'good', 'good'],
             },
           ],
         },
@@ -1096,7 +1104,7 @@
               previous: null,
               target: 'Reduced',
               description: 'Tracks if 90+ day debt is growing or shrinking week on week. Rising debt means we need to collect harder.',
-              history5: ['atrisk', 'average', 'good', 'good', 'good'],
+              history: ['good', 'atrisk', 'average', 'good', 'good', 'good'],
             },
             {
               id: 'debt-90-cleanup',
@@ -1106,7 +1114,7 @@
               previous: null,
               target: 'Less than 20%',
               description: '90+ day invoices stuck waiting on other teams (docs or write-off approvals).',
-              history5: ['atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk'],
+              history: ['atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk'],
             },
             {
               id: 'debt-90-actioned',
@@ -1116,7 +1124,7 @@
               previous: null,
               target: 'More than 95%.',
               description: "Checks every 90+ day invoice has been followed up in the last month. No recent contact = at risk of becoming unrecoverable.",
-              history5: ['average', 'average', 'average', 'average', 'average'],
+              history: ['average', 'average', 'average', 'average', 'average', 'average'],
             },
           ],
         },
@@ -1132,7 +1140,7 @@
               previous: null,
               target: 'Less than 2 Days',
               description: 'How fast remittances get actioned. Must start within 2 days, even if full resolution takes longer.',
-              history5: ['good', 'good', 'good', 'good', 'good'],
+              history: ['good', 'good', 'good', 'good', 'good', 'good'],
             },
             {
               id: 'pending-investigation-remittances',
@@ -1142,7 +1150,7 @@
               previous: null,
               target: 'Less than 10',
               description: 'Remittances still under investigation and not yet cleared.',
-              history5: ['atrisk', 'atrisk', 'atrisk', 'good', 'good'],
+              history: ['atrisk', 'atrisk', 'atrisk', 'atrisk', 'good', 'good'],
             },
             {
               id: 'payment-sources-actioned',
@@ -1152,7 +1160,7 @@
               previous: null,
               target: '100%',
               description: 'Confirms all payment channels (Cloop, GP Xero, Tyro Health) were processed this period. Red means one was missed or is behind.',
-              history5: ['good', 'good', 'good', 'good', 'good'],
+              history: ['good', 'good', 'good', 'good', 'good', 'good'],
             },
             {
               id: 'upstream-errors-rework',
@@ -1162,7 +1170,7 @@
               previous: null,
               target: '0-2',
               description: 'Errors from the source (duplicate billing, wrong invoices) causing extra rework. High numbers mean root cause needs fixing.',
-              history5: ['atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk'],
+              history: ['atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk'],
             },
           ],
         },
@@ -1178,7 +1186,7 @@
               previous: null,
               target: '100%',
               description: 'Doctors get paid on time with no major issues. Small hiccups are fine if fixed after payment, but we still flag them to stop them recurring.',
-              history5: ['average', 'average', 'average', 'average', 'good'],
+              history: ['atrisk', 'average', 'average', 'average', 'average', 'good'],
             },
             {
               id: 'payment-errors-discovered',
@@ -1188,7 +1196,7 @@
               previous: null,
               target: 'Less than 5',
               description: 'Payment mistakes found after money is sent (wrong amount/account). Even one needs fixing, so we keep this near zero.',
-              history5: ['atrisk', 'average', 'average', 'average', 'average'],
+              history: ['atrisk', 'atrisk', 'average', 'average', 'average', 'average'],
             },
             {
               id: 'critical-payment-errors',
@@ -1198,7 +1206,7 @@
               previous: null,
               target: '0',
               description: "The worst mistakes: wrong account, missing details we can't trace, or double-charged patients. High risk to trust and finances.",
-              history5: ['average', 'average', 'average', 'average', 'average'],
+              history: ['atrisk', 'average', 'average', 'average', 'average', 'average'],
             },
           ],
         },
@@ -1214,7 +1222,7 @@
               previous: null,
               target: 'Less than 10',
               description: 'Number of unresolved payment issues. Too many = growing backlog, affecting cash records and doctor trust.',
-              history5: ['average', 'average', 'average', 'average', 'average'],
+              history: ['atrisk', 'average', 'average', 'average', 'average', 'average'],
             },
             {
               id: 'average-age-open-cases',
@@ -1224,7 +1232,7 @@
               previous: null,
               target: 'Less than 7 days',
               description: 'How long cases stay unresolved on average. Older cases = harder fixes, slower investigations.',
-              history5: ['atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk'],
+              history: ['atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk'],
             },
             {
               id: 'backlog-trend',
@@ -1234,7 +1242,7 @@
               previous: null,
               target: 'Reducing',
               description: 'Whether the backlog is growing or shrinking. Should always trend down.',
-              history5: ['good', 'good', 'good', 'good', 'good'],
+              history: ['good', 'good', 'good', 'good', 'good', 'good'],
             },
           ],
         },
@@ -1258,7 +1266,7 @@
               previous: null,
               target: 'Reduced',
               description: 'Tracks if 90+ day debt is growing or shrinking week on week. Rising debt means we need to collect harder.',
-              history5: ['average', 'good', 'good', 'good', 'good'],
+              history: ['good', 'atrisk', 'average', 'good', 'good', 'good', 'good'],
             },
             {
               id: 'debt-90-cleanup',
@@ -1268,7 +1276,7 @@
               previous: null,
               target: 'Less than 20%',
               description: '90+ day invoices stuck waiting on other teams (docs or write-off approvals).',
-              history5: ['atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk'],
+              history: ['atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk'],
             },
             {
               id: 'debt-90-actioned',
@@ -1278,7 +1286,7 @@
               previous: null,
               target: 'More than 95%.',
               description: "Checks every 90+ day invoice has been followed up in the last month. No recent contact = at risk of becoming unrecoverable.",
-              history5: ['average', 'average', 'average', 'average', 'average'],
+              history: ['average', 'average', 'average', 'average', 'average', 'average', 'average'],
             },
           ],
         },
@@ -1294,7 +1302,7 @@
               previous: null,
               target: 'Less than 2 Days',
               description: 'How fast remittances get actioned. Must start within 2 days, even if full resolution takes longer.',
-              history5: ['good', 'good', 'good', 'good', 'good'],
+              history: ['good', 'good', 'good', 'good', 'good', 'good', 'good'],
             },
             {
               id: 'pending-investigation-remittances',
@@ -1304,7 +1312,7 @@
               previous: null,
               target: 'Less than 10',
               description: 'Remittances still under investigation and not yet cleared.',
-              history5: ['atrisk', 'atrisk', 'good', 'good', 'good'],
+              history: ['atrisk', 'atrisk', 'atrisk', 'atrisk', 'good', 'good', 'good'],
             },
             {
               id: 'payment-sources-actioned',
@@ -1314,7 +1322,7 @@
               previous: null,
               target: '100%',
               description: 'Confirms all payment channels (Cloop, GP Xero, Tyro Health) were processed this period. Red means one was missed or is behind.',
-              history5: ['good', 'good', 'good', 'good', 'good'],
+              history: ['good', 'good', 'good', 'good', 'good', 'good', 'good'],
             },
             {
               id: 'upstream-errors-rework',
@@ -1324,7 +1332,7 @@
               previous: null,
               target: '0-2',
               description: 'Errors from the source (duplicate billing, wrong invoices) causing extra rework. High numbers mean root cause needs fixing.',
-              history5: ['atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk'],
+              history: ['atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk'],
             },
           ],
         },
@@ -1340,7 +1348,7 @@
               previous: null,
               target: '100%',
               description: 'Doctors get paid on time with no major issues. Small hiccups are fine if fixed after payment, but we still flag them to stop them recurring.',
-              history5: ['average', 'average', 'average', 'good', 'good'],
+              history: ['atrisk', 'average', 'average', 'average', 'average', 'good', 'good'],
             },
             {
               id: 'payment-errors-discovered',
@@ -1350,7 +1358,7 @@
               previous: null,
               target: 'Less than 5',
               description: 'Payment mistakes found after money is sent (wrong amount/account). Even one needs fixing, so we keep this near zero.',
-              history5: ['average', 'average', 'average', 'average', 'average'],
+              history: ['atrisk', 'atrisk', 'average', 'average', 'average', 'average', 'average'],
             },
             {
               id: 'critical-payment-errors',
@@ -1360,7 +1368,7 @@
               previous: null,
               target: '0',
               description: "The worst mistakes: wrong account, missing details we can't trace, or double-charged patients. High risk to trust and finances.",
-              history5: ['average', 'average', 'average', 'average', 'average'],
+              history: ['atrisk', 'average', 'average', 'average', 'average', 'average', 'average'],
             },
           ],
         },
@@ -1376,7 +1384,7 @@
               previous: null,
               target: 'Less than 10',
               description: 'Number of unresolved payment issues. Too many = growing backlog, affecting cash records and doctor trust.',
-              history5: ['average', 'average', 'average', 'average', 'average'],
+              history: ['atrisk', 'average', 'average', 'average', 'average', 'average', 'average'],
             },
             {
               id: 'average-age-open-cases',
@@ -1386,7 +1394,7 @@
               previous: null,
               target: 'Less than 7 days',
               description: 'How long cases stay unresolved on average. Older cases = harder fixes, slower investigations.',
-              history5: ['atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk'],
+              history: ['atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk'],
             },
             {
               id: 'backlog-trend',
@@ -1396,7 +1404,7 @@
               previous: null,
               target: 'Reducing',
               description: 'Whether the backlog is growing or shrinking. Should always trend down.',
-              history5: ['good', 'good', 'good', 'good', 'good'],
+              history: ['good', 'good', 'good', 'good', 'good', 'good', 'good'],
             },
           ],
         },
@@ -1420,7 +1428,7 @@
               previous: null,
               target: 'Reduced',
               description: 'Tracks if 90+ day debt is growing or shrinking week on week. Rising debt means we need to collect harder.',
-              history5: ['good', 'good', 'good', 'good', 'good'],
+              history: ['good', 'atrisk', 'average', 'good', 'good', 'good', 'good', 'good'],
             },
             {
               id: 'debt-90-cleanup',
@@ -1430,7 +1438,7 @@
               previous: null,
               target: 'Less than 20%',
               description: '90+ day invoices stuck waiting on other teams (docs or write-off approvals).',
-              history5: ['atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk'],
+              history: ['atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk'],
             },
             {
               id: 'debt-90-actioned',
@@ -1440,7 +1448,7 @@
               previous: null,
               target: 'More than 95%.',
               description: "Checks every 90+ day invoice has been followed up in the last month. No recent contact = at risk of becoming unrecoverable.",
-              history5: ['average', 'average', 'average', 'average', 'average'],
+              history: ['average', 'average', 'average', 'average', 'average', 'average', 'average', 'average'],
             },
           ],
         },
@@ -1456,7 +1464,7 @@
               previous: null,
               target: 'Less than 2 Days',
               description: 'How fast remittances get actioned. Must start within 2 days, even if full resolution takes longer.',
-              history5: ['good', 'good', 'good', 'good', 'good'],
+              history: ['good', 'good', 'good', 'good', 'good', 'good', 'good', 'good'],
             },
             {
               id: 'pending-investigation-remittances',
@@ -1466,7 +1474,7 @@
               previous: null,
               target: 'Less than 10',
               description: 'Remittances still under investigation and not yet cleared.',
-              history5: ['atrisk', 'good', 'good', 'good', 'good'],
+              history: ['atrisk', 'atrisk', 'atrisk', 'atrisk', 'good', 'good', 'good', 'good'],
             },
             {
               id: 'payment-sources-actioned',
@@ -1476,7 +1484,7 @@
               previous: null,
               target: '100%',
               description: 'Confirms all payment channels (Cloop, GP Xero, Tyro Health) were processed this period. Red means one was missed or is behind.',
-              history5: ['good', 'good', 'good', 'good', 'good'],
+              history: ['good', 'good', 'good', 'good', 'good', 'good', 'good', 'good'],
             },
             {
               id: 'upstream-errors-rework',
@@ -1486,7 +1494,7 @@
               previous: null,
               target: '0-2',
               description: 'Errors from the source (duplicate billing, wrong invoices) causing extra rework. High numbers mean root cause needs fixing.',
-              history5: ['atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk'],
+              history: ['atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk'],
             },
           ],
         },
@@ -1502,7 +1510,7 @@
               previous: null,
               target: '100%',
               description: 'Doctors get paid on time with no major issues. Small hiccups are fine if fixed after payment, but we still flag them to stop them recurring.',
-              history5: ['average', 'average', 'good', 'good', 'good'],
+              history: ['atrisk', 'average', 'average', 'average', 'average', 'good', 'good', 'good'],
             },
             {
               id: 'payment-errors-discovered',
@@ -1512,7 +1520,7 @@
               previous: null,
               target: 'Less than 5',
               description: 'Payment mistakes found after money is sent (wrong amount/account). Even one needs fixing, so we keep this near zero.',
-              history5: ['average', 'average', 'average', 'average', 'average'],
+              history: ['atrisk', 'atrisk', 'average', 'average', 'average', 'average', 'average', 'average'],
             },
             {
               id: 'critical-payment-errors',
@@ -1522,7 +1530,7 @@
               previous: null,
               target: '0',
               description: "The worst mistakes: wrong account, missing details we can't trace, or double-charged patients. High risk to trust and finances.",
-              history5: ['average', 'average', 'average', 'atrisk', 'atrisk'],
+              history: ['atrisk', 'average', 'average', 'average', 'average', 'average', 'atrisk', 'atrisk'],
             },
           ],
         },
@@ -1538,7 +1546,7 @@
               previous: null,
               target: 'Less than 10',
               description: 'Number of unresolved payment issues. Too many = growing backlog, affecting cash records and doctor trust.',
-              history5: ['average', 'atrisk', 'atrisk', 'atrisk', 'atrisk'],
+              history: ['atrisk', 'average', 'average', 'average', 'atrisk', 'atrisk', 'atrisk', 'atrisk'],
             },
             {
               id: 'average-age-open-cases',
@@ -1548,7 +1556,7 @@
               previous: null,
               target: 'Less than 7 days',
               description: 'How long cases stay unresolved on average. Older cases = harder fixes, slower investigations.',
-              history5: ['atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk'],
+              history: ['atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk'],
             },
             {
               id: 'backlog-trend',
@@ -1558,7 +1566,7 @@
               previous: null,
               target: 'Reducing',
               description: 'Whether the backlog is growing or shrinking. Should always trend down.',
-              history5: ['good', 'good', 'good', 'good', 'good'],
+              history: ['good', 'good', 'good', 'good', 'good', 'good', 'good', 'good'],
             },
           ],
         },
@@ -1582,7 +1590,7 @@
               previous: null,
               target: 'Reduced',
               description: 'Tracks if 90+ day debt is growing or shrinking week on week. Rising debt means we need to collect harder.',
-              history5: ['good', 'good', 'good', 'good', 'good'],
+              history: ['atrisk', 'average', 'good', 'good', 'good', 'good', 'good', 'good'],
             },
             {
               id: 'debt-90-cleanup',
@@ -1592,7 +1600,7 @@
               previous: null,
               target: 'Less than 20%',
               description: '90+ day invoices stuck waiting on other teams (docs or write-off approvals).',
-              history5: ['atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk'],
+              history: ['atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk'],
             },
             {
               id: 'debt-90-actioned',
@@ -1602,7 +1610,7 @@
               previous: null,
               target: 'More than 95%.',
               description: "Checks every 90+ day invoice has been followed up in the last month. No recent contact = at risk of becoming unrecoverable.",
-              history5: ['average', 'average', 'average', 'average', 'good'],
+              history: ['average', 'average', 'average', 'average', 'average', 'average', 'average', 'good'],
             },
           ],
         },
@@ -1618,7 +1626,7 @@
               previous: null,
               target: 'Less than 2 Days',
               description: 'How fast remittances get actioned. Must start within 2 days, even if full resolution takes longer.',
-              history5: ['good', 'good', 'good', 'good', 'good'],
+              history: ['good', 'good', 'good', 'good', 'good', 'good', 'good', 'good'],
             },
             {
               id: 'pending-investigation-remittances',
@@ -1628,7 +1636,7 @@
               previous: null,
               target: 'Less than 10',
               description: 'Remittances still under investigation and not yet cleared.',
-              history5: ['good', 'good', 'good', 'good', 'good'],
+              history: ['atrisk', 'atrisk', 'atrisk', 'good', 'good', 'good', 'good', 'good'],
             },
             {
               id: 'payment-sources-actioned',
@@ -1638,7 +1646,7 @@
               previous: null,
               target: '100%',
               description: 'Confirms all payment channels (Cloop, GP Xero, Tyro Health) were processed this period. Red means one was missed or is behind.',
-              history5: ['good', 'good', 'good', 'good', 'good'],
+              history: ['good', 'good', 'good', 'good', 'good', 'good', 'good', 'good'],
             },
             {
               id: 'upstream-errors-rework',
@@ -1648,7 +1656,7 @@
               previous: null,
               target: '0-2',
               description: 'Errors from the source (duplicate billing, wrong invoices) causing extra rework. High numbers mean root cause needs fixing.',
-              history5: ['atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk'],
+              history: ['atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk'],
             },
           ],
         },
@@ -1664,7 +1672,7 @@
               previous: null,
               target: '100%',
               description: 'Doctors get paid on time with no major issues. Small hiccups are fine if fixed after payment, but we still flag them to stop them recurring.',
-              history5: ['average', 'good', 'good', 'good', 'good'],
+              history: ['average', 'average', 'average', 'average', 'good', 'good', 'good', 'good'],
             },
             {
               id: 'payment-errors-discovered',
@@ -1674,7 +1682,7 @@
               previous: null,
               target: 'Less than 5',
               description: 'Payment mistakes found after money is sent (wrong amount/account). Even one needs fixing, so we keep this near zero.',
-              history5: ['average', 'average', 'average', 'average', 'average'],
+              history: ['atrisk', 'average', 'average', 'average', 'average', 'average', 'average', 'average'],
             },
             {
               id: 'critical-payment-errors',
@@ -1684,7 +1692,7 @@
               previous: null,
               target: '0',
               description: "The worst mistakes: wrong account, missing details we can't trace, or double-charged patients. High risk to trust and finances.",
-              history5: ['average', 'average', 'average', 'atrisk', 'atrisk'],
+              history: ['average', 'average', 'average', 'average', 'average', 'average', 'atrisk', 'atrisk'],
             },
           ],
         },
@@ -1700,7 +1708,7 @@
               previous: null,
               target: 'Less than 10',
               description: 'Number of unresolved payment issues. Too many = growing backlog, affecting cash records and doctor trust.',
-              history5: ['average', 'average', 'average', 'atrisk', 'atrisk'],
+              history: ['average', 'average', 'average', 'average', 'average', 'average', 'atrisk', 'atrisk'],
             },
             {
               id: 'average-age-open-cases',
@@ -1710,7 +1718,7 @@
               previous: null,
               target: 'Less than 7 days',
               description: 'How long cases stay unresolved on average. Older cases = harder fixes, slower investigations.',
-              history5: ['atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk'],
+              history: ['atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk'],
             },
             {
               id: 'backlog-trend',
@@ -1720,7 +1728,7 @@
               previous: null,
               target: 'Reducing',
               description: 'Whether the backlog is growing or shrinking. Should always trend down.',
-              history5: ['good', 'good', 'good', 'good', 'good'],
+              history: ['good', 'good', 'good', 'good', 'good', 'good', 'good', 'good'],
             },
           ],
         },
@@ -1744,7 +1752,7 @@
               previous: null,
               target: 'Reduced',
               description: 'Tracks if 90+ day debt is growing or shrinking week on week. Rising debt means we need to collect harder.',
-              history5: ['good', 'good', 'good', 'good', 'average'],
+              history: ['average', 'good', 'good', 'good', 'good', 'good', 'good', 'average'],
             },
             {
               id: 'debt-90-cleanup',
@@ -1754,7 +1762,7 @@
               previous: null,
               target: 'Less than 20%',
               description: '90+ day invoices stuck waiting on other teams (docs or write-off approvals).',
-              history5: ['atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk'],
+              history: ['atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk'],
             },
             {
               id: 'debt-90-actioned',
@@ -1764,7 +1772,7 @@
               previous: null,
               target: 'More than 95%.',
               description: "Checks every 90+ day invoice has been followed up in the last month. No recent contact = at risk of becoming unrecoverable.",
-              history5: ['average', 'average', 'average', 'good', 'good'],
+              history: ['average', 'average', 'average', 'average', 'average', 'average', 'good', 'good'],
             },
           ],
         },
@@ -1780,7 +1788,7 @@
               previous: null,
               target: 'Less than 2 Days',
               description: 'How fast remittances get actioned. Must start within 2 days, even if full resolution takes longer.',
-              history5: ['good', 'good', 'good', 'good', 'good'],
+              history: ['good', 'good', 'good', 'good', 'good', 'good', 'good', 'good'],
             },
             {
               id: 'pending-investigation-remittances',
@@ -1790,7 +1798,7 @@
               previous: null,
               target: 'Less than 10',
               description: 'Remittances still under investigation and not yet cleared.',
-              history5: ['good', 'good', 'good', 'good', 'good'],
+              history: ['atrisk', 'atrisk', 'good', 'good', 'good', 'good', 'good', 'good'],
             },
             {
               id: 'payment-sources-actioned',
@@ -1800,7 +1808,7 @@
               previous: null,
               target: '100%',
               description: 'Confirms all payment channels (Cloop, GP Xero, Tyro Health) were processed this period. Red means one was missed or is behind.',
-              history5: ['good', 'good', 'good', 'good', 'good'],
+              history: ['good', 'good', 'good', 'good', 'good', 'good', 'good', 'good'],
             },
             {
               id: 'upstream-errors-rework',
@@ -1810,7 +1818,7 @@
               previous: null,
               target: '0-2',
               description: 'Errors from the source (duplicate billing, wrong invoices) causing extra rework. High numbers mean root cause needs fixing.',
-              history5: ['atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk'],
+              history: ['atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk'],
             },
           ],
         },
@@ -1826,7 +1834,7 @@
               previous: null,
               target: '100%',
               description: 'Doctors get paid on time with no major issues. Small hiccups are fine if fixed after payment, but we still flag them to stop them recurring.',
-              history5: ['average', 'good', 'good', 'good', 'good'],
+              history: ['average', 'average', 'average', 'average', 'good', 'good', 'good', 'good'],
             },
             {
               id: 'payment-errors-discovered',
@@ -1840,7 +1848,7 @@
               // disagree (average here, atrisk there). Left as printed
               // rather than forced to match; see Report #54's own note.
               description: 'Payment mistakes found after money is sent (wrong amount/account). Even one needs fixing, so we keep this near zero.',
-              history5: ['average', 'average', 'average', 'average', 'average'],
+              history: ['average', 'average', 'average', 'average', 'average', 'average', 'average', 'average'],
             },
             {
               id: 'critical-payment-errors',
@@ -1850,7 +1858,7 @@
               previous: null,
               target: '0',
               description: "The worst mistakes: wrong account, missing details we can't trace, or double-charged patients. High risk to trust and finances.",
-              history5: ['average', 'average', 'average', 'atrisk', 'atrisk'],
+              history: ['average', 'average', 'average', 'average', 'average', 'average', 'atrisk', 'atrisk'],
             },
           ],
         },
@@ -1866,7 +1874,7 @@
               previous: null,
               target: 'Less than 10',
               description: 'Number of unresolved payment issues. Too many = growing backlog, affecting cash records and doctor trust.',
-              history5: ['average', 'average', 'average', 'atrisk', 'atrisk'],
+              history: ['average', 'average', 'average', 'average', 'average', 'average', 'atrisk', 'atrisk'],
             },
             {
               id: 'average-age-open-cases',
@@ -1876,7 +1884,7 @@
               previous: null,
               target: 'Less than 7 days',
               description: 'How long cases stay unresolved on average. Older cases = harder fixes, slower investigations.',
-              history5: ['atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk'],
+              history: ['atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk'],
             },
             {
               id: 'backlog-trend',
@@ -1886,7 +1894,7 @@
               previous: null,
               target: 'Reducing',
               description: 'Whether the backlog is growing or shrinking. Should always trend down.',
-              history5: ['good', 'good', 'good', 'good', 'good'],
+              history: ['good', 'good', 'good', 'good', 'good', 'good', 'good', 'good'],
             },
           ],
         },
@@ -1910,7 +1918,7 @@
               previous: null,
               target: 'Reduced',
               description: 'Tracks if 90+ day debt is growing or shrinking week on week. Rising debt means we need to collect harder.',
-              history5: ['good', 'good', 'good', 'average', 'good'],
+              history: ['good', 'good', 'good', 'good', 'good', 'good', 'average', 'good'],
             },
             {
               id: 'debt-90-cleanup',
@@ -1920,7 +1928,7 @@
               previous: null,
               target: 'Less than 20%',
               description: '90+ day invoices stuck waiting on other teams (docs or write-off approvals).',
-              history5: ['atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk'],
+              history: ['atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk'],
             },
             {
               id: 'debt-90-actioned',
@@ -1930,7 +1938,7 @@
               previous: null,
               target: 'More than 95%.',
               description: "Checks every 90+ day invoice has been followed up in the last month. No recent contact = at risk of becoming unrecoverable.",
-              history5: ['average', 'average', 'good', 'good', 'good'],
+              history: ['average', 'average', 'average', 'average', 'average', 'good', 'good', 'good'],
             },
           ],
         },
@@ -1946,7 +1954,7 @@
               previous: null,
               target: 'Less than 2 Days',
               description: 'How fast remittances get actioned. Must start within 2 days, even if full resolution takes longer.',
-              history5: ['good', 'good', 'good', 'good', 'good'],
+              history: ['good', 'good', 'good', 'good', 'good', 'good', 'good', 'good'],
             },
             {
               id: 'pending-investigation-remittances',
@@ -1956,7 +1964,7 @@
               previous: null,
               target: 'Less than 10',
               description: 'Remittances still under investigation and not yet cleared.',
-              history5: ['good', 'good', 'good', 'good', 'good'],
+              history: ['atrisk', 'good', 'good', 'good', 'good', 'good', 'good', 'good'],
             },
             {
               id: 'payment-sources-actioned',
@@ -1966,7 +1974,7 @@
               previous: null,
               target: '100%',
               description: 'Confirms all payment channels (Cloop, GP Xero, Tyro Health) were processed this period. Red means one was missed or is behind.',
-              history5: ['good', 'good', 'good', 'good', 'good'],
+              history: ['good', 'good', 'good', 'good', 'good', 'good', 'good', 'good'],
             },
             {
               id: 'upstream-errors-rework',
@@ -1976,7 +1984,7 @@
               previous: null,
               target: '0-2',
               description: 'Errors from the source (duplicate billing, wrong invoices) causing extra rework. High numbers mean root cause needs fixing.',
-              history5: ['atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk'],
+              history: ['atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk'],
             },
           ],
         },
@@ -1992,7 +2000,7 @@
               previous: null,
               target: '100%',
               description: 'Doctors get paid on time with no major issues. Small hiccups are fine if fixed after payment, but we still flag them to stop them recurring.',
-              history5: ['good', 'good', 'good', 'good', 'good'],
+              history: ['average', 'average', 'average', 'good', 'good', 'good', 'good', 'good'],
             },
             {
               id: 'payment-errors-discovered',
@@ -2006,7 +2014,7 @@
               // but Report #53's own 4th ("last week") icon for the same
               // tracker reads average — the two reports' own cards don't
               // agree on that shared week. Both kept as printed.
-              history5: ['average', 'average', 'average', 'atrisk', 'atrisk'],
+              history: ['average', 'average', 'average', 'average', 'average', 'average', 'atrisk', 'atrisk'],
             },
             {
               id: 'critical-payment-errors',
@@ -2016,7 +2024,7 @@
               previous: null,
               target: '0',
               description: "The worst mistakes: wrong account, missing details we can't trace, or double-charged patients. High risk to trust and finances.",
-              history5: ['average', 'average', 'atrisk', 'atrisk', 'atrisk'],
+              history: ['average', 'average', 'average', 'average', 'average', 'atrisk', 'atrisk', 'atrisk'],
             },
           ],
         },
@@ -2032,7 +2040,7 @@
               previous: null,
               target: 'Less than 10',
               description: 'Number of unresolved payment issues. Too many = growing backlog, affecting cash records and doctor trust.',
-              history5: ['average', 'average', 'average', 'atrisk', 'atrisk'],
+              history: ['average', 'average', 'average', 'average', 'average', 'average', 'atrisk', 'atrisk'],
             },
             {
               id: 'average-age-open-cases',
@@ -2042,7 +2050,7 @@
               previous: null,
               target: 'Less than 7 days',
               description: 'How long cases stay unresolved on average. Older cases = harder fixes, slower investigations.',
-              history5: ['atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk'],
+              history: ['atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk'],
             },
             {
               id: 'backlog-trend',
@@ -2052,7 +2060,7 @@
               previous: null,
               target: 'Reducing',
               description: 'Whether the backlog is growing or shrinking. Should always trend down.',
-              history5: ['good', 'good', 'good', 'good', 'atrisk'],
+              history: ['good', 'good', 'good', 'good', 'good', 'good', 'good', 'atrisk'],
             },
           ],
         },
@@ -2076,7 +2084,7 @@
               previous: null,
               target: 'Reduced',
               description: 'Tracks if 90+ day debt is growing or shrinking week on week. Rising debt means we need to collect harder.',
-              history5: ['good', 'average', 'good', 'good', 'atrisk'],
+              history: ['good', 'good', 'good', 'good', 'average', 'good', 'good', 'atrisk'],
             },
             {
               id: 'debt-90-cleanup',
@@ -2086,7 +2094,7 @@
               previous: null,
               target: 'Less than 20%',
               description: '90+ day invoices stuck waiting on other teams (docs or write-off approvals).',
-              history5: ['atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk'],
+              history: ['atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk'],
             },
             {
               id: 'debt-90-actioned',
@@ -2096,7 +2104,7 @@
               previous: null,
               target: 'More than 95%.',
               description: "Checks every 90+ day invoice has been followed up in the last month. No recent contact = at risk of becoming unrecoverable.",
-              history5: ['good', 'good', 'good', 'good', 'good'],
+              history: ['average', 'average', 'average', 'good', 'good', 'good', 'good', 'good'],
             },
           ],
         },
@@ -2112,7 +2120,7 @@
               previous: null,
               target: 'Less than 2 Days',
               description: 'How fast remittances get actioned. Must start within 2 days, even if full resolution takes longer.',
-              history5: ['good', 'good', 'good', 'good', 'good'],
+              history: ['good', 'good', 'good', 'good', 'good', 'good', 'good', 'good'],
             },
             {
               id: 'pending-investigation-remittances',
@@ -2122,7 +2130,7 @@
               previous: null,
               target: 'Less than 10',
               description: 'Remittances still under investigation and not yet cleared.',
-              history5: ['good', 'good', 'good', 'good', 'good'],
+              history: ['good', 'good', 'good', 'good', 'good', 'good', 'good', 'good'],
             },
             {
               id: 'payment-sources-actioned',
@@ -2132,7 +2140,7 @@
               previous: null,
               target: '100%',
               description: 'Confirms all payment channels (Cloop, GP Xero, Tyro Health) were processed this period. Red means one was missed or is behind.',
-              history5: ['good', 'good', 'good', 'good', 'good'],
+              history: ['good', 'good', 'good', 'good', 'good', 'good', 'good', 'good'],
             },
             {
               id: 'upstream-errors-rework',
@@ -2142,7 +2150,7 @@
               previous: null,
               target: '0-2',
               description: 'Errors from the source (duplicate billing, wrong invoices) causing extra rework. High numbers mean root cause needs fixing.',
-              history5: ['atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk'],
+              history: ['atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk', 'atrisk'],
             },
           ],
         },
