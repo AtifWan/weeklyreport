@@ -552,7 +552,33 @@ button.cal-report .cal-daynum { font-weight: 700; }
    window.print(). Only takes effect together with body.exporting, so an
    ad-hoc Ctrl/Cmd+P still just prints whichever single page is on screen. */
 @media print {
-  @page { size: A4; margin: 16mm 15mm; }
+  @page { size: A4 landscape; margin: 20mm 16mm 16mm; }
+
+  /* Running header (brand, constant) — the report label/date half is
+     dynamic per report, so its content string is injected at export time
+     into #print-page-style (see exportReport() in js/app.js) rather than
+     hardcoded here. */
+  @page {
+    @top-left { content: "YourGP — Practice Performance Dashboard"; font-family: "Hanken Grotesk", Arial, sans-serif; font-size: 9.5px; font-weight: 800; letter-spacing: .03em; text-transform: uppercase; color: var(--accent-strong); }
+  }
+
+  /* Running footer — section name (left) + page N of M (right), one
+     named @page per printed section so the label stays correct across
+     however many physical pages that section's own content wraps onto. */
+  @page pg-cover { @bottom-left { content: ""; } @bottom-right { content: ""; } }
+  @page pg-overview { @bottom-left { content: "Overview"; font-family: "Hanken Grotesk", Arial, sans-serif; font-size: 9px; color: var(--ink-faint); } @bottom-right { content: counter(page) " / " counter(pages); font-family: "Hanken Grotesk", Arial, sans-serif; font-size: 9px; color: var(--ink-faint); } }
+  @page pg-debt { @bottom-left { content: "Debt & Payment Processing"; font-family: "Hanken Grotesk", Arial, sans-serif; font-size: 9px; color: var(--ink-faint); } @bottom-right { content: counter(page) " / " counter(pages); font-family: "Hanken Grotesk", Arial, sans-serif; font-size: 9px; color: var(--ink-faint); } }
+  @page pg-followup { @bottom-left { content: "Follow-Up & Action Queues"; font-family: "Hanken Grotesk", Arial, sans-serif; font-size: 9px; color: var(--ink-faint); } @bottom-right { content: counter(page) " / " counter(pages); font-family: "Hanken Grotesk", Arial, sans-serif; font-size: 9px; color: var(--ink-faint); } }
+  @page pg-reviews { @bottom-left { content: "Reviews & Trends"; font-family: "Hanken Grotesk", Arial, sans-serif; font-size: 9px; color: var(--ink-faint); } @bottom-right { content: counter(page) " / " counter(pages); font-family: "Hanken Grotesk", Arial, sans-serif; font-size: 9px; color: var(--ink-faint); } }
+  @page pg-staff { @bottom-left { content: "Staff & Doctors"; font-family: "Hanken Grotesk", Arial, sans-serif; font-size: 9px; color: var(--ink-faint); } @bottom-right { content: counter(page) " / " counter(pages); font-family: "Hanken Grotesk", Arial, sans-serif; font-size: 9px; color: var(--ink-faint); } }
+  body.exporting .print-cover-page { page: pg-cover; }
+  body.exporting #print-chapter-debt { page: pg-debt; }
+  body.exporting #print-chapter-followup { page: pg-followup; }
+  body.exporting #view-overview { page: pg-overview; }
+  body.exporting #view-debt { page: pg-debt; }
+  body.exporting #view-followup { page: pg-followup; }
+  body.exporting #view-reviews { page: pg-reviews; }
+  body.exporting #view-staff { page: pg-staff; }
 
   * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
 
@@ -592,6 +618,13 @@ button.cal-report .cal-daynum { font-weight: 700; }
   body.exporting .chartbox-scroll { overflow: visible; background-image: none; }
   body.exporting .trendchart { width: 100% !important; max-width: 100% !important; }
 
+  /* Bar charts (e.g. Patient Claiming's 4-report trend) get the same
+     fixed, moderate height treatment as trend charts, and their side-by-
+     side pair is forced explicitly rather than trusting a min-width
+     media query to still match under print layout. */
+  body.exporting .grid2 { display: grid !important; grid-template-columns: 1fr 1fr; gap: 16px; }
+  body.exporting .barchart { height: 55mm !important; width: 100% !important; max-width: 100% !important; min-height: 0; }
+
   /* The 3-bulb plastic traffic light is the single biggest "app UI"
      tell — swap it for a flat colour swatch, the way a status column in
      a real report would mark it. */
@@ -603,43 +636,140 @@ button.cal-report .cal-daynum { font-weight: 700; }
 
   /* ---------- cover page ---------- */
   body.exporting .print-cover-page {
-    display: flex; flex-direction: column; height: 245mm; page-break-after: always;
+    display: flex; flex-direction: column; height: 100%; page-break-after: always;
+    font-family: "Hanken Grotesk", Arial, sans-serif;
   }
-  .pc-brand { font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-strong); }
-  .pc-title { font-family: "Fraunces", serif; font-size: 34px; font-weight: 600; margin: 10px 0 28px; max-width: 11em; }
-  .pc-report { font-family: "Fraunces", serif; font-size: 22px; font-weight: 600; }
+  .pc-brand { font-size: 14px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; color: var(--accent-strong); }
+  .pc-title { font-size: 40px; font-weight: 900; margin: 12px 0 6px; line-height: 1.05; max-width: 14em; letter-spacing: -.01em; }
+  .pc-report { font-size: 18px; font-weight: 700; color: var(--ink-muted); margin-top: 18px; }
   .pc-date { font-size: 14px; color: var(--ink-muted); margin-top: 2px; }
-  .pc-summary { display: flex; gap: 12px; margin: 36px 0; }
+  .pc-summary { display: flex; gap: 16px; margin: 28px 0; }
   .pc-stat {
-    flex: 1; border: 1px solid var(--hairline-strong); border-top: 3px solid var(--hairline-strong);
-    border-radius: 4px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px;
+    flex: 1; border-left: 6px solid var(--hairline-strong); padding: 10px 16px;
+    display: flex; flex-direction: column; gap: 4px;
   }
-  .pc-stat b { font-size: 30px; line-height: 1; font-variant-numeric: tabular-nums; }
-  .pc-stat span { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; color: var(--ink-muted); }
-  .pc-stat.good { border-top-color: var(--tl-good); }
-  .pc-stat.good b { color: var(--tl-good); }
-  .pc-stat.average { border-top-color: var(--tl-avg); }
-  .pc-stat.average b { color: var(--tl-avg); }
-  .pc-stat.atrisk { border-top-color: var(--tl-bad); }
-  .pc-stat.atrisk b { color: var(--tl-bad); }
-  .pc-contents { margin-top: 8px; }
-  .pc-contents-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-muted); margin-bottom: 10px; }
+  .pc-stat b { font-size: 32px; line-height: 1; font-variant-numeric: tabular-nums; }
+  .pc-stat span { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .03em; color: var(--ink-muted); }
+  .pc-stat.good { border-left-color: var(--tl-good); } .pc-stat.good b { color: var(--tl-good); }
+  .pc-stat.average { border-left-color: var(--tl-avg); } .pc-stat.average b { color: var(--tl-avg); }
+  .pc-stat.atrisk { border-left-color: var(--tl-bad); } .pc-stat.atrisk b { color: var(--tl-bad); }
+  .pc-cols { display: flex; gap: 40px; flex: 1; min-height: 0; }
+  .pc-col { flex: 1; }
+  .pc-col h3 {
+    font-size: 12.5px; font-weight: 900; text-transform: uppercase; letter-spacing: .05em;
+    color: var(--ink-muted); margin: 0 0 10px; border-bottom: 2px solid var(--ink); padding-bottom: 8px;
+  }
+  .pc-highlight-row {
+    display: flex; align-items: baseline; gap: 10px; padding: 8px 0; font-size: 13.5px;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .pc-hl-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--tl-bad); flex: none; }
+  .pc-highlight-row b { margin-left: auto; color: var(--tl-bad); white-space: nowrap; font-weight: 800; }
   .pc-contents ol { list-style: none; margin: 0; padding: 0; }
   .pc-contents li {
-    display: flex; gap: 14px; font-size: 15px; font-weight: 600; padding: 9px 0;
+    display: flex; gap: 14px; font-size: 15px; font-weight: 700; padding: 9px 0;
     border-bottom: 1px solid var(--hairline);
   }
   .pc-contents li span { color: var(--ink-faint); font-variant-numeric: tabular-nums; }
-  .pc-footer { margin-top: auto; padding-top: 24px; font-size: 12px; color: var(--ink-faint); }
+  .pc-footer { padding-top: 20px; font-size: 12px; color: var(--ink-faint); }
 
-  /* ---------- per-section running heading ---------- */
+  /* ---------- per-section running heading (in-content chapter title,
+     in addition to the small persistent @page footer above) ---------- */
   .print-section-heading {
     display: flex; align-items: baseline; gap: 14px; margin: 0 0 20px; padding-bottom: 14px;
     border-bottom: 2px solid var(--ink);
   }
-  .psh-num { font-family: "Fraunces", serif; font-size: 15px; font-weight: 600; color: var(--ink-faint); }
-  .print-section-heading h1 { font-family: "Fraunces", serif; font-size: 22px; font-weight: 600; margin: 0; }
+  .psh-num { font-family: "Hanken Grotesk", Arial, sans-serif; font-size: 15px; font-weight: 800; color: var(--ink-faint); }
+  .print-section-heading h1 { font-family: "Hanken Grotesk", Arial, sans-serif; font-size: 26px; font-weight: 900; margin: 0; }
   .psh-byline { font-size: 12px; color: var(--ink-faint); margin-top: 2px; }
+
+  /* ---------- section chapter page: at-a-glance card grid ----------
+     Print-only pages (#print-chapter-debt / #print-chapter-followup,
+     built in exportReport()) that open the Debt & Payment and Follow-Up
+     sections with every one of that section's own trackers condensed to
+     a compact card, before the fuller per-tracker pages that follow. */
+  .print-chapter-page { display: none; }
+  /* :empty — a report with no Debt & Payment data (e.g. an early edition
+     before that section existed) leaves this innerHTML unset, and it
+     must stay hidden rather than print as a blank page. */
+  body.exporting .print-chapter-page:not(:empty) {
+    display: block; page-break-after: always; font-family: "Hanken Grotesk", Arial, sans-serif;
+  }
+  .chapter-eyebrow { font-size: 13px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-strong); }
+  .chapter-title { font-size: 34px; font-weight: 900; margin: 6px 0 26px; }
+  .chapter-split { display: flex; gap: 0; }
+  .chp-col { flex: 1; padding: 0 24px; }
+  .chp-col:first-child { padding-left: 0; }
+  .chp-col + .chp-col { border-left: 2px solid var(--ink); }
+  .chp-col h4 { font-size: 18px; font-weight: 900; margin: 0 0 14px; }
+  .chp-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; align-content: start; }
+  .chp-grid-wide { grid-template-columns: repeat(4, 1fr); }
+  .chp-card { border: 1px solid var(--hairline-strong); border-left: 6px solid var(--hairline-strong); padding: 12px 12px 10px; break-inside: avoid; }
+  .chp-card.good { border-left-color: var(--tl-good); }
+  .chp-card.average { border-left-color: var(--tl-avg); }
+  .chp-card.atrisk { border-left-color: var(--tl-bad); }
+  .chp-card h5 { font-size: 13.5px; font-weight: 900; margin: 0 0 6px; line-height: 1.25; }
+  .chp-status { display: inline-block; font-size: 10px; font-weight: 900; text-transform: uppercase; letter-spacing: .03em; padding: 2px 7px; border-radius: 3px; margin-bottom: 8px; }
+  .chp-status.good { background: var(--tl-good-soft); color: var(--tl-good); }
+  .chp-status.average { background: var(--tl-avg-soft); color: var(--tl-avg); }
+  .chp-status.atrisk { background: var(--tl-bad-soft); color: var(--tl-bad); }
+  .chp-card p { font-size: 10.5px; color: var(--ink-muted); margin: 8px 0 0; line-height: 1.4; }
+
+  /* ---------- tracker cards: bold print-only headline ----------
+     Replaces the on-screen traffic-light-icon + label + status-word
+     header with "● Label = current (was previous)" — bigger and bolder,
+     matching the cover/chapter typography. */
+  .tr-print-head { display: none; }
+  body.exporting .tracker-top { display: none; }
+  body.exporting .tr-print-head {
+    display: flex; align-items: baseline; gap: 12px; margin-bottom: 10px; font-family: "Hanken Grotesk", Arial, sans-serif;
+  }
+  .tr-print-dot { width: 18px; height: 18px; border-radius: 50%; flex: none; }
+  .tr-print-dot.good { background: var(--tl-good); }
+  .tr-print-dot.average { background: var(--tl-avg); }
+  .tr-print-dot.atrisk { background: var(--tl-bad); }
+  .tr-print-head h2 { font-size: 24px; font-weight: 900; margin: 0; }
+  .tr-print-was { font-size: 16px; font-style: italic; color: var(--ink-muted); font-weight: 700; }
+
+  /* Flatten the current/target colour box to a plain checkmarked line —
+     a real value statement, unlike the description text below it, so it
+     alone gets the check/dash/cross prefix. */
+  body.exporting .tracker-current {
+    background: none; border: none; padding: 0; font-size: 13px; display: block;
+  }
+  body.exporting .tracker-current b::before { font-weight: 900; }
+  body.exporting .tracker-current.good b::before { content: "✓  "; color: var(--tl-good); }
+  body.exporting .tracker-current.average b::before { content: "–  "; color: var(--tl-avg); }
+  body.exporting .tracker-current.atrisk b::before { content: "✕  "; color: var(--tl-bad); }
+
+  /* Roughly two tracker-cards per landscape page: the chart gets a fixed,
+     moderate height (instead of scaling to the full width-derived aspect
+     ratio, which blew far past a page) so each card's total height —
+     headline + target line + description + chart + footer — comfortably
+     fits about half the page. The divider between two cards is its own
+     element (rather than a border on the second card) with
+     break-after:avoid, so it only ever appears between two cards that
+     share a page — never orphaned alone at the top of the next one. */
+  /* Chromium's print engine doesn't respect break-inside:avoid on a flex
+     or grid container (a long-standing Blink fragmentation limitation) —
+     both the wrapper (.trackers-charts is display:grid) and each card
+     itself (.tracker-card is display:flex) need to fall back to plain
+     block layout for print before the avoid-break actually takes effect.
+     Margins stand in for the flex/grid "gap". */
+  body.exporting .trackers-charts { display: block !important; }
+  body.exporting .trackers-charts .tracker-card {
+    border: none; padding: 0; break-inside: avoid !important; page-break-inside: avoid !important;
+    display: block !important;
+  }
+  body.exporting .trackers-charts .tracker-card > * + * { margin-top: 14px; }
+  .tr-divider { display: none; }
+  body.exporting .tr-divider {
+    display: block; height: 0; margin: 8mm 0; border-top: 2px solid var(--ink); break-after: avoid;
+  }
+  body.exporting .trackers-charts .tracker-card .chartbox { margin: 6px 0; }
+  body.exporting .trackers-charts .tracker-card .trendchart {
+    height: 62mm !important; width: 100% !important; max-width: 100% !important;
+  }
 
   /* All five pages stack into one document instead of only the active one. */
   body.exporting .view { display: block !important; page-break-after: always; }

@@ -589,6 +589,10 @@
   function trackerCardHtml(t) {
     return (
       '<div class="tracker-card" id="tr-' + t.id + '">' +
+      '<div class="tr-print-head"><span class="tr-print-dot ' + (t.status || 'none') + '"></span>' +
+      '<h2>' + esc(t.label) + ' = ' + esc(t.current == null ? '—' : t.current) + '</h2>' +
+      (t.previous != null ? '<span class="tr-print-was">(was ' + esc(t.previous) + ')</span>' : '') +
+      '</div>' +
       '<div class="tracker-top">' + tlightHtml(t.status) +
       '<div class="tracker-head"><h4>' + esc(t.label) + '</h4>' +
       '<span class="tl-label ' + (t.status || 'none') + '">' + statusWord(t.status) + '</span></div></div>' +
@@ -600,6 +604,15 @@
       histStripHtml(t.history) +
       '</div></div>'
     );
+  }
+
+  // A divider between consecutive chart cards, printed only when both
+  // land on the same page — however many that naturally is (usually two,
+  // sometimes one for a card with a longer description) — since
+  // break-inside:avoid (see css/app.css) now reliably keeps each card
+  // whole rather than letting the page boundary cut through its chart.
+  function pairedTrackerCardsHtml(list) {
+    return list.map(trackerCardHtml).join('<div class="tr-divider"></div>');
   }
 
   function renderDebt() {
@@ -692,7 +705,7 @@
         '<div class="legacy-card">Not present in this report — Patient Claiming is a newer addition to the Practice Performance Dashboard (see Debt &amp; Payment Processing for the same caveat).</div>';
     }
 
-    html += '<div class="trackers trackers-charts">' + restQueueTrackers.map(trackerCardHtml).join('') + '</div>';
+    html += '<div class="trackers trackers-charts">' + pairedTrackerCardsHtml(restQueueTrackers) + '</div>';
     html += qsh.closeTag;
 
     html += f.perClinicFolders.map(clinicFolderHtml).join('');
@@ -733,7 +746,7 @@
         }
         return trackerCardHtml(t);
       })
-      .join('');
+      .join('<div class="tr-divider"></div>');
     html += '</div>' + hsh.closeTag;
 
     root.innerHTML = html;
@@ -1042,12 +1055,58 @@
 
   /* ---------- export (whole report -> browser print/save-as-PDF) ---------- */
 
+  // CSS string literal escaping for the @page rules injected into
+  // #print-page-style — the only part of the print stylesheet that has
+  // to be dynamic (the report label/date), since @page content can't
+  // reference the DOM directly.
+  function cssStr(s) {
+    return '"' + String(s).replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '"';
+  }
+
+  // A compact card for the section chapter pages (print-only) — title,
+  // status badge, weekly history and description, condensed from the
+  // same tracker object trackerCardHtml() renders in full on that
+  // section's own detail page.
+  function chapterCardHtml(t) {
+    return (
+      '<div class="chp-card ' + (t.status || 'none') + '">' +
+      '<h5>' + esc(t.label) + '</h5>' +
+      '<span class="chp-status ' + (t.status || 'none') + '">' + statusWord(t.status) + '</span>' +
+      (t.history ? histStripHtml(t.history.slice(-5)) : '') +
+      (t.description ? '<p>' + esc(t.description) + '</p>' : '') +
+      '</div>'
+    );
+  }
+
+  function buildDebtChapterHtml(reportId) {
+    var debt = D.debt[reportId];
+    if (!debt || !debt.available) return '';
+    var cols = debt.groups.map(function (g) {
+      return '<div class="chp-col"><h4>' + esc(g.title) + '</h4><div class="chp-grid">' +
+        g.trackers.map(chapterCardHtml).join('') + '</div></div>';
+    }).join('');
+    return (
+      '<div class="chapter-eyebrow">Section</div>' +
+      '<h1 class="chapter-title">Debt &amp; Payment Processing</h1>' +
+      '<div class="chapter-split">' + cols + '</div>'
+    );
+  }
+
+  function buildFollowupChapterHtml(reportId) {
+    var f = D.followup[reportId];
+    if (!f) return '';
+    return (
+      '<div class="chapter-eyebrow">Section</div>' +
+      '<h1 class="chapter-title">Follow-Up &amp; Action Queues</h1>' +
+      '<div class="chp-grid chp-grid-wide">' + f.queueTrackers.map(chapterCardHtml).join('') + '</div>'
+    );
+  }
+
   function exportReport() {
     closePicker();
     closeDrawer();
 
     var reg = REG.byNumber[state.reportId];
-    var generatedOn = new Date().toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' });
 
     // A fresh, from-scratch render of every page for the current report —
     // this is also what clears any in-progress search text, status filter
@@ -1059,9 +1118,10 @@
       rendered[p] = state.reportId;
       // Page titles normally live in the topbar, which print hides — each
       // view needs its own numbered heading (matching the cover page's
-      // contents list) plus a small report/date byline, so a reader
-      // dropped into the middle of the printed document can still tell
-      // which section and which week they're looking at.
+      // contents list), so a reader dropped into the middle of the
+      // printed document can still tell which section they're in (the
+      // small running footer, set up below, additionally repeats the
+      // section name and page number on every physical page).
       document.getElementById('view-' + p).insertAdjacentHTML('afterbegin',
         '<div class="print-section-heading">' +
         '<span class="psh-num">' + String(i + 1).padStart(2, '0') + '</span>' +
@@ -1070,15 +1130,34 @@
         '</div>');
     });
 
+    // The running header's report label/date is the one part of the
+    // print stylesheet that's dynamic per report — @page content can't
+    // read the DOM, so it's injected here as a tiny generated stylesheet
+    // instead. Everything else (brand, section footers, page numbers)
+    // is static CSS in css/app.css.
+    document.getElementById('print-page-style').textContent =
+      '@page { @top-right { content: ' + cssStr(reg.label + ' · ' + reg.dateLabel) + '; ' +
+      'font-family: "Hanken Grotesk", Arial, sans-serif; font-size: 9.5px; color: #7c8798; } }';
+
+    // Section chapter pages: an at-a-glance card grid for Debt & Payment
+    // and Follow-Up, opening each section before its own fuller
+    // per-tracker pages — every one of that section's own trackers, not
+    // just Overview's condensed subset.
+    document.getElementById('print-chapter-debt').innerHTML = buildDebtChapterHtml(state.reportId);
+    document.getElementById('print-chapter-followup').innerHTML = buildFollowupChapterHtml(state.reportId);
+
     // A real cover page rather than a thin running header — title, report
     // date, an at-a-glance status count (the same good/average/at-risk
-    // tally Overview's own health strip shows) and a contents list, so
-    // the export reads as a standalone document rather than a printed
-    // web page.
+    // tally Overview's own health strip shows), the top at-risk items as
+    // a Key Highlights summary, and a contents list, so the export reads
+    // as a standalone document rather than a printed web page.
+    var allCards = D.overview.buildSections(state.reportId).reduce(function (acc, s) {
+      return acc.concat(s.cards);
+    }, []);
     var counts = { good: 0, average: 0, atrisk: 0 };
-    D.overview.buildSections(state.reportId).forEach(function (s) {
-      s.cards.forEach(function (c) { if (c.status) counts[c.status]++; });
-    });
+    allCards.forEach(function (c) { if (c.status) counts[c.status]++; });
+    var highlights = allCards.filter(function (c) { return c.status === 'atrisk'; }).slice(0, 5);
+
     document.getElementById('print-cover-page').innerHTML =
       '<div class="pc-brand">YourGP</div>' +
       '<h1 class="pc-title">Practice Performance Dashboard</h1>' +
@@ -1089,10 +1168,19 @@
       '<div class="pc-stat average"><b>' + counts.average + '</b><span>Average</span></div>' +
       '<div class="pc-stat atrisk"><b>' + counts.atrisk + '</b><span>At risk</span></div>' +
       '</div>' +
-      '<div class="pc-contents"><div class="pc-contents-label">Contents</div><ol>' +
+      '<div class="pc-cols">' +
+      '<div class="pc-col"><h3>Key Highlights</h3>' +
+      (highlights.length
+        ? highlights.map(function (c) {
+          return '<div class="pc-highlight-row"><span class="pc-hl-dot"></span>' + esc(c.label) +
+            '<b>' + esc(c.current == null ? 'At risk' : c.current) + '</b></div>';
+        }).join('')
+        : '<div class="pc-highlight-row">Nothing is flagged at risk this week — nice work.</div>') +
+      '</div>' +
+      '<div class="pc-col pc-contents"><h3>Contents</h3><ol>' +
       PAGES.map(function (p, i) { return '<li><span>' + String(i + 1).padStart(2, '0') + '</span>' + esc(PAGE_TITLES[p][0]) + '</li>'; }).join('') +
       '</ol></div>' +
-      '<div class="pc-footer">Exported ' + generatedOn + '</div>';
+      '</div>';
 
     document.body.classList.add('exporting');
     window.print();
