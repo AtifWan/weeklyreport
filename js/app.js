@@ -453,39 +453,18 @@
     var html = '<div class="report-meta"><b>' + esc(meta.label) + '</b><span>' + esc(meta.dateLabel) + '</span>' +
       (meta.hotdocCommentary ? '<span>' + esc(meta.hotdocCommentary) + '</span>' : '') + '</div>';
 
-    // Every section here is the exact same data as its own detail page —
-    // showing the full card a second time was pure duplication, so each
-    // metric condenses to one line instead: a dense row (worst-first) for
-    // anything short of good, a compact pill for anything that's fine.
-    function sectionBlockHtml(x) {
-      var withPage = x.cards.map(function (c) { return Object.assign({}, c, { pageId: x.sec.pageId }); });
-      var sorted = sortByStatus(withPage);
-      var notGood = sorted.filter(function (c) { return c.status !== 'good'; });
-      var good = sorted.filter(function (c) { return c.status === 'good'; });
-      var rows = notGood.map(denseRowHtml).join('');
-      var pills = good.map(function (c) { return metricPillHtml(Object.assign({}, c, { goto: { pageId: c.pageId, anchorId: c.id } })); }).join('');
-      return (
-        '<div class="section-head"><h2>' + sectionIcon(x.sec.pageId) + esc(x.sec.title) + '</h2>' +
-        '<button class="section-link" data-goto="' + x.sec.pageId + '">View detail →</button></div>' +
-        (rows ? '<div class="dense-list">' + rows + '</div>' : '') +
-        (pills ? '<div class="metric-pill-list' + (rows ? ' stack-gap' : '') + '">' + pills + '</div>' : '')
-      );
-    }
-
     // Follow-Up & Action Queues' "main" traffic-light trackers are the 6
     // queue trackers plus Faxes Out Folder — the ones the source report
     // itself presents as the headline traffic lights. Everything else in
     // that section (To Call, Unresolved, Patient Claiming, Direct to
-    // Patient File Folder) is real, tracked data too, just not one of
-    // those "main" lights, so it condenses the same way every other
-    // non-main section on this page does (dense row / pill) underneath —
-    // no traffic-light icon, just the status dot.
+    // Patient File Folder) is real, tracked data too, but Overview only
+    // shows these main lights — the rest lives on the section's own
+    // detail page.
     var FOLLOWUP_MAIN_IDS = {
       'medicare-rejections': true, 'uncompleted-appointments': true, 'held-billings': true,
       'reception-to-advise': true, 'unallocated-reports': true, 'ereferrals-out': true,
       'faxes-out-folder': true,
     };
-    var HOTDOC_IDS = { 'hotdoc-to-action': true, 'hotdoc-to-call': true, 'hotdoc-unresolved': true };
     function followupMainHtml(x) {
       var withPage = x.cards.map(function (c) { return Object.assign({}, c, { pageId: x.sec.pageId }); });
       // The "main" row keeps the fixed reading order the source report
@@ -494,22 +473,10 @@
       // Out, Faxes Out Folder) rather than sorting by status — that's
       // just the natural order these already appear in the data.
       var main = withPage.filter(function (c) { return FOLLOWUP_MAIN_IDS[c.id]; });
-      // The HotDoc NUA widget's own items (To Call, Unresolved) are real
-      // tracked data too, but they're a separate raw widget in the source
-      // report, not one of the main lights — tagged rather than given a
-      // traffic light so they still read as their own group underneath.
-      var rest = sortByStatus(withPage.filter(function (c) { return !FOLLOWUP_MAIN_IDS[c.id]; }))
-        .map(function (c) { return HOTDOC_IDS[c.id] ? Object.assign({}, c, { groupTag: 'HotDoc NUA' }) : c; });
-      var restNotGood = rest.filter(function (c) { return c.status !== 'good'; });
-      var restGood = rest.filter(function (c) { return c.status === 'good'; });
-      var restRows = restNotGood.map(denseRowHtml).join('');
-      var restPills = restGood.map(function (c) { return metricPillHtml(Object.assign({}, c, { goto: { pageId: c.pageId, anchorId: c.id } })); }).join('');
       return (
         '<div class="section-head"><h2>' + sectionIcon(x.sec.pageId) + esc(x.sec.title) + '</h2>' +
         '<button class="section-link" data-goto="' + x.sec.pageId + '">View detail →</button></div>' +
-        '<div class="light-cards">' + main.map(function (c) { return lightCardHtml(c); }).join('') + '</div>' +
-        (restRows ? '<div class="dense-list stack-gap">' + restRows + '</div>' : '') +
-        (restPills ? '<div class="metric-pill-list stack-gap">' + restPills + '</div>' : '')
+        '<div class="light-cards">' + main.map(function (c) { return lightCardHtml(c); }).join('') + '</div>'
       );
     }
 
@@ -544,7 +511,6 @@
     var mainSections = MAIN_ORDER
       .map(function (id) { return visibleSections.filter(function (x) { return x.sec.id === id; })[0]; })
       .filter(Boolean);
-    var restSections = visibleSections.filter(function (x) { return MAIN_ORDER.indexOf(x.sec.id) === -1; });
 
     html += mainSections.map(function (x) { return MAIN_RENDERERS[x.sec.id](x); }).join('');
 
@@ -580,8 +546,6 @@
         html += '<div class="hero-clear">✓ Nothing is flagged at risk this week — nice work.</div>';
       }
     }
-
-    html += restSections.map(sectionBlockHtml).join('');
 
     root.innerHTML = html;
     root.querySelectorAll('[data-goto]').forEach(function (btn) {
