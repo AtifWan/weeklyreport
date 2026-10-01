@@ -551,5 +551,41 @@
         note: 'Imported document volume. Older reports (e.g. Report #36) additionally break this down by upload method (Samantha Uploader / Email / Manual) — not carried into this trend in Phase 1.',
       },
     },
+
+    57: {
+      clinics: [
+        { name: 'YourGP@Crace', address: '5 Baratta St, Crace ACT 2911, Australia', rating: 4.7, reviewCount: 1295, rolling20Avg: 4.6, trend: 'decreased' },
+        { name: 'YourGP@Denman', address: '1B Felstead Vis, Denman Prospect ACT 2611, Australia', rating: 4.8, reviewCount: 399, rolling20Avg: 4.85, trend: 'unchanged' },
+        { name: 'YourGP@Lyneham', address: '62 Brigalow St, Lyneham ACT 2602, Australia', rating: 4.8, reviewCount: 236, rolling20Avg: 4.8, trend: 'unchanged' },
+      ],
+      weekReviews: [
+        { author: 'Gordon Voelker', reviewerMeta: null, rating: 5, when: '3 minutes ago', isNew: true, text: null },
+        { author: 'Joshua chapman', reviewerMeta: '4 reviews', rating: 5, when: 'a day ago', isNew: true, text: 'Fantastic doctors/staff. Very caring and supportive' },
+        { author: 'Christian Riley', reviewerMeta: 'Local Guide · 25 reviews · 7 photos', rating: 4, when: 'Edited a day ago', isNew: false, text: 'I always get great care at Crace, really grateful for their availability, professionalism and continuity of care.' },
+        { author: 'Philippa Brotchie', reviewerMeta: '2 reviews', rating: 4, when: 'a day ago', isNew: true, text: null, ownerReply: 'Appreciate the high rating Philippa. Cheers!' },
+        { author: 'Grahame Bailie', reviewerMeta: '5 reviews · 16 photos', rating: 4, when: 'Edited 4 days ago', isNew: false, text: null, ownerReply: 'Thank you for taking the time to give us a rating Grahame!' },
+        { author: 'Emma Baldock', reviewerMeta: 'Local Guide · 12 reviews · 5 photos', rating: 5, when: 'Edited 4 days ago', isNew: false, text: 'Expert Specialist Healthcare delivered with compassion. It has been great to find skilled knowledge Skin Specialist General Practitioners who provide; diagnoses, treatment and when necessary referral to other Specialist care. My experiences have been positive from initial consultation through procedures and post surgery care with the knowledgeable skilled Practice Registered Nurses.', ownerReply: "Hi Emma, thank you for such a thoughtful and detailed review! So glad the whole journey from consultation through post-procedure care has been a positive one. We'll pass your kind words on to the whole team." },
+        { author: 'Greg Corben', reviewerMeta: '3 reviews', rating: 3, when: 'Edited 5 days ago', isNew: false, text: null, ownerReply: "Hi Greg, thank you for the rating! If there's anything we could do to improve your experience, we'd love to hear from you at https://yourgp.group/contact-us." },
+        { author: 'Kaye Holland', reviewerMeta: '3 reviews', rating: 5, when: '5 days ago', isNew: true, text: 'Happy with everything regarding my appt' },
+        {
+          author: 'Nyomi Murphy',
+          reviewerMeta: 'Local Guide · 166 reviews · 17 photos',
+          rating: 1,
+          when: '6 days ago',
+          isNew: true,
+          text: "While the physician's care was exceptional, my experience with the clinic's administration was deeply concerning. Despite prior confirmation during a phone inquiry that DVA coverage was accepted, it is not! The clinic refused to bill DVA upon my arrival. Furthermore, the administrative staff demonstrated a lack of professional knowledge regarding payment procedures, which appeared inconsistent across visits. Their conduct was unprofessional, as they were observed discussing patients disparagingly, rolling their eyes and then complaining about additional administrative tasks related to another patient, with the clinic receiving a Medicare rebates and they have to do extra work to fix it up, within earshot of others.",
+        },
+      ],
+      documentAudit: {
+        labels: [
+          'R39 (26 May)', 'R40 (3 Jun)', 'R41 (10 Jun)', 'R42 (17 Jun)',
+          'R43 (23 Jun)', 'R44 (30 Jun)', 'R45 (7 Jul)', 'R46 (14 Jul)', 'R47 (21 Jul)',
+          'R48 (28 Jul)', 'R49 (4 Aug)', 'R50 (11 Aug)', 'R51 (18 Aug)', 'R52 (25 Aug)',
+          'R53 (1 Sep)', 'R54 (8 Sep)', 'R55 (16 Sep)', 'R56 (22 Sep)', 'R57 (29 Sep)',
+        ],
+        values: [709, 617, 783, 835, 778, 683, 669, 719, 655, 877, 732, 775, 790, 774, 821, 819, 766, 783, 681],
+        note: 'Imported document volume. Older reports (e.g. Report #36) additionally break this down by upload method (Samantha Uploader / Email / Manual) — not carried into this trend in Phase 1.',
+      },
+    },
   };
 })();
