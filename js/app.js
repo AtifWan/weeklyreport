@@ -1094,15 +1094,27 @@
   function buildDebtChapterHtml(reportId) {
     var debt = D.debt[reportId];
     if (!debt || !debt.available) return '';
-    var cols = debt.groups.map(function (g) {
-      return '<div class="chp-col"><h4>' + esc(g.title) + '</h4><div class="chp-grid">' +
-        g.trackers.map(chapterCardHtml).join('') + '</div></div>';
+    // Chromium's print engine mis-paginates a flex row that overflows a
+    // page (the same fragmentation limitation noted below for
+    // .trackers-charts), so with 4 groups the 3rd/4th columns would get
+    // visually cut off rather than flowing onto their own page. Pairing
+    // groups into their own forced-break block keeps each physical page
+    // to the 2-column layout that fits cleanly within the page height.
+    var pairs = [];
+    for (var i = 0; i < debt.groups.length; i += 2) pairs.push(debt.groups.slice(i, i + 2));
+    var blocks = pairs.map(function (pair, idx) {
+      var cols = pair.map(function (g) {
+        return '<div class="chp-col"><h4>' + esc(g.title) + '</h4><div class="chp-grid">' +
+          g.trackers.map(chapterCardHtml).join('') + '</div></div>';
+      }).join('');
+      return (
+        '<div class="chapter-page-block">' +
+        (idx === 0 ? '<div class="chapter-eyebrow">Section</div><h1 class="chapter-title">Debt &amp; Payment Processing</h1>' : '') +
+        '<div class="chapter-split">' + cols + '</div>' +
+        '</div>'
+      );
     }).join('');
-    return (
-      '<div class="chapter-eyebrow">Section</div>' +
-      '<h1 class="chapter-title">Debt &amp; Payment Processing</h1>' +
-      '<div class="chapter-split">' + cols + '</div>'
-    );
+    return blocks;
   }
 
   function buildFollowupChapterHtml(reportId) {

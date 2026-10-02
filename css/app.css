@@ -712,6 +712,7 @@ button.cal-report .cal-daynum { font-weight: 700; }
   }
   .chapter-eyebrow { font-size: 13px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-strong); }
   .chapter-title { font-size: 34px; font-weight: 900; margin: 6px 0 26px; }
+  .chapter-page-block + .chapter-page-block { page-break-before: always; }
   .chapter-split { display: flex; gap: 0; }
   .chp-col { flex: 1; padding: 0 24px; }
   .chp-col:first-child { padding-left: 0; }
