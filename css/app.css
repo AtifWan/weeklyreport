@@ -46,6 +46,7 @@
 .print-cover-page { display: none; }
 .print-chapter-page { display: none; }
 .tr-print-head { display: none; }
+.print-section-heading { display: none; }
 
 /* ---------- section headers within a page ---------- */
 .section-head {
