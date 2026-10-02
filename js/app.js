@@ -438,12 +438,37 @@
 
   /* ---------- Overview ---------- */
 
+  // Follow-Up & Action Queues' "main" traffic-light trackers are the 6
+  // queue trackers plus Faxes Out Folder — the ones the source report
+  // itself presents as the headline traffic lights. Everything else in
+  // that section (To Call, Unresolved, Patient Claiming, Direct to
+  // Patient File Folder) is real, tracked data too, but Overview only
+  // shows these main lights — the rest lives on the section's own detail
+  // page. Shared with exportReport()'s cover page so its stat counts and
+  // Key Highlights can never drift from what Overview itself displays.
+  var FOLLOWUP_MAIN_IDS = {
+    'medicare-rejections': true, 'uncompleted-appointments': true, 'held-billings': true,
+    'reception-to-advise': true, 'unallocated-reports': true, 'ereferrals-out': true,
+    'faxes-out-folder': true,
+  };
+
+  // The exact set of cards Overview displays: every Debt & Payment
+  // tracker, plus only Follow-Up's "main" ones — never the full
+  // buildSections() output, which also carries At a Glance, Reviews and
+  // Staff sections that Overview stopped rendering.
+  function overviewDisplayedCards(reportId) {
+    return D.overview.buildSections(reportId).reduce(function (acc, s) {
+      var cards = s.id === 'followup' ? s.cards.filter(function (c) { return FOLLOWUP_MAIN_IDS[c.id]; }) : (s.id === 'debt-payment' ? s.cards : []);
+      return acc.concat(cards.map(function (c) { return Object.assign({}, c, { sectionTitle: s.title, pageId: s.pageId }); }));
+    }, []);
+  }
+
   function renderOverview() {
     var root = document.getElementById('view-overview');
     var meta = D.overview.reportMeta(state.reportId);
     var sections = D.overview.buildSections(state.reportId);
 
-    var allCards = sections.reduce(function (acc, s) { return acc.concat(s.cards.map(function (c) { return Object.assign({}, c, { sectionTitle: s.title, pageId: s.pageId }); })); }, []);
+    var allCards = overviewDisplayedCards(state.reportId);
     var atRisk = allCards.filter(function (c) { return c.status === 'atrisk'; });
     var counts = { good: 0, average: 0, atrisk: 0 };
     allCards.forEach(function (c) { if (c.status) counts[c.status]++; });
@@ -453,18 +478,6 @@
     var html = '<div class="report-meta"><b>' + esc(meta.label) + '</b><span>' + esc(meta.dateLabel) + '</span>' +
       (meta.hotdocCommentary ? '<span>' + esc(meta.hotdocCommentary) + '</span>' : '') + '</div>';
 
-    // Follow-Up & Action Queues' "main" traffic-light trackers are the 6
-    // queue trackers plus Faxes Out Folder — the ones the source report
-    // itself presents as the headline traffic lights. Everything else in
-    // that section (To Call, Unresolved, Patient Claiming, Direct to
-    // Patient File Folder) is real, tracked data too, but Overview only
-    // shows these main lights — the rest lives on the section's own
-    // detail page.
-    var FOLLOWUP_MAIN_IDS = {
-      'medicare-rejections': true, 'uncompleted-appointments': true, 'held-billings': true,
-      'reception-to-advise': true, 'unallocated-reports': true, 'ereferrals-out': true,
-      'faxes-out-folder': true,
-    };
     function followupMainHtml(x) {
       var withPage = x.cards.map(function (c) { return Object.assign({}, c, { pageId: x.sec.pageId }); });
       // The "main" row keeps the fixed reading order the source report
@@ -1151,9 +1164,7 @@
     // tally Overview's own health strip shows), the top at-risk items as
     // a Key Highlights summary, and a contents list, so the export reads
     // as a standalone document rather than a printed web page.
-    var allCards = D.overview.buildSections(state.reportId).reduce(function (acc, s) {
-      return acc.concat(s.cards);
-    }, []);
+    var allCards = overviewDisplayedCards(state.reportId);
     var counts = { good: 0, average: 0, atrisk: 0 };
     allCards.forEach(function (c) { if (c.status) counts[c.status]++; });
     var highlights = allCards.filter(function (c) { return c.status === 'atrisk'; }).slice(0, 5);
