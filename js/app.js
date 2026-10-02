@@ -170,7 +170,7 @@
     var svgStyle = wide ? ' style="width:' + W + 'px;max-width:none"' : '';
 
     return (
-      '<div class="chartbox' + (wide ? ' chartbox-scroll' : '') + '"><svg class="trendchart"' + svgStyle + ' viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMinYMin meet">' +
+      '<div class="chartbox' + (wide ? ' chartbox-scroll' : '') + '"><svg class="trendchart"' + svgStyle + ' viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none">' +
       '<line class="tc-axis" x1="' + padL + '" y1="' + axisY + '" x2="' + (W - padR) + '" y2="' + axisY + '"/>' +
       '<path class="tc-line" d="' + pathFor(values) + '"/>' +
       secondaryPath + dots + ticks +
