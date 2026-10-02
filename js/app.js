@@ -1127,9 +1127,11 @@
     );
   }
 
-  function exportReport() {
+  function exportReport(mode) {
     closePicker();
+    closeExportPicker();
     closeDrawer();
+    if (mode === 'short') { exportShortReport(); return; }
 
     var reg = REG.byNumber[state.reportId];
 
@@ -1209,13 +1211,92 @@
     window.print();
   }
 
+  // The 3-page alternative: an executive summary (stats + every at-risk
+  // metric), one page condensing every tracked Debt & Payment / Follow-Up
+  // metric to a compact status card (the same card style as the full
+  // report's chapter pages, just without the per-tracker chart pages that
+  // make up most of the full export's length), and a closing page
+  // pointing back to the live dashboard for anyone who wants more detail.
+  function exportShortReport() {
+    var reg = REG.byNumber[state.reportId];
+
+    document.getElementById('print-page-style').textContent =
+      '@page { @top-right { content: ' + cssStr(reg.label + ' · ' + reg.dateLabel) + '; ' +
+      'font-family: "Hanken Grotesk", Arial, sans-serif; font-size: 9.5px; color: #7c8798; } }';
+
+    var allCards = overviewDisplayedCards(state.reportId);
+    var counts = { good: 0, average: 0, atrisk: 0 };
+    allCards.forEach(function (c) { if (c.status) counts[c.status]++; });
+    var atRisk = allCards.filter(function (c) { return c.status === 'atrisk'; });
+
+    document.getElementById('print-short-page1').innerHTML =
+      '<div class="pc-brand">YourGP</div>' +
+      '<h1 class="pc-title">Practice Performance Dashboard</h1>' +
+      '<div class="pc-report">' + esc(reg.label) + '</div>' +
+      '<div class="pc-date">' + esc(reg.dateLabel) + '</div>' +
+      '<div class="pc-summary">' +
+      '<div class="pc-stat good"><b>' + counts.good + '</b><span>Good</span></div>' +
+      '<div class="pc-stat average"><b>' + counts.average + '</b><span>Average</span></div>' +
+      '<div class="pc-stat atrisk"><b>' + counts.atrisk + '</b><span>At risk</span></div>' +
+      '</div>' +
+      '<div class="ps-needs"><h3>Needs Attention' + (atRisk.length ? ' (' + atRisk.length + ')' : '') + '</h3>' +
+      (atRisk.length
+        ? atRisk.map(function (c) {
+          return '<div class="pc-highlight-row"><span class="pc-hl-dot"></span>' + esc(c.label) +
+            '<b>' + esc(c.current == null ? 'At risk' : c.current) + '</b></div>';
+        }).join('')
+        : '<div class="pc-highlight-row">Nothing is flagged at risk this week — nice work.</div>') +
+      '</div>';
+
+    var debtCards = allCards.filter(function (c) { return c.pageId === 'debt'; });
+    var followupCards = allCards.filter(function (c) { return c.pageId === 'followup'; });
+    document.getElementById('print-short-page2').innerHTML =
+      '<div class="chapter-eyebrow">Section</div>' +
+      '<h1 class="chapter-title">All Tracked Metrics</h1>' +
+      (debtCards.length
+        ? '<div class="ps-grid-title">Debt &amp; Payment Processing</div><div class="ps-grid">' +
+          debtCards.map(chapterCardHtml).join('') + '</div>'
+        : '') +
+      (followupCards.length
+        ? '<div class="ps-grid-title">Follow-Up &amp; Action Queues</div><div class="ps-grid">' +
+          followupCards.map(chapterCardHtml).join('') + '</div>'
+        : '');
+
+    document.getElementById('print-short-page3').innerHTML =
+      '<p>For more information, visit the Practice Performance Dashboard</p>';
+
+    document.body.classList.add('exporting', 'exporting-short');
+    window.print();
+  }
+
+  function openExportPicker() {
+    document.getElementById('export-picker').classList.add('open');
+    document.getElementById('export-btn').setAttribute('aria-expanded', 'true');
+  }
+  function closeExportPicker() {
+    document.getElementById('export-picker').classList.remove('open');
+    document.getElementById('export-btn').setAttribute('aria-expanded', 'false');
+  }
+
   function wireExport() {
-    document.getElementById('export-btn').addEventListener('click', exportReport);
+    var btn = document.getElementById('export-btn');
+    var picker = document.getElementById('export-picker');
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (picker.classList.contains('open')) closeExportPicker(); else openExportPicker();
+    });
+    document.addEventListener('click', function (e) {
+      if (!picker.contains(e.target) && e.target !== btn) closeExportPicker();
+    });
+    document.querySelectorAll('.export-option').forEach(function (opt) {
+      opt.addEventListener('click', function () { exportReport(opt.dataset.mode); });
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeExportPicker(); });
     // Chrome/Firefox fire this after the print dialog closes (whether
     // printed, saved or cancelled) — either way it's safe to restore the
     // normal single-page view.
     window.addEventListener('afterprint', function () {
-      document.body.classList.remove('exporting');
+      document.body.classList.remove('exporting', 'exporting-short');
     });
   }
 
@@ -1260,6 +1341,7 @@
 
     closeDrawer();
     closePicker();
+    closeExportPicker();
     if (anchorId) {
       setTimeout(function () { flashHighlight(document.getElementById(anchorId)); }, 60);
     } else {

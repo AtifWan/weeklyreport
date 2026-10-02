@@ -35,6 +35,7 @@
 .view.active { display: block; }
 
 /* ---------- export button + print-only report header ---------- */
+.export-picker { position: relative; }
 .export-btn {
   display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--hairline-strong);
   background: var(--surface); color: var(--ink); font-size: 13.5px; font-weight: 600;
@@ -43,8 +44,27 @@
 }
 .export-btn:hover { border-color: var(--accent); color: var(--accent-strong); }
 .export-btn svg { width: 17px; height: 17px; flex: none; }
+.export-btn .rp-chevron { width: 15px; height: 15px; }
+.export-picker.open .rp-chevron { transform: rotate(180deg); }
+.export-picker-panel {
+  display: none; position: absolute; right: 0; top: calc(100% + 8px); z-index: 60;
+  width: 300px; max-width: 88vw; background: var(--surface); border: 1px solid var(--hairline);
+  border-radius: var(--radius); box-shadow: var(--shadow-pop); padding: 8px;
+}
+.export-picker.open .export-picker-panel { display: block; }
+.export-option {
+  display: flex; flex-direction: column; gap: 2px; width: 100%; text-align: left;
+  border: none; background: none; color: var(--ink); font-family: inherit; cursor: pointer;
+  padding: 9px 10px; border-radius: var(--radius-sm);
+}
+.export-option:hover { background: var(--accent-weak); }
+.export-option + .export-option { margin-top: 2px; }
+.export-option .eo-title { font-size: 13.5px; font-weight: 700; }
+.export-option .eo-title em { font-style: normal; font-weight: 600; color: var(--ink-faint); }
+.export-option .eo-sub { font-size: 11.5px; color: var(--ink-faint); line-height: 1.35; }
 .print-cover-page { display: none; }
 .print-chapter-page { display: none; }
+.print-short-page { display: none; }
 .tr-print-head { display: none; }
 .print-section-heading { display: none; }
 
@@ -519,6 +539,7 @@ button.cal-report .cal-daynum { font-weight: 700; }
   .topbar .spacer { flex: 0 0 0; width: 0; }
   .report-picker-panel { right: 8px; left: 8px; width: auto; max-width: none; }
   .report-picker-btn #report-picker-label { max-width: 92px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .export-picker-panel { right: 8px; left: 8px; width: auto; max-width: none; }
 
   /* Overview's dense-row packs an icon, label, current value, arrow,
      section-tag and a chevron onto one line — there's room for that on
@@ -582,6 +603,9 @@ button.cal-report .cal-daynum { font-weight: 700; }
   @page pg-followup { @bottom-left { content: "Follow-Up & Action Queues"; font-family: "Hanken Grotesk", Arial, sans-serif; font-size: 9px; color: var(--ink-faint); } @bottom-right { content: counter(page) " / " counter(pages); font-family: "Hanken Grotesk", Arial, sans-serif; font-size: 9px; color: var(--ink-faint); } }
   @page pg-reviews { @bottom-left { content: "Reviews & Trends"; font-family: "Hanken Grotesk", Arial, sans-serif; font-size: 9px; color: var(--ink-faint); } @bottom-right { content: counter(page) " / " counter(pages); font-family: "Hanken Grotesk", Arial, sans-serif; font-size: 9px; color: var(--ink-faint); } }
   @page pg-staff { @bottom-left { content: "Staff & Doctors"; font-family: "Hanken Grotesk", Arial, sans-serif; font-size: 9px; color: var(--ink-faint); } @bottom-right { content: counter(page) " / " counter(pages); font-family: "Hanken Grotesk", Arial, sans-serif; font-size: 9px; color: var(--ink-faint); } }
+  @page pg-short1 { @bottom-left { content: "Executive Summary"; font-family: "Hanken Grotesk", Arial, sans-serif; font-size: 9px; color: var(--ink-faint); } @bottom-right { content: counter(page) " / " counter(pages); font-family: "Hanken Grotesk", Arial, sans-serif; font-size: 9px; color: var(--ink-faint); } }
+  @page pg-short2 { @bottom-left { content: "All Tracked Metrics"; font-family: "Hanken Grotesk", Arial, sans-serif; font-size: 9px; color: var(--ink-faint); } @bottom-right { content: counter(page) " / " counter(pages); font-family: "Hanken Grotesk", Arial, sans-serif; font-size: 9px; color: var(--ink-faint); } }
+  @page pg-short3 { @bottom-left { content: ""; } @bottom-right { content: ""; } }
   body.exporting .print-cover-page { page: pg-cover; }
   body.exporting #print-chapter-debt { page: pg-debt; }
   body.exporting #print-chapter-followup { page: pg-followup; }
@@ -590,6 +614,9 @@ button.cal-report .cal-daynum { font-weight: 700; }
   body.exporting #view-followup { page: pg-followup; }
   body.exporting #view-reviews { page: pg-reviews; }
   body.exporting #view-staff { page: pg-staff; }
+  body.exporting.exporting-short #print-short-page1 { page: pg-short1; }
+  body.exporting.exporting-short #print-short-page2 { page: pg-short2; }
+  body.exporting.exporting-short #print-short-page3 { page: pg-short3; }
 
   * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
 
@@ -607,6 +634,51 @@ button.cal-report .cal-daynum { font-weight: 700; }
   body.exporting .main { display: block; }
   body.exporting .content { max-width: none; padding: 0; margin: 0; background: #fff; }
   body.exporting .section-toggle { cursor: default; }
+
+  /* ---------- short (3-page) report ----------
+     An alternative to the full export: an executive-summary page, one
+     page condensing every tracked Debt & Payment / Follow-Up metric to a
+     compact status card (no individual trend charts — those stay on the
+     live dashboard), and a closing page pointing back to it. Overrides
+     the full-export rules above (hence the doubled-up body.exporting
+     .exporting-short selectors below — matching specificity would
+     otherwise lose to those rules on source order) rather than branching
+     exportReport()'s per-page render, so adding exporting-short just
+     hides the regular pages and shows these three instead. */
+  body.exporting.exporting-short .content,
+  body.exporting.exporting-short .view,
+  body.exporting.exporting-short .print-chapter-page,
+  body.exporting.exporting-short .print-cover-page { display: none !important; }
+  body.exporting.exporting-short .print-short-page:not(:empty) {
+    display: flex; flex-direction: column; height: 100%; page-break-after: always;
+    font-family: "Hanken Grotesk", Arial, sans-serif;
+  }
+  body.exporting.exporting-short #print-short-page3 { page-break-after: avoid; }
+  .ps-needs { margin-top: 10px; }
+  .ps-needs h3 {
+    font-size: 12.5px; font-weight: 900; text-transform: uppercase; letter-spacing: .05em;
+    color: var(--ink-muted); margin: 0 0 4px; border-bottom: 2px solid var(--ink); padding-bottom: 8px;
+  }
+  .ps-grid-title { font-size: 14px; font-weight: 900; margin: 8px 0 6px; }
+  .ps-grid-title:first-of-type { margin-top: 0; }
+  #print-short-page2 .chapter-eyebrow { font-size: 11px; }
+  #print-short-page2 .chapter-title { font-size: 22px; margin: 4px 0 10px; }
+  /* The short report packs every tracked metric onto one page, so each
+     card drops the per-card caption text and shrinks closer to a label +
+     status + history-dots chip than the fuller chapter-page card it's
+     otherwise styled on. */
+  .ps-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; align-content: start; }
+  .ps-grid .chp-card { padding: 6px 8px 5px; }
+  .ps-grid .chp-card h5 { font-size: 11px; margin: 0 0 3px; line-height: 1.2; min-height: 2.3em; }
+  .ps-grid .chp-status { font-size: 9px; padding: 1px 5px; margin-bottom: 4px; }
+  .ps-grid .tlhist .hd { width: 13px; height: 13px; font-size: 7px; }
+  .ps-grid .tlhist-lbl { display: none; }
+  /* A percentage height doesn't resolve reliably against an unsized
+     ancestor under paged print layout, so flex-centering .print-short-page
+     itself doesn't reliably center this one vertically — a fixed top
+     margin positions it instead. */
+  #print-short-page3 { align-items: center; text-align: center; }
+  #print-short-page3 p { font-size: 17px; font-weight: 600; color: var(--ink-muted); max-width: 20em; margin-top: 70mm; }
 
   /* A section left collapsed on screen still has to print in full. */
   body.exporting .collapsible-body[hidden] { display: block !important; }

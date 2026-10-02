@@ -65,14 +65,30 @@
         </button>
         <div class="report-picker-panel" id="report-picker-panel"></div>
       </div>
-      <button class="export-btn" id="export-btn" type="button" title="Export the whole report as a PDF">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><polyline points="7.5 10.5 12 15 16.5 10.5"/><path d="M4.5 17.5V19a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5v-1.5"/></svg>
-        <span>Export</span>
-      </button>
+      <div class="export-picker" id="export-picker">
+        <button class="export-btn" id="export-btn" type="button" aria-haspopup="true" title="Export the report as a PDF">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><polyline points="7.5 10.5 12 15 16.5 10.5"/><path d="M4.5 17.5V19a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5v-1.5"/></svg>
+          <span>Export</span>
+          <svg class="rp-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="export-picker-panel" id="export-picker-panel">
+          <button class="export-option" type="button" data-mode="short">
+            <span class="eo-title">Short report <em>(3 pages)</em></span>
+            <span class="eo-sub">Executive summary + full metric grid — no individual trend charts</span>
+          </button>
+          <button class="export-option" type="button" data-mode="full">
+            <span class="eo-title">Full report</span>
+            <span class="eo-sub">Every section, including individual trend charts</span>
+          </button>
+        </div>
+      </div>
     </div>
 
     <style id="print-page-style"></style>
     <div class="print-cover-page" id="print-cover-page"></div>
+    <div class="print-short-page" id="print-short-page1"></div>
+    <div class="print-short-page" id="print-short-page2"></div>
+    <div class="print-short-page" id="print-short-page3"></div>
 
     <div class="content">
       <div id="view-overview" class="view"></div>
