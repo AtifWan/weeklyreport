@@ -166,7 +166,15 @@
   gap: 8px; text-align: center; cursor: pointer; transition: box-shadow .1s ease, border-color .1s ease;
 }
 .light-card:hover, .light-card:focus-visible { box-shadow: var(--shadow-pop); border-color: var(--hairline-strong); outline: none; }
-.light-card h4 { margin: 0; font-size: 14.5px; font-weight: 700; letter-spacing: -.005em; line-height: 1.3; }
+/* A fixed min-height long enough for the longest title in this card
+   style (3 lines) keeps the traffic light/history below it starting at
+   the same Y position in every card, whether this one's own title wraps
+   to one line or three — otherwise a long title in one card of a row
+   pushes its icons lower than its shorter-titled neighbours. */
+.light-card h4 {
+  margin: 0; font-size: 14.5px; font-weight: 700; letter-spacing: -.005em; line-height: 1.3;
+  min-height: 3.9em; display: flex; align-items: center;
+}
 .light-card .tl-label { margin-top: -4px; }
 .light-card .tlhist { justify-content: center; }
 .tracker-top { display: flex; gap: 14px; align-items: flex-start; }
