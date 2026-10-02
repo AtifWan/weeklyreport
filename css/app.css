@@ -44,6 +44,8 @@
 .export-btn:hover { border-color: var(--accent); color: var(--accent-strong); }
 .export-btn svg { width: 17px; height: 17px; flex: none; }
 .print-cover-page { display: none; }
+.print-chapter-page { display: none; }
+.tr-print-head { display: none; }
 
 /* ---------- section headers within a page ---------- */
 .section-head {
@@ -696,7 +698,6 @@ button.cal-report .cal-daynum { font-weight: 700; }
      built in exportReport()) that open the Debt & Payment and Follow-Up
      sections with every one of that section's own trackers condensed to
      a compact card, before the fuller per-tracker pages that follow. */
-  .print-chapter-page { display: none; }
   /* :empty — a report with no Debt & Payment data (e.g. an early edition
      before that section existed) leaves this innerHTML unset, and it
      must stay hidden rather than print as a blank page. */
@@ -727,7 +728,6 @@ button.cal-report .cal-daynum { font-weight: 700; }
      Replaces the on-screen traffic-light-icon + label + status-word
      header with "● Label = current (was previous)" — bigger and bolder,
      matching the cover/chapter typography. */
-  .tr-print-head { display: none; }
   body.exporting .tracker-top { display: none; }
   body.exporting .tr-print-head {
     display: flex; align-items: baseline; gap: 12px; margin-bottom: 10px; font-family: "Hanken Grotesk", Arial, sans-serif;
