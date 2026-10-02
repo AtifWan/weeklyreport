@@ -635,14 +635,19 @@ button.cal-report .cal-daynum { font-weight: 700; }
   body.exporting .grid2 { display: grid !important; grid-template-columns: 1fr 1fr; gap: 16px; }
   body.exporting .barchart { height: 55mm !important; width: 100% !important; max-width: 100% !important; min-height: 0; }
 
-  /* The 3-bulb plastic traffic light is the single biggest "app UI"
-     tell — swap it for a flat colour swatch, the way a status column in
-     a real report would mark it. */
-  body.exporting .tlight { width: 14px; height: 14px; border-radius: 3px; padding: 0; background: var(--hairline-strong); }
-  body.exporting .tlight i { display: none; }
-  body.exporting .tlight.good { background: var(--tl-good); }
-  body.exporting .tlight.average { background: var(--tl-avg); }
-  body.exporting .tlight.atrisk { background: var(--tl-bad); }
+  /* The on-screen 3-bulb traffic light's glossy gradient/glow reads as
+     "app UI", not a report — print keeps the recognisable traffic-light
+     shape (a dark housing with three stacked bulbs, only one lit) but
+     flattens it: no gradient, no glow, just a flat colour fill on the
+     one bulb that's actually on. */
+  body.exporting .tlight {
+    width: 20px; height: 44px; border-radius: 4px; padding: 4px 0; background: #24282b;
+    display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  }
+  body.exporting .tlight i { display: block; width: 12px; height: 12px; border-radius: 50%; background: rgba(255,255,255,.15); }
+  body.exporting .tlight.atrisk i:nth-child(1) { background: var(--tl-bad); }
+  body.exporting .tlight.average i:nth-child(2) { background: var(--tl-avg); }
+  body.exporting .tlight.good i:nth-child(3) { background: var(--tl-good); }
 
   /* ---------- cover page ---------- */
   body.exporting .print-cover-page {
