@@ -1091,6 +1091,22 @@
     );
   }
 
+  // The short report's metric grid is the same condensed card, but with
+  // its traffic light alongside the text (not stacked, as on Overview's
+  // own light-cards) — there's no vertical room to spare once all 20
+  // cards have to share a single page.
+  function metricCardHtml(t) {
+    return (
+      '<div class="chp-card ps-card ' + (t.status || 'none') + '">' +
+      tlightHtml(t.status) +
+      '<div class="ps-card-body">' +
+      '<h5>' + esc(t.label) + '</h5>' +
+      '<span class="chp-status ' + (t.status || 'none') + '">' + statusWord(t.status) + '</span>' +
+      (t.history ? histStripHtml(t.history.slice(-5)) : '') +
+      '</div></div>'
+    );
+  }
+
   function buildDebtChapterHtml(reportId) {
     var debt = D.debt[reportId];
     if (!debt || !debt.available) return '';
@@ -1253,13 +1269,13 @@
     document.getElementById('print-short-page2').innerHTML =
       '<div class="chapter-eyebrow">Section</div>' +
       '<h1 class="chapter-title">All Tracked Metrics</h1>' +
-      (debtCards.length
-        ? '<div class="ps-grid-title">Debt &amp; Payment Processing</div><div class="ps-grid">' +
-          debtCards.map(chapterCardHtml).join('') + '</div>'
-        : '') +
       (followupCards.length
         ? '<div class="ps-grid-title">Follow-Up &amp; Action Queues</div><div class="ps-grid">' +
-          followupCards.map(chapterCardHtml).join('') + '</div>'
+          followupCards.map(metricCardHtml).join('') + '</div>'
+        : '') +
+      (debtCards.length
+        ? '<div class="ps-grid-title">Debt &amp; Payment Processing</div><div class="ps-grid">' +
+          debtCards.map(metricCardHtml).join('') + '</div>'
         : '');
 
     document.getElementById('print-short-page3').innerHTML =

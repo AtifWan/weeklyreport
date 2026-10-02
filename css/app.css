@@ -673,6 +673,13 @@ button.cal-report .cal-daynum { font-weight: 700; }
   .ps-grid .chp-status { font-size: 9px; padding: 1px 5px; margin-bottom: 4px; }
   .ps-grid .tlhist .hd { width: 13px; height: 13px; font-size: 7px; }
   .ps-grid .tlhist-lbl { display: none; }
+  /* The traffic light sits beside the text rather than stacked above it
+     (as it is on Overview's own cards) so it adds no extra row height —
+     there's no vertical room to spare once all 20 cards share one page. */
+  .ps-grid .ps-card { display: flex; align-items: center; gap: 7px; text-align: left; }
+  .ps-card-body { flex: 1; min-width: 0; }
+  body.exporting .ps-grid .tlight { width: 11px; height: 28px; border-radius: 3px; padding: 2px 0; }
+  body.exporting .ps-grid .tlight i { width: 6px; height: 6px; }
   /* A percentage height doesn't resolve reliably against an unsized
      ancestor under paged print layout, so flex-centering .print-short-page
      itself doesn't reliably center this one vertically — a fixed top
