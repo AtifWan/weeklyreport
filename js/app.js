@@ -1126,7 +1126,7 @@
     // or collapsed section, so the export always covers everything rather
     // than whatever was left filtered/collapsed on screen.
     state.overviewFilter = 'all';
-    PAGES.forEach(function (p) {
+    PAGES.forEach(function (p, i) {
       RENDERERS[p]();
       rendered[p] = state.reportId;
       // Page titles normally live in the topbar, which print hides — each
@@ -1137,6 +1137,7 @@
       // section name and page number on every physical page).
       document.getElementById('view-' + p).insertAdjacentHTML('afterbegin',
         '<div class="print-section-heading">' +
+        '<span class="psh-num">' + String(i + 1).padStart(2, '0') + '</span>' +
         '<div><h1>' + esc(PAGE_TITLES[p][0]) + '</h1>' +
         '<div class="psh-byline">' + esc(reg.label) + ' · ' + esc(reg.dateLabel) + '</div></div>' +
         '</div>');

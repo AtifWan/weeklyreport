@@ -691,9 +691,10 @@ button.cal-report .cal-daynum { font-weight: 700; }
   /* ---------- per-section running heading (in-content chapter title,
      in addition to the small persistent @page footer above) ---------- */
   .print-section-heading {
-    display: flex; align-items: baseline; margin: 0 0 20px; padding-bottom: 14px;
+    display: flex; align-items: baseline; gap: 14px; margin: 0 0 20px; padding-bottom: 14px;
     border-bottom: 2px solid var(--ink);
   }
+  .psh-num { font-family: "Hanken Grotesk", Arial, sans-serif; font-size: 15px; font-weight: 800; color: var(--ink-faint); }
   .print-section-heading h1 { font-family: "Hanken Grotesk", Arial, sans-serif; font-size: 26px; font-weight: 900; margin: 0; }
   .psh-byline { font-size: 12px; color: var(--ink-faint); margin-top: 2px; }
 
