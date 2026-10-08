@@ -1227,6 +1227,12 @@
     window.print();
   }
 
+  // However long a bad week's at-risk list gets, Page 1 still has to hold
+  // it plus the header/stats above it on a single physical page — capped
+  // here rather than left to overflow silently into an uncontrolled extra
+  // page, which would break the "always exactly 3 pages" promise.
+  var NEEDS_ATTENTION_MAX = 11;
+
   // The 3-page alternative: an executive summary (stats + every at-risk
   // metric), one page condensing every tracked Debt & Payment / Follow-Up
   // metric to a compact status card (the same card style as the full
@@ -1257,10 +1263,12 @@
       '</div>' +
       '<div class="ps-needs"><h3>Needs Attention' + (atRisk.length ? ' (' + atRisk.length + ')' : '') + '</h3>' +
       (atRisk.length
-        ? atRisk.map(function (c) {
+        ? atRisk.slice(0, NEEDS_ATTENTION_MAX).map(function (c) {
           return '<div class="pc-highlight-row"><span class="pc-hl-dot"></span>' + esc(c.label) +
             '<b>' + esc(c.current == null ? 'At risk' : c.current) + '</b></div>';
-        }).join('')
+        }).join('') + (atRisk.length > NEEDS_ATTENTION_MAX
+          ? '<div class="ps-needs-more">+ ' + (atRisk.length - NEEDS_ATTENTION_MAX) + ' more — see the dashboard for the full list.</div>'
+          : '')
         : '<div class="pc-highlight-row">Nothing is flagged at risk this week — nice work.</div>') +
       '</div>';
 

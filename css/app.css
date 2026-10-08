@@ -659,6 +659,20 @@ button.cal-report .cal-daynum { font-weight: 700; }
     font-size: 12.5px; font-weight: 900; text-transform: uppercase; letter-spacing: .05em;
     color: var(--ink-muted); margin: 0 0 4px; border-bottom: 2px solid var(--ink); padding-bottom: 8px;
   }
+  /* Row count here tracks how many metrics are at risk that week, which
+     has no fixed ceiling — tighter than the full report's cover page
+     (whose own Key Highlights list only ever shows a fixed top 5) so a
+     bad week's longer list still fits the one page this report allows. */
+  .ps-needs .pc-highlight-row { padding: 5px 0; font-size: 12.5px; }
+  .ps-needs-more { font-size: 11.5px; color: var(--ink-faint); padding: 6px 0 0; font-style: italic; }
+  /* Page 1's own header is more compact than the full report's cover
+     page — it exists to make room for the Needs Attention list below it,
+     which (unlike the full report's fixed top-5 Key Highlights) has to
+     fit however many metrics are actually at risk that week. */
+  #print-short-page1 .pc-title { font-size: 26px; margin: 4px 0 8px; }
+  #print-short-page1 .pc-report { margin-top: 10px; }
+  #print-short-page1 .pc-summary { margin: 14px 0; }
+  #print-short-page1 .pc-stat b { font-size: 22px; }
   .ps-grid-title { font-size: 14px; font-weight: 900; margin: 8px 0 6px; }
   .ps-grid-title:first-of-type { margin-top: 0; }
   #print-short-page2 .chapter-eyebrow { font-size: 11px; }
