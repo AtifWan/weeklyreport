@@ -587,5 +587,31 @@
         note: 'Imported document volume. Older reports (e.g. Report #36) additionally break this down by upload method (Samantha Uploader / Email / Manual) — not carried into this trend in Phase 1.',
       },
     },
+
+    58: {
+      clinics: [
+        { name: 'YourGP@Crace', address: '5 Baratta St, Crace ACT 2911, Australia', rating: 4.7, reviewCount: 1301, rolling20Avg: 4.6, trend: 'unchanged' },
+        { name: 'YourGP@Denman', address: '1B Felstead Vis, Denman Prospect ACT 2611, Australia', rating: 4.8, reviewCount: 399, rolling20Avg: 4.85, trend: 'unchanged' },
+        { name: 'YourGP@Lyneham', address: '62 Brigalow St, Lyneham ACT 2602, Australia', rating: 4.8, reviewCount: 236, rolling20Avg: 4.8, trend: 'unchanged' },
+      ],
+      weekReviews: [
+        { author: 'Catherine Johnston', reviewerMeta: '5 reviews', rating: 5, when: 'Edited an hour ago', isNew: true, text: 'Excellent care - receptionists are friendly and helpful, the nurses are professional and knowledgeable and the doctors are approachable knowledgeable and informative. Thank you to everyone', ownerReply: 'Thank you for the wonderful 5 stars Catherine!' },
+        { author: 'Michelle Pont', reviewerMeta: '2 reviews', rating: 5, when: '21 hours ago', isNew: true, text: 'Excellent' },
+        { author: 'Helen Potter', reviewerMeta: '7 reviews', rating: 5, when: 'Edited 3 days ago', isNew: false, text: 'Dr William Fong is a nice and friendly doctor', ownerReply: 'Thanks, Helen. I will pass this on to Krystle.' },
+        { author: 'Susanna Scarlett', reviewerMeta: '10 reviews · 1 photo', rating: 5, when: '4 days ago', isNew: true, text: null },
+        { author: 'Renan Adams', reviewerMeta: 'Local Guide · 10 reviews', rating: 5, when: '6 days ago', isNew: true, text: null },
+        { author: 'Liz C', reviewerMeta: '1 review', rating: 5, when: '6 days ago', isNew: true, text: null, ownerReply: 'Cheers for the 5 star rating Liz!' },
+      ],
+      documentAudit: {
+        labels: [
+          'R40 (3 Jun)', 'R41 (10 Jun)', 'R42 (17 Jun)',
+          'R43 (23 Jun)', 'R44 (30 Jun)', 'R45 (7 Jul)', 'R46 (14 Jul)', 'R47 (21 Jul)',
+          'R48 (28 Jul)', 'R49 (4 Aug)', 'R50 (11 Aug)', 'R51 (18 Aug)', 'R52 (25 Aug)',
+          'R53 (1 Sep)', 'R54 (8 Sep)', 'R55 (16 Sep)', 'R56 (22 Sep)', 'R57 (29 Sep)', 'R58 (7 Oct)',
+        ],
+        values: [617, 783, 835, 778, 683, 669, 719, 655, 877, 732, 775, 790, 774, 821, 819, 766, 783, 681, 479],
+        note: 'Imported document volume. Older reports (e.g. Report #36) additionally break this down by upload method (Samantha Uploader / Email / Manual) — not carried into this trend in Phase 1.',
+      },
+    },
   };
 })();
