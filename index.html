@@ -45,6 +45,12 @@
         Staff &amp; Doctors
       </button>
     </nav>
+    <nav class="nav nav-admin">
+      <button class="nav-item" data-page="settings">
+        <svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82A1.65 1.65 0 0 0 3 14H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        Settings
+      </button>
+    </nav>
   </aside>
 
   <main class="main">
@@ -98,6 +104,7 @@
       <div id="view-followup" class="view"></div>
       <div id="view-reviews" class="view"></div>
       <div id="view-staff" class="view"></div>
+      <div id="view-settings" class="view"></div>
     </div>
   </main>
 </div>
@@ -116,6 +123,12 @@
 <script src="js/data/reviews.data.js"></script>
 <script src="js/data/staff.data.js"></script>
 <script src="js/data/overview.data.js"></script>
+<!-- Phase 3: the only data module that isn't static. Talks to a small
+     hosted Supabase project so practice managers can edit each tracker's
+     Good/Average/At-risk thresholds from the Settings page, instead of
+     the status being hand-transcribed per report. See its own header
+     comment for the schema and how it stays a no-op until configured. -->
+<script src="js/data/thresholds.data.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

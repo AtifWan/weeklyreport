@@ -13,6 +13,9 @@
   var D = window.DASHBOARD_DATA;
   var REG = D.reportsRegistry;
   var PAGES = ['overview', 'debt', 'followup', 'reviews', 'staff'];
+  // Routable, but not a report section — never part of export's chapter
+  // list or contents page, just a utility page reachable from the nav.
+  var UTILITY_PAGES = ['settings'];
 
   var state = {
     page: 'overview',
@@ -953,6 +956,253 @@
     reset.addEventListener('click', function () { search.value = ''; apply(); });
   }
 
+  /* ---------- settings: per-tracker threshold editor (Phase 3) ----------
+     Reads/writes js/data/thresholds.data.js's Supabase-backed table.
+     Every metric with a traffic light on Overview gets a row here — the
+     13 Debt & Payment trackers (whose source report only ever prints an
+     already-bucketed phrase, so they get a phrase->status mapping) and
+     the 7 Follow-Up "main" trackers (whose source report prints a real
+     count, so they get a numeric good/average boundary). Thresholds here
+     are entirely additive: until a row is saved for a tracker, nothing
+     about how that tracker's status is computed changes anywhere else in
+     the app. */
+  var SETTINGS_METRICS = [
+    { section: 'Follow-Up & Action Queues', metrics: [
+      { id: 'medicare-rejections', label: 'Medicare Rejections', defaultType: 'numeric' },
+      { id: 'uncompleted-appointments', label: 'Uncompleted Appointments', defaultType: 'numeric' },
+      { id: 'held-billings', label: 'Held Billings', defaultType: 'numeric' },
+      { id: 'reception-to-advise', label: 'Reception to Advise', defaultType: 'numeric' },
+      { id: 'unallocated-reports', label: 'Unallocated Reports', defaultType: 'numeric' },
+      { id: 'ereferrals-out', label: 'eReferrals Out', defaultType: 'numeric' },
+      { id: 'faxes-out-folder', label: 'Faxes Out Folder', defaultType: 'numeric' },
+    ] },
+    { section: 'Debt & Payment Processing', metrics: [
+      { id: 'debt-90-trend', label: '90+ Day Debt Trend', defaultType: 'enum' },
+      { id: 'debt-90-cleanup', label: '90+ Day Pending Practice Team Cleanup', defaultType: 'enum' },
+      { id: 'debt-90-actioned', label: '90+ Day Invoices Actioned with last follow up not more than 1 month', defaultType: 'enum' },
+      { id: 'remittance-attend-to-time', label: 'All Remittance Attend-To Time', defaultType: 'enum' },
+      { id: 'pending-investigation-remittances', label: 'Pending Investigation Remittances', defaultType: 'enum' },
+      { id: 'payment-sources-actioned', label: 'All Payment sources actioned (Cloop, GP Xero, Tyro Health)', defaultType: 'enum' },
+      { id: 'upstream-errors-rework', label: 'Upstream Errors – Rework Items', defaultType: 'enum' },
+      { id: 'doctor-payments-on-schedule', label: 'Doctor Payments Disbursed on Schedule with No Critical Issues', defaultType: 'enum' },
+      { id: 'payment-errors-discovered', label: 'Payment Errors Discovered', defaultType: 'enum' },
+      { id: 'critical-payment-errors', label: 'Critical Payment Errors', defaultType: 'enum' },
+      { id: 'open-cases-outstanding', label: 'Open Cases Outstanding', defaultType: 'enum' },
+      { id: 'average-age-open-cases', label: 'Median Age of Open Cases', defaultType: 'enum' },
+      { id: 'backlog-trend', label: 'Backlog Trend', defaultType: 'enum' },
+    ] },
+  ];
+
+  function settingsNumericBodyHtml(cfg) {
+    var dir = (cfg && cfg.direction) || 'lower-better';
+    return (
+      '<div class="st-numeric">' +
+      '<label>Direction<select class="st-direction">' +
+      '<option value="lower-better"' + (dir === 'lower-better' ? ' selected' : '') + '>Lower is better (At risk above the line)</option>' +
+      '<option value="higher-better"' + (dir === 'higher-better' ? ' selected' : '') + '>Higher is better (At risk below the line)</option>' +
+      '</select></label>' +
+      '<label>Good threshold<input type="number" step="any" class="st-good" value="' + (cfg && cfg.good_bound != null ? esc(cfg.good_bound) : '') + '"></label>' +
+      '<label>Average threshold<input type="number" step="any" class="st-average" value="' + (cfg && cfg.average_bound != null ? esc(cfg.average_bound) : '') + '"></label>' +
+      '</div>'
+    );
+  }
+
+  function settingsEnumRowHtml(phrase, status) {
+    return (
+      '<div class="st-enum-row">' +
+      '<input type="text" class="st-enum-phrase" placeholder="e.g. Increased" value="' + esc(phrase || '') + '">' +
+      '<select class="st-enum-status">' +
+      ['good', 'average', 'atrisk'].map(function (s) {
+        return '<option value="' + s + '"' + (status === s ? ' selected' : '') + '>' + statusWord(s) + '</option>';
+      }).join('') +
+      '</select>' +
+      '<button type="button" class="st-enum-remove" aria-label="Remove">✕</button>' +
+      '</div>'
+    );
+  }
+
+  function settingsEnumBodyHtml(cfg) {
+    var map = (cfg && cfg.enum_map) || {};
+    var keys = Object.keys(map);
+    var rows = keys.length
+      ? keys.map(function (k) { return settingsEnumRowHtml(k, map[k]); }).join('')
+      : settingsEnumRowHtml('', 'atrisk');
+    return (
+      '<div class="st-enum">' +
+      '<div class="st-enum-rows">' + rows + '</div>' +
+      '<button type="button" class="st-enum-add btn">+ Add phrase</button>' +
+      '</div>'
+    );
+  }
+
+  function settingsRowBodyHtml(type, cfg) {
+    return type === 'numeric' ? settingsNumericBodyHtml(cfg) : settingsEnumBodyHtml(cfg);
+  }
+
+  function settingsRowHtml(metric) {
+    var cfg = D.thresholds[metric.id];
+    var type = (cfg && cfg.metric_type) || metric.defaultType;
+    var savedNote = cfg && cfg.updated_at
+      ? '<span class="st-saved">Last saved ' + esc(new Date(cfg.updated_at).toLocaleString()) + '</span>'
+      : '<span class="st-saved st-unsaved">Not configured yet — using this report’s own status</span>';
+    return (
+      '<div class="settings-row" data-tracker="' + esc(metric.id) + '" data-label="' + esc(metric.label) + '">' +
+      '<div class="settings-row-head">' +
+      '<h4>' + esc(metric.label) + '</h4>' +
+      '<select class="st-type">' +
+      '<option value="numeric"' + (type === 'numeric' ? ' selected' : '') + '>Numeric threshold</option>' +
+      '<option value="enum"' + (type === 'enum' ? ' selected' : '') + '>Phrase mapping</option>' +
+      '</select>' +
+      '</div>' +
+      '<div class="settings-row-body">' + settingsRowBodyHtml(type, cfg) + '</div>' +
+      '<div class="settings-row-foot">' +
+      '<button type="button" class="btn btn-primary st-save">Save</button>' +
+      savedNote +
+      '</div>' +
+      '</div>'
+    );
+  }
+
+  function settingsEditorHtml() {
+    return SETTINGS_METRICS.map(function (group) {
+      return (
+        '<div class="settings-section"><h3>' + esc(group.section) + '</h3>' +
+        '<div class="settings-rows">' + group.metrics.map(settingsRowHtml).join('') + '</div></div>'
+      );
+    }).join('');
+  }
+
+  function wireSettingsRow(row) {
+    var trackerId = row.dataset.tracker;
+    var label = row.dataset.label;
+    var typeSelect = row.querySelector('.st-type');
+    var body = row.querySelector('.settings-row-body');
+    var saveBtn = row.querySelector('.st-save');
+
+    typeSelect.addEventListener('change', function () {
+      body.innerHTML = settingsRowBodyHtml(typeSelect.value, null);
+      wireEnumButtons();
+    });
+
+    function wireEnumButtons() {
+      var addBtn = row.querySelector('.st-enum-add');
+      if (!addBtn) return;
+      addBtn.addEventListener('click', function () {
+        row.querySelector('.st-enum-rows').insertAdjacentHTML('beforeend', settingsEnumRowHtml('', 'atrisk'));
+        wireRemoveButtons();
+      });
+      wireRemoveButtons();
+    }
+    function wireRemoveButtons() {
+      row.querySelectorAll('.st-enum-remove').forEach(function (btn) {
+        btn.onclick = function () { btn.closest('.st-enum-row').remove(); };
+      });
+    }
+    wireEnumButtons();
+
+    saveBtn.addEventListener('click', function () {
+      var type = typeSelect.value;
+      var payload = { label: label, metric_type: type };
+      if (type === 'numeric') {
+        payload.direction = row.querySelector('.st-direction').value;
+        payload.good_bound = row.querySelector('.st-good').value;
+        payload.average_bound = row.querySelector('.st-average').value;
+      } else {
+        var map = {};
+        row.querySelectorAll('.st-enum-row').forEach(function (r) {
+          var phrase = r.querySelector('.st-enum-phrase').value.trim();
+          if (phrase) map[phrase] = r.querySelector('.st-enum-status').value;
+        });
+        payload.enum_map = map;
+      }
+      saveBtn.disabled = true;
+      saveBtn.textContent = 'Saving…';
+      D.thresholdsApi.saveThreshold(trackerId, payload).then(function () {
+        renderSettings();
+      }).catch(function (err) {
+        saveBtn.disabled = false;
+        saveBtn.textContent = 'Save';
+        var note = row.querySelector('.st-saved');
+        note.className = 'st-saved st-error';
+        note.textContent = err.message || 'Save failed — try again.';
+      });
+    });
+  }
+
+  function renderSettings() {
+    var root = document.getElementById('view-settings');
+    if (!D.thresholdsLoaded) {
+      root.innerHTML = '<div class="report-meta"><b>Tracker thresholds</b><span>Loading…</span></div>';
+      D.thresholdsApi.loadThresholds().then(renderSettingsBody);
+      return;
+    }
+    renderSettingsBody();
+  }
+
+  function renderSettingsBody() {
+    var root = document.getElementById('view-settings');
+    var loggedIn = D.thresholdsApi.isLoggedIn();
+    var email = D.thresholdsApi.currentUserEmail();
+
+    var authHtml = loggedIn
+      ? '<div class="settings-auth signed-in"><span>Signed in as <b>' + esc(email) + '</b></span>' +
+        '<button type="button" class="btn" id="settings-signout">Sign out</button></div>'
+      : '<form class="settings-auth" id="settings-login-form">' +
+        '<input type="email" id="settings-email" placeholder="you@ygp.au" autocomplete="username" required>' +
+        '<input type="password" id="settings-password" placeholder="Password" autocomplete="current-password" required>' +
+        '<button type="submit" class="btn btn-primary">Sign in</button>' +
+        '<div class="settings-error" id="settings-login-error" hidden></div>' +
+        '</form>';
+
+    root.innerHTML =
+      '<div class="report-meta settings-meta"><div><b>Tracker thresholds</b>' +
+      '<span>Set where each metric’s Good / Average / At-risk line sits. Viewing is open to everyone; saving changes needs a practice-manager login.</span></div>' +
+      '<button type="button" class="btn" id="settings-refresh">Refresh</button></div>' +
+      authHtml +
+      (loggedIn
+        ? '<div class="settings-editor">' + settingsEditorHtml() + '</div>'
+        : '<div class="settings-locked">Sign in above to edit thresholds. Current values (read-only):' +
+          '<div class="settings-editor settings-readonly">' + settingsEditorHtml() + '</div></div>');
+
+    if (loggedIn) {
+      root.querySelectorAll('.settings-row').forEach(wireSettingsRow);
+    } else {
+      // Read-only view: disable every input/button, nothing here can save.
+      root.querySelectorAll('.settings-readonly input, .settings-readonly select, .settings-readonly button').forEach(function (el) {
+        el.disabled = true;
+      });
+
+      var form = root.querySelector('#settings-login-form');
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var email2 = form.querySelector('#settings-email').value.trim();
+        var password = form.querySelector('#settings-password').value;
+        var errorEl = form.querySelector('#settings-login-error');
+        var btn = form.querySelector('button[type="submit"]');
+        btn.disabled = true;
+        btn.textContent = 'Signing in…';
+        errorEl.hidden = true;
+        D.thresholdsApi.signIn(email2, password).then(function () {
+          renderSettings();
+        }).catch(function (err) {
+          btn.disabled = false;
+          btn.textContent = 'Sign in';
+          errorEl.textContent = err.message || 'Sign-in failed.';
+          errorEl.hidden = false;
+        });
+      });
+    }
+
+    var signOutBtn = root.querySelector('#settings-signout');
+    if (signOutBtn) signOutBtn.addEventListener('click', function () { D.thresholdsApi.signOut(); renderSettings(); });
+
+    root.querySelector('#settings-refresh').addEventListener('click', function (e) {
+      e.target.disabled = true;
+      e.target.textContent = 'Refreshing…';
+      D.thresholdsApi.loadThresholds().then(renderSettingsBody);
+    });
+  }
+
   /* ---------- report picker (calendar) ---------- */
 
   function reportDate(reportId) {
@@ -1332,6 +1582,7 @@
     followup: renderFollowup,
     reviews: renderReviews,
     staff: renderStaff,
+    settings: renderSettings,
   };
   var PAGE_TITLES = {
     overview: ['Overview', 'At-a-glance summary across every tracked section'],
@@ -1339,10 +1590,11 @@
     followup: ['Follow-Up & Action Queues', 'Reception, billing and clinical follow-up queues, per clinic where relevant'],
     reviews: ['Reviews & Trends', 'Google reviews per clinic and this week’s individual review snippets'],
     staff: ['Staff & Doctors', 'SLIDE onboarding, induction and offboarding tracker'],
+    settings: ['Settings', 'Set each tracker’s Good / Average / At-risk thresholds'],
   };
 
   function navigate(pageId, anchorId) {
-    if (PAGES.indexOf(pageId) === -1) pageId = 'overview';
+    if (PAGES.indexOf(pageId) === -1 && UTILITY_PAGES.indexOf(pageId) === -1) pageId = 'overview';
     state.page = pageId;
 
     document.querySelectorAll('.view').forEach(function (v) { v.classList.remove('active'); });

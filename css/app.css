@@ -578,6 +578,69 @@ button.cal-report .cal-daynum { font-weight: 700; }
   .feature-card .stat-body { flex-wrap: wrap; row-gap: 4px; }
 }
 
+/* ---------- settings: per-tracker threshold editor (Phase 3) ---------- */
+/* The vendored .nav rule grows to fill the sidebar (flex:1 1 auto) so a
+   short section list still fills the column; with a second nav added for
+   Settings, that same rule would make both compete for space instead of
+   pinning the second one to the bottom. Canceling grow on the main
+   section list (sized to its own content) and pinning the admin nav via
+   margin-top:auto is the standard fix. */
+.sidebar .nav:not(.nav-admin) { flex: 0 1 auto; }
+.nav-admin { flex: 0 0 auto; margin-top: auto; padding-top: 10px; border-top: 1px solid var(--hairline); }
+.settings-meta { justify-content: space-between; align-items: center; }
+.settings-meta > div { display: flex; flex-direction: column; gap: 2px; }
+
+.settings-auth {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+  background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--radius-sm);
+  padding: 14px 16px; margin-bottom: 20px;
+}
+.settings-auth.signed-in { justify-content: space-between; }
+.settings-auth input[type="email"], .settings-auth input[type="password"] {
+  border: 1px solid var(--hairline-strong); border-radius: var(--radius-sm); padding: 9px 12px;
+  font-size: 13.5px; min-width: 200px; font-family: inherit;
+}
+.settings-error {
+  flex-basis: 100%; color: var(--tl-bad); font-size: 13px; font-weight: 600;
+}
+.settings-locked > p, .settings-locked { color: var(--ink-muted); font-size: 13.5px; }
+.settings-readonly { opacity: .65; margin-top: 10px; }
+
+.settings-section { margin-bottom: 28px; }
+.settings-section h3 {
+  font-size: 13px; font-weight: 900; text-transform: uppercase; letter-spacing: .05em;
+  color: var(--ink-muted); margin: 0 0 12px; padding-bottom: 8px; border-bottom: 2px solid var(--ink);
+}
+.settings-rows { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+.settings-row {
+  background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--radius);
+  padding: 14px 16px; display: flex; flex-direction: column; gap: 10px;
+}
+.settings-row-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.settings-row-head h4 { margin: 0; font-size: 14px; font-weight: 700; line-height: 1.3; flex: 1 1 auto; min-width: 0; }
+.settings-row-head .st-type { font-size: 12px; border: 1px solid var(--hairline-strong); border-radius: var(--radius-sm); padding: 5px 6px; flex: none; width: auto; }
+
+.st-numeric { display: flex; flex-direction: column; gap: 8px; }
+.st-numeric label { display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--ink-muted); font-weight: 600; }
+.st-numeric select, .st-numeric input { border: 1px solid var(--hairline-strong); border-radius: var(--radius-sm); padding: 7px 9px; font-size: 13px; font-family: inherit; }
+
+.st-enum { display: flex; flex-direction: column; gap: 8px; }
+.st-enum-rows { display: flex; flex-direction: column; gap: 6px; }
+.st-enum-row { display: flex; gap: 6px; align-items: center; }
+.st-enum-phrase { flex: 1; min-width: 0; border: 1px solid var(--hairline-strong); border-radius: var(--radius-sm); padding: 7px 9px; font-size: 13px; font-family: inherit; }
+.st-enum-status { border: 1px solid var(--hairline-strong); border-radius: var(--radius-sm); padding: 7px 6px; font-size: 12.5px; flex: none; width: auto; }
+.st-enum-remove {
+  border: none; background: none; color: var(--ink-faint); cursor: pointer; font-size: 14px;
+  width: 26px; height: 26px; flex: none; border-radius: 50%;
+}
+.st-enum-remove:hover { background: var(--surface-sunk); color: var(--tl-bad); }
+.st-enum-add { align-self: flex-start; font-size: 12.5px; padding: 6px 10px; min-height: 32px; }
+
+.settings-row-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 4px; border-top: 1px solid var(--hairline); }
+.st-saved { font-size: 11.5px; color: var(--ink-faint); }
+.st-saved.st-unsaved { font-style: italic; }
+.st-saved.st-error { color: var(--tl-bad); font-weight: 700; font-style: normal; }
+
 /* ---------- export: whole-report print/save-as-PDF ----------
    Triggered by the Export button (js/app.js: exportReport()), which
    force-renders every page for the current report, then calls
