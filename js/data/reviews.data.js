@@ -613,5 +613,36 @@
         note: 'Imported document volume. Older reports (e.g. Report #36) additionally break this down by upload method (Samantha Uploader / Email / Manual) — not carried into this trend in Phase 1.',
       },
     },
+
+    59: {
+      clinics: [
+        { name: 'YourGP@Crace', address: '5 Baratta St, Crace ACT 2911, Australia', rating: 4.7, reviewCount: 1304, rolling20Avg: 4.9, trend: 'increased' },
+        { name: 'YourGP@Denman', address: '1B Felstead Vis, Denman Prospect ACT 2611, Australia', rating: 4.8, reviewCount: 402, rolling20Avg: 4.65, trend: 'decreased' },
+        { name: 'YourGP@Lyneham', address: '62 Brigalow St, Lyneham ACT 2602, Australia', rating: 4.8, reviewCount: 236, rolling20Avg: 4.8, trend: 'unchanged' },
+      ],
+      weekReviews: [
+        { author: 'Renee Deger', reviewerMeta: 'Local Guide · 14 reviews · 3 photos', rating: 5, when: 'Edited 17 hours ago', isNew: false, text: "Dr Vanessa Thorn is extremely knowledgeable and thorough with my family's health. I find her willingness to talk through and explore treatment options with me, about health concerns ensures me. That we are on the right path to make successful health outcomes." },
+        { author: 'Judi Freer', reviewerMeta: '2 reviews', rating: 5, when: 'Edited 18 hours ago', isNew: false, text: "I'm extremely happy with the service provided to me by all whom I reacted with during my visit to YourGP@Crace and I would recommend it to any of my friends who might have a need for medical advice and assistance." },
+        { author: 'Arjay Rekrap', reviewerMeta: 'Local Guide · 23 reviews', rating: 5, when: 'Edited a day ago', isNew: false, text: 'Parking not a problem. Plenty of seating in Reception. Receptionists extremely knowledgeable and professional. Nurses and Doctors friendly and very competent. A stress free experience.', ownerReply: "Hi Arjay, stress free from the car park to the consult. That's exactly what we aim for! Thank you for the kind words." },
+        { author: 'Joan Swan', reviewerMeta: '6 reviews', rating: 5, when: '4 days ago', isNew: true, text: 'Excellent experience with Dr Theiham Ibrahim for my skin check, and with the helpful reception staff as a whole. Thank you.' },
+        { author: 'Lyndal Johnson', reviewerMeta: '3 reviews', rating: 5, when: 'Edited 4 days ago', isNew: false, text: 'I’m relatively new to Canberra and found this medical practice through … More', ownerReply: 'Hi Lyndal, welcome to Canberra! So glad a recommendation brought you to us and that the team has been able to look after you so well. Reviews like this mean a lot. Thank you for sharing!' },
+        { author: 'Joe Podlesky', reviewerMeta: '11 reviews', rating: 5, when: '5 days ago', isNew: true, text: "Fast, informative, and had a where's Wally page on the ceiling which was a nice distraction." },
+        { author: 'David Swanton', reviewerMeta: '9 reviews', rating: 5, when: '6 days ago', isNew: true, text: 'Very professional reception. Appointments seem to be on time and my doctor was personable and understanding of my needs. Was bulk billed for a quick call back too. I would recommend.', ownerReply: 'Hi David, so glad everything ran smoothly from start to finish! Thank you for the kind words and the recommendation.' },
+        { author: 'Simone Doherty', reviewerMeta: '12 reviews', rating: 4, when: 'Edited 6 days ago', isNew: false, text: "Appointment was thorough and on time. Really appreciated the nurse's and doctor's assistance and advice." },
+        { author: "Mel O'Callaghan", reviewerMeta: '2 reviews', rating: 1, when: 'a day ago', isNew: true, text: "Zero stars if possible. Nurse wasn't qualified enough to provide routine vaccinations for 4 month consult. Struggled to count 8 weeks between 10 August and 12 October. Aust vaccine schedule and a Midwife GP confirmed it was ample spacing. Just another medical professional who doesn't listen or double check their outdated info and wastes new mother's time and sanity when already run down caring for young baby. Didn't even do the courtesy of looking at file and calling to reschedule appointment when it was booked at previous appointment.", ownerReply: "Hi Mel, thank you for sharing this and we're truly sorry for the experience, especially at such a demanding time as a new mum. A member of our team will be in touch with you directly to discuss this further." },
+        { author: 'Tayla Wilesmith', reviewerMeta: '1 review', rating: 5, when: '5 days ago', isNew: true, text: null, ownerReply: 'Thanks for the 5 stars Tayla!' },
+        { author: 'James M', reviewerMeta: '5 reviews', rating: 5, when: '6 days ago', isNew: true, text: null, ownerReply: 'Appreciate you taking the time to leave us a 5 star rating James!' },
+      ],
+      documentAudit: {
+        labels: [
+          'R41 (10 Jun)', 'R42 (17 Jun)',
+          'R43 (23 Jun)', 'R44 (30 Jun)', 'R45 (7 Jul)', 'R46 (14 Jul)', 'R47 (21 Jul)',
+          'R48 (28 Jul)', 'R49 (4 Aug)', 'R50 (11 Aug)', 'R51 (18 Aug)', 'R52 (25 Aug)',
+          'R53 (1 Sep)', 'R54 (8 Sep)', 'R55 (16 Sep)', 'R56 (22 Sep)', 'R57 (29 Sep)', 'R58 (7 Oct)', 'R59 (14 Oct)',
+        ],
+        values: [783, 835, 778, 683, 669, 719, 655, 877, 732, 775, 790, 774, 821, 819, 766, 783, 681, 479, 628],
+        note: 'Imported document volume. Older reports (e.g. Report #36) additionally break this down by upload method (Samantha Uploader / Email / Manual) — not carried into this trend in Phase 1.',
+      },
+    },
   };
 })();

@@ -1,10 +1,10 @@
 /*
   Report registry — every weekly "Practice Performance Dashboard" snapshot
-  from Report #1 (26th Aug 2025) to Report #58 (7th Oct 2026), with its
+  from Report #1 (26th Aug 2025) to Report #59 (14th Oct 2026), with its
   date and whether Phase 1 has real data loaded for it.
 
-  Every date up to #58 is real (taken from the date labels printed across
-  these reports' own trend charts), but only the 21 listed in LOADED have
+  Every date up to #59 is real (taken from the date labels printed across
+  these reports' own trend charts), but only the 22 listed in LOADED have
   `hasData: true` — the editions this build was actually given. Every
   other date has no data behind it yet; the calendar picker shows them,
   greyed out, ready for Phase 2 to fill in as more reports are wired up.
@@ -27,10 +27,10 @@
     [45, '2026-07-07'], [46, '2026-07-14'], [47, '2026-07-21'], [48, '2026-07-28'],
     [49, '2026-08-04'], [50, '2026-08-11'], [51, '2026-08-18'], [52, '2026-08-25'],
     [53, '2026-09-01'], [54, '2026-09-08'], [55, '2026-09-16'], [56, '2026-09-22'],
-    [57, '2026-09-29'], [58, '2026-10-07'],
+    [57, '2026-09-29'], [58, '2026-10-07'], [59, '2026-10-14'],
   ];
 
-  var LOADED = { 36: true, 38: true, 39: true, 41: true, 42: true, 43: true, 44: true, 45: true, 46: true, 47: true, 48: true, 49: true, 50: true, 51: true, 52: true, 53: true, 54: true, 55: true, 56: true, 57: true, 58: true };
+  var LOADED = { 36: true, 38: true, 39: true, 41: true, 42: true, 43: true, 44: true, 45: true, 46: true, 47: true, 48: true, 49: true, 50: true, 51: true, 52: true, 53: true, 54: true, 55: true, 56: true, 57: true, 58: true, 59: true };
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
   var reports = RAW.map(function (row) {
@@ -48,7 +48,7 @@
 
   window.DASHBOARD_DATA.reportsRegistry = {
     reports: reports,
-    latest: 58,
+    latest: 59,
     byNumber: reports.reduce(function (acc, r) { acc[r.number] = r; return acc; }, {}),
     byIso: reports.reduce(function (acc, r) { acc[r.iso] = r; return acc; }, {}),
   };
