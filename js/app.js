@@ -993,6 +993,11 @@
     ] },
   ];
 
+  // Which SETTINGS_METRICS group's tab is showing — persists across
+  // re-renders (e.g. after a save) so the editor doesn't jump back to the
+  // first tab underneath the user.
+  var settingsActiveTab = 0;
+
   // A small (i) badge that uses the app's existing chart-tip mechanism —
   // any [data-tip] element gets a hover/focus tooltip for free via
   // initTooltip()'s delegated listener, so this needs no new JS wiring.
@@ -1010,10 +1015,10 @@
     var dir = (cfg && cfg.direction) || 'lower-better';
     return (
       '<div class="st-numeric">' +
-      '<label><span class="st-label-row">Direction' + infoIcon(SETTINGS_DIRECTION_INFO) + '</span><select class="st-direction">' +
+      '<label><span class="st-label-row">Direction' + infoIcon(SETTINGS_DIRECTION_INFO) + '</span><span class="selwrap"><select class="st-direction">' +
       '<option value="lower-better"' + (dir === 'lower-better' ? ' selected' : '') + '>Lower is better (At risk above the line)</option>' +
       '<option value="higher-better"' + (dir === 'higher-better' ? ' selected' : '') + '>Higher is better (At risk below the line)</option>' +
-      '</select></label>' +
+      '</select></span></label>' +
       '<label><span class="st-label-row">Good threshold' + infoIcon(SETTINGS_GOOD_INFO) + '</span><input type="number" step="any" class="st-good" value="' + (cfg && cfg.good_bound != null ? esc(cfg.good_bound) : '') + '"></label>' +
       '<label><span class="st-label-row">Average threshold' + infoIcon(SETTINGS_AVERAGE_INFO) + '</span><input type="number" step="any" class="st-average" value="' + (cfg && cfg.average_bound != null ? esc(cfg.average_bound) : '') + '"></label>' +
       '</div>'
@@ -1024,11 +1029,11 @@
     return (
       '<div class="st-enum-row">' +
       '<input type="text" class="st-enum-phrase" placeholder="e.g. Increased" value="' + esc(phrase || '') + '">' +
-      '<select class="st-enum-status">' +
+      '<span class="selwrap"><select class="st-enum-status">' +
       ['good', 'average', 'atrisk'].map(function (s) {
         return '<option value="' + s + '"' + (status === s ? ' selected' : '') + '>' + statusWord(s) + '</option>';
       }).join('') +
-      '</select>' +
+      '</select></span>' +
       '<button type="button" class="st-enum-remove" aria-label="Remove">✕</button>' +
       '</div>'
     );
@@ -1056,34 +1061,63 @@
   function settingsRowHtml(metric) {
     var cfg = D.thresholds[metric.id];
     var type = (cfg && cfg.metric_type) || metric.defaultType;
-    var savedNote = cfg && cfg.updated_at
+    var isConfigured = !!(cfg && cfg.updated_at);
+    var savedNote = isConfigured
       ? '<span class="st-saved">Last saved ' + esc(new Date(cfg.updated_at).toLocaleString()) + '</span>'
-      : '<span class="st-saved st-unsaved">Not configured yet — using this report’s own status</span>';
+      : '<span class="st-saved"></span>';
+    var unconfiguredNote = isConfigured
+      ? ''
+      : '<p class="st-unconfigured">Not configured yet — using this report’s own status</p>';
     return (
       '<div class="settings-row" data-tracker="' + esc(metric.id) + '" data-label="' + esc(metric.label) + '">' +
       '<div class="settings-row-head">' +
       '<h4>' + esc(metric.label) + '</h4>' +
-      '<div class="st-head-right">' + infoIcon(SETTINGS_TYPE_INFO) + '<select class="st-type">' +
+      '<div class="st-head-right">' + infoIcon(SETTINGS_TYPE_INFO) + '<span class="selwrap"><select class="st-type">' +
       '<option value="numeric"' + (type === 'numeric' ? ' selected' : '') + '>Numeric threshold</option>' +
       '<option value="enum"' + (type === 'enum' ? ' selected' : '') + '>Phrase mapping</option>' +
-      '</select></div>' +
+      '</select></span></div>' +
       '</div>' +
+      unconfiguredNote +
       '<div class="settings-row-body">' + settingsRowBodyHtml(type, cfg) + '</div>' +
       '<div class="settings-row-foot">' +
-      '<button type="button" class="btn btn-primary st-save">Save</button>' +
       savedNote +
+      '<button type="button" class="btn btn-primary st-save">Save</button>' +
       '</div>' +
       '</div>'
     );
   }
 
+  function settingsTabsHtml() {
+    return '<div class="settings-tabs" role="tablist">' +
+      SETTINGS_METRICS.map(function (group, i) {
+        return '<button type="button" class="settings-tab' + (i === settingsActiveTab ? ' active' : '') + '" data-tab="' + i + '" role="tab" aria-selected="' + (i === settingsActiveTab ? 'true' : 'false') + '">' + esc(group.section) + '</button>';
+      }).join('') +
+      '</div>';
+  }
+
   function settingsEditorHtml() {
-    return SETTINGS_METRICS.map(function (group) {
+    return settingsTabsHtml() + SETTINGS_METRICS.map(function (group, i) {
       return (
-        '<div class="settings-section"><h3>' + esc(group.section) + '</h3>' +
+        '<div class="settings-section' + (i === settingsActiveTab ? '' : ' hidden-tab') + '" data-tab-panel="' + i + '">' +
         '<div class="settings-rows">' + group.metrics.map(settingsRowHtml).join('') + '</div></div>'
       );
     }).join('');
+  }
+
+  function wireSettingsTabs(root) {
+    root.querySelectorAll('.settings-tab').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        settingsActiveTab = Number(btn.dataset.tab);
+        root.querySelectorAll('.settings-tab').forEach(function (b) {
+          var active = b === btn;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        root.querySelectorAll('[data-tab-panel]').forEach(function (panel) {
+          panel.classList.toggle('hidden-tab', panel.dataset.tabPanel !== String(settingsActiveTab));
+        });
+      });
+    });
   }
 
   function wireSettingsRow(row) {
@@ -1177,6 +1211,8 @@
         ? '<div class="settings-editor">' + settingsEditorHtml() + '</div>'
         : '<div class="settings-locked">Sign in above to edit thresholds. Current values (read-only):' +
           '<div class="settings-editor settings-readonly">' + settingsEditorHtml() + '</div></div>');
+
+    wireSettingsTabs(root);
 
     if (loggedIn) {
       root.querySelectorAll('.settings-row').forEach(wireSettingsRow);

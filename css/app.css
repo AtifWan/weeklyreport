@@ -606,11 +606,20 @@ button.cal-report .cal-daynum { font-weight: 700; }
 .settings-locked > p, .settings-locked { color: var(--ink-muted); font-size: 13.5px; }
 .settings-readonly { opacity: .65; margin-top: 10px; }
 
-.settings-section { margin-bottom: 28px; }
-.settings-section h3 {
-  font-size: 13px; font-weight: 900; text-transform: uppercase; letter-spacing: .05em;
-  color: var(--ink-muted); margin: 0 0 12px; padding-bottom: 8px; border-bottom: 2px solid var(--ink);
+/* Tabs — one SETTINGS_METRICS group showing at a time (Follow-Up & Action
+   Queues / Debt & Payment Processing), switched client-side with no
+   re-render so any unsaved edits on the hidden tab survive. */
+.settings-tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--hairline-strong); margin-bottom: 18px; }
+.settings-tab {
+  appearance: none; background: none; border: none; border-bottom: 2px solid transparent;
+  margin-bottom: -1px; padding: 10px 14px; font: inherit; font-size: 13.5px; font-weight: 700;
+  color: var(--ink-muted); cursor: pointer;
 }
+.settings-tab:hover { color: var(--ink); }
+.settings-tab.active { color: var(--accent-strong); border-bottom-color: var(--accent); }
+
+.settings-section { margin-bottom: 28px; }
+.settings-section.hidden-tab { display: none; }
 .settings-rows { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
 .settings-row {
   background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--radius);
@@ -618,8 +627,10 @@ button.cal-report .cal-daynum { font-weight: 700; }
 }
 .settings-row-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
 .settings-row-head h4 { margin: 0; font-size: 14px; font-weight: 700; line-height: 1.3; flex: 1 1 auto; min-width: 0; }
-.settings-row-head .st-type { font-size: 12px; border: 1px solid var(--hairline-strong); border-radius: var(--radius-sm); padding: 5px 6px; flex: none; width: auto; }
+.settings-row-head .st-type { font-size: 12px; border: 1px solid var(--hairline-strong); border-radius: var(--radius-sm); padding: 5px 24px 5px 6px; width: auto; }
 .settings-row-head .st-head-right { display: flex; align-items: center; gap: 6px; flex: none; }
+.settings-row-head .st-head-right .selwrap { flex: none; display: inline-flex; }
+.st-unconfigured { margin: 0; font-size: 11.5px; color: var(--ink-faint); font-style: italic; }
 
 /* Explanatory tooltips reuse the existing chart-tip mechanism (any
    [data-tip] element gets one, via initTooltip()'s delegated listener) —
@@ -637,13 +648,16 @@ button.cal-report .cal-daynum { font-weight: 700; }
 
 .st-numeric { display: flex; flex-direction: column; gap: 8px; }
 .st-numeric label { display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--ink-muted); font-weight: 600; }
-.st-numeric select, .st-numeric input { border: 1px solid var(--hairline-strong); border-radius: var(--radius-sm); padding: 7px 9px; font-size: 13px; font-family: inherit; }
+.st-numeric select, .st-numeric input { border: 1px solid var(--hairline-strong); border-radius: var(--radius-sm); padding: 7px 9px; font-size: 13px; font-family: inherit; width: 100%; }
+.st-numeric select { padding-right: 26px; }
+.st-numeric .selwrap { display: block; width: 100%; }
 
 .st-enum { display: flex; flex-direction: column; gap: 8px; }
 .st-enum-rows { display: flex; flex-direction: column; gap: 6px; }
 .st-enum-row { display: flex; gap: 6px; align-items: center; }
+.st-enum-row .selwrap { flex: none; display: inline-flex; }
 .st-enum-phrase { flex: 1; min-width: 0; border: 1px solid var(--hairline-strong); border-radius: var(--radius-sm); padding: 7px 9px; font-size: 13px; font-family: inherit; }
-.st-enum-status { border: 1px solid var(--hairline-strong); border-radius: var(--radius-sm); padding: 7px 6px; font-size: 12.5px; flex: none; width: auto; }
+.st-enum-status { border: 1px solid var(--hairline-strong); border-radius: var(--radius-sm); padding: 7px 24px 7px 6px; font-size: 12.5px; width: auto; }
 .st-enum-remove {
   border: none; background: none; color: var(--ink-faint); cursor: pointer; font-size: 14px;
   width: 26px; height: 26px; flex: none; border-radius: 50%;
@@ -653,7 +667,6 @@ button.cal-report .cal-daynum { font-weight: 700; }
 
 .settings-row-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 4px; border-top: 1px solid var(--hairline); }
 .st-saved { font-size: 11.5px; color: var(--ink-faint); }
-.st-saved.st-unsaved { font-style: italic; }
 .st-saved.st-error { color: var(--tl-bad); font-weight: 700; font-style: normal; }
 
 /* ---------- export: whole-report print/save-as-PDF ----------
