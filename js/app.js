@@ -993,16 +993,29 @@
     ] },
   ];
 
+  // A small (i) badge that uses the app's existing chart-tip mechanism —
+  // any [data-tip] element gets a hover/focus tooltip for free via
+  // initTooltip()'s delegated listener, so this needs no new JS wiring.
+  function infoIcon(text) {
+    return '<span class="info-ic" tabindex="0" data-tip="' + esc(text) + '">i</span>';
+  }
+
+  var SETTINGS_TYPE_INFO = 'Numeric threshold: the color is computed from a real number this tracker reports each week. Phrase mapping: the color is set by matching the exact wording this week’s report prints (e.g. "Critical", "Reduced").';
+  var SETTINGS_DIRECTION_INFO = 'Lower is better: smaller numbers are Good, and going over the line means At risk. Higher is better: bigger numbers are Good, and falling under the line means At risk.';
+  var SETTINGS_GOOD_INFO = 'The cutoff where this metric counts as Good.';
+  var SETTINGS_AVERAGE_INFO = 'The cutoff where this metric counts as Average. Anything past this point (further from Good) counts as At risk.';
+  var SETTINGS_PHRASE_INFO = 'Type the exact wording this tracker’s report prints (e.g. "Increased", "Critical") and choose which color it should mean.';
+
   function settingsNumericBodyHtml(cfg) {
     var dir = (cfg && cfg.direction) || 'lower-better';
     return (
       '<div class="st-numeric">' +
-      '<label>Direction<select class="st-direction">' +
+      '<label><span class="st-label-row">Direction' + infoIcon(SETTINGS_DIRECTION_INFO) + '</span><select class="st-direction">' +
       '<option value="lower-better"' + (dir === 'lower-better' ? ' selected' : '') + '>Lower is better (At risk above the line)</option>' +
       '<option value="higher-better"' + (dir === 'higher-better' ? ' selected' : '') + '>Higher is better (At risk below the line)</option>' +
       '</select></label>' +
-      '<label>Good threshold<input type="number" step="any" class="st-good" value="' + (cfg && cfg.good_bound != null ? esc(cfg.good_bound) : '') + '"></label>' +
-      '<label>Average threshold<input type="number" step="any" class="st-average" value="' + (cfg && cfg.average_bound != null ? esc(cfg.average_bound) : '') + '"></label>' +
+      '<label><span class="st-label-row">Good threshold' + infoIcon(SETTINGS_GOOD_INFO) + '</span><input type="number" step="any" class="st-good" value="' + (cfg && cfg.good_bound != null ? esc(cfg.good_bound) : '') + '"></label>' +
+      '<label><span class="st-label-row">Average threshold' + infoIcon(SETTINGS_AVERAGE_INFO) + '</span><input type="number" step="any" class="st-average" value="' + (cfg && cfg.average_bound != null ? esc(cfg.average_bound) : '') + '"></label>' +
       '</div>'
     );
   }
@@ -1029,6 +1042,7 @@
       : settingsEnumRowHtml('', 'atrisk');
     return (
       '<div class="st-enum">' +
+      '<span class="st-label-row">Phrases' + infoIcon(SETTINGS_PHRASE_INFO) + '</span>' +
       '<div class="st-enum-rows">' + rows + '</div>' +
       '<button type="button" class="st-enum-add btn">+ Add phrase</button>' +
       '</div>'
@@ -1049,10 +1063,10 @@
       '<div class="settings-row" data-tracker="' + esc(metric.id) + '" data-label="' + esc(metric.label) + '">' +
       '<div class="settings-row-head">' +
       '<h4>' + esc(metric.label) + '</h4>' +
-      '<select class="st-type">' +
+      '<div class="st-head-right">' + infoIcon(SETTINGS_TYPE_INFO) + '<select class="st-type">' +
       '<option value="numeric"' + (type === 'numeric' ? ' selected' : '') + '>Numeric threshold</option>' +
       '<option value="enum"' + (type === 'enum' ? ' selected' : '') + '>Phrase mapping</option>' +
-      '</select>' +
+      '</select></div>' +
       '</div>' +
       '<div class="settings-row-body">' + settingsRowBodyHtml(type, cfg) + '</div>' +
       '<div class="settings-row-foot">' +
