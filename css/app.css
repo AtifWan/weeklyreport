@@ -685,7 +685,15 @@ button.cal-report .cal-daynum { font-weight: 700; }
    window.print(). Only takes effect together with body.exporting, so an
    ad-hoc Ctrl/Cmd+P still just prints whichever single page is on screen. */
 @media print {
-  @page { size: A4 landscape; margin: 20mm 16mm 16mm; }
+  /* `landscape` alone (no paper-size keyword) is what reliably drives
+     Chrome/Edge's own print-preview "Layout" radio to pre-select
+     Landscape — combined with a size keyword (`A4 landscape`) it's
+     valid CSS but Chromium has long been inconsistent about syncing its
+     own Layout control to it. Browsers also remember the last orientation
+     picked per-site, so if this page was ever printed with Portrait
+     selected, some browsers will keep offering that until Landscape is
+     picked again. */
+  @page { size: landscape; margin: 20mm 16mm 16mm; }
 
   /* Running header (brand, constant) — the report label/date half is
      dynamic per report, so its content string is injected at export time
