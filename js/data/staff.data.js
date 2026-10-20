@@ -1478,5 +1478,71 @@
         ],
       },
     },
+
+    60: {
+      asOf: 'Report #60 (20th October 2026)',
+      totals: { total: 7, onboarding: 4, induction: 3, offboarding: 0 },
+      linkToLiveDashboard: '#',
+      columns: {
+        onboarding: [
+          {
+            name: 'Dr. Kristin McMahon',
+            role: 'GP',
+            dept: 'GP',
+            coach: 'Mel Deery',
+            slideStarted: '15 Oct 2026',
+            firstDay: '28 Oct 2026',
+            tasksDone: 0,
+            tasksTotal: 43,
+            pctDone: 0,
+            flag: 'Induction started — onboarding tasks still incomplete.',
+          },
+          {
+            name: 'Dr Irvin Teo',
+            role: 'GP',
+            dept: 'GP',
+            coach: 'Megan Wright / Jess Hinchy',
+            slideStarted: '29 Sept 2026',
+            firstDay: '16 Nov 2026',
+            tasksDone: 1,
+            tasksTotal: 43,
+            pctDone: 2,
+            flag: 'Induction started — onboarding tasks still incomplete.',
+          },
+          {
+            name: 'Dr Isabelle McGoverne',
+            role: 'JMO Doctor',
+            dept: 'GP',
+            coach: 'Megan Wright',
+            slideStarted: '15 Sept 2026',
+            firstDay: '2 Nov 2026',
+            tasksDone: 13,
+            tasksTotal: 21,
+            pctDone: 62,
+            flag: 'Induction started — onboarding tasks still incomplete.',
+          },
+          {
+            name: 'Dr Mohammad Asif (Asif)',
+            role: 'GP',
+            dept: 'GP',
+            coach: 'Mel Deery',
+            slideStarted: '2 Sept 2026',
+            firstDay: '2 Nov 2026',
+            tasksDone: 16,
+            tasksTotal: 43,
+            pctDone: 37,
+            flag: 'Induction started — onboarding tasks still incomplete.',
+          },
+        ],
+        induction: [
+          { name: 'Emily Pettett', role: 'Medical Receptionist', dept: 'RECEPTION', coach: 'Megan Wright', firstDay: '13 Apr 2026', weekLabel: 'Week 26 of 26' },
+          { name: 'Alexandra Cownie', role: 'Site Manager', dept: 'BUSINESS', coach: 'John Deery', firstDay: '15 July 2026', weekLabel: 'Week 14 of 26' },
+          { name: 'Lucinda Gonzalez', role: 'Medical Receptionist', dept: 'RECEPTION', coach: 'Megan Wright', firstDay: '13 Apr 2026', weekLabel: 'Week 26 of 26' },
+        ],
+        offboarding: [],
+      },
+      // Neena Sood (GP, 75% done as of Report #59) no longer appears —
+      // offboarding's total dropped from 1 to 0 to match.
+    },
   };
 })();

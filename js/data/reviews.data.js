@@ -644,5 +644,29 @@
         note: 'Imported document volume. Older reports (e.g. Report #36) additionally break this down by upload method (Samantha Uploader / Email / Manual) — not carried into this trend in Phase 1.',
       },
     },
+
+    60: {
+      clinics: [
+        { name: 'YourGP@Crace', address: '5 Baratta St, Crace ACT 2911, Australia', rating: 4.7, reviewCount: 1305, rolling20Avg: 4.95, trend: 'increased' },
+        { name: 'YourGP@Denman', address: '1B Felstead Vis, Denman Prospect ACT 2611, Australia', rating: 4.8, reviewCount: 402, rolling20Avg: 4.65, trend: 'unchanged' },
+        { name: 'YourGP@Lyneham', address: '62 Brigalow St, Lyneham ACT 2602, Australia', rating: 4.8, reviewCount: 236, rolling20Avg: 4.8, trend: 'unchanged' },
+      ],
+      weekReviews: [
+        { author: 'Carol Lamont', reviewerMeta: '2 reviews', rating: 5, when: 'Edited 3 days ago', isNew: false, text: 'Easy booking process\nAlways professional and friendly', ownerReply: 'Hi Carol! Thanks so much for the kind words. Appreciate you taking the time to leave us a review.' },
+        { author: 'Geoff V', reviewerMeta: '7 reviews · 1 photo', rating: 5, when: '5 days ago', isNew: true, text: "I can't speak highly enough about Dr Kit Wong. He is very knowledgeable and thorough with his skin checks. Importantly, he is also personable." },
+        { author: 'Timothy East', reviewerMeta: '1 review', rating: 5, when: '19 hours ago', isNew: true, text: 'Wonderful' },
+        { author: 'David Horvath', reviewerMeta: '4 reviews · 1 photo', rating: 5, when: 'Edited 2 days ago', isNew: false, text: "Dr James Manley is the consummate professional, friendly and caring bedside manner, and absolutely knows his stuff. If I had of found Dr James years before, I doubt my health would have gotten as bad as it did.\nMy strongest endorsement is for Dr James Manley, he's an absolute godsend that has a level of empathy, care and amazing knowledge of the different systems, laterally thinking and taking into account the whole picture of health.\nI can't recommended this champion of a doctor highly enough. 10/10!\n\nThanks for your work, Doc!" },
+      ],
+      documentAudit: {
+        labels: [
+          'R42 (17 Jun)',
+          'R43 (23 Jun)', 'R44 (30 Jun)', 'R45 (7 Jul)', 'R46 (14 Jul)', 'R47 (21 Jul)',
+          'R48 (28 Jul)', 'R49 (4 Aug)', 'R50 (11 Aug)', 'R51 (18 Aug)', 'R52 (25 Aug)',
+          'R53 (1 Sep)', 'R54 (8 Sep)', 'R55 (16 Sep)', 'R56 (22 Sep)', 'R57 (29 Sep)', 'R58 (7 Oct)', 'R59 (14 Oct)', 'R60 (20 Oct)',
+        ],
+        values: [835, 778, 683, 669, 719, 655, 877, 732, 775, 790, 774, 821, 819, 766, 783, 681, 479, 628, 579],
+        note: 'Imported document volume. Older reports (e.g. Report #36) additionally break this down by upload method (Samantha Uploader / Email / Manual) — not carried into this trend in Phase 1.',
+      },
+    },
   };
 })();
