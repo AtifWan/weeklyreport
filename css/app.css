@@ -810,6 +810,7 @@ button.cal-report .cal-daynum { font-weight: 700; }
   #print-short-page3 { align-items: center; text-align: center; }
   #print-short-page3 p { font-size: 17px; font-weight: 600; color: var(--ink-muted); max-width: 20em; margin-top: 70mm; }
   #print-short-page3 .ps-dashboard-link { color: var(--accent-strong); text-decoration: underline; }
+  #print-short-page3 .ps-dashboard-url { margin-top: 10px; font-size: 13px; font-weight: 500; color: var(--ink-faint); }
 
   /* A section left collapsed on screen still has to print in full. */
   body.exporting .collapsible-body[hidden] { display: block !important; }

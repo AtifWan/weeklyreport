@@ -1590,8 +1590,14 @@
           debtCards.map(metricCardHtml).join('') + '</div>'
         : '');
 
+    // The URL is printed as plain text too, not just as the link's href —
+    // "Microsoft Print to PDF" and similar printer-driver export paths
+    // flatten the page like a physical printer would and drop hyperlink
+    // annotations entirely, so the only way the address survives those
+    // paths is if it's actually visible on the page.
     document.getElementById('print-short-page3').innerHTML =
-      '<p>For more information, visit the <a class="ps-dashboard-link" href="' + esc(DASHBOARD_URL) + '">Practice Performance Dashboard</a></p>';
+      '<p>For more information, visit the <a class="ps-dashboard-link" href="' + esc(DASHBOARD_URL) + '">Practice Performance Dashboard</a></p>' +
+      '<p class="ps-dashboard-url">' + esc(DASHBOARD_URL) + '</p>';
 
     document.body.classList.add('exporting', 'exporting-short');
     window.print();
