@@ -45,6 +45,7 @@
 .export-btn:hover { border-color: var(--accent); color: var(--accent-strong); }
 .export-btn svg { width: 17px; height: 17px; flex: none; }
 .export-btn .rp-chevron { width: 15px; height: 15px; }
+.export-btn .eb-label-mobile { display: none; }
 .export-picker.open .rp-chevron { transform: rotate(180deg); }
 .export-picker-panel {
   display: none; position: absolute; right: 0; top: calc(100% + 8px); z-index: 60;
@@ -62,6 +63,10 @@
 .export-option .eo-title { font-size: 13.5px; font-weight: 700; }
 .export-option .eo-title em { font-style: normal; font-weight: 600; color: var(--ink-faint); }
 .export-option .eo-sub { font-size: 11.5px; color: var(--ink-faint); line-height: 1.35; }
+.eo-hint {
+  margin: 8px 0 0; padding: 8px 10px 0; border-top: 1px solid var(--hairline);
+  font-size: 11px; color: var(--ink-faint); line-height: 1.4;
+}
 .print-cover-page { display: none; }
 .print-chapter-page { display: none; }
 .print-short-page { display: none; }
@@ -540,6 +545,11 @@ button.cal-report .cal-daynum { font-weight: 700; }
   .report-picker-panel { right: 8px; left: 8px; width: auto; max-width: none; }
   .report-picker-btn #report-picker-label { max-width: 92px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .export-picker-panel { right: 8px; left: 8px; width: auto; max-width: none; }
+  /* "Save as PDF" is too wide alongside the report picker at mobile
+     widths (pushes the button off-screen) — "PDF" plus the existing
+     download icon keeps it identifiable without overflowing. */
+  .export-btn .eb-label { display: none; }
+  .export-btn .eb-label-mobile { display: inline; }
 
   /* Overview's dense-row packs an icon, label, current value, arrow,
      section-tag and a chevron onto one line — there's room for that on
@@ -791,6 +801,7 @@ button.cal-report .cal-daynum { font-weight: 700; }
      margin positions it instead. */
   #print-short-page3 { align-items: center; text-align: center; }
   #print-short-page3 p { font-size: 17px; font-weight: 600; color: var(--ink-muted); max-width: 20em; margin-top: 70mm; }
+  #print-short-page3 .ps-dashboard-link { color: var(--accent-strong); text-decoration: underline; }
 
   /* A section left collapsed on screen still has to print in full. */
   body.exporting .collapsible-body[hidden] { display: block !important; }

@@ -12,6 +12,10 @@
 
   var D = window.DASHBOARD_DATA;
   var REG = D.reportsRegistry;
+  // The live, publicly-reachable deployment — linked from the short
+  // export's closing page so a printed/PDF'd report can point readers
+  // back to the real thing.
+  var DASHBOARD_URL = 'https://weeklyreport-zeta.vercel.app/';
   var PAGES = ['overview', 'debt', 'followup', 'reviews', 'staff'];
   // Routable, but not a report section — never part of export's chapter
   // list or contents page, just a utility page reachable from the nav.
@@ -1587,7 +1591,7 @@
         : '');
 
     document.getElementById('print-short-page3').innerHTML =
-      '<p>For more information, visit the Practice Performance Dashboard</p>';
+      '<p>For more information, visit the <a class="ps-dashboard-link" href="' + esc(DASHBOARD_URL) + '">Practice Performance Dashboard</a></p>';
 
     document.body.classList.add('exporting', 'exporting-short');
     window.print();
