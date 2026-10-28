@@ -278,23 +278,18 @@
     );
   }
 
-  // Kenny feedback, Category 3: Overview's Practice Health cards get a
-  // large solid dot instead of lightCardHtml()'s black-housed 3-light
-  // signal — a separate function (not a flag on lightCardHtml) so Debt &
-  // Payment's cards on Overview, and every tracker card on both pages'
-  // own detail views, are guaranteed untouched ("leave Debt and Payment
-  // as is"). Also shows the tracker's current value directly (something
-  // lightCardHtml never did) since several of the cards added here
-  // (Patient Claiming, the At a Glance items) are only actually useful
-  // at a glance if their number is visible, not just a colour.
-  function overviewDotCardHtml(m) {
+  // Kenny feedback, Category 3 follow-up: the rest of Practice Health's
+  // cards (everything folded in under "everything in one place" besides
+  // the report's original 7 main trackers) show as a compact single-line
+  // list instead of another row of full cards, to save space — status
+  // dot, label, current value and trend arrow only.
+  function followupListRowHtml(m) {
     return (
-      '<div class="light-card ov-dot-card" data-goto="' + m.pageId + '" data-anchor="tr-' + m.id + '" tabindex="0" role="button">' +
-      '<h4>' + esc(m.label) + '</h4>' +
-      '<span class="tl-dot-lg ' + (m.status || 'none') + '" role="img" aria-label="Status: ' + statusWord(m.status) + '"></span>' +
-      '<span class="tl-label ' + (m.status || 'none') + '">' + statusWord(m.status) + '</span>' +
-      (m.current != null ? '<div class="ov-value">' + esc(m.current) + arrowHtml(m.arrow) + '</div>' : '') +
-      (m.history ? histStripHtml(m.history.slice(-5)) : '') +
+      '<div class="followup-list-row" data-goto="' + m.pageId + '" data-anchor="tr-' + m.id + '" tabindex="0" role="button">' +
+      '<span class="tl-dot ' + (m.status || 'none') + '"></span>' +
+      '<span class="flr-label">' + esc(m.label) + '</span>' +
+      '<span class="flr-val">' + (m.current == null ? '—' : esc(m.current)) + '</span>' +
+      arrowHtml(m.arrow) +
       '</div>'
     );
   }
@@ -374,6 +369,16 @@
 
   /* ---------- Overview ---------- */
 
+  // Practice Health's original 7 "main" trackers — the ones the source
+  // report itself always led with — stay full cards on Overview; every
+  // other Practice Health card (folded in under "everything in one
+  // place") drops to a compact list row instead (see followupMainHtml).
+  var FOLLOWUP_MAIN_IDS = {
+    'medicare-rejections': true, 'uncompleted-appointments': true, 'held-billings': true,
+    'reception-to-advise': true, 'unallocated-reports': true, 'ereferrals-out': true,
+    'faxes-out-folder': true,
+  };
+
   // The exact set of cards Overview displays: every Debt & Payment
   // tracker, and (Kenny feedback, Category 3) every Practice Health
   // card — never the full buildSections() output, which also carries
@@ -419,15 +424,24 @@
       html += '<div class="report-meta"><span>' + esc(meta.hotdocCommentary) + '</span></div>';
     }
 
-    // Practice Health's cards use a plain solid dot instead of the full
-    // 3-light signal (Kenny feedback, Category 3) — scoped to this one
-    // row; Debt & Payment's cards just below keep the original signal.
+    // The "main" row keeps the fixed reading order the source report
+    // itself uses (Medicare Rejections, Uncompleted Appointments, Held
+    // Billings, Reception to Advise, Unallocated Reports, eReferrals
+    // Out, Faxes Out Folder) rather than sorting by status — that's just
+    // the natural order these already appear in the data. Everything
+    // else folded into Practice Health under "everything in one place"
+    // (Direct to Patient File Folder onward — Kenny feedback, Category 3
+    // follow-up) drops to the compact list below instead of its own row
+    // of cards.
     function followupMainHtml(x) {
       var withPage = x.cards.map(function (c) { return Object.assign({}, c, { pageId: x.sec.pageId }); });
+      var main = withPage.filter(function (c) { return FOLLOWUP_MAIN_IDS[c.id]; });
+      var rest = withPage.filter(function (c) { return !FOLLOWUP_MAIN_IDS[c.id]; });
       return (
         '<div class="section-head"><h2>' + sectionIcon(x.sec.pageId) + esc(x.sec.title) + '</h2>' +
         '<button class="section-link" data-goto="' + x.sec.pageId + '">View detail →</button></div>' +
-        '<div class="light-cards">' + withPage.map(overviewDotCardHtml).join('') + '</div>'
+        '<div class="light-cards">' + main.map(function (c) { return lightCardHtml(c); }).join('') + '</div>' +
+        (rest.length ? '<div class="followup-list">' + rest.map(followupListRowHtml).join('') + '</div>' : '')
       );
     }
 

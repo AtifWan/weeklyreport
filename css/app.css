@@ -206,20 +206,21 @@
 .light-card .tl-label { margin-top: -4px; }
 .light-card .tlhist { justify-content: center; }
 
-/* ---------- Overview's Practice Health cards: large solid dot instead of
-   the black-housed 3-light signal (Kenny feedback, Category 3) — scoped
-   to Overview's Practice Health row only. Debt & Payment's cards on
-   Overview, and every tracker card on both pages' own detail views,
-   keep the original .tlight signal untouched. ---------- */
-.tl-dot-lg {
-  width: 44px; height: 44px; border-radius: 50%; flex: none;
-  box-shadow: inset 0 0 0 1px rgba(0,0,0,.08);
+/* ---------- Overview's Practice Health list rows: everything folded in
+   under "everything in one place" besides the 7 main trackers (Kenny
+   feedback, Category 3 follow-up) — one compact line per card instead
+   of another row of full cards, to save space. ---------- */
+.followup-list {
+  display: flex; flex-direction: column; gap: 1px; background: var(--hairline);
+  border: 1px solid var(--hairline); border-radius: var(--radius); overflow: hidden; margin-top: 14px;
 }
-.tl-dot-lg.good { background: var(--tl-good); }
-.tl-dot-lg.average { background: var(--tl-avg); }
-.tl-dot-lg.atrisk { background: var(--tl-bad); }
-.tl-dot-lg.none { background: var(--hairline-strong); }
-.ov-dot-card .ov-value { font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.followup-list-row {
+  display: flex; align-items: center; gap: 10px; background: var(--surface);
+  padding: 10px 14px; cursor: pointer;
+}
+.followup-list-row:hover { background: var(--accent-weak); }
+.flr-label { flex: 1 1 auto; min-width: 0; font-size: 13.5px; font-weight: 600; }
+.flr-val { font-size: 13.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
 /* Current/target box sits top-right of the header row, next to the
    title, instead of its own full-width line below (Kenny feedback,
    Category 3: "move the red Current box to the line above or the
