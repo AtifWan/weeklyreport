@@ -237,52 +237,11 @@
     );
   }
 
-  function sparkSVG(values) {
-    if (!values || values.length < 2) return '';
-    var vals = values.slice(-8);
-    var W = 90, H = 26, pad = 3;
-    var max = Math.max.apply(null, vals), min = Math.min.apply(null, vals);
-    var range = max - min || 1;
-    var n = vals.length;
-    var stepX = (W - pad * 2) / (n - 1);
-    var pts = vals.map(function (v, i) {
-      var x = pad + stepX * i;
-      var y = H - pad - ((v - min) / range) * (H - pad * 2);
-      return x.toFixed(1) + ',' + y.toFixed(1);
-    });
-    var path = pts.map(function (p, i) { return (i === 0 ? 'M' : 'L') + p; }).join(' ');
-    var last = pts[pts.length - 1].split(',');
-    return (
-      '<svg class="sparkmini" viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true">' +
-      '<path d="' + path + '"/>' +
-      '<circle cx="' + last[0] + '" cy="' + last[1] + '" r="2.4"/>' +
-      '</svg>'
-    );
-  }
-
   /* =====================================================================
-     Overview-only information-architecture components — a top row
-     featuring the most critical at-risk metrics, and a dense one-row/pill
-     per-metric listing everywhere else, replacing the page's old
-     repeated grid of full-size cards. Debt & Payment and Follow-Up keep
-     their original full tracker cards; only Overview uses these.
+     Overview-only information-architecture components.
      ===================================================================== */
 
   var STATUS_ORDINAL = { atrisk: 0, average: 1, good: 2 };
-
-  // Colours the shared sparkline to match a metric's own status, instead
-  // of always the neutral teal accent — reuses sparkSVG() above (already
-  // written in this file but never actually called before now).
-  function sparklineSVG(values, status) {
-    var svg = sparkSVG(values);
-    if (!svg || !status) return svg;
-    return svg.replace('class="sparkmini"', 'class="sparkmini ' + status + '"');
-  }
-
-  function sparklineFromHistory(history, status) {
-    if (!history || history.length < 2) return '';
-    return sparklineSVG(history.map(function (s) { return STATUS_ORDINAL[s]; }), status);
-  }
 
   // Worst-first ordering for Overview's per-section listings.
   function sortByStatus(items, statusFn) {
@@ -296,57 +255,6 @@
         return ra - rb || a.i - b.i;
       })
       .map(function (x) { return x.item; });
-  }
-
-  // Combines whichever of target/previous a card carries into one
-  // hover-tooltip string, so info a compact row/pill has no room for
-  // stays reachable instead of just disappearing.
-  function tipAttr(m) {
-    var parts = [];
-    if (m.target) parts.push('Target: ' + m.target);
-    if (m.previous != null) parts.push('Was ' + m.previous);
-    return parts.length ? ' data-tip="' + esc(parts.join(' · ')) + '"' : '';
-  }
-
-  // ---------- compact "good" pill — for metrics that don't need attention ----------
-  function metricPillHtml(m) {
-    var clickable = m.goto ? ' dense-row-clickable' : '';
-    var attrs = m.goto
-      ? ' data-goto="' + m.goto.pageId + '" data-anchor="tr-' + m.id + '" tabindex="0" role="button"'
-      : (m.id ? ' id="tr-' + m.id + '"' : '');
-    return '<span class="metric-pill' + clickable + '"' + attrs + tipAttr(m) + '>' +
-      '<span class="tl-dot ' + (m.status || 'none') + '"></span>' + esc(m.label) +
-      (m.current != null ? '<b>' + esc(m.current) + '</b>' : '') +
-      (m.groupTag ? '<span class="pill-tag">' + esc(m.groupTag) + '</span>' : '') + '</span>';
-  }
-
-  // ---------- dense list row: one line per metric ----------
-  function denseRowHtml(m) {
-    return (
-      '<div class="dense-row' + (m.groupTag ? ' has-group' : '') + '" data-goto="' + m.pageId + '" data-anchor="tr-' + m.id + '" tabindex="0" role="button"' + tipAttr(m) + '>' +
-      '<span class="tl-dot ' + (m.status || 'none') + '"></span>' +
-      '<span class="dr-label">' + esc(m.label) + '</span>' +
-      (m.sectionTitle ? '<span class="dr-section">' + esc(m.sectionTitle) + '</span>' : '') +
-      (m.groupTag ? '<span class="dr-group">' + esc(m.groupTag) + '</span>' : '') +
-      '<span class="dr-val">' + esc(m.current == null ? '—' : m.current) + '</span>' + arrowHtml(m.arrow) +
-      '<svg class="dr-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg>' +
-      '</div>'
-    );
-  }
-
-  // ---------- Overview: featured at-risk card (top 5, larger than a normal row) ----------
-  function featureCardHtml(m) {
-    // Capped at 5 weeks the same way lightCardHtml is, just above —
-    // Overview stays a compact at-a-glance page; the fuller up-to-8-week
-    // history is on each tracker's own detail page.
-    var spark = m.trend ? sparklineSVG(m.trend, m.status) : sparklineFromHistory(m.sparklineHistory ? m.sparklineHistory.slice(-5) : null, m.status);
-    return (
-      '<div class="feature-card" data-goto="' + m.pageId + '" data-anchor="tr-' + m.id + '" tabindex="0" role="button"' + tipAttr(m) + '>' +
-      '<div class="stat-top"><span class="stat-label">' + esc(m.label) + '</span><span class="tl-dot atrisk"></span></div>' +
-      '<div class="stat-body"><span class="stat-val">' + esc(m.current == null ? '—' : m.current) + arrowHtml(m.arrow) + '</span>' + (spark || '') + '</div>' +
-      (m.target ? '<div class="stat-target">Target: ' + esc(m.target) + '</div>' : '') +
-      '</div>'
-    );
   }
 
   // ---------- Overview: traffic-light card (Follow-Up + Debt & Payment) ----------
@@ -365,6 +273,27 @@
       '<h4>' + esc(m.label) + '</h4>' +
       (opts.showLabel ? '<span class="tl-label ' + (m.status || 'none') + '">' + statusWord(m.status) + '</span>' : '') +
       tlightHtml(m.status) +
+      (m.history ? histStripHtml(m.history.slice(-5)) : '') +
+      '</div>'
+    );
+  }
+
+  // Kenny feedback, Category 3: Overview's Practice Health cards get a
+  // large solid dot instead of lightCardHtml()'s black-housed 3-light
+  // signal — a separate function (not a flag on lightCardHtml) so Debt &
+  // Payment's cards on Overview, and every tracker card on both pages'
+  // own detail views, are guaranteed untouched ("leave Debt and Payment
+  // as is"). Also shows the tracker's current value directly (something
+  // lightCardHtml never did) since several of the cards added here
+  // (Patient Claiming, the At a Glance items) are only actually useful
+  // at a glance if their number is visible, not just a colour.
+  function overviewDotCardHtml(m) {
+    return (
+      '<div class="light-card ov-dot-card" data-goto="' + m.pageId + '" data-anchor="tr-' + m.id + '" tabindex="0" role="button">' +
+      '<h4>' + esc(m.label) + '</h4>' +
+      '<span class="tl-dot-lg ' + (m.status || 'none') + '" role="img" aria-label="Status: ' + statusWord(m.status) + '"></span>' +
+      '<span class="tl-label ' + (m.status || 'none') + '">' + statusWord(m.status) + '</span>' +
+      (m.current != null ? '<div class="ov-value">' + esc(m.current) + arrowHtml(m.arrow) + '</div>' : '') +
       (m.history ? histStripHtml(m.history.slice(-5)) : '') +
       '</div>'
     );
@@ -445,27 +374,16 @@
 
   /* ---------- Overview ---------- */
 
-  // Follow-Up & Action Queues' "main" traffic-light trackers are the 6
-  // queue trackers plus Faxes Out Folder — the ones the source report
-  // itself presents as the headline traffic lights. Everything else in
-  // that section (To Call, Unresolved, Patient Claiming, Direct to
-  // Patient File Folder) is real, tracked data too, but Overview only
-  // shows these main lights — the rest lives on the section's own detail
-  // page. Shared with exportReport()'s cover page so its stat counts and
-  // Key Highlights can never drift from what Overview itself displays.
-  var FOLLOWUP_MAIN_IDS = {
-    'medicare-rejections': true, 'uncompleted-appointments': true, 'held-billings': true,
-    'reception-to-advise': true, 'unallocated-reports': true, 'ereferrals-out': true,
-    'faxes-out-folder': true,
-  };
-
   // The exact set of cards Overview displays: every Debt & Payment
-  // tracker, plus only Follow-Up's "main" ones — never the full
-  // buildSections() output, which also carries At a Glance, Reviews and
-  // Staff sections that Overview stopped rendering.
+  // tracker, and (Kenny feedback, Category 3) every Practice Health
+  // card — never the full buildSections() output, which also carries
+  // Reviews and Staff, rendered separately (Reviews) or not at all
+  // (Staff) on this page. Shared with exportReport()'s cover page so its
+  // stat counts and Key Highlights can never drift from what Overview
+  // itself displays.
   function overviewDisplayedCards(reportId) {
     return D.overview.buildSections(reportId).reduce(function (acc, s) {
-      var cards = s.id === 'followup' ? s.cards.filter(function (c) { return FOLLOWUP_MAIN_IDS[c.id]; }) : (s.id === 'debt-payment' ? s.cards : []);
+      var cards = (s.id === 'followup' || s.id === 'debt-payment') ? s.cards : [];
       return acc.concat(cards.map(function (c) { return Object.assign({}, c, { sectionTitle: s.title, pageId: s.pageId }); }));
     }, []);
   }
@@ -474,29 +392,42 @@
     var root = document.getElementById('view-overview');
     var meta = D.overview.reportMeta(state.reportId);
     var sections = D.overview.buildSections(state.reportId);
+    var reviewsData = D.reviews[state.reportId];
 
     var allCards = overviewDisplayedCards(state.reportId);
-    var atRisk = allCards.filter(function (c) { return c.status === 'atrisk'; });
     var counts = { good: 0, average: 0, atrisk: 0 };
     allCards.forEach(function (c) { if (c.status) counts[c.status]++; });
 
     var filter = state.overviewFilter || 'all';
 
-    var html = '<div class="report-meta"><b>' + esc(meta.label) + '</b><span>' + esc(meta.dateLabel) + '</span>' +
-      (meta.hotdocCommentary ? '<span>' + esc(meta.hotdocCommentary) + '</span>' : '') + '</div>';
+    // Google reviews lead the page — scores and trend only, never the
+    // individual review text (that stays on Reviews & Trends itself) —
+    // and aren't part of the Good/Average/At-risk filter below, since a
+    // review rating isn't really the same kind of operational status as
+    // everything else on this page.
+    var html = '';
+    if (reviewsData) {
+      html += '<div class="section-head"><h2>' + sectionIcon('reviews') + 'Google Reviews</h2>' +
+        '<button class="section-link" data-goto="reviews">View detail →</button></div>' +
+        '<div class="review-clinics">' + reviewsData.clinics.map(clinicReviewCardHtml).join('') + '</div>';
+    }
 
+    // Kenny feedback, Category 3: the report-number/date label repeated
+    // the page's own former title (now removed) — only the per-week
+    // commentary, when there is one, is still worth a line here.
+    if (meta.hotdocCommentary) {
+      html += '<div class="report-meta"><span>' + esc(meta.hotdocCommentary) + '</span></div>';
+    }
+
+    // Practice Health's cards use a plain solid dot instead of the full
+    // 3-light signal (Kenny feedback, Category 3) — scoped to this one
+    // row; Debt & Payment's cards just below keep the original signal.
     function followupMainHtml(x) {
       var withPage = x.cards.map(function (c) { return Object.assign({}, c, { pageId: x.sec.pageId }); });
-      // The "main" row keeps the fixed reading order the source report
-      // itself uses (Medicare Rejections, Uncompleted Appointments, Held
-      // Billings, Reception to Advise, Unallocated Reports, eReferrals
-      // Out, Faxes Out Folder) rather than sorting by status — that's
-      // just the natural order these already appear in the data.
-      var main = withPage.filter(function (c) { return FOLLOWUP_MAIN_IDS[c.id]; });
       return (
         '<div class="section-head"><h2>' + sectionIcon(x.sec.pageId) + esc(x.sec.title) + '</h2>' +
         '<button class="section-link" data-goto="' + x.sec.pageId + '">View detail →</button></div>' +
-        '<div class="light-cards">' + main.map(function (c) { return lightCardHtml(c); }).join('') + '</div>'
+        '<div class="light-cards">' + withPage.map(overviewDotCardHtml).join('') + '</div>'
       );
     }
 
@@ -504,6 +435,8 @@
     // status word and weekly history only — the current/target box and
     // description are dropped from Overview specifically (they're still
     // on the tracker's own detail page for anyone who needs them).
+    // Left exactly as it was (Kenny feedback, Category 3: "leave Debt
+    // and Payment as is").
     function debtMainHtml(x) {
       var withPage = x.cards.map(function (c) { return Object.assign({}, c, { pageId: x.sec.pageId }); });
       var sorted = sortByStatus(withPage);
@@ -521,11 +454,8 @@
       })
       .filter(function (x) { return x.cards.length > 0; });
 
-    // Follow-Up & Action Queues (the report's "main" traffic-light
-    // trackers) and Debt & Payment Processing (the finance reports) lead
-    // the page, in that order — ahead of the health strip and the
-    // "Needs attention" analytics panel, which summarise/derive from
-    // these two (and the rest) rather than being primary reading.
+    // Practice Health leads the page (after Reviews), then Debt &
+    // Payment Processing (the finance reports), then the health strip.
     var MAIN_RENDERERS = { followup: followupMainHtml, 'debt-payment': debtMainHtml };
     var MAIN_ORDER = ['followup', 'debt-payment'];
     var mainSections = MAIN_ORDER
@@ -543,28 +473,6 @@
 
     if (filter !== 'all' && visibleSections.length === 0) {
       html += '<p class="result-meta filters-empty">No trackers match this status.</p>';
-    }
-
-    // The 5 most critical at-risk metrics get a larger, more prominent
-    // feature card — there's no numeric severity score in the data to
-    // rank by, so "most critical" is simply the first 5 encountered
-    // (Debt & Payment, then Follow-Up, then Reviews, then Staff).
-    // Anything beyond those 5 still needs attention, just not the same
-    // amount of page real estate, so it drops to a dense one-row-per-
-    // metric list instead of another big card.
-    var FEATURED_N = 5;
-    if (filter === 'all') {
-      if (atRisk.length) {
-        var featured = atRisk.slice(0, FEATURED_N);
-        var overflow = atRisk.slice(FEATURED_N);
-        html += '<div class="hero-attention">' +
-          '<h2>⚠ Needs attention (' + atRisk.length + ')</h2>' +
-          '<div class="feature-row">' + featured.map(featureCardHtml).join('') + '</div>' +
-          (overflow.length ? '<div class="dense-list stack-gap">' + overflow.map(denseRowHtml).join('') + '</div>' : '') +
-          '</div>';
-      } else {
-        html += '<div class="hero-clear">✓ Nothing is flagged at risk this week — nice work.</div>';
-      }
     }
 
     root.innerHTML = html;
@@ -701,10 +609,12 @@
       '<h2>' + esc(t.label) + ' = ' + esc(t.current == null ? '—' : t.current) + '</h2>' +
       (t.previous != null ? '<span class="tr-print-was">(was ' + esc(t.previous) + ')</span>' : '') +
       '</div>' +
+      '<div class="tracker-head-row">' +
       '<div class="tracker-top">' + tlightHtml(t.status) +
       '<div class="tracker-head"><h4>' + esc(t.label) + '</h4>' +
       '<span class="tl-label ' + (t.status || 'none') + '">' + statusWord(t.status) + '</span></div></div>' +
       '<div class="tracker-current ' + (t.status || 'none') + '"><b>Current: ' + esc(t.current) + '</b>Target: ' + esc(t.target) + '</div>' +
+      '</div>' +
       (t.description ? '<p class="tracker-desc">' + esc(t.description) + '</p>' : '') +
       (t.trend ? trendChartSVG(t.trend, { secondary: t.trendSecondary }) : (t.trend === null && t.history ? '<p class="tracker-desc muted-note">Trend chart not available for this report — see the README for why.</p>' : '')) +
       '<div class="tracker-foot">' +
@@ -926,23 +836,26 @@
 
   /* ---------- Reviews & Trends ---------- */
 
+  // Shared between the Reviews & Trends detail page and Overview (Kenny
+  // feedback, Category 3: reviews lead Overview, scores and trend only —
+  // no review text) so both read from exactly one markup definition.
+  function clinicReviewCardHtml(c) {
+    return (
+      '<div class="clinic-review-card"><h3>' + esc(c.name) + '</h3><div class="cr-addr">' + esc(c.address) + '</div>' +
+      '<div class="cr-rating"><span class="num">' + c.rating + '</span>' + stars(c.rating) + '<span class="cr-count">' + c.reviewCount.toLocaleString() + ' reviews</span></div>' +
+      '<div class="cr-rolling"><div class="cr-rolling-badge">Average from our last 20 reviews <b>' + c.rolling20Avg + '</b></div>' +
+      '<span class="cr-trend-arrow ' + c.trend + '" data-tip="Rolling average vs. the previous 20 reviews: ' + esc(trendWord(c.trend)) + '">' +
+      '<span class="cr-arrow-glyph">' + { increased: '▲', decreased: '▼', unchanged: '↔' }[c.trend] + '</span>' +
+      '<span class="cr-arrow-word">' + esc(trendWord(c.trend)) + '</span></span></div>' +
+      '</div>'
+    );
+  }
+
   function renderReviews() {
     var root = document.getElementById('view-reviews');
     var r = D.reviews[state.reportId];
 
-    var clinics = r.clinics
-      .map(function (c) {
-        return (
-          '<div class="clinic-review-card"><h3>' + esc(c.name) + '</h3><div class="cr-addr">' + esc(c.address) + '</div>' +
-          '<div class="cr-rating"><span class="num">' + c.rating + '</span>' + stars(c.rating) + '<span class="cr-count">' + c.reviewCount.toLocaleString() + ' reviews</span></div>' +
-          '<div class="cr-rolling"><div class="cr-rolling-badge">Average from our last 20 reviews <b>' + c.rolling20Avg + '</b></div>' +
-          '<span class="cr-trend-arrow ' + c.trend + '" data-tip="Rolling average vs. the previous 20 reviews: ' + esc(trendWord(c.trend)) + '">' +
-          '<span class="cr-arrow-glyph">' + { increased: '▲', decreased: '▼', unchanged: '↔' }[c.trend] + '</span>' +
-          '<span class="cr-arrow-word">' + esc(trendWord(c.trend)) + '</span></span></div>' +
-          '</div>'
-        );
-      })
-      .join('');
+    var clinics = r.clinics.map(clinicReviewCardHtml).join('');
 
     var feed = r.weekReviews
       .map(function (rv) {

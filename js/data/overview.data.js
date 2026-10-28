@@ -121,18 +121,17 @@
         followupCards.push(condensed(t));
       });
 
-      sections.push({ id: 'followup', title: 'Practice Health', pageId: 'followup', cards: followupCards });
+      // At a Glance's items merge straight into the same card list (Kenny
+      // feedback, Category 3: "everything in one place" on Overview)
+      // rather than sitting in a separate section — they already carry a
+      // real status, same as every other Practice Health tracker.
+      followup.atAGlance
+        .filter(function (i) { return !i.olderReportOnly; })
+        .forEach(function (i) {
+          followupCards.push({ id: i.id, label: i.label, status: i.status, current: i.value, previous: null, arrow: null, target: null });
+        });
 
-      sections.push({
-        id: 'at-a-glance',
-        title: 'At a Glance',
-        pageId: 'followup',
-        cards: followup.atAGlance
-          .filter(function (i) { return !i.olderReportOnly; })
-          .map(function (i) {
-            return { id: i.id, label: i.label, status: i.status, current: i.value, previous: null, arrow: null, target: null };
-          }),
-      });
+      sections.push({ id: 'followup', title: 'Practice Health', pageId: 'followup', cards: followupCards });
     }
 
     if (reviews) {
