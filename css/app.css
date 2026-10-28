@@ -34,6 +34,18 @@
 .view { display: none; }
 .view.active { display: block; }
 
+/* ---------- sticky topbar search (Kenny feedback, Category 4) ----------
+   Sits in the slot the removed page title/subtitle used to occupy
+   (Category 1) — the topbar itself is already position:sticky in the
+   base design system, so this stays fixed in place while the page
+   scrolls, on every page, without any extra CSS of its own. */
+.gs-wrap { flex: 1 1 auto; max-width: 420px; margin: 0 2px; }
+.gs-clear {
+  border: none; background: none; color: var(--ink-faint); font-size: 13px;
+  cursor: pointer; padding: 2px 4px; line-height: 1; flex: none; font-family: inherit;
+}
+.gs-clear:hover { color: var(--ink); }
+
 /* ---------- export button + print-only report header ---------- */
 .export-picker { position: relative; }
 .export-btn {
@@ -521,6 +533,15 @@ button.cal-report .cal-daynum { font-weight: 700; }
   .report-picker-panel { right: 8px; left: 8px; width: auto; max-width: none; }
   .report-picker-btn #report-picker-label { max-width: 92px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .export-picker-panel { right: 8px; left: 8px; width: auto; max-width: none; }
+  /* The search bar drops to its own full-width row under the menu
+     button / report picker / export button, rather than squeezing in
+     alongside them — there's no room for a usable text input on a
+     phone-width topbar otherwise. */
+  .topbar { flex-wrap: wrap; row-gap: 10px; }
+  .menu-btn { order: 1; }
+  .report-picker { order: 2; }
+  .export-picker { order: 3; }
+  .gs-wrap { order: 4; flex: 1 1 100%; max-width: none; margin: 0; }
   /* "Save as PDF" is too wide alongside the report picker at mobile
      widths (pushes the button off-screen) — "PDF" plus the existing
      download icon keeps it identifiable without overflowing. */

@@ -26,9 +26,22 @@
     reportId: REG.latest,
     calendarMonthIso: null, // set on first picker open
     overviewFilter: 'all', // 'all' | 'good' | 'average' | 'atrisk' — set by clicking a health-strip pill
+    globalSearch: '', // lowercased, trimmed — set by the sticky topbar search (Kenny feedback, Category 4)
   };
 
   var rendered = {}; // page -> reportId last rendered for, so a report switch forces a re-render
+
+  // One global search bar lives in the topbar and works on every page
+  // (Kenny feedback, Category 4) — each page registers how to re-apply
+  // the current query to its own already-rendered cards here, keyed by
+  // page id, so typing a query doesn't force a full re-render of
+  // whichever page happens to be showing.
+  var pageSearchHandlers = {};
+
+  function applyGlobalSearch() {
+    var fn = pageSearchHandlers[state.page];
+    if (fn) fn();
+  }
 
   /* ---------- tiny helpers ---------- */
 
@@ -269,7 +282,7 @@
   function lightCardHtml(m, opts) {
     opts = opts || {};
     return (
-      '<div class="light-card" data-goto="' + m.pageId + '" data-anchor="tr-' + m.id + '" tabindex="0" role="button">' +
+      '<div class="light-card" data-goto="' + m.pageId + '" data-anchor="tr-' + m.id + '" data-search="' + esc(m.label.toLowerCase()) + '" tabindex="0" role="button">' +
       '<h4>' + esc(m.label) + '</h4>' +
       (opts.showLabel ? '<span class="tl-label ' + (m.status || 'none') + '">' + statusWord(m.status) + '</span>' : '') +
       tlightHtml(m.status) +
@@ -285,7 +298,7 @@
   // dot, label, current value and trend arrow only.
   function followupListRowHtml(m) {
     return (
-      '<div class="followup-list-row" data-goto="' + m.pageId + '" data-anchor="tr-' + m.id + '" tabindex="0" role="button">' +
+      '<div class="followup-list-row" data-goto="' + m.pageId + '" data-anchor="tr-' + m.id + '" data-search="' + esc(m.label.toLowerCase()) + '" tabindex="0" role="button">' +
       '<span class="tl-dot ' + (m.status || 'none') + '"></span>' +
       '<span class="flr-label">' + esc(m.label) + '</span>' +
       '<span class="flr-val">' + (m.current == null ? '—' : esc(m.current)) + '</span>' +
@@ -508,6 +521,21 @@
     });
     var clearBtn = root.querySelector('#ov-filter-clear');
     if (clearBtn) clearBtn.addEventListener('click', function () { state.overviewFilter = 'all'; renderOverview(); });
+
+    // Kenny feedback, Category 4: the sticky topbar search narrows
+    // Overview's cards (on top of the Good/Average/At-risk filter above)
+    // by label/clinic name — re-run on every render, since a health-chip
+    // click rebuilds this page's HTML from scratch.
+    var searchCandidates = Array.prototype.slice.call(root.querySelectorAll('.light-card, .followup-list-row, .clinic-review-card'));
+    function applySearch() {
+      var q = state.globalSearch;
+      searchCandidates.forEach(function (el) {
+        var text = (el.dataset.search || el.textContent || '').toLowerCase();
+        el.hidden = !!q && text.indexOf(q) === -1;
+      });
+    }
+    applySearch();
+    pageSearchHandlers.overview = applySearch;
   }
 
   function healthChipHtml(status, count, label, filter) {
@@ -657,7 +685,7 @@
       return;
     }
     var html = '<div class="report-meta"><b>' + esc(debt.asOf) + '</b>' + (debt.note ? '<span>' + esc(debt.note) + '</span>' : '') + '</div>';
-    html += filterBarHtml('debt', 'Search trackers…');
+    html += filterBarHtml('debt');
     html += debt.groups
       .map(function (g) {
         var sh = sectionHead(g.title);
@@ -666,7 +694,7 @@
       .join('');
     root.innerHTML = html;
     wireCollapsibles(root);
-    wireFilters(root, 'debt', '.tracker-card');
+    pageSearchHandlers.debt = wireFilters(root, 'debt', '.tracker-card');
     loadAndRefreshReactions(root);
   }
 
@@ -696,7 +724,7 @@
     var docAudit = reviewsData && reviewsData.documentAudit;
     var html = '';
 
-    html += filterBarHtml('fu', 'Search trackers, clinics, at-a-glance…');
+    html += filterBarHtml('fu');
 
     // Patient Claiming sits directly under Medicare Rejections itself —
     // nested inside the same Follow-Up Queues collapsible, between the
@@ -773,17 +801,18 @@
 
     root.innerHTML = html;
     wireCollapsibles(root);
-    wireFilters(root, 'fu', '.tracker-card, .clinic-tile, .brow, #tr-patient-claiming');
+    pageSearchHandlers.followup = wireFilters(root, 'fu', '.tracker-card, .clinic-tile, .brow, #tr-patient-claiming');
     loadAndRefreshReactions(root);
   }
 
-  // Shared search + status filter bar, reused by any page with a set of
+  // Shared status filter bar, reused by any page with a set of
   // status-carrying cards (Follow-Up & Action Queues, Debt & Payment).
-  function filterBarHtml(prefix, placeholder) {
+  // Text search itself now lives in the sticky topbar search (Kenny
+  // feedback, Category 4) rather than a per-page box — this bar only
+  // ever handles the Good/Average/At-risk dropdown, and combines with
+  // whatever the topbar search currently holds.
+  function filterBarHtml(prefix) {
     return '<div class="filters" id="' + prefix + '-filters">' +
-      '<div class="fgrp inv"><span class="flbl">Search</span><div class="sinput">' +
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3-3"/></svg>' +
-      '<input type="text" id="' + prefix + '-search" placeholder="' + esc(placeholder) + '"></div></div>' +
       '<div class="fgrp"><span class="flbl">Status</span><div class="selwrap"><select id="' + prefix + '-status">' +
       '<option value="all">All</option><option value="good">Good</option><option value="average">Average</option><option value="atrisk">At risk</option>' +
       '</select></div></div>' +
@@ -792,8 +821,10 @@
       '<p class="result-meta filters-empty" id="' + prefix + '-result-meta" hidden>No trackers match these filters.</p>';
   }
 
+  // Returns the apply() function so the caller can register it against
+  // this page's id in pageSearchHandlers — re-run whenever the global
+  // search query changes while this page is showing.
   function wireFilters(root, prefix, candidateSelector) {
-    var search = root.querySelector('#' + prefix + '-search');
     var status = root.querySelector('#' + prefix + '-status');
     var reset = root.querySelector('#' + prefix + '-reset');
     var resultMeta = root.querySelector('#' + prefix + '-result-meta');
@@ -805,7 +836,7 @@
     var candidates = Array.prototype.slice.call(root.querySelectorAll(candidateSelector));
 
     function apply() {
-      var q = search.value.trim().toLowerCase();
+      var q = state.globalSearch;
       var st = status.value;
       var visibleCount = 0;
       candidates.forEach(function (el) {
@@ -830,13 +861,13 @@
       resultMeta.hidden = visibleCount !== 0;
     }
 
-    search.addEventListener('input', debounce(apply, 120));
     status.addEventListener('change', apply);
     reset.addEventListener('click', function () {
-      search.value = '';
       status.value = 'all';
       apply();
     });
+    apply();
+    return apply;
   }
 
   function debounce(fn, ms) {
@@ -855,7 +886,7 @@
   // no review text) so both read from exactly one markup definition.
   function clinicReviewCardHtml(c) {
     return (
-      '<div class="clinic-review-card"><h3>' + esc(c.name) + '</h3><div class="cr-addr">' + esc(c.address) + '</div>' +
+      '<div class="clinic-review-card" data-search="' + esc(c.name.toLowerCase()) + '"><h3>' + esc(c.name) + '</h3><div class="cr-addr">' + esc(c.address) + '</div>' +
       '<div class="cr-rating"><span class="num">' + c.rating + '</span>' + stars(c.rating) + '<span class="cr-count">' + c.reviewCount.toLocaleString() + ' reviews</span></div>' +
       '<div class="cr-rolling"><div class="cr-rolling-badge">Average from our last 20 reviews <b>' + c.rolling20Avg + '</b></div>' +
       '<span class="cr-trend-arrow ' + c.trend + '" data-tip="Rolling average vs. the previous 20 reviews: ' + esc(trendWord(c.trend)) + '">' +
@@ -873,8 +904,9 @@
 
     var feed = r.weekReviews
       .map(function (rv) {
+        var search = (rv.author + ' ' + (rv.text || '')).toLowerCase();
         return (
-          '<div class="review-card"><div class="rc-top"><div class="review-avatar">' + esc(rv.author[0]) + '</div>' +
+          '<div class="review-card" data-search="' + esc(search) + '"><div class="rc-top"><div class="review-avatar">' + esc(rv.author[0]) + '</div>' +
           '<div><div class="rc-name">' + esc(rv.author) + (rv.isNew ? ' <span class="rc-new">New</span>' : '') + '</div>' +
           '<div class="rc-meta">' + esc(rv.reviewerMeta) + '</div></div></div>' +
           stars(rv.rating) + ' <span class="rc-when">' + esc(rv.when) + '</span>' +
@@ -891,6 +923,19 @@
       '<div class="section-head"><h2>Reviews Over the Week</h2></div>' +
       '<div class="review-feed">' + feed + '</div>';
     wireCollapsibles(root);
+
+    // Kenny feedback, Category 4: sticky topbar search — by clinic name
+    // on the score cards, by reviewer/review text on the feed below.
+    var searchCandidates = Array.prototype.slice.call(root.querySelectorAll('.clinic-review-card, .review-card'));
+    function applySearch() {
+      var q = state.globalSearch;
+      searchCandidates.forEach(function (el) {
+        var text = (el.dataset.search || el.textContent || '').toLowerCase();
+        el.hidden = !!q && text.indexOf(q) === -1;
+      });
+    }
+    applySearch();
+    pageSearchHandlers.reviews = applySearch;
   }
 
   /* ---------- Staff & Doctors ---------- */
@@ -939,10 +984,6 @@
     var s = D.staff[state.reportId];
     root.innerHTML =
       '<div class="report-meta"><b>' + esc(s.asOf) + '</b></div>' +
-      '<div class="filters"><div class="fgrp inv"><span class="flbl">Search</span><div class="sinput">' +
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3-3"/></svg>' +
-      '<input type="text" id="staff-search" placeholder="Search by name, role, department, coach…"></div></div>' +
-      '<div class="fgrp act"><span class="flbl">&nbsp;</span><button class="btn" id="staff-reset" type="button">Clear</button></div></div>' +
       '<div class="staff-stats">' +
       '<div class="kpi"><div class="k-l">Total staff</div><div class="k-v num">' + s.totals.total + '</div></div>' +
       '<div class="kpi good"><div class="k-l">Onboarding</div><div class="k-v num">' + s.totals.onboarding + '</div></div>' +
@@ -955,15 +996,13 @@
       kanbanColHtml('offboarding', 'Offboarding', s.columns.offboarding) +
       '</div>';
 
-    var search = root.querySelector('#staff-search');
-    var reset = root.querySelector('#staff-reset');
     var cards = Array.prototype.slice.call(root.querySelectorAll('.person-card'));
     function apply() {
-      var q = search.value.trim().toLowerCase();
-      cards.forEach(function (el) { el.hidden = q && el.dataset.search.indexOf(q) === -1; });
+      var q = state.globalSearch;
+      cards.forEach(function (el) { el.hidden = !!q && el.dataset.search.indexOf(q) === -1; });
     }
-    search.addEventListener('input', debounce(apply, 120));
-    reset.addEventListener('click', function () { search.value = ''; apply(); });
+    apply();
+    pageSearchHandlers.staff = apply;
   }
 
   /* ---------- settings: per-tracker threshold editor (Phase 3) ----------
@@ -1223,6 +1262,19 @@
           '<div class="settings-editor settings-readonly">' + settingsEditorHtml() + '</div></div>');
 
     wireSettingsTabs(root);
+
+    // Kenny feedback, Category 4: sticky topbar search — by metric name,
+    // within whichever tab is currently open.
+    var searchCandidates = Array.prototype.slice.call(root.querySelectorAll('.settings-row'));
+    function applySearch() {
+      var q = state.globalSearch;
+      searchCandidates.forEach(function (el) {
+        var text = (el.dataset.label || el.textContent || '').toLowerCase();
+        el.hidden = !!q && text.indexOf(q) === -1;
+      });
+    }
+    applySearch();
+    pageSearchHandlers.settings = applySearch;
 
     if (loggedIn) {
       root.querySelectorAll('.settings-row').forEach(wireSettingsRow);
@@ -1680,6 +1732,11 @@
     if (rendered[pageId] !== state.reportId) {
       RENDERERS[pageId]();
       rendered[pageId] = state.reportId;
+    } else {
+      // Already rendered for this report (cached) — still re-apply the
+      // sticky topbar search in case its query changed while another
+      // page was showing.
+      applyGlobalSearch();
     }
 
     closeDrawer();
@@ -1717,6 +1774,28 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeDrawer(); });
   }
 
+  // Kenny feedback, Category 4: one sticky search bar in the topbar,
+  // present on every page — replaces the per-page search boxes that
+  // used to live on Debt, Practice Health and SLIDE Dashboard.
+  function wireGlobalSearch() {
+    var input = document.getElementById('global-search');
+    var clearBtn = document.getElementById('global-search-clear');
+    if (!input) return;
+
+    function setQuery(value) {
+      state.globalSearch = value.trim().toLowerCase();
+      clearBtn.hidden = !value;
+      applyGlobalSearch();
+    }
+
+    input.addEventListener('input', debounce(function () { setQuery(input.value); }, 120));
+    clearBtn.addEventListener('click', function () {
+      input.value = '';
+      setQuery('');
+      input.focus();
+    });
+  }
+
   /* ---------- boot ---------- */
 
   function init() {
@@ -1727,6 +1806,7 @@
     wireDrawer();
     wireReportPicker();
     wireExport();
+    wireGlobalSearch();
     initTooltip();
     renderPickerButton();
     navigate(currentPageFromHash());
