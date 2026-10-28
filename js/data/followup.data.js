@@ -4200,6 +4200,18 @@
           previous: null,
           target: 'Less than 50.',
           trend: trend(weekLabels(43, 61), [79, 111, 113, 107, 79, 86, 101, 121, 125, 145, 123, 83, 88, 30, 47, 54, 43, 69, 64]),
+          // Kenny's own measure, new this report: calls attempted (the
+          // phone-icon count) per patient on the real HotDoc "To Call"
+          // list, summed across the three lists he provided — 63 of the
+          // 64 patients the badge shows were findable across them (a
+          // minor headline-vs-list mismatch, transcribed as found rather
+          // than forced to 64). No earlier week has this figure since
+          // it's a brand-new measure — starts here, and will build up a
+          // real trend week over week from this point.
+          trendSecondary: {
+            name: 'Calls attempted',
+            values: [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 40],
+          },
         },
         {
           id: 'hotdoc-unresolved',
