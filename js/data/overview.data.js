@@ -121,7 +121,7 @@
         followupCards.push(condensed(t));
       });
 
-      sections.push({ id: 'followup', title: 'Follow-Up & Action Queues', pageId: 'followup', cards: followupCards });
+      sections.push({ id: 'followup', title: 'Practice Health', pageId: 'followup', cards: followupCards });
 
       sections.push({
         id: 'at-a-glance',

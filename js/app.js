@@ -781,7 +781,10 @@
     var medicareRejections = f.queueTrackers.filter(function (t) { return t.id === 'medicare-rejections'; })[0];
     var restQueueTrackers = f.queueTrackers.filter(function (t) { return t.id !== 'medicare-rejections'; });
 
-    var qsh = sectionHead('Follow-Up Queues');
+    // Named "Action Queues" rather than repeating the page's own name
+    // (now "Practice Health", Kenny feedback Category 2) for this one
+    // collapsible group within it.
+    var qsh = sectionHead('Action Queues');
     html += qsh.openTag;
     html += '<div class="trackers trackers-charts">' + (medicareRejections ? trackerCardHtml(medicareRejections) : '') + '</div>';
 
@@ -1047,7 +1050,7 @@
      about how that tracker's status is computed changes anywhere else in
      the app. */
   var SETTINGS_METRICS = [
-    { section: 'Follow-Up & Action Queues', metrics: [
+    { section: 'Practice Health', metrics: [
       { id: 'medicare-rejections', label: 'Medicare Rejections', defaultType: 'numeric' },
       { id: 'uncompleted-appointments', label: 'Uncompleted Appointments', defaultType: 'numeric' },
       { id: 'held-billings', label: 'Held Billings', defaultType: 'numeric' },
@@ -1518,7 +1521,7 @@
     if (!f) return '';
     return (
       '<div class="chapter-eyebrow">Section</div>' +
-      '<h1 class="chapter-title">Follow-Up &amp; Action Queues</h1>' +
+      '<h1 class="chapter-title">Practice Health</h1>' +
       '<div class="chp-grid chp-grid-wide">' + f.queueTrackers.map(chapterCardHtml).join('') + '</div>'
     );
   }
@@ -1548,7 +1551,7 @@
       document.getElementById('view-' + p).insertAdjacentHTML('afterbegin',
         '<div class="print-section-heading">' +
         '<span class="psh-num">' + String(i + 1).padStart(2, '0') + '</span>' +
-        '<div><h1>' + esc(PAGE_TITLES[p][0]) + '</h1>' +
+        '<div><h1>' + esc(PAGE_TITLES[p]) + '</h1>' +
         '<div class="psh-byline">' + esc(reg.label) + ' · ' + esc(reg.dateLabel) + '</div></div>' +
         '</div>');
     });
@@ -1599,7 +1602,7 @@
         : '<div class="pc-highlight-row">Nothing is flagged at risk this week — nice work.</div>') +
       '</div>' +
       '<div class="pc-col pc-contents"><h3>Contents</h3><ol>' +
-      PAGES.map(function (p, i) { return '<li><span>' + String(i + 1).padStart(2, '0') + '</span>' + esc(PAGE_TITLES[p][0]) + '</li>'; }).join('') +
+      PAGES.map(function (p, i) { return '<li><span>' + String(i + 1).padStart(2, '0') + '</span>' + esc(PAGE_TITLES[p]) + '</li>'; }).join('') +
       '</ol></div>' +
       '</div>';
 
@@ -1658,7 +1661,7 @@
       '<div class="chapter-eyebrow">Section</div>' +
       '<h1 class="chapter-title">All Tracked Metrics</h1>' +
       (followupCards.length
-        ? '<div class="ps-grid-title">Follow-Up &amp; Action Queues</div><div class="ps-grid">' +
+        ? '<div class="ps-grid-title">Practice Health</div><div class="ps-grid">' +
           followupCards.map(metricCardHtml).join('') + '</div>'
         : '') +
       (debtCards.length
@@ -1720,13 +1723,18 @@
     staff: renderStaff,
     settings: renderSettings,
   };
+  // Just the display title now — the on-screen subtitle these used to
+  // pair with was removed (Kenny feedback, Category 1: the left menu
+  // already covers it), leaving only PAGE_TITLES[p] itself still read,
+  // for the print chapter headings and the export cover page's contents
+  // list.
   var PAGE_TITLES = {
-    overview: ['Overview', 'At-a-glance summary across every tracked section'],
-    debt: ['Debt & Payment Processing', '3rd party debt, remittance, doctor disbursement and payment discrepancies'],
-    followup: ['Follow-Up & Action Queues', 'Reception, billing and clinical follow-up queues, per clinic where relevant'],
-    reviews: ['Reviews & Trends', 'Google reviews per clinic and this week’s individual review snippets'],
-    staff: ['Staff & Doctors', 'SLIDE onboarding, induction and offboarding tracker'],
-    settings: ['Settings', 'Set each tracker’s Good / Average / At-risk thresholds'],
+    overview: 'Overview',
+    debt: 'Debt & Payment Processing',
+    followup: 'Practice Health',
+    reviews: 'Reviews & Trends',
+    staff: 'Staff & Doctors',
+    settings: 'Settings',
   };
 
   function navigate(pageId, anchorId) {
