@@ -1544,5 +1544,92 @@
       // Neena Sood (GP, 75% done as of Report #59) no longer appears —
       // offboarding's total dropped from 1 to 0 to match.
     },
+
+    61: {
+      asOf: 'Report #61 (27th October 2026)',
+      // Printed as-is: the top tile reads "1 IN INDUCTION" while the
+      // Induction column itself lists 3 people below — the same kind of
+      // source inconsistency already seen elsewhere in this report
+      // (e.g. Patient Claiming's per-clinic sum vs. headline total),
+      // transcribed rather than silently reconciled.
+      totals: { total: 6, onboarding: 5, induction: 1, offboarding: 0 },
+      linkToLiveDashboard: '#',
+      columns: {
+        onboarding: [
+          {
+            name: 'Indiana Whitford',
+            role: 'Medical Receptionist',
+            dept: 'RECEPTION',
+            coach: 'Alexandra Cownie',
+            slideStarted: '21 Oct 2026',
+            firstDay: '26 Oct 2026',
+            tasksDone: 4,
+            tasksTotal: 28,
+            pctDone: 15,
+            flag: 'Induction started — onboarding tasks still incomplete. Coach action required.',
+          },
+          {
+            name: 'Dr. Kristin McMahon',
+            role: 'GP',
+            dept: 'GP',
+            coach: 'Mel Deery',
+            slideStarted: '15 Oct 2026',
+            firstDay: '28 Oct 2026',
+            tasksDone: 6,
+            tasksTotal: 43,
+            pctDone: 14,
+            flag: 'Induction started — onboarding tasks still incomplete. Coach action required.',
+          },
+          {
+            name: 'Dr Irvin Teo',
+            role: 'GP',
+            dept: 'GP',
+            coach: null,
+            slideStarted: '29 Sept 2026',
+            firstDay: '16 Nov 2026',
+            tasksDone: 1,
+            tasksTotal: 43,
+            pctDone: 2,
+            flag: 'Induction started — onboarding tasks still incomplete. Coach action required.',
+          },
+          {
+            name: 'Dr Isabelle McGoverne',
+            role: 'JMO Doctor',
+            dept: 'GP',
+            coach: 'Megan Wright',
+            slideStarted: '15 Sept 2026',
+            firstDay: '2 Nov 2026',
+            tasksDone: 13,
+            tasksTotal: 21,
+            pctDone: 62,
+            flag: 'Induction started — onboarding tasks still incomplete. Coach action required.',
+          },
+          {
+            name: 'Dr Mohammad Asif (Asif)',
+            role: 'GP',
+            dept: 'GP',
+            coach: 'Mel Deery',
+            slideStarted: '2 Sept 2026',
+            firstDay: '2 Nov 2026',
+            tasksDone: 16,
+            tasksTotal: 43,
+            pctDone: 37,
+            flag: 'Induction started — onboarding tasks still incomplete. Coach action required.',
+          },
+        ],
+        induction: [
+          // Alexandra Cownie's own First Day of Work prints as 15 July
+          // 2025 here — a year earlier than Report #60's own entry for
+          // her (15 July 2026). Transcribed as printed in each report
+          // rather than picking one to "correct" the other.
+          { name: 'Alexandra Cownie', role: 'Site Manager', dept: 'BUSINESS', coach: 'John Deery', firstDay: '15 July 2025', weekLabel: 'Week 16 of 26' },
+          // Also listed in the Onboarding column above — both are shown
+          // in the source for this report, printed as-is.
+          { name: 'Indiana Whitford', role: 'Medical Receptionist', dept: 'RECEPTION', coach: 'Alexandra Cownie', firstDay: '26 Oct 2026', weekLabel: 'Week 1 of 26' },
+          { name: 'Dr. Kristin McMahon', role: 'GP', dept: 'GP', coach: 'Mel Deery', firstDay: '28 Oct 2026', weekLabel: 'Week 1 of 26' },
+        ],
+        offboarding: [],
+      },
+    },
   };
 })();

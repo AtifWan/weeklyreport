@@ -668,5 +668,45 @@
         note: null,
       },
     },
+
+    61: {
+      clinics: [
+        { name: 'YourGP@Crace', address: '5 Baratta St, Crace ACT 2911, Australia', rating: 4.8, reviewCount: 1309, rolling20Avg: 4.95, trend: 'unchanged' },
+        { name: 'YourGP@Denman', address: '1B Felstead Vis, Denman Prospect ACT 2611, Australia', rating: 4.8, reviewCount: 403, rolling20Avg: 4.65, trend: 'unchanged' },
+        { name: 'YourGP@Lyneham', address: '62 Brigalow St, Lyneham ACT 2602, Australia', rating: 4.8, reviewCount: 236, rolling20Avg: 4.8, trend: 'unchanged' },
+        // New this week — Kenny feedback, Category 3 asked for Garema
+        // alongside the existing three clinics once real numbers were
+        // available; this is its first report with any data behind it,
+        // so there's no earlier history to backfill.
+        { name: 'Garema Place Surgery', address: 'Florina Building, 1 Garema Pl, Canberra ACT 2601, Australia', rating: 3.8, reviewCount: 86, rolling20Avg: 4.9, trend: 'increased' },
+      ],
+      weekReviews: [
+        { author: 'Joyce McNiven', reviewerMeta: '', rating: 5, when: 'a day ago', isNew: true, text: 'Courtesy shown by all staff', ownerReply: 'Thank you for the kind words Joyce. Appreciate you taking the time to leave us a rating!' },
+        { author: 'John Goggins', reviewerMeta: '3 reviews', rating: 5, when: '4 days ago', isNew: true, text: "Dr Will is an amazing young doctor who makes an old fossil (me) feel very special. Crace's office personnel are friendly, professional and knowledgeable." },
+        { author: 'Bev Gordon', reviewerMeta: '5 reviews', rating: 5, when: 'Edited 4 days ago', isNew: false, text: null, ownerReply: 'Thank you for another 5-rating Bev!!' },
+        { author: 'Cilla ryan', reviewerMeta: '1 review', rating: 5, when: '4 days ago', isNew: true, text: null, ownerReply: 'Thank you for the 5 stars Cilla!!!' },
+        { author: 'Jan McGuinness', reviewerMeta: '10 reviews', rating: 5, when: '6 days ago', isNew: true, text: 'On time and very well\nOrganised' },
+        { author: 'Rod Bobeldijk', reviewerMeta: '2 reviews', rating: 5, when: 'Edited 16 hours ago', isNew: false, text: null, ownerReply: 'Thanks, Rod.' },
+        { author: 'Pen Davie', reviewerMeta: '4 reviews', rating: 5, when: 'a day ago', isNew: true, text: 'Excellent GPs and nurses, with specialities across a range of areas.', ownerReply: 'Hi Pen, thank you for the kind words! So glad the team has been able to look after you well.' },
+        { author: 'Graeme', reviewerMeta: 'Local Guide · 10 reviews', rating: 5, when: 'a day ago', isNew: true, text: "All doctors I've seen here over the exact issues have been excellent and thoroughly professional and supportive. They all listened to my exact issues and did so with the utmost care." },
+        { author: 'Bradley Thompson', reviewerMeta: '6 reviews', rating: 5, when: '3 days ago', isNew: true, text: "I can't recommend this medical practice highly enough. After over 15 years under their care, I can honestly say they are among the best in Canberra. The doctors and staff are professional, compassionate, dedicated and always go above and ... More", ownerReply: "Hi Bradley, 15 years and words like these. Thank you so much, this genuinely means a lot to us. We'll make sure the whole team hears this." },
+        { author: 'Karin Gustavsson', reviewerMeta: '', rating: 4, when: '3 days ago', isNew: false, text: null, ownerReply: 'Appreciate the 4-stars Karin! Thank you for taking the time.' },
+        { author: 'Steph C', reviewerMeta: '2 reviews', rating: 5, when: '4 days ago', isNew: true, text: null, ownerReply: 'Cheers for the 5 stars Steph! Appreciate!' },
+        { author: 'Peter Davies', reviewerMeta: '1 review', rating: 5, when: '4 days ago', isNew: true, text: 'I have been going to the GP Surgery for many years, and my experiences have always been exceptionally good.' },
+        { author: 'Lucinda Whitwell', reviewerMeta: '1 review', rating: 5, when: '5 days ago', isNew: true, text: 'I have received outstanding medical treatment at Garema Place Surgery.', ownerReply: 'Hi Lucinda, thank you so much! So glad the team at Garema could look after you so well.' },
+        { author: 'Catherine Ellis', reviewerMeta: '1 review', rating: 4, when: '6 days ago', isNew: true, text: null, ownerReply: 'Thank you the 4 stars Catherine. We appreciate you taking the time to rate us!' },
+        { author: 'Amanda', reviewerMeta: 'Local Guide · 103 reviews · 181 photos', rating: 5, when: '6 days ago', isNew: true, text: null },
+        { author: 'Sue Jameson', reviewerMeta: '2 reviews', rating: 5, when: '6 days ago', isNew: true, text: 'The care is exceptional. I feel very lucky to be in this practice. The checking is consistent and the follow ups the same! I have always been able to get an appointment if I urgently need one.' },
+      ],
+      documentAudit: {
+        labels: [
+          'R43 (23 Jun)', 'R44 (30 Jun)', 'R45 (7 Jul)', 'R46 (14 Jul)', 'R47 (21 Jul)',
+          'R48 (28 Jul)', 'R49 (4 Aug)', 'R50 (11 Aug)', 'R51 (18 Aug)', 'R52 (25 Aug)',
+          'R53 (1 Sep)', 'R54 (8 Sep)', 'R55 (16 Sep)', 'R56 (22 Sep)', 'R57 (29 Sep)', 'R58 (7 Oct)', 'R59 (14 Oct)', 'R60 (20 Oct)', 'R61 (27 Oct)',
+        ],
+        values: [778, 683, 669, 719, 655, 877, 732, 775, 790, 774, 821, 819, 766, 783, 681, 479, 628, 579, 740],
+        note: null,
+      },
+    },
   };
 })();
