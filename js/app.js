@@ -1733,7 +1733,7 @@
     debt: 'Debt & Payment Processing',
     followup: 'Practice Health',
     reviews: 'Reviews & Trends',
-    staff: 'Staff & Doctors',
+    staff: 'SLIDE Dashboard',
     settings: 'Settings',
   };
 

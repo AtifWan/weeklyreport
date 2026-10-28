@@ -158,7 +158,7 @@
     if (staff) {
       sections.push({
         id: 'staff',
-        title: 'Staff & Doctors',
+        title: 'SLIDE Dashboard',
         pageId: 'staff',
         cards: [
           { id: 'staff-total', label: 'Total staff', status: null, current: staff.totals.total, previous: null, arrow: null, target: null },
