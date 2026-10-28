@@ -322,7 +322,10 @@
 .clinic-tile .tlhist { justify-content: center; margin-top: 6px; }
 
 /* ---------- Google review clinic summary card ---------- */
-.review-clinics { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+/* minmax lowered from 240px so all four clinic cards (Crace, Denman,
+   Lyneham, Garema) fit on one row at the dashboard's typical content
+   width instead of wrapping the fourth onto its own line. */
+.review-clinics { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
 .clinic-review-card { background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px 20px; }
 .clinic-review-card h3 { margin: 0 0 2px; font-size: 16px; }
 .clinic-review-card .cr-addr { font-size: 12.5px; color: var(--ink-faint); margin-bottom: 10px; }
