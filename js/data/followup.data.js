@@ -107,6 +107,10 @@
           description: 'Current position: Off Track. There are 10 claim older than 7 days.',
           history: ['atrisk', 'average', 'average', 'average', 'atrisk'],
           trend: trend(LABELS_18_36, [19, 18, 19, 28, 4, 3, 5, 22, 2, 0, 4, 2, 9, 6, 4, 2, 11, 13, 13]),
+          trendSecondary: {
+            name: 'Claims older than 7 days',
+            values: [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 10],
+          },
         },
         {
           id: 'uncompleted-appointments',
@@ -129,6 +133,10 @@
           description: 'Current position: Off Track. There are 7 aged Held Billings over 14 days old.',
           history: ['average', 'average', 'average', 'average', 'average'],
           trend: trend(LABELS_18_36, [11, 9, 13, 16, 20, 14, 12, 18, 22, 9, 12, 9, 21, 9, 9, 14, 15, 11, 14]),
+          trendSecondary: {
+            name: 'Held billings older than 14 days',
+            values: [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 7],
+          },
         },
         {
           id: 'reception-to-advise',
@@ -255,6 +263,10 @@
           description: 'There are 20 claim older than 7 days.',
           history: ['atrisk', 'average', 'average', 'average', 'atrisk', 'atrisk', 'atrisk'],
           trend: trend(weekLabels(20, 38), [19, 28, 4, 3, 5, 22, 2, 0, 4, 2, 9, 6, 4, 2, 11, 13, 13, 24, 26]),
+          trendSecondary: {
+            name: 'Claims older than 7 days',
+            values: [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 10, null, 20],
+          },
         },
         {
           id: 'uncompleted-appointments',
@@ -277,6 +289,10 @@
           description: 'There are 4 Held Billings older than 14 days.',
           history: ['average', 'average', 'average', 'average', 'average', 'average', 'average'],
           trend: trend(weekLabels(20, 38), [13, 16, 20, 14, 12, 18, 22, 9, 12, 9, 21, 9, 9, 14, 15, 11, 14, 12, 6]),
+          trendSecondary: {
+            name: 'Held billings older than 14 days',
+            values: [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 7, null, 4],
+          },
         },
         {
           id: 'reception-to-advise',
@@ -423,6 +439,10 @@
           description: 'There are 0 claim older than 7 days.',
           history: ['atrisk', 'average', 'average', 'average', 'atrisk', 'atrisk', 'atrisk', 'atrisk'],
           trend: trend(weekLabels(21, 39), [28, 4, 3, 5, 22, 2, 0, 4, 2, 9, 6, 4, 2, 11, 13, 13, 24, 26, 2]),
+          trendSecondary: {
+            name: 'Claims older than 7 days',
+            values: [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 10, null, 20, 0],
+          },
         },
         {
           id: 'uncompleted-appointments',
@@ -445,6 +465,10 @@
           description: 'There are 5 Held Billings older than 14 days.',
           history: ['average', 'average', 'average', 'average', 'average', 'average', 'average', 'average'],
           trend: trend(weekLabels(21, 39), [16, 20, 14, 12, 18, 22, 9, 12, 9, 21, 9, 9, 14, 15, 11, 14, 12, 6, 11]),
+          trendSecondary: {
+            name: 'Held billings older than 14 days',
+            values: [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 7, null, 4, 5],
+          },
         },
         {
           id: 'reception-to-advise',
@@ -591,6 +615,10 @@
           // left as each report's own printed data — same treatment as
           // the Critical Payment Errors R46/R47 case in debt.data.js.
           trend: trend(weekLabels(23, 41), [3, 5, 22, 2, 0, 4, 2, 9, 6, 4, 2, 11, 13, 13, 24, 26, 2, 2, 3]),
+          trendSecondary: {
+            name: 'Claims older than 7 days',
+            values: [null, null, null, null, null, null, null, null, null, null, null, null, null, 10, null, 20, 0, null, 1],
+          },
         },
         {
           id: 'uncompleted-appointments',
@@ -613,6 +641,10 @@
           description: 'There are 2 Held Billings older than 14 days.',
           history: ['average', 'average', 'average', 'average', 'average', 'average', 'average', 'average'],
           trend: trend(weekLabels(23, 41), [14, 12, 18, 22, 9, 12, 9, 21, 9, 9, 14, 15, 11, 14, 12, 6, 11, 8, 6]),
+          trendSecondary: {
+            name: 'Held billings older than 14 days',
+            values: [null, null, null, null, null, null, null, null, null, null, null, null, null, 7, null, 4, 5, null, 2],
+          },
         },
         {
           id: 'reception-to-advise',
@@ -737,6 +769,10 @@
           description: 'There are 2 claim older than 7 days.',
           history: ['average', 'atrisk', 'atrisk', 'atrisk', 'good', 'good', 'average', 'average'],
           trend: trend(weekLabels(24, 42), [5, 22, 2, 0, 4, 2, 9, 6, 4, 2, 11, 13, 13, 24, 26, 2, 2, 3, 2]),
+          trendSecondary: {
+            name: 'Claims older than 7 days',
+            values: [null, null, null, null, null, null, null, null, null, null, null, null, 10, null, 20, 0, null, 1, 2],
+          },
         },
         {
           id: 'uncompleted-appointments',
@@ -759,6 +795,10 @@
           description: 'There is 1 Held Billings older than 14 days.',
           history: ['average', 'average', 'average', 'average', 'average', 'average', 'average', 'average'],
           trend: trend(weekLabels(24, 42), [12, 18, 22, 9, 12, 9, 21, 9, 9, 14, 15, 11, 14, 12, 6, 11, 8, 6, 6]),
+          trendSecondary: {
+            name: 'Held billings older than 14 days',
+            values: [null, null, null, null, null, null, null, null, null, null, null, null, 7, null, 4, 5, null, 2, 1],
+          },
         },
         {
           id: 'reception-to-advise',
@@ -883,6 +923,10 @@
           description: 'There are 0 claims older than 7 days.',
           history: ['atrisk', 'atrisk', 'atrisk', 'good', 'good', 'average', 'average', 'average'],
           trend: trend(weekLabels(25, 43), [22, 2, 0, 4, 2, 9, 6, 4, 2, 11, 13, 13, 24, 26, 2, 2, 3, 2, 0]),
+          trendSecondary: {
+            name: 'Claims older than 7 days',
+            values: [null, null, null, null, null, null, null, null, null, null, null, 10, null, 20, 0, null, 1, 2, 0],
+          },
         },
         {
           id: 'uncompleted-appointments',
@@ -905,6 +949,10 @@
           description: 'There are 0 Held Billings older than 14 days.',
           history: ['average', 'average', 'average', 'average', 'average', 'average', 'average', 'average'],
           trend: trend(weekLabels(25, 43), [18, 22, 9, 12, 9, 21, 9, 9, 14, 15, 11, 14, 12, 6, 11, 8, 6, 6, 6]),
+          trendSecondary: {
+            name: 'Held billings older than 14 days',
+            values: [null, null, null, null, null, null, null, null, null, null, null, 7, null, 4, 5, null, 2, 1, 0],
+          },
         },
         {
           id: 'reception-to-advise',
@@ -1029,6 +1077,10 @@
           description: 'There is 1 claim older than 7 days.',
           history: ['atrisk', 'atrisk', 'good', 'good', 'average', 'average', 'average', 'good'],
           trend: trend(weekLabels(26, 44), [2, 0, 4, 2, 9, 6, 4, 2, 11, 13, 13, 24, 26, 2, 2, 3, 2, 0, 4]),
+          trendSecondary: {
+            name: 'Claims older than 7 days',
+            values: [null, null, null, null, null, null, null, null, null, null, 10, null, 20, 0, null, 1, 2, 0, 1],
+          },
         },
         {
           id: 'uncompleted-appointments',
@@ -1051,6 +1103,10 @@
           description: 'There are 0 Held Billings older than 14 days.',
           history: ['average', 'average', 'average', 'average', 'average', 'average', 'average', 'good'],
           trend: trend(weekLabels(26, 44), [22, 9, 12, 9, 21, 9, 9, 14, 15, 11, 14, 12, 6, 11, 8, 6, 6, 6, 3]),
+          trendSecondary: {
+            name: 'Held billings older than 14 days',
+            values: [null, null, null, null, null, null, null, null, null, null, 7, null, 4, 5, null, 2, 1, 0, 0],
+          },
         },
         {
           id: 'reception-to-advise',
@@ -1175,6 +1231,10 @@
           description: 'There are 0 claims older than 7 days.',
           history: ['atrisk', 'good', 'good', 'average', 'average', 'average', 'good', 'average'],
           trend: trend(weekLabels(27, 45), [0, 4, 2, 9, 6, 4, 2, 11, 13, 13, 24, 26, 2, 2, 3, 2, 0, 4, 0]),
+          trendSecondary: {
+            name: 'Claims older than 7 days',
+            values: [null, null, null, null, null, null, null, null, null, 10, null, 20, 0, null, 1, 2, 0, 1, 0],
+          },
         },
         {
           id: 'uncompleted-appointments',
@@ -1197,6 +1257,10 @@
           description: 'There are 0 aged Held Billing over 14 days old.',
           history: ['average', 'average', 'average', 'average', 'average', 'average', 'good', 'good'],
           trend: trend(weekLabels(27, 45), [9, 12, 9, 21, 9, 9, 14, 15, 11, 14, 12, 6, 11, 8, 6, 6, 6, 3, 5]),
+          trendSecondary: {
+            name: 'Held billings older than 14 days',
+            values: [null, null, null, null, null, null, null, null, null, 7, null, 4, 5, null, 2, 1, 0, 0, 0],
+          },
         },
         {
           id: 'reception-to-advise',
@@ -1325,6 +1389,10 @@
           description: null,
           history: ['good', 'good', 'average', 'average', 'average', 'good', 'average', 'good'],
           trend: trend(weekLabels(28, 46), [4, 2, 9, 6, 4, 2, 11, 13, 13, 24, 26, 2, 2, 3, 2, 0, 4, 0, 2]),
+          trendSecondary: {
+            name: 'Claims older than 7 days',
+            values: [null, null, null, null, null, null, null, null, 10, null, 20, 0, null, 1, 2, 0, 1, 0, null],
+          },
         },
         {
           id: 'uncompleted-appointments',
@@ -1347,6 +1415,10 @@
           description: null,
           history: ['average', 'average', 'average', 'average', 'average', 'good', 'good', 'good'],
           trend: trend(weekLabels(28, 46), [12, 9, 21, 9, 9, 14, 15, 11, 14, 12, 6, 11, 8, 6, 6, 6, 3, 5, 3]),
+          trendSecondary: {
+            name: 'Held billings older than 14 days',
+            values: [null, null, null, null, null, null, null, null, 7, null, 4, 5, null, 2, 1, 0, 0, 0, null],
+          },
         },
         {
           id: 'reception-to-advise',
@@ -1491,6 +1563,10 @@
           description: 'There are 2 claims older than 7 days.',
           history: ['good', 'average', 'average', 'average', 'good', 'average', 'good', 'good'],
           trend: trend(weekLabels(29, 47), [2, 9, 6, 4, 2, 11, 13, 13, 24, 26, 2, 2, 3, 2, 0, 4, 0, 2, 3]),
+          trendSecondary: {
+            name: 'Claims older than 7 days',
+            values: [null, null, null, null, null, null, null, 10, null, 20, 0, null, 1, 2, 0, 1, 0, null, 2],
+          },
         },
         {
           id: 'uncompleted-appointments',
@@ -1513,6 +1589,10 @@
           description: 'There are 2 held billings older than 14 days.',
           history: ['average', 'average', 'average', 'average', 'good', 'good', 'good', 'good'],
           trend: trend(weekLabels(29, 47), [9, 21, 9, 9, 14, 15, 11, 14, 12, 6, 11, 8, 6, 6, 6, 3, 5, 3, 6]),
+          trendSecondary: {
+            name: 'Held billings older than 14 days',
+            values: [null, null, null, null, null, null, null, 7, null, 4, 5, null, 2, 1, 0, 0, 0, null, 2],
+          },
         },
         {
           id: 'reception-to-advise',
@@ -1644,6 +1724,10 @@
           description: 'There are 2 claims older than 7 days.',
           history: ['average', 'average', 'average', 'good', 'average', 'good', 'good', 'average'],
           trend: trend(weekLabels(30, 48), [9, 6, 4, 2, 11, 13, 13, 24, 26, 2, 2, 3, 2, 0, 4, 0, 2, 3, 11]),
+          trendSecondary: {
+            name: 'Claims older than 7 days',
+            values: [null, null, null, null, null, null, 10, null, 20, 0, null, 1, 2, 0, 1, 0, null, 2, 2],
+          },
         },
         {
           id: 'uncompleted-appointments',
@@ -1666,6 +1750,10 @@
           description: 'There is 1 held billing older than 14 days.',
           history: ['average', 'average', 'average', 'good', 'good', 'good', 'good', 'average'],
           trend: trend(weekLabels(30, 48), [21, 9, 9, 14, 15, 11, 14, 12, 6, 11, 8, 6, 6, 6, 3, 5, 3, 6, 6]),
+          trendSecondary: {
+            name: 'Held billings older than 14 days',
+            values: [null, null, null, null, null, null, 7, null, 4, 5, null, 2, 1, 0, 0, 0, null, 2, 1],
+          },
         },
         {
           id: 'reception-to-advise',
@@ -1801,6 +1889,10 @@
           description: 'There are 11 claims older than 7 days.',
           history: ['average', 'average', 'good', 'average', 'good', 'good', 'average', 'average'],
           trend: trend(weekLabels(31, 49), [6, 4, 2, 11, 13, 13, 24, 26, 2, 2, 3, 2, 0, 4, 0, 2, 3, 11, 17]),
+          trendSecondary: {
+            name: 'Claims older than 7 days',
+            values: [null, null, null, null, null, 10, null, 20, 0, null, 1, 2, 0, 1, 0, null, 2, 2, 11],
+          },
         },
         {
           id: 'uncompleted-appointments',
@@ -1823,6 +1915,10 @@
           description: null,
           history: ['average', 'average', 'good', 'good', 'good', 'good', 'average', 'average'],
           trend: trend(weekLabels(31, 49), [9, 9, 14, 15, 11, 14, 12, 6, 11, 8, 6, 6, 6, 3, 5, 3, 6, 6, 8]),
+          trendSecondary: {
+            name: 'Held billings older than 14 days',
+            values: [null, null, null, null, null, 7, null, 4, 5, null, 2, 1, 0, 0, 0, null, 2, 1, null],
+          },
         },
         {
           id: 'reception-to-advise',
@@ -1954,6 +2050,10 @@
           description: 'There are 5 claims older than 7 days.',
           history: ['average', 'good', 'average', 'good', 'good', 'average', 'average', 'atrisk'],
           trend: trend(weekLabels(32, 50), [4, 2, 11, 13, 13, 24, 26, 2, 2, 3, 2, 0, 4, 0, 2, 3, 11, 17, 6]),
+          trendSecondary: {
+            name: 'Claims older than 7 days',
+            values: [null, null, null, null, 10, null, 20, 0, null, 1, 2, 0, 1, 0, null, 2, 2, 11, 5],
+          },
         },
         {
           id: 'uncompleted-appointments',
@@ -1976,6 +2076,10 @@
           description: 'There is 1 held billing over 14 days.',
           history: ['average', 'good', 'good', 'good', 'good', 'average', 'average', 'good'],
           trend: trend(weekLabels(32, 50), [9, 14, 15, 11, 14, 12, 6, 11, 8, 6, 6, 6, 3, 5, 3, 6, 6, 8, 7]),
+          trendSecondary: {
+            name: 'Held billings older than 14 days',
+            values: [null, null, null, null, 7, null, 4, 5, null, 2, 1, 0, 0, 0, null, 2, 1, null, 1],
+          },
         },
         {
           id: 'reception-to-advise',
@@ -2107,6 +2211,10 @@
           description: 'There are 5 claims older than 7 days.',
           history: ['good', 'average', 'good', 'good', 'average', 'average', 'atrisk', 'average'],
           trend: trend(weekLabels(33, 51), [2, 11, 13, 13, 24, 26, 2, 2, 3, 2, 0, 4, 0, 2, 3, 11, 17, 6, 8]),
+          trendSecondary: {
+            name: 'Claims older than 7 days',
+            values: [null, null, null, 10, null, 20, 0, null, 1, 2, 0, 1, 0, null, 2, 2, 11, 5, 5],
+          },
         },
         {
           id: 'uncompleted-appointments',
@@ -2129,6 +2237,10 @@
           description: 'There is 1 held billing over 14 days.',
           history: ['good', 'good', 'good', 'good', 'average', 'average', 'good', 'average'],
           trend: trend(weekLabels(33, 51), [14, 15, 11, 14, 12, 6, 11, 8, 6, 6, 6, 3, 5, 3, 6, 6, 8, 7, 5]),
+          trendSecondary: {
+            name: 'Held billings older than 14 days',
+            values: [null, null, null, 7, null, 4, 5, null, 2, 1, 0, 0, 0, null, 2, 1, null, 1, 1],
+          },
         },
         {
           id: 'reception-to-advise',
@@ -2264,6 +2376,10 @@
           description: 'There are 3 claims older than 7 days.',
           history: ['average', 'good', 'good', 'average', 'average', 'atrisk', 'average', 'average'],
           trend: trend(weekLabels(34, 52), [11, 13, 13, 24, 26, 2, 2, 3, 2, 0, 4, 0, 2, 3, 11, 17, 6, 8, 6]),
+          trendSecondary: {
+            name: 'Claims older than 7 days',
+            values: [null, null, 10, null, 20, 0, null, 1, 2, 0, 1, 0, null, 2, 2, 11, 5, 5, 3],
+          },
         },
         {
           id: 'uncompleted-appointments',
@@ -2286,6 +2402,10 @@
           description: 'There are 0 held billings over 14 days.',
           history: ['good', 'good', 'good', 'average', 'average', 'good', 'average', 'average'],
           trend: trend(weekLabels(34, 52), [15, 11, 14, 12, 6, 11, 8, 6, 6, 6, 3, 5, 3, 6, 6, 8, 7, 5, 3]),
+          trendSecondary: {
+            name: 'Held billings older than 14 days',
+            values: [null, null, 7, null, 4, 5, null, 2, 1, 0, 0, 0, null, 2, 1, null, 1, 1, 0],
+          },
         },
         {
           id: 'reception-to-advise',
@@ -2427,6 +2547,10 @@
           description: 'There is 1 claim older than 7 days.',
           history: ['good', 'good', 'average', 'average', 'atrisk', 'average', 'average', 'average'],
           trend: trend(weekLabels(35, 53), [13, 13, 24, 26, 2, 2, 3, 2, 0, 4, 0, 2, 3, 11, 17, 6, 8, 6, 8]),
+          trendSecondary: {
+            name: 'Claims older than 7 days',
+            values: [null, 10, null, 20, 0, null, 1, 2, 0, 1, 0, null, 2, 2, 11, 5, 5, 3, 1],
+          },
         },
         {
           id: 'uncompleted-appointments',
@@ -2449,6 +2573,10 @@
           description: 'There is 1 held billing over 14 days.',
           history: ['good', 'good', 'average', 'average', 'good', 'average', 'average', 'good'],
           trend: trend(weekLabels(35, 53), [11, 14, 12, 6, 11, 8, 6, 6, 6, 3, 5, 3, 6, 6, 8, 7, 5, 3, 4]),
+          trendSecondary: {
+            name: 'Held billings older than 14 days',
+            values: [null, 7, null, 4, 5, null, 2, 1, 0, 0, 0, null, 2, 1, null, 1, 1, 0, 1],
+          },
         },
         {
           id: 'reception-to-advise',
@@ -2597,6 +2725,10 @@
           description: 'There are 7 claim older than 7 days.',
           history: ['good', 'average', 'average', 'atrisk', 'average', 'average', 'average', 'average'],
           trend: trend(weekLabels(36, 54), [13, 24, 26, 2, 2, 3, 2, 0, 4, 0, 2, 3, 11, 17, 6, 8, 6, 8, 13]),
+          trendSecondary: {
+            name: 'Claims older than 7 days',
+            values: [10, null, 20, 0, null, 1, 2, 0, 1, 0, null, 2, 2, 11, 5, 5, 3, 1, 7],
+          },
         },
         {
           id: 'uncompleted-appointments',
@@ -2619,6 +2751,10 @@
           description: 'There is 1 held billing over 14 days.',
           history: ['good', 'average', 'average', 'good', 'average', 'average', 'good', 'average'],
           trend: trend(weekLabels(36, 54), [14, 12, 6, 11, 8, 6, 6, 6, 3, 5, 3, 6, 6, 8, 7, 5, 3, 4, 6]),
+          trendSecondary: {
+            name: 'Held billings older than 14 days',
+            values: [7, null, 4, 5, null, 2, 1, 0, 0, 0, null, 2, 1, null, 1, 1, 0, 1, 1],
+          },
         },
         {
           id: 'reception-to-advise',
@@ -2769,6 +2905,10 @@
           description: 'There is 1 claim older than 7 days.',
           history: ['average', 'average', 'atrisk', 'average', 'average', 'average', 'average', 'average'],
           trend: trend(LABELS_37_55, [24, 26, 2, 2, 3, 2, 0, 4, 0, 2, 3, 11, 17, 6, 8, 6, 8, 13, 2]),
+          trendSecondary: {
+            name: 'Claims older than 7 days',
+            values: [null, 20, 0, null, 1, 2, 0, 1, 0, null, 2, 2, 11, 5, 5, 3, 1, 7, 1],
+          },
         },
         {
           id: 'uncompleted-appointments',
@@ -2791,6 +2931,10 @@
           description: 'There are 3 held billings over 14 days.',
           history: ['average', 'average', 'good', 'average', 'average', 'good', 'average', 'average'],
           trend: trend(LABELS_37_55, [12, 6, 11, 8, 6, 6, 6, 3, 5, 3, 6, 6, 8, 7, 5, 3, 4, 6, 5]),
+          trendSecondary: {
+            name: 'Held billings older than 14 days',
+            values: [null, 4, 5, null, 2, 1, 0, 0, 0, null, 2, 1, null, 1, 1, 0, 1, 1, 3],
+          },
         },
         {
           id: 'reception-to-advise',
@@ -2950,6 +3094,10 @@
           description: 'There are 0 claims older than 7 days.',
           history: ['average', 'atrisk', 'average', 'average', 'average', 'average', 'average', 'average'],
           trend: trend(LABELS_38_56, [26, 2, 2, 3, 2, 0, 4, 0, 2, 3, 11, 17, 6, 8, 6, 8, 13, 2, 2]),
+          trendSecondary: {
+            name: 'Claims older than 7 days',
+            values: [20, 0, null, 1, 2, 0, 1, 0, null, 2, 2, 11, 5, 5, 3, 1, 7, 1, 0],
+          },
         },
         {
           id: 'uncompleted-appointments',
@@ -2972,6 +3120,10 @@
           description: 'There are 0 held billings over 14 days.',
           history: ['average', 'good', 'average', 'average', 'good', 'average', 'average', 'average'],
           trend: trend(LABELS_38_56, [6, 11, 8, 6, 6, 6, 3, 5, 3, 6, 6, 8, 7, 5, 3, 4, 6, 5, 4]),
+          trendSecondary: {
+            name: 'Held billings older than 14 days',
+            values: [4, 5, null, 2, 1, 0, 0, 0, null, 2, 1, null, 1, 1, 0, 1, 1, 3, 0],
+          },
         },
         {
           id: 'reception-to-advise',
@@ -3121,6 +3273,10 @@
           description: 'There is 1 claim older than 7 days.',
           history: ['atrisk', 'average', 'average', 'average', 'average', 'average', 'average', 'good'],
           trend: trend(weekLabels(39, 57), [2, 2, 3, 2, 0, 4, 0, 2, 3, 11, 17, 6, 8, 6, 8, 13, 2, 2, 7]),
+          trendSecondary: {
+            name: 'Claims older than 7 days',
+            values: [0, null, 1, 2, 0, 1, 0, null, 2, 2, 11, 5, 5, 3, 1, 7, 1, 0, 1],
+          },
         },
         {
           id: 'uncompleted-appointments',
@@ -3143,6 +3299,10 @@
           description: 'There are 0 held billings over 14 days.',
           history: ['good', 'average', 'average', 'good', 'average', 'average', 'average', 'good'],
           trend: trend(weekLabels(39, 57), [11, 8, 6, 6, 6, 3, 5, 3, 6, 6, 8, 7, 5, 3, 4, 6, 5, 4, 4]),
+          trendSecondary: {
+            name: 'Held billings older than 14 days',
+            values: [5, null, 2, 1, 0, 0, 0, null, 2, 1, null, 1, 1, 0, 1, 1, 3, 0, 0],
+          },
         },
         {
           id: 'reception-to-advise',
@@ -3289,6 +3449,10 @@
           description: 'There are 14 claims older than 7 days.',
           history: ['average', 'average', 'average', 'average', 'average', 'average', 'good', 'atrisk'],
           trend: trend(weekLabels(40, 58), [2, 3, 2, 0, 4, 0, 2, 3, 11, 17, 6, 8, 6, 8, 13, 2, 2, 7, 18]),
+          trendSecondary: {
+            name: 'Claims older than 7 days',
+            values: [null, 1, 2, 0, 1, 0, null, 2, 2, 11, 5, 5, 3, 1, 7, 1, 0, 1, 14],
+          },
         },
         {
           id: 'uncompleted-appointments',
@@ -3311,6 +3475,10 @@
           description: 'There are 0 held billings over 14 days.',
           history: ['average', 'average', 'good', 'average', 'average', 'average', 'good', 'good'],
           trend: trend(weekLabels(40, 58), [8, 6, 6, 6, 3, 5, 3, 6, 6, 8, 7, 5, 3, 4, 6, 5, 4, 4, 9]),
+          trendSecondary: {
+            name: 'Held billings older than 14 days',
+            values: [null, 2, 1, 0, 0, 0, null, 2, 1, null, 1, 1, 0, 1, 1, 3, 0, 0, 0],
+          },
         },
         {
           id: 'reception-to-advise',
@@ -3457,6 +3625,10 @@
           description: 'There are 15 claims older than 7 days.',
           history: ['average', 'average', 'average', 'average', 'average', 'good', 'atrisk', 'atrisk'],
           trend: trend(weekLabels(41, 59), [3, 2, 0, 4, 0, 2, 3, 11, 17, 6, 8, 6, 8, 13, 2, 2, 7, 18, 20]),
+          trendSecondary: {
+            name: 'Claims older than 7 days',
+            values: [1, 2, 0, 1, 0, null, 2, 2, 11, 5, 5, 3, 1, 7, 1, 0, 1, 14, 15],
+          },
         },
         {
           id: 'uncompleted-appointments',
@@ -3479,6 +3651,10 @@
           description: 'There are 3 held billings over 14 days.',
           history: ['average', 'good', 'average', 'average', 'average', 'good', 'good', 'average'],
           trend: trend(weekLabels(41, 59), [6, 6, 6, 3, 5, 3, 6, 6, 8, 7, 5, 3, 4, 6, 5, 4, 4, 9, 11]),
+          trendSecondary: {
+            name: 'Held billings older than 14 days',
+            values: [2, 1, 0, 0, 0, null, 2, 1, null, 1, 1, 0, 1, 1, 3, 0, 0, 0, 3],
+          },
         },
         {
           id: 'reception-to-advise',
@@ -3625,6 +3801,10 @@
           description: 'There are 16 claims older than 7 days.',
           history: ['average', 'average', 'average', 'average', 'good', 'atrisk', 'atrisk', 'atrisk'],
           trend: trend(weekLabels(42, 60), [2, 0, 4, 0, 2, 3, 11, 17, 6, 8, 6, 8, 13, 2, 2, 7, 18, 20, 25]),
+          trendSecondary: {
+            name: 'Claims older than 7 days',
+            values: [2, 0, 1, 0, null, 2, 2, 11, 5, 5, 3, 1, 7, 1, 0, 1, 14, 15, 16],
+          },
         },
         {
           id: 'uncompleted-appointments',
@@ -3647,6 +3827,10 @@
           description: 'There are 3 held billings over 14 days.',
           history: ['good', 'average', 'average', 'average', 'good', 'good', 'average', 'average'],
           trend: trend(weekLabels(42, 60), [6, 6, 3, 5, 3, 6, 6, 8, 7, 5, 3, 4, 6, 5, 4, 4, 9, 11, 12]),
+          trendSecondary: {
+            name: 'Held billings older than 14 days',
+            values: [1, 0, 0, 0, null, 2, 1, null, 1, 1, 0, 1, 1, 3, 0, 0, 0, 3, 3],
+          },
         },
         {
           id: 'reception-to-advise',
@@ -3793,6 +3977,42 @@
           description: 'There are 0 claims older than 7 days.',
           history: ['average', 'average', 'average', 'good', 'atrisk', 'atrisk', 'atrisk', 'good'],
           trend: trend(weekLabels(43, 61), [0, 4, 0, 2, 3, 11, 17, 6, 8, 6, 8, 13, 2, 2, 7, 18, 20, 25, 2]),
+          trendSecondary: {
+            name: 'Claims older than 7 days',
+            values: [0, 1, 0, null, 2, 2, 11, 5, 5, 3, 1, 7, 1, 0, 1, 14, 15, 16, 0],
+          },
+          // Kenny feedback, Category 5: real claim-level data from Best
+          // Practice's own online-claiming screen, in its own column
+          // order — not a screenshot embedded in the report. Transcribed
+          // from this report's own "Screenshot from BP" slide; Best
+          // Practice doesn't show patient names on this screen, only
+          // claim/provider/billing details, so there's no privacy
+          // concern carrying it across verbatim (contrast Held Billings
+          // and Uncompleted Appointments, whose own BP screens are
+          // per-patient and are deliberately NOT reproduced here).
+          rawDataTable: {
+            caption: "This week's claims (Best Practice online claiming)",
+            columns: [
+              { label: 'Date' }, { label: 'Claim ID' }, { label: 'Provider' }, { label: 'Location' }, { label: 'Type' },
+              { label: 'Vouchers', num: true }, { label: 'Services', num: true }, { label: 'Amount claimed', num: true },
+              { label: 'Paid (this claim)', num: true }, { label: 'Paid (total)', num: true }, { label: 'Refund', num: true },
+              { label: 'Amount owing', num: true }, { label: 'Status' },
+            ],
+            rows: [
+              ['23/10/2026', 'K7817@', 'Dr Julie Beuth', 'Crace', 'DVA', 1, 1, '$524.35', '$0.00', '$0.00', '$0.00', '$524.35', 'Received'],
+              ['27/10/2026', 'P6696@', 'Dr William Fong', 'Crace', 'DVA', 1, 2, '$78.20', '$0.00', '$0.00', '$0.00', '$78.20', 'Received'],
+              ['27/10/2026', 'P7249@', 'Dr Samuel Primrose', 'Crace4Kids', 'DVA', 2, 4, '$387.00', '$0.00', '$0.00', '$0.00', '$387.00', 'Unpaid'],
+              ['27/10/2026', 'U8305@', 'Dr Lisa Bron', 'Crace4Kids', 'Medicare', 2, 4, '$497.35', '$0.00', '$0.00', '$0.00', '$497.35', 'Unpaid'],
+              ['27/10/2026', 'U8368@', 'Dr William Fong', 'Crace', 'Medicare', 6, 12, '$587.70', '$559.65', '$559.65', '$0.00', '$28.05', 'Received'],
+              ['27/10/2026', 'U9239@', 'Dr Reiham Ibrahim', 'Crace4Kids', 'Medicare', 6, 12, '$404.70', '$134.90', '$134.90', '$0.00', '$269.80', 'Received'],
+              ['27/10/2026', 'V0852@', 'Dr Raymond Liu', 'Crace4Kids', 'Medicare', 5, 10, '$440.55', '$272.45', '$272.45', '$0.00', '$168.10', 'Received'],
+              ['27/10/2026', 'V0390@', 'Dr Roslyn Mackenzie', 'Crace4Kids', 'Medicare', 5, 10, '$626.25', '$297.75', '$297.75', '$0.00', '$328.50', 'Received'],
+              ['27/10/2026', 'V1695@', 'Dr Kristy Muir', 'Crace4Kids', 'Medicare', 1, 2, '$109.50', '$0.00', '$0.00', '$0.00', '$109.50', 'Unpaid'],
+              ['27/10/2026', 'V1909@', 'Dr Samuel Primrose', 'Crace4Kids', 'Medicare', 2, 4, '$196.15', '$28.05', '$28.05', '$0.00', '$168.10', 'Received'],
+              ['27/10/2026', 'V2046@', 'Dr John Pyae', 'Crace4Kids', 'Medicare', 1, 2, '$168.10', '$0.00', '$0.00', '$0.00', '$168.10', 'Received'],
+              ['21/10/2026', 'W2617@', 'Dr Felicity Donaghy', 'Garema Place Surgery', 'Medicare', 7, 14, '$580.95', '$486.35', '$486.35', '$0.00', '$94.60', 'Received'],
+            ],
+          },
         },
         {
           id: 'uncompleted-appointments',
@@ -3815,6 +4035,10 @@
           description: 'There is 1 held billings over 14 days.',
           history: ['average', 'average', 'good', 'good', 'average', 'average', 'average', 'average'],
           trend: trend(weekLabels(43, 61), [6, 3, 5, 3, 6, 6, 8, 7, 5, 3, 4, 6, 5, 4, 4, 9, 11, 12, 10]),
+          trendSecondary: {
+            name: 'Held billings older than 14 days',
+            values: [0, 0, 0, null, 2, 1, null, 1, 1, 0, 1, 1, 3, 0, 0, 0, 3, 3, 1],
+          },
         },
         {
           id: 'reception-to-advise',

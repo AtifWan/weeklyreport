@@ -161,17 +161,25 @@
       return [x, y];
     }
 
+    // A null entry (a week with no recorded value — e.g. a report whose
+    // own description didn't print the secondary figure that week) breaks
+    // the line into separate segments around the gap, rather than being
+    // plotted as a false zero.
     function pathFor(vals) {
-      return vals
-        .map(function (v, i) {
-          var p = xy(i, v);
-          return (i === 0 ? 'M' : 'L') + p[0].toFixed(1) + ',' + p[1].toFixed(1);
-        })
-        .join(' ');
+      var d = '';
+      var pendingMove = true;
+      vals.forEach(function (v, i) {
+        if (v == null) { pendingMove = true; return; }
+        var p = xy(i, v);
+        d += (pendingMove ? 'M' : 'L') + p[0].toFixed(1) + ',' + p[1].toFixed(1) + ' ';
+        pendingMove = false;
+      });
+      return d.trim();
     }
 
     var dots = values
       .map(function (v, i) {
+        if (v == null) return '';
         var p = xy(i, v);
         var lbl = esc(labels[i] || '');
         return (
@@ -180,6 +188,22 @@
         );
       })
       .join('');
+
+    // The secondary line gets its own (smaller, tinted) dots and value
+    // labels too — previously it only ever drew the line itself.
+    var secondaryDots = opts.secondary
+      ? opts.secondary.values
+          .map(function (v, i) {
+            if (v == null) return '';
+            var p = xy(i, v);
+            var lbl = esc(labels[i] || '');
+            return (
+              '<circle class="tc-dot2" data-tip="' + lbl + ': ' + esc(opts.secondary.name) + ' = ' + v + '" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="5"/>' +
+              '<text class="tc-val2" x="' + p[0].toFixed(1) + '" y="' + (p[1] + 18).toFixed(1) + '" text-anchor="middle">' + v + '</text>'
+            );
+          })
+          .join('')
+      : '';
 
     var axisY = padT + innerH;
     var ticks = labels
@@ -197,7 +221,7 @@
       : '';
 
     var legend = secondary
-      ? '<div class="trend-legend"><span><i></i>Count</span><span><i class="b"></i>' + esc(secondary.name) + '</span></div>'
+      ? '<div class="trend-legend"><span><i></i>' + esc(opts.primaryName || 'Count') + '</span><span><i class="b"></i>' + esc(secondary.name) + '</span></div>'
       : '';
 
     var svgStyle = wide ? ' style="width:' + W + 'px;max-width:none"' : '';
@@ -206,7 +230,7 @@
       '<div class="chartbox' + (wide ? ' chartbox-scroll' : '') + '"><svg class="trendchart"' + svgStyle + ' viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none">' +
       '<line class="tc-axis" x1="' + padL + '" y1="' + axisY + '" x2="' + (W - padR) + '" y2="' + axisY + '"/>' +
       '<path class="tc-line" d="' + pathFor(values) + '"/>' +
-      secondaryPath + dots + ticks +
+      secondaryPath + dots + secondaryDots + ticks +
       '</svg></div>' + legend
     );
   }
@@ -662,6 +686,66 @@
     wireReactionBars(root);
   }
 
+  // Kenny feedback, Category 5: a collapsible "Detailed data" dropdown
+  // under every tracker, opening the full raw weekly data behind its
+  // chart — built entirely from numbers already in the chart itself
+  // (trend/trendSecondary, or the status-only history strip for
+  // trackers that only ever have one), so this is never a second place
+  // to keep data in sync. A tracker can additionally carry its own
+  // `rawDataTable` (currently just Medicare Rejections) for a real
+  // source export shown alongside the weekly figures.
+  function detailedDataHtml(t) {
+    var weeklyTable = '';
+    if (t.trend && t.trend.values && t.trend.values.length) {
+      var hasSecondary = t.trendSecondary && t.trendSecondary.values;
+      weeklyTable =
+        '<div class="rtable-wrap"><table class="rtable"><thead><tr>' +
+        '<th>Report</th><th class="r">' + esc(t.label) + '</th>' +
+        (hasSecondary ? '<th class="r">' + esc(t.trendSecondary.name) + '</th>' : '') +
+        '</tr></thead><tbody>' +
+        t.trend.labels.map(function (lbl, i) {
+          var v = t.trend.values[i];
+          var sv = hasSecondary ? t.trendSecondary.values[i] : null;
+          return '<tr><td>' + esc(lbl) + '</td><td class="r num">' + (v == null ? '—' : esc(v)) + '</td>' +
+            (hasSecondary ? '<td class="r num">' + (sv == null ? '—' : esc(sv)) + '</td>' : '') + '</tr>';
+        }).join('') +
+        '</tbody></table></div>';
+    } else if (t.history && t.history.length) {
+      var n = t.history.length;
+      weeklyTable =
+        '<div class="rtable-wrap"><table class="rtable"><thead><tr><th>Week</th><th class="r">Status</th></tr></thead><tbody>' +
+        t.history.map(function (s, i) {
+          var weeksAgo = n - 1 - i;
+          var wlbl = weeksAgo === 0 ? 'Last week' : weeksAgo + ' week' + (weeksAgo === 1 ? '' : 's') + ' ago';
+          return '<tr><td>' + wlbl + '</td><td class="r"><span class="tl-dot ' + (s || 'none') + '"></span> ' + esc(statusWord(s)) + '</td></tr>';
+        }).join('') +
+        '</tbody></table></div>';
+    }
+
+    var rawTable = '';
+    if (t.rawDataTable) {
+      rawTable =
+        '<h5 class="dd-subhead">' + esc(t.rawDataTable.caption) + '</h5>' +
+        '<div class="rtable-wrap"><table class="rtable rtable-dense"><thead><tr>' +
+        t.rawDataTable.columns.map(function (c) { return '<th' + (c.num ? ' class="r"' : '') + '>' + esc(c.label) + '</th>'; }).join('') +
+        '</tr></thead><tbody>' +
+        t.rawDataTable.rows.map(function (row) {
+          return '<tr>' + row.map(function (cell, i) {
+            return '<td' + (t.rawDataTable.columns[i].num ? ' class="r num"' : '') + '>' + esc(cell) + '</td>';
+          }).join('') + '</tr>';
+        }).join('') +
+        '</tbody></table></div>';
+    }
+
+    if (!weeklyTable && !rawTable) return '';
+    return (
+      '<details class="detailed-data">' +
+      '<summary>Detailed data</summary>' +
+      weeklyTable + rawTable +
+      '</details>'
+    );
+  }
+
   function trackerCardHtml(t) {
     return (
       '<div class="tracker-card" id="tr-' + t.id + '">' +
@@ -676,11 +760,12 @@
       '<div class="tracker-current ' + (t.status || 'none') + '"><b>Current: ' + esc(t.current) + '</b>Target: ' + esc(t.target) + '</div>' +
       '</div>' +
       (t.description ? '<p class="tracker-desc">' + esc(t.description) + '</p>' : '') +
-      (t.trend ? trendChartSVG(t.trend, { secondary: t.trendSecondary }) : (t.trend === null && t.history ? '<p class="tracker-desc muted-note">Trend chart not available for this report — see the README for why.</p>' : '')) +
+      (t.trend ? trendChartSVG(t.trend, { secondary: t.trendSecondary, primaryName: t.label }) : (t.trend === null && t.history ? '<p class="tracker-desc muted-note">Trend chart not available for this report — see the README for why.</p>' : '')) +
       '<div class="tracker-foot">' +
       (t.previous != null ? '<span class="tracker-vs">Was ' + esc(t.previous) + '</span>' : '<span></span>') +
       histStripHtml(t.history) +
       '</div>' +
+      detailedDataHtml(t) +
       reactionBarHtml(t.id) +
       '</div>'
     );

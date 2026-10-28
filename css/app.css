@@ -261,6 +261,26 @@
 .tracker-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; border-top: 1px solid var(--hairline); padding-top: 10px; }
 .tracker-vs { font-size: 12.5px; color: var(--ink-faint); }
 
+/* ---------- "Detailed data" dropdown (Kenny feedback, Category 5) ----------
+   A native <details> element per tracker, opening the full weekly data
+   behind its chart — and, where a tracker carries real source-export
+   data (currently Medicare Rejections), that too. */
+.detailed-data { border-top: 1px solid var(--hairline); padding-top: 10px; margin-top: 2px; }
+.detailed-data summary {
+  cursor: pointer; font-size: 13px; font-weight: 700; color: var(--ink-muted);
+  list-style: none; display: flex; align-items: center; gap: 6px; user-select: none;
+}
+.detailed-data summary::-webkit-details-marker { display: none; }
+.detailed-data summary::before {
+  content: ''; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg); transition: transform .15s ease; flex: none;
+}
+.detailed-data[open] summary::before { transform: rotate(45deg); }
+.detailed-data summary:hover { color: var(--accent-strong); }
+.detailed-data .rtable-wrap { margin-top: 10px; max-height: 320px; }
+.detailed-data .dd-subhead { font-size: 12.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; color: var(--ink-faint); margin: 16px 0 0; }
+.rtable-dense th, .rtable-dense td { padding: 8px 12px !important; font-size: 13px; }
+
 .card-reactions { display: flex; gap: 6px; margin-top: 10px; }
 .reaction-btn {
   display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--hairline-strong);
@@ -276,6 +296,11 @@
 .trendchart .tc-line { fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
 .trendchart .tc-line2 { fill: none; stroke: var(--infer); stroke-width: 2; stroke-dasharray: 5 3; stroke-linejoin: round; stroke-linecap: round; }
 .trendchart .tc-dot { fill: var(--surface); stroke: var(--accent); stroke-width: 2.2; }
+/* Secondary line's own dots/labels — smaller and tinted to match its
+   dashed line, and offset below the point (rather than above, like the
+   primary line's) so the two sets of value labels don't collide. */
+.trendchart .tc-dot2 { fill: var(--surface); stroke: var(--infer); stroke-width: 2; }
+.trendchart .tc-val2 { fill: var(--infer); font-size: 11px; font-weight: 700; }
 .trendchart .tc-tick { stroke: var(--hairline-strong); stroke-width: 1; }
 .trendchart .tc-x { fill: var(--ink-faint); font-size: 11.5px; }
 .trendchart .tc-val { fill: var(--ink-muted); font-size: 12px; font-weight: 700; }
@@ -714,6 +739,10 @@ button.cal-report .cal-daynum { font-weight: 700; }
   body.exporting .section-toggle .chevron,
   body.exporting .section-link,
   body.exporting .card-reactions { display: none !important; }
+  /* Interactive-only, same as the reactions bar — the PDF export is
+     meant to stay concise; the raw figures are a click away on the
+     live dashboard for anyone who needs them. */
+  body.exporting .detailed-data { display: none !important; }
 
   body.exporting { background: #fff; }
   body.exporting .app { display: block; background: #fff; }
