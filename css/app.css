@@ -220,6 +220,17 @@
 .tracker-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; border-top: 1px solid var(--hairline); padding-top: 10px; }
 .tracker-vs { font-size: 12.5px; color: var(--ink-faint); }
 
+.card-reactions { display: flex; gap: 6px; margin-top: 10px; }
+.reaction-btn {
+  display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--hairline-strong);
+  background: var(--surface); border-radius: 999px; padding: 5px 10px; font: inherit; font-size: 13px;
+  font-weight: 600; color: var(--ink-muted); cursor: pointer; line-height: 1;
+}
+.reaction-btn:hover { border-color: var(--accent); background: var(--accent-weak); }
+.reaction-btn.voted { border-color: var(--accent); background: var(--accent-weak); color: var(--accent-strong); }
+.reaction-emoji { font-size: 14px; }
+.reaction-count { min-width: 1ch; text-align: center; }
+
 .trendchart { width: 100%; height: auto; display: block; min-height: 220px; }
 .trendchart .tc-line { fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
 .trendchart .tc-line2 { fill: none; stroke: var(--infer); stroke-width: 2; stroke-dasharray: 5 3; stroke-linejoin: round; stroke-linecap: round; }
@@ -730,7 +741,8 @@ button.cal-report .cal-daynum { font-weight: 700; }
   body.exporting .filters,
   body.exporting .section-toggle .chevron,
   body.exporting .section-link,
-  body.exporting .dr-chevron { display: none !important; }
+  body.exporting .dr-chevron,
+  body.exporting .card-reactions { display: none !important; }
 
   body.exporting { background: #fff; }
   body.exporting .app { display: block; background: #fff; }

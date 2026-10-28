@@ -606,6 +606,94 @@
 
   /* ---------- Debt & Payment Processing ---------- */
 
+  // Kenny's feedback, Category 1: a small emoji reaction bar (👍/❗/🎉) on
+  // every tracker card, shared across everyone viewing this report (see
+  // js/data/reactions.data.js) — scoped per report + card id, so a
+  // reaction logged against this week's "Medicare Rejections" card
+  // doesn't carry over to next week's. Hidden from the printed/PDF
+  // export (css/app.css, body.exporting) since it's an on-screen,
+  // interactive-only feature.
+  var REACTION_EMOJI = { thumbsup: '👍', exclamation: '❗', party: '🎉' };
+  function reactionBarHtml(cardId) {
+    var api = D.reactionsApi;
+    if (!api || !api.configured()) return '';
+    var counts = api.countsFor(state.reportId, cardId);
+    return (
+      '<div class="card-reactions" data-card-id="' + esc(cardId) + '">' +
+      api.REACTIONS.map(function (r) {
+        var voted = api.hasVoted(state.reportId, cardId, r);
+        return '<button type="button" class="reaction-btn' + (voted ? ' voted' : '') + '" data-reaction="' + r + '" aria-pressed="' + voted + '">' +
+          '<span class="reaction-emoji">' + REACTION_EMOJI[r] + '</span>' +
+          '<span class="reaction-count">' + (counts[r] || 0) + '</span></button>';
+      }).join('') +
+      '</div>'
+    );
+  }
+
+  function wireReactionBars(root) {
+    var api = D.reactionsApi;
+    if (!api || !api.configured()) return;
+    root.querySelectorAll('.card-reactions').forEach(function (bar) {
+      if (bar.dataset.wired) return;
+      bar.dataset.wired = '1';
+      bar.querySelectorAll('.reaction-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var cardId = bar.dataset.cardId;
+          var reaction = btn.dataset.reaction;
+          var countEl = btn.querySelector('.reaction-count');
+          var willVote = !btn.classList.contains('voted');
+          // Optimistic repaint — toggleReaction() already updated the
+          // shared cache synchronously, so just reflect that here rather
+          // than wait on the network round-trip.
+          btn.classList.toggle('voted', willVote);
+          btn.setAttribute('aria-pressed', String(willVote));
+          countEl.textContent = Math.max(0, Number(countEl.textContent) + (willVote ? 1 : -1));
+          api.toggleReaction(state.reportId, cardId, reaction).catch(function (err) {
+            // Roll back — the shared cache already rolled itself back too.
+            btn.classList.toggle('voted', !willVote);
+            btn.setAttribute('aria-pressed', String(!willVote));
+            countEl.textContent = Math.max(0, Number(countEl.textContent) + (willVote ? -1 : 1));
+            console.error('toggleReaction failed:', err);
+          });
+        });
+      });
+    });
+  }
+
+  // Called once a page finishes rendering (its cards' reaction bars show
+  // 0s from whatever was last cached) and again once the real counts for
+  // this report have loaded — repaints each bar in place rather than
+  // re-rendering the page, so scroll position/filters/collapsed sections
+  // aren't disturbed.
+  // Paints whatever's already cached immediately (so clicks work right
+  // away even before the network round-trip), then kicks off a fetch for
+  // this report's real counts the first time it's needed and repaints
+  // once that resolves.
+  function loadAndRefreshReactions(root) {
+    var api = D.reactionsApi;
+    if (!api || !api.configured()) return;
+    refreshReactionBars(root);
+    if (!D.reactionsLoaded[state.reportId]) {
+      api.loadReactions(state.reportId).then(function () { refreshReactionBars(root); });
+    }
+  }
+
+  function refreshReactionBars(root) {
+    var api = D.reactionsApi;
+    if (!api || !api.configured()) return;
+    root.querySelectorAll('.card-reactions').forEach(function (bar) {
+      var cardId = bar.dataset.cardId;
+      bar.querySelectorAll('.reaction-btn').forEach(function (btn) {
+        var reaction = btn.dataset.reaction;
+        var voted = api.hasVoted(state.reportId, cardId, reaction);
+        btn.classList.toggle('voted', voted);
+        btn.setAttribute('aria-pressed', String(voted));
+        btn.querySelector('.reaction-count').textContent = api.countsFor(state.reportId, cardId)[reaction] || 0;
+      });
+    });
+    wireReactionBars(root);
+  }
+
   function trackerCardHtml(t) {
     return (
       '<div class="tracker-card" id="tr-' + t.id + '">' +
@@ -622,7 +710,9 @@
       '<div class="tracker-foot">' +
       (t.previous != null ? '<span class="tracker-vs">Was ' + esc(t.previous) + '</span>' : '<span></span>') +
       histStripHtml(t.history) +
-      '</div></div>'
+      '</div>' +
+      reactionBarHtml(t.id) +
+      '</div>'
     );
   }
 
@@ -653,6 +743,7 @@
     root.innerHTML = html;
     wireCollapsibles(root);
     wireFilters(root, 'debt', '.tracker-card');
+    loadAndRefreshReactions(root);
   }
 
   /* ---------- Follow-Up & Action Queues ---------- */
@@ -756,6 +847,7 @@
     root.innerHTML = html;
     wireCollapsibles(root);
     wireFilters(root, 'fu', '.tracker-card, .clinic-tile, .brow, #tr-patient-claiming');
+    loadAndRefreshReactions(root);
   }
 
   // Shared search + status filter bar, reused by any page with a set of
