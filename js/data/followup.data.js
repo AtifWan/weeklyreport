@@ -4204,10 +4204,16 @@
         {
           id: 'hotdoc-unresolved',
           label: 'Unresolved',
-          status: 'good',
+          // Kenny's own feedback: tightened from "Less than 40" to "Less
+          // than 10" as of this report — a deliberate target change, not
+          // a correction of what the source actually printed, so only
+          // this (the latest) report reflects it; earlier reports keep
+          // the "Less than 40" target they were actually measured against
+          // at the time.
+          status: 'average',
           current: 20,
           previous: null,
-          target: 'Less than 40.',
+          target: 'Less than 10.',
           trend: trend(weekLabels(43, 61), [32, 0, 1, 3, 4, 2, 4, 14, 20, 21, 3, 13, 8, 8, 20, 27, 14, 17, 20]),
         },
       ],
