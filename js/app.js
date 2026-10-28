@@ -244,7 +244,11 @@
     // trendChartSVG: every bar gets a fixed ~78px lane (wide enough for a
     // full "13 May" label without rotating it) once there are enough bars
     // that squeezing them into a fixed width would hide most of the dates.
-    var wide = n > 8;
+    // opts.fullWidth opts out of this and always stretches to fill the
+    // container instead (Kenny feedback: Patient Claiming's charts should
+    // use the full available width rather than capping out and leaving a
+    // gap once they pass 8 bars).
+    var wide = n > 8 && !opts.fullWidth;
     var padL = 40, padR = 20, padT = 26, padB = 44;
     var H = 230;
     var innerH = H - padT - padB;
@@ -912,8 +916,8 @@
         // report every week, so it's already past the point (more than
         // 8 bars) where squeezing it into half a row would hide the dates.
         (pcHistory.length > 1 ?
-          '<h3 class="chart-title">Total patients over time</h3>' + barChartSVG({ labels: histLabels, values: pcHistory.map(function (h) { return h.current; }) }, { barClassFor: allAtRisk }) +
-          '<h3 class="chart-title" style="margin-top:18px">Total rebate amount over time</h3>' + barChartSVG({ labels: histLabels, values: pcHistory.map(function (h) { return h.currentAmount; }) }, { formatValue: moneyCompact, barClassFor: allAtRisk })
+          '<h3 class="chart-title">Total patients over time</h3>' + barChartSVG({ labels: histLabels, values: pcHistory.map(function (h) { return h.current; }) }, { barClassFor: allAtRisk, fullWidth: true }) +
+          '<h3 class="chart-title" style="margin-top:18px">Total rebate amount over time</h3>' + barChartSVG({ labels: histLabels, values: pcHistory.map(function (h) { return h.currentAmount; }) }, { formatValue: moneyCompact, barClassFor: allAtRisk, fullWidth: true })
           : '') +
         (pc.note ? '<p class="foot-note">' + esc(pc.note) + '</p>' : '') +
         histSh.closeTag;
@@ -936,6 +940,7 @@
           barChartSVG({ labels: deltaLabels, values: deltas.map(Math.abs) }, {
             formatValue: function (v, i) { return signedNum(deltas[i]); },
             barClassFor: function (v, i) { return deltas[i] > 0 ? 'atrisk' : deltas[i] < 0 ? 'good' : 'average'; },
+            fullWidth: true,
           });
       } else {
         html += '<p class="tracker-desc">No comparison available yet — this is the first report Patient Claiming was tracked in.</p>';

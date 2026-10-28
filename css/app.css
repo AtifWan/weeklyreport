@@ -190,7 +190,12 @@
 .tcard-arrow.flat { color: var(--ink-faint); }
 
 /* ---------- full tracker card (Debt & Payment, Follow-up queues) ---------- */
-.trackers { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 16px; margin-bottom: 8px; }
+/* margin-top matters specifically where a .trackers grid follows a
+   .panel directly (Patient Claiming, then the rest of Action Queues)
+   with no .section-head in between to supply its own top spacing —
+   .panel itself has no margin of its own, so without this the two sit
+   flush against each other. */
+.trackers { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 16px; margin-top: 20px; margin-bottom: 8px; }
 /* Trackers with a full trend chart (Follow-Up Queues, HotDoc NUAs) get the
    full row width instead of sharing it two-up — the chart underneath
    needs the room to show every point's date and value without scrolling. */
@@ -417,7 +422,15 @@
 .person-flag { display: flex; gap: 6px; align-items: flex-start; font-size: 12px; color: var(--tl-bad); margin-top: 6px; }
 
 /* ---------- bar chart (Document Audit, Patient Claiming trends) ---------- */
-.barchart { width: 100%; height: auto; display: block; min-height: 260px; }
+.barchart { width: 100%; height: auto; display: block; }
+/* A "wide" (horizontally-scrolling) chart sets its own explicit pixel
+   width inline and relies on the SVG's intrinsic viewBox ratio for
+   height — no CSS ratio needed there. A chart that instead stretches to
+   fill its container (barChartSVG's default, or opts.fullWidth) has no
+   intrinsic sizing to fall back on, so without an explicit ratio here
+   its height collapses to near-zero on a narrow screen; 1000:230 is
+   that mode's own fixed viewBox ratio. */
+.chartbox:not(.chartbox-scroll) > .barchart { aspect-ratio: 1000 / 230; }
 .barchart .bc-bar { fill: var(--accent); }
 /* Status-coloured bars (Kenny feedback, Category 6: convey how critical
    the backlog is) — e.g. every bar red for a chart that's inherently a
