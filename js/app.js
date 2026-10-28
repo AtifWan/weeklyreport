@@ -936,8 +936,7 @@
           barChartSVG({ labels: deltaLabels, values: deltas.map(Math.abs) }, {
             formatValue: function (v, i) { return signedNum(deltas[i]); },
             barClassFor: function (v, i) { return deltas[i] > 0 ? 'atrisk' : deltas[i] < 0 ? 'good' : 'average'; },
-          }) +
-          '<p class="foot-note">Shown as a total only — the per-clinic breakdown doesn’t reliably update week to week in the source report, so a per-clinic weekly change isn’t meaningful yet.</p>';
+          });
       } else {
         html += '<p class="tracker-desc">No comparison available yet — this is the first report Patient Claiming was tracked in.</p>';
       }
@@ -972,7 +971,7 @@
     }
     html += '</div>' + atsh.closeTag;
 
-    var hsh = sectionHead('HotDoc NUAs', { right: f.hotdocCommentary ? '<span class="sh-note">' + esc(f.hotdocCommentary) + '</span>' : '' });
+    var hsh = sectionHead('HotDoc NUAs');
     html += hsh.openTag + '<div class="trackers trackers-charts">';
     html += f.hotdocNuas
       .filter(function (t) { return !t.olderReportOnly; })
