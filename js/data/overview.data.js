@@ -171,19 +171,7 @@
     return sections;
   }
 
-  function reportMeta(reportId) {
-    var reg = D.reportsRegistry.byNumber[reportId];
-    var followup = D.followup && D.followup[reportId];
-    return {
-      number: reportId,
-      label: reg.label,
-      dateLabel: reg.dateLabel,
-      hotdocCommentary: followup ? followup.hotdocCommentary : null,
-    };
-  }
-
   D.overview = {
     buildSections: buildSections,
-    reportMeta: reportMeta,
   };
 })();

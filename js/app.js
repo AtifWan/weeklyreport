@@ -450,7 +450,6 @@
 
   function renderOverview() {
     var root = document.getElementById('view-overview');
-    var meta = D.overview.reportMeta(state.reportId);
     var sections = D.overview.buildSections(state.reportId);
     var reviewsData = D.reviews[state.reportId];
 
@@ -470,13 +469,6 @@
       html += '<div class="section-head"><h2>' + sectionIcon('reviews') + 'Google Reviews</h2>' +
         '<button class="section-link" data-goto="reviews">View detail →</button></div>' +
         '<div class="review-clinics">' + reviewsData.clinics.map(clinicReviewCardHtml).join('') + '</div>';
-    }
-
-    // Kenny feedback, Category 3: the report-number/date label repeated
-    // the page's own former title (now removed) — only the per-week
-    // commentary, when there is one, is still worth a line here.
-    if (meta.hotdocCommentary) {
-      html += '<div class="report-meta"><span>' + esc(meta.hotdocCommentary) + '</span></div>';
     }
 
     // The "main" row keeps the fixed reading order the source report
@@ -787,7 +779,7 @@
       root.innerHTML = '<div class="empty-state"><b>No Debt & Payment Processing data in this report.</b></div>';
       return;
     }
-    var html = '<div class="report-meta"><b>' + esc(debt.asOf) + '</b>' + (debt.note ? '<span>' + esc(debt.note) + '</span>' : '') + '</div>';
+    var html = '<div class="report-meta"><b>' + esc(debt.asOf) + '</b></div>';
     html += filterBarHtml('debt');
     html += debt.groups
       .map(function (g) {
