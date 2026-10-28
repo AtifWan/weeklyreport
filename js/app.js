@@ -64,6 +64,19 @@
     return '$' + Math.round(n).toLocaleString('en-AU');
   }
 
+  // Signed dollar amount for a week-over-week change (Kenny feedback,
+  // Category 6: "Last 7 days") — "+$413.20"/"-$413.20" rather than
+  // money()'s "$-413.20" for a negative value.
+  function moneySigned(n) {
+    if (typeof n !== 'number') return '—';
+    return (n > 0 ? '+' : n < 0 ? '-' : '') + money(Math.abs(n));
+  }
+
+  function signedNum(n) {
+    if (typeof n !== 'number') return '—';
+    return (n > 0 ? '+' : '') + n;
+  }
+
   function statusWord(status) {
     return { good: 'Good', average: 'Average', atrisk: 'At risk' }[status] || 'Not scored';
   }
@@ -232,9 +245,14 @@
         var y = padT + innerH - h;
         var cx = x + barW / 2;
         var short = shortDate(labels[i]);
-        var display = formatValue(v);
+        var display = formatValue(v, i);
+        // Optional per-bar status colour (Kenny feedback, Category 6:
+        // "make graphs convey how critical the problem is") — e.g. every
+        // bar in red for a chart that's inherently a backlog, or red/good
+        // per bar for a week-over-week change chart.
+        var barClass = opts.barClassFor ? ' ' + opts.barClassFor(v, i) : '';
         return (
-          '<rect class="bc-bar" data-tip="' + esc(labels[i]) + ': ' + esc(display) + '" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + h.toFixed(1) + '"/>' +
+          '<rect class="bc-bar' + barClass + '" data-tip="' + esc(labels[i]) + ': ' + esc(display) + '" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + h.toFixed(1) + '"/>' +
           '<text class="bc-val" x="' + cx.toFixed(1) + '" y="' + (y - 8).toFixed(1) + '" text-anchor="middle">' + esc(display) + '</text>' +
           '<text class="bc-x" x="' + cx.toFixed(1) + '" y="' + labelY.toFixed(1) + '" text-anchor="middle">' + esc(short) + '</text>'
         );
@@ -717,6 +735,48 @@
     return sh.openTag + '<div class="clinic-group" id="tr-' + folder.id + '">' + tiles + '</div>' + sh.closeTag;
   }
 
+  // Kenny feedback, Category 6: "Crace" and "Crace4Kids" are one practice
+  // in reality — the source system (YGP Apps) just hasn't been fixed to
+  // stop splitting them yet. Merged for display only (summed, rounded to
+  // the cent); the underlying per-report transcription is left exactly
+  // as printed, in case the eventual source fix needs comparing against it.
+  function mergeCraceClinics(clinics) {
+    var merged = [];
+    var crace = null;
+    clinics.forEach(function (c) {
+      if (c.clinic === 'Crace' || c.clinic === 'Crace4Kids') {
+        crace = crace || { clinic: 'Crace', patients: 0, amount: 0 };
+        crace.patients += c.patients;
+        crace.amount = Math.round((crace.amount + c.amount) * 100) / 100;
+      } else {
+        merged.push(c);
+      }
+    });
+    if (crace) merged.unshift(crace);
+    return merged;
+  }
+
+  // Every loaded report up to and including upToReportId that has
+  // Patient Claiming data, oldest first — stops at the first report
+  // without it, so this never reaches back past when Patient Claiming
+  // started being tracked at all (Report #52). Used for both the
+  // "Historic patient claiming" full-history charts and the "Last 7
+  // days" week-over-week comparison (Kenny feedback, Category 6) — both
+  // built purely from numbers already transcribed from real reports,
+  // never guessed at.
+  function patientClaimingHistory(upToReportId) {
+    var regs = REG.reports
+      .filter(function (r) { return r.hasData && r.number <= upToReportId; })
+      .sort(function (a, b) { return a.number - b.number; });
+    var out = [];
+    for (var i = regs.length - 1; i >= 0; i--) {
+      var pc = D.followup[regs[i].number] && D.followup[regs[i].number].patientClaiming;
+      if (!pc) break;
+      out.unshift({ reportId: regs[i].number, dateLabel: regs[i].dateLabel, current: pc.current, currentAmount: pc.currentAmount });
+    }
+    return out;
+  }
+
   function renderFollowup() {
     var root = document.getElementById('view-followup');
     var f = D.followup[state.reportId];
@@ -742,27 +802,71 @@
 
     var pc = f.patientClaiming;
     if (pc) {
-      var pcsh = sectionHead(pc.label, { right: '<span class="sh-note">' + esc(pc.subtitle) + '</span>' });
-      html += pcsh.openTag + '<div class="panel" id="tr-patient-claiming" data-search="patient claiming">' +
+      var pcHistory = patientClaimingHistory(state.reportId);
+      var pcPrev = pcHistory.length > 1 ? pcHistory[pcHistory.length - 2] : null;
+      var mergedClinics = mergeCraceClinics(pc.clinics);
+      var histLabels = pcHistory.map(function (h) { return 'Report #' + h.reportId + ' (' + h.dateLabel + ')'; });
+      var allAtRisk = function () { return 'atrisk'; };
+
+      // Kenny feedback, Category 6: split into "Historic patient
+      // claiming" (the cumulative backlog, as before) and "Last 7 days"
+      // (what changed since the previous report) — two collapsibles
+      // under one plain, non-collapsing heading that still identifies
+      // the tracker and carries its search target/anchor.
+      html += '<div class="section-head"><h2>' + esc(pc.label) + '</h2><span class="sh-note">' + esc(pc.subtitle) + '</span></div>' +
+        '<div class="panel" id="tr-patient-claiming" data-search="patient claiming">';
+
+      var histSh = sectionHead('Historic patient claiming');
+      html += histSh.openTag +
         '<div class="tcards" style="margin-bottom:16px">' +
         '<div class="tcard"><div class="tcard-label">Total patients</div><div class="tcard-val"><span class="v">' + pc.current + '</span></div></div>' +
         '<div class="tcard"><div class="tcard-label">Unreceived rebates</div><div class="tcard-val"><span class="v">' + money(pc.currentAmount) + '</span></div></div>' +
         '</div>' +
         '<div class="rtable-wrap" style="max-height:none"><table class="rtable"><thead><tr><th>Practice</th><th class="r">Patients</th><th class="r">Amount</th></tr></thead><tbody>' +
-        pc.clinics.map(function (c) {
+        mergedClinics.map(function (c) {
           return '<tr><td class="strong">' + esc(c.clinic) + '</td><td class="r num">' + c.patients + '</td><td class="r num">' + money(c.amount) + '</td></tr>';
         }).join('') +
         '</tbody></table></div>' +
-        // Report #53 is missing this pair of 4-report trend charts
-        // entirely (its own deck only has the table above) — trend4 is
-        // optional, and its section is simply skipped when absent rather
-        // than rendering charts with no data.
-        (pc.trend4 ? '<div class="grid2">' +
-          '<div><h3 class="chart-title">Total patients (last 4 reports)</h3>' + barChartSVG({ labels: pc.trend4.labels, values: pc.trend4.patients }, { width: 460 }) + '</div>' +
-          '<div><h3 class="chart-title">Total rebate amount (last 4 reports)</h3>' + barChartSVG({ labels: pc.trend4.labels, values: pc.trend4.amounts }, { width: 460, formatValue: moneyCompact }) + '</div>' +
-          '</div>' : '') +
+        '<p class="foot-note">Crace and Crace4Kids are combined into one "Crace" row above — the source system (YGP Apps) still splits them; a fix is being raised there separately.</p>' +
+        // The backlog is inherently a problem area (every week scores
+        // "At risk" — see overview.data.js), so both charts are drawn in
+        // red throughout rather than only past some threshold. Stacked
+        // full-width rather than side by side: this series grows by one
+        // report every week, so it's already past the point (more than
+        // 8 bars) where squeezing it into half a row would hide the dates.
+        (pcHistory.length > 1 ?
+          '<h3 class="chart-title">Total patients over time</h3>' + barChartSVG({ labels: histLabels, values: pcHistory.map(function (h) { return h.current; }) }, { barClassFor: allAtRisk }) +
+          '<h3 class="chart-title" style="margin-top:18px">Total rebate amount over time</h3>' + barChartSVG({ labels: histLabels, values: pcHistory.map(function (h) { return h.currentAmount; }) }, { formatValue: moneyCompact, barClassFor: allAtRisk })
+          : '') +
         (pc.note ? '<p class="foot-note">' + esc(pc.note) + '</p>' : '') +
-        '</div>' + pcsh.closeTag;
+        histSh.closeTag;
+
+      var weekSh = sectionHead('Last 7 days (since the previous report)');
+      html += weekSh.openTag;
+      if (pcPrev) {
+        var deltaPatients = pc.current - pcPrev.current;
+        var deltaAmount = Math.round((pc.currentAmount - pcPrev.currentAmount) * 100) / 100;
+        var patientsClass = deltaPatients > 0 ? 'atrisk' : deltaPatients < 0 ? 'good' : 'average';
+        var amountClass = deltaAmount > 0 ? 'atrisk' : deltaAmount < 0 ? 'good' : 'average';
+        var deltaLabels = pcHistory.slice(1).map(function (h) { return 'Report #' + h.reportId + ' (' + h.dateLabel + ')'; });
+        var deltas = pcHistory.slice(1).map(function (h, i) { return h.current - pcHistory[i].current; });
+        html +=
+          '<div class="tcards" style="margin-bottom:16px">' +
+          '<div class="tcard"><div class="tcard-label">New patients this week</div><div class="tcard-val"><span class="v ' + patientsClass + '">' + signedNum(deltaPatients) + '</span></div></div>' +
+          '<div class="tcard"><div class="tcard-label">Change in unreceived rebates</div><div class="tcard-val"><span class="v ' + amountClass + '">' + moneySigned(deltaAmount) + '</span></div></div>' +
+          '</div>' +
+          '<h3 class="chart-title">Weekly change in patients awaiting rebate</h3>' +
+          barChartSVG({ labels: deltaLabels, values: deltas.map(Math.abs) }, {
+            formatValue: function (v, i) { return signedNum(deltas[i]); },
+            barClassFor: function (v, i) { return deltas[i] > 0 ? 'atrisk' : deltas[i] < 0 ? 'good' : 'average'; },
+          }) +
+          '<p class="foot-note">Shown as a total only — the per-clinic breakdown doesn’t reliably update week to week in the source report, so a per-clinic weekly change isn’t meaningful yet.</p>';
+      } else {
+        html += '<p class="tracker-desc">No comparison available yet — this is the first report Patient Claiming was tracked in.</p>';
+      }
+      html += weekSh.closeTag;
+
+      html += '</div>';
     } else {
       html += '<div class="section-head"><h2>Patient Claiming</h2></div>' +
         '<div class="legacy-card">No Patient Claiming data in this report.</div>';

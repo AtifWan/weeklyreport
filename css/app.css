@@ -178,6 +178,12 @@
 .tcard-label { font-size: 12.5px; font-weight: 600; color: var(--ink-muted); text-transform: uppercase; letter-spacing: .03em; line-height: 1.3; }
 .tcard-val { display: flex; align-items: baseline; gap: 8px; }
 .tcard-val .v { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
+/* Week-over-week change stat cards (Kenny feedback, Category 6: "Last 7
+   days") — colour the number itself by whether the change makes the
+   backlog worse (red), better (green), or unchanged (neutral). */
+.tcard-val .v.atrisk { color: var(--tl-bad); }
+.tcard-val .v.average { color: var(--tl-avg); }
+.tcard-val .v.good { color: var(--tl-good); }
 .tcard-arrow { font-size: 12.5px; font-weight: 700; }
 .tcard-arrow.up { color: var(--tl-bad); }
 .tcard-arrow.down { color: var(--tl-good); }
@@ -385,6 +391,12 @@
 /* ---------- bar chart (Document Audit, Patient Claiming trends) ---------- */
 .barchart { width: 100%; height: auto; display: block; min-height: 260px; }
 .barchart .bc-bar { fill: var(--accent); }
+/* Status-coloured bars (Kenny feedback, Category 6: convey how critical
+   the backlog is) — e.g. every bar red for a chart that's inherently a
+   backlog, or red/green per bar on a week-over-week change chart. */
+.barchart .bc-bar.atrisk { fill: var(--tl-bad); }
+.barchart .bc-bar.average { fill: var(--tl-avg); }
+.barchart .bc-bar.good { fill: var(--tl-good); }
 .barchart .bc-val { fill: var(--ink-muted); font-size: 12px; font-weight: 700; }
 .barchart .bc-x { fill: var(--ink-muted); font-size: 12px; font-weight: 600; }
 .barchart .bc-axis { stroke: var(--hairline); stroke-width: 1; }
