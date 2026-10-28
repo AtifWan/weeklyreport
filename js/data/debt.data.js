@@ -43,13 +43,13 @@
   window.DASHBOARD_DATA.debt = {
     36: {
       available: false,
-      note: 'Report #36 (6th May 2026) predates this section entirely — Debt Management, Payment Processing & Remittance, Doctor Disbursement and Payment Discrepancies do not appear anywhere in that edition.',
+      note: null,
     },
 
     55: {
       available: true,
       asOf: 'Report #55 (16th September 2026)',
-      note: 'Debt Management, Payment Processing & Remittance, Doctor Disbursement and Payment Discrepancies are a newer addition to this report — they do not appear in editions before Report #37 (13th May 2026); Report #36 (6th May 2026) has none of this section.',
+      note: null,
       groups: [
         {
           id: 'debt-management',
@@ -210,33 +210,33 @@
 
     38: {
       available: false,
-      note: 'Report #38 (19th May 2026) drops Debt Management, Payment Processing & Remittance, Doctor Disbursement and Payment Discrepancies entirely — the same as Report #36. It’s still absent the following week in Report #39, and stays absent through Reports #41-#43 (Report #40 in between isn’t loaded in this build). It resumes in Report #44.',
+      note: null,
     },
 
     39: {
       available: false,
-      note: 'Report #39 (26th May 2026) also drops Debt Management, Payment Processing & Remittance, Doctor Disbursement and Payment Discrepancies entirely, continuing the gap that started the week before in Report #38. Report #40 (3rd June 2026) isn’t loaded in this build, so whether the section returns for one week in between is unconfirmed; it’s still absent by Reports #41-#43, and resumes in Report #44.',
+      note: null,
     },
 
     41: {
       available: false,
-      note: 'Report #41 (10th June 2026) drops Debt Management, Payment Processing & Remittance, Doctor Disbursement and Payment Discrepancies entirely, the same as Report #39 two editions earlier (Report #40 in between isn’t loaded in this build) — and stays dropped through Reports #42 and #43 too. It resumes in Report #44.',
+      note: null,
     },
 
     42: {
       available: false,
-      note: 'Report #42 (17th June 2026) also drops Debt Management, Payment Processing & Remittance, Doctor Disbursement and Payment Discrepancies entirely, continuing the gap that’s been open since at least Report #39 — alongside Reports #41 and #43. It resumes in Report #44.',
+      note: null,
     },
 
     43: {
       available: false,
-      note: 'Report #43 (23rd June 2026) also drops Debt Management, Payment Processing & Remittance, Doctor Disbursement and Payment Discrepancies entirely, continuing the same gap — alongside Reports #41 and #42. It resumes the following week in Report #44.',
+      note: null,
     },
 
     44: {
       available: true,
       asOf: 'Report #44 (30th June 2026)',
-      note: 'Debt Management, Payment Processing & Remittance, Doctor Disbursement and Payment Discrepancies are a newer addition to this report — they do not appear in editions before Report #37 (13th May 2026); Report #36 (6th May 2026) has none of this section.',
+      note: null,
       // The earliest edition of this section in the loaded set: these
       // cards print no historical reference at all, just the current
       // traffic light — one narrower again than Report #45's own single
@@ -406,7 +406,7 @@
     45: {
       available: true,
       asOf: 'Report #45 (7th July 2026)',
-      note: 'Debt Management, Payment Processing & Remittance, Doctor Disbursement and Payment Discrepancies are a newer addition to this report — they do not appear in editions before Report #37 (13th May 2026); Report #36 (6th May 2026) has none of this section.',
+      note: null,
       // This edition uses an older, more elaborate template (extra
       // per-tracker breakdown charts not carried into this trend) and
       // its own cards print just a small "Last week" circle (this
@@ -584,7 +584,7 @@
     46: {
       available: true,
       asOf: 'Report #46 (14th July 2026)',
-      note: 'Debt Management, Payment Processing & Remittance, Doctor Disbursement and Payment Discrepancies are a newer addition to this report — they do not appear in editions before Report #37 (13th May 2026); Report #36 (6th May 2026) has none of this section.',
+      note: null,
       // This edition's own cards print a "2 weeks ago … Last week" strip
       // (2 historical icons + current) — one week narrower again than
       // Report #47's 3-icon strip, following the same growing-window
@@ -758,7 +758,7 @@
     47: {
       available: true,
       asOf: 'Report #47 (21st July 2026)',
-      note: 'Debt Management, Payment Processing & Remittance, Doctor Disbursement and Payment Discrepancies are a newer addition to this report — they do not appear in editions before Report #37 (13th May 2026); Report #36 (6th May 2026) has none of this section.',
+      note: null,
       // This edition's own cards print a "3 weeks ago … Last week" strip
       // (3 historical icons + the current one) rather than the 4-icon
       // strip Reports #48 onward use — one report earlier in this
@@ -928,7 +928,7 @@
     48: {
       available: true,
       asOf: 'Report #48 (28th July 2026)',
-      note: 'Debt Management, Payment Processing & Remittance, Doctor Disbursement and Payment Discrepancies are a newer addition to this report — they do not appear in editions before Report #37 (13th May 2026); Report #36 (6th May 2026) has none of this section.',
+      note: null,
       groups: [
         {
           id: 'debt-management',
@@ -1090,7 +1090,7 @@
     49: {
       available: true,
       asOf: 'Report #49 (4th August 2026)',
-      note: 'Debt Management, Payment Processing & Remittance, Doctor Disbursement and Payment Discrepancies are a newer addition to this report — they do not appear in editions before Report #37 (13th May 2026); Report #36 (6th May 2026) has none of this section.',
+      note: null,
       groups: [
         {
           id: 'debt-management',
@@ -1252,7 +1252,7 @@
     50: {
       available: true,
       asOf: 'Report #50 (11th August 2026)',
-      note: 'Debt Management, Payment Processing & Remittance, Doctor Disbursement and Payment Discrepancies are a newer addition to this report — they do not appear in editions before Report #37 (13th May 2026); Report #36 (6th May 2026) has none of this section.',
+      note: null,
       groups: [
         {
           id: 'debt-management',
@@ -1414,7 +1414,7 @@
     51: {
       available: true,
       asOf: 'Report #51 (18th August 2026)',
-      note: 'Debt Management, Payment Processing & Remittance, Doctor Disbursement and Payment Discrepancies are a newer addition to this report — they do not appear in editions before Report #37 (13th May 2026); Report #36 (6th May 2026) has none of this section.',
+      note: null,
       groups: [
         {
           id: 'debt-management',
@@ -1576,7 +1576,7 @@
     52: {
       available: true,
       asOf: 'Report #52 (25th August 2026)',
-      note: 'Debt Management, Payment Processing & Remittance, Doctor Disbursement and Payment Discrepancies are a newer addition to this report — they do not appear in editions before Report #37 (13th May 2026); Report #36 (6th May 2026) has none of this section.',
+      note: null,
       groups: [
         {
           id: 'debt-management',
@@ -1738,7 +1738,7 @@
     53: {
       available: true,
       asOf: 'Report #53 (1st September 2026)',
-      note: 'Debt Management, Payment Processing & Remittance, Doctor Disbursement and Payment Discrepancies are a newer addition to this report — they do not appear in editions before Report #37 (13th May 2026); Report #36 (6th May 2026) has none of this section.',
+      note: null,
       groups: [
         {
           id: 'debt-management',
@@ -1904,7 +1904,7 @@
     54: {
       available: true,
       asOf: 'Report #54 (8th September 2026)',
-      note: 'Debt Management, Payment Processing & Remittance, Doctor Disbursement and Payment Discrepancies are a newer addition to this report — they do not appear in editions before Report #37 (13th May 2026); Report #36 (6th May 2026) has none of this section.',
+      note: null,
       groups: [
         {
           id: 'debt-management',

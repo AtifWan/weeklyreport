@@ -639,13 +639,10 @@
     var root = document.getElementById('view-debt');
     var debt = D.debt[state.reportId];
     if (!debt || !debt.available) {
-      root.innerHTML =
-        '<div class="empty-state"><b>No Debt & Payment Processing data in this report.</b><br>' +
-        esc(debt ? debt.note : 'This section is a newer addition to the Practice Performance Dashboard.') +
-        '</div>';
+      root.innerHTML = '<div class="empty-state"><b>No Debt & Payment Processing data in this report.</b></div>';
       return;
     }
-    var html = '<div class="report-meta"><b>' + esc(debt.asOf) + '</b><span>' + esc(debt.note) + '</span></div>';
+    var html = '<div class="report-meta"><b>' + esc(debt.asOf) + '</b>' + (debt.note ? '<span>' + esc(debt.note) + '</span>' : '') + '</div>';
     html += filterBarHtml('debt', 'Search trackers…');
     html += debt.groups
       .map(function (g) {
@@ -722,7 +719,7 @@
         '</div>' + pcsh.closeTag;
     } else {
       html += '<div class="section-head"><h2>Patient Claiming</h2></div>' +
-        '<div class="legacy-card">Not present in this report — Patient Claiming is a newer addition to the Practice Performance Dashboard (see Debt &amp; Payment Processing for the same caveat).</div>';
+        '<div class="legacy-card">No Patient Claiming data in this report.</div>';
     }
 
     html += '<div class="trackers trackers-charts">' + pairedTrackerCardsHtml(restQueueTrackers) + '</div>';
@@ -733,13 +730,8 @@
     var atsh = sectionHead('At a Glance');
     html += atsh.openTag + '<div class="panel" id="tr-at-a-glance">';
     html += f.atAGlance
+      .filter(function (i) { return !i.olderReportOnly; })
       .map(function (i) {
-        if (i.olderReportOnly) {
-          return (
-            '<div class="brow brow-note" data-search="' + esc(i.label.toLowerCase()) + '"><div class="bl">' + esc(i.label) + ' <span class="legacy-pill">older reports only</span></div>' +
-            '<div class="bv">' + esc(i.note) + '</div></div>'
-          );
-        }
         return (
           '<div class="brow" data-search="' + esc(i.label.toLowerCase()) + '"><div class="bl"><span class="tl-dot ' + (i.status || 'none') + '" style="margin-right:8px"></span>' + esc(i.label) + '</div>' +
           '<div></div><div class="bv">' + i.value + '</div></div>'
@@ -749,23 +741,15 @@
     if (docAudit) {
       html += '<h3 class="chart-title" style="margin-top:22px">Document Audit</h3>' +
         '<p class="tracker-desc">Imported document volume, per report.</p>' +
-        barChartSVG(docAudit) +
-        (docAudit.note ? '<p class="foot-note">' + esc(docAudit.note) + '</p>' : '');
+        barChartSVG(docAudit);
     }
     html += '</div>' + atsh.closeTag;
 
     var hsh = sectionHead('HotDoc NUAs', { right: f.hotdocCommentary ? '<span class="sh-note">' + esc(f.hotdocCommentary) + '</span>' : '' });
     html += hsh.openTag + '<div class="trackers trackers-charts">';
     html += f.hotdocNuas
-      .map(function (t) {
-        if (t.olderReportOnly) {
-          return (
-            '<div class="tracker-card legacy-card" data-search="' + esc(t.label.toLowerCase()) + '"><h4 style="margin:0 0 6px;color:var(--ink)">' + esc(t.label) + ' <span class="legacy-pill">older reports only</span></h4>' +
-            '<p style="margin:0">' + esc(t.note) + '</p></div>'
-          );
-        }
-        return trackerCardHtml(t);
-      })
+      .filter(function (t) { return !t.olderReportOnly; })
+      .map(trackerCardHtml)
       .join('<div class="tr-divider"></div>');
     html += '</div>' + hsh.closeTag;
 
@@ -932,7 +916,7 @@
     var root = document.getElementById('view-staff');
     var s = D.staff[state.reportId];
     root.innerHTML =
-      '<div class="report-meta"><b>' + esc(s.asOf) + '</b><span>SLIDE Staff Onboarding, Induction &amp; Offboarding Tracker</span></div>' +
+      '<div class="report-meta"><b>' + esc(s.asOf) + '</b></div>' +
       '<div class="filters"><div class="fgrp inv"><span class="flbl">Search</span><div class="sinput">' +
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3-3"/></svg>' +
       '<input type="text" id="staff-search" placeholder="Search by name, role, department, coach…"></div></div>' +
@@ -1505,7 +1489,7 @@
 
     document.getElementById('print-cover-page').innerHTML =
       '<div class="pc-brand">YourGP</div>' +
-      '<h1 class="pc-title">Practice Performance Dashboard</h1>' +
+      '<h1 class="pc-title">Dashy Weekly</h1>' +
       '<div class="pc-report">' + esc(reg.label) + '</div>' +
       '<div class="pc-date">' + esc(reg.dateLabel) + '</div>' +
       '<div class="pc-summary">' +
@@ -1557,7 +1541,7 @@
 
     document.getElementById('print-short-page1').innerHTML =
       '<div class="pc-brand">YourGP</div>' +
-      '<h1 class="pc-title">Practice Performance Dashboard</h1>' +
+      '<h1 class="pc-title">Dashy Weekly</h1>' +
       '<div class="pc-report">' + esc(reg.label) + '</div>' +
       '<div class="pc-date">' + esc(reg.dateLabel) + '</div>' +
       '<div class="pc-summary">' +
@@ -1596,7 +1580,7 @@
     // annotations entirely, so the only way the address survives those
     // paths is if it's actually visible on the page.
     document.getElementById('print-short-page3').innerHTML =
-      '<p>For more information, visit the <a class="ps-dashboard-link" href="' + esc(DASHBOARD_URL) + '">Practice Performance Dashboard</a></p>' +
+      '<p>For more information, visit <a class="ps-dashboard-link" href="' + esc(DASHBOARD_URL) + '">Dashy Weekly</a></p>' +
       '<p class="ps-dashboard-url">' + esc(DASHBOARD_URL) + '</p>';
 
     document.body.classList.add('exporting', 'exporting-short');
@@ -1665,10 +1649,6 @@
       b.classList.toggle('on', on);
       if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
     });
-
-    var titles = PAGE_TITLES[pageId];
-    document.getElementById('page-title').textContent = titles[0];
-    document.getElementById('page-subtitle').textContent = titles[1];
 
     if (rendered[pageId] !== state.reportId) {
       RENDERERS[pageId]();

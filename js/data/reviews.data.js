@@ -29,7 +29,7 @@
           'R35 (29 Apr)', 'R36 (6 May)',
         ],
         values: [569, 699, 610, 717, 829, 882, 769, 840, 593, 747, 805, 756, 490, 680, 688, 598, 718],
-        note: "Imported document volume. This report's own chart actually plots every report since #1 (26th Aug 2025) — 36 points — but a handful of its bars use a colour-cycling legend that doesn't read back to a reliable left-to-right order, so this trend is limited to the last 17 reports (#20–#36) it could be transcribed accurately from.",
+        note: null,
       },
     },
 
@@ -56,7 +56,7 @@
           'R35 (29 Apr)', 'R36 (6 May)', 'R37 (13 May)', 'R38 (19 May)',
         ],
         values: [569, 699, 610, 717, 829, 882, 769, 840, 593, 747, 805, 756, 490, 680, 688, 598, 718, 596, 612],
-        note: 'Imported document volume. Older reports (e.g. Report #36) additionally break this down by upload method (Samantha Uploader / Email / Manual) — not carried into this trend in Phase 1.',
+        note: null,
       },
     },
 
@@ -80,7 +80,7 @@
           'R36 (6 May)', 'R37 (13 May)', 'R38 (19 May)', 'R39 (26 May)',
         ],
         values: [699, 610, 717, 829, 882, 769, 840, 593, 747, 805, 756, 490, 680, 688, 598, 718, 596, 612, 709],
-        note: 'Imported document volume. Older reports (e.g. Report #36) additionally break this down by upload method (Samantha Uploader / Email / Manual) — not carried into this trend in Phase 1.',
+        note: null,
       },
     },
 
@@ -109,7 +109,7 @@
           'R38 (19 May)', 'R39 (26 May)', 'R40 (3 Jun)', 'R41 (10 Jun)',
         ],
         values: [717, 829, 882, 769, 840, 593, 747, 805, 756, 490, 680, 688, 598, 718, 596, 612, 709, 617, 783],
-        note: 'Imported document volume. Older reports (e.g. Report #36) additionally break this down by upload method (Samantha Uploader / Email / Manual) — not carried into this trend in Phase 1.',
+        note: null,
       },
     },
 
@@ -141,7 +141,7 @@
           'R39 (26 May)', 'R40 (3 Jun)', 'R41 (10 Jun)', 'R42 (17 Jun)',
         ],
         values: [829, 882, 769, 840, 593, 747, 805, 756, 490, 680, 688, 598, 718, 596, 612, 709, 617, 783, 835],
-        note: 'Imported document volume. Older reports (e.g. Report #36) additionally break this down by upload method (Samantha Uploader / Email / Manual) — not carried into this trend in Phase 1.',
+        note: null,
       },
     },
 
@@ -171,7 +171,7 @@
           'R40 (3 Jun)', 'R41 (10 Jun)', 'R42 (17 Jun)', 'R43 (23 Jun)',
         ],
         values: [882, 769, 840, 593, 747, 805, 756, 490, 680, 688, 598, 718, 596, 612, 709, 617, 783, 835, 778],
-        note: 'Imported document volume. Older reports (e.g. Report #36) additionally break this down by upload method (Samantha Uploader / Email / Manual) — not carried into this trend in Phase 1.',
+        note: null,
       },
     },
 
@@ -203,7 +203,7 @@
           'R41 (10 Jun)', 'R42 (17 Jun)', 'R43 (23 Jun)', 'R44 (30 Jun)',
         ],
         values: [769, 840, 593, 747, 805, 756, 490, 680, 688, 598, 718, 596, 612, 709, 617, 783, 835, 778, 683],
-        note: 'Imported document volume. Older reports (e.g. Report #36) additionally break this down by upload method (Samantha Uploader / Email / Manual) — not carried into this trend in Phase 1.',
+        note: null,
       },
     },
 
@@ -227,7 +227,7 @@
           'R42 (17 Jun)', 'R43 (23 Jun)', 'R44 (30 Jun)', 'R45 (7 Jul)',
         ],
         values: [840, 593, 747, 805, 756, 490, 680, 688, 598, 718, 596, 612, 709, 617, 783, 835, 778, 683, 669],
-        note: 'Imported document volume. Older reports (e.g. Report #36) additionally break this down by upload method (Samantha Uploader / Email / Manual) — not carried into this trend in Phase 1.',
+        note: null,
       },
     },
 
@@ -250,7 +250,7 @@
           'R43 (23 Jun)', 'R44 (30 Jun)', 'R45 (7 Jul)', 'R46 (14 Jul)',
         ],
         values: [593, 747, 805, 756, 490, 680, 688, 598, 718, 596, 612, 709, 617, 783, 835, 778, 683, 669, 719],
-        note: 'Imported document volume. Older reports (e.g. Report #36) additionally break this down by upload method (Samantha Uploader / Email / Manual) — not carried into this trend in Phase 1.',
+        note: null,
       },
     },
 
@@ -279,7 +279,7 @@
           'R44 (30 Jun)', 'R45 (7 Jul)', 'R46 (14 Jul)', 'R47 (21 Jul)',
         ],
         values: [747, 805, 756, 490, 680, 688, 598, 718, 596, 612, 709, 617, 783, 835, 778, 683, 669, 719, 655],
-        note: 'Imported document volume. Older reports (e.g. Report #36) additionally break this down by upload method (Samantha Uploader / Email / Manual) — not carried into this trend in Phase 1.',
+        note: null,
       },
     },
 
@@ -311,7 +311,7 @@
           'R45 (7 Jul)', 'R46 (14 Jul)', 'R47 (21 Jul)', 'R48 (28 Jul)',
         ],
         values: [805, 756, 490, 680, 688, 598, 718, 596, 612, 709, 617, 783, 835, 778, 683, 669, 719, 655, 877],
-        note: 'Imported document volume. Older reports (e.g. Report #36) additionally break this down by upload method (Samantha Uploader / Email / Manual) — not carried into this trend in Phase 1.',
+        note: null,
       },
     },
 
@@ -344,7 +344,7 @@
           'R46 (14 Jul)', 'R47 (21 Jul)', 'R48 (28 Jul)', 'R49 (4 Aug)',
         ],
         values: [756, 490, 680, 688, 598, 718, 596, 612, 709, 617, 783, 835, 778, 683, 669, 719, 655, 877, 732],
-        note: 'Imported document volume. Older reports (e.g. Report #36) additionally break this down by upload method (Samantha Uploader / Email / Manual) — not carried into this trend in Phase 1.',
+        note: null,
       },
     },
 
@@ -368,7 +368,7 @@
           'R47 (21 Jul)', 'R48 (28 Jul)', 'R49 (4 Aug)', 'R50 (11 Aug)',
         ],
         values: [490, 680, 688, 598, 718, 596, 612, 709, 617, 783, 835, 778, 683, 669, 719, 655, 877, 732, 775],
-        note: 'Imported document volume. Older reports (e.g. Report #36) additionally break this down by upload method (Samantha Uploader / Email / Manual) — not carried into this trend in Phase 1.',
+        note: null,
       },
     },
 
@@ -393,7 +393,7 @@
           'R48 (28 Jul)', 'R49 (4 Aug)', 'R50 (11 Aug)', 'R51 (18 Aug)',
         ],
         values: [680, 688, 598, 718, 596, 612, 709, 617, 783, 835, 778, 683, 669, 719, 655, 877, 732, 775, 790],
-        note: 'Imported document volume. Older reports (e.g. Report #36) additionally break this down by upload method (Samantha Uploader / Email / Manual) — not carried into this trend in Phase 1.',
+        note: null,
       },
     },
 
@@ -430,7 +430,7 @@
           'R49 (4 Aug)', 'R50 (11 Aug)', 'R51 (18 Aug)', 'R52 (25 Aug)',
         ],
         values: [688, 598, 718, 596, 612, 709, 617, 783, 835, 778, 683, 669, 719, 655, 877, 732, 775, 790, 774],
-        note: 'Imported document volume. Older reports (e.g. Report #36) additionally break this down by upload method (Samantha Uploader / Email / Manual) — not carried into this trend in Phase 1.',
+        note: null,
       },
     },
 
@@ -464,7 +464,7 @@
           'R50 (11 Aug)', 'R51 (18 Aug)', 'R52 (25 Aug)', 'R53 (1 Sep)',
         ],
         values: [598, 718, 596, 612, 709, 617, 783, 835, 778, 683, 669, 719, 655, 877, 732, 775, 790, 774, 821],
-        note: 'Imported document volume. Older reports (e.g. Report #36) additionally break this down by upload method (Samantha Uploader / Email / Manual) — not carried into this trend in Phase 1.',
+        note: null,
       },
     },
 
@@ -489,7 +489,7 @@
           'R51 (18 Aug)', 'R52 (25 Aug)', 'R53 (1 Sep)', 'R54 (8 Sep)',
         ],
         values: [718, 596, 612, 709, 617, 783, 835, 778, 683, 669, 719, 655, 877, 732, 775, 790, 774, 821, 819],
-        note: 'Imported document volume. Older reports (e.g. Report #36) additionally break this down by upload method (Samantha Uploader / Email / Manual) — not carried into this trend in Phase 1.',
+        note: null,
       },
     },
 
@@ -521,7 +521,7 @@
         // one each. R55's own value (766) already matched independently
         // and needed no change.
         values: [596, 612, 709, 617, 783, 835, 778, 683, 669, 719, 655, 877, 732, 775, 790, 774, 821, 819, 766],
-        note: 'Imported document volume. Older reports (e.g. Report #36) additionally break this down by upload method (Samantha Uploader / Email / Manual) — not carried into this trend in Phase 1.',
+        note: null,
       },
     },
 
@@ -548,7 +548,7 @@
           'R53 (1 Sep)', 'R54 (8 Sep)', 'R55 (16 Sep)', 'R56 (22 Sep)',
         ],
         values: [612, 709, 617, 783, 835, 778, 683, 669, 719, 655, 877, 732, 775, 790, 774, 821, 819, 766, 783],
-        note: 'Imported document volume. Older reports (e.g. Report #36) additionally break this down by upload method (Samantha Uploader / Email / Manual) — not carried into this trend in Phase 1.',
+        note: null,
       },
     },
 
@@ -584,7 +584,7 @@
           'R53 (1 Sep)', 'R54 (8 Sep)', 'R55 (16 Sep)', 'R56 (22 Sep)', 'R57 (29 Sep)',
         ],
         values: [709, 617, 783, 835, 778, 683, 669, 719, 655, 877, 732, 775, 790, 774, 821, 819, 766, 783, 681],
-        note: 'Imported document volume. Older reports (e.g. Report #36) additionally break this down by upload method (Samantha Uploader / Email / Manual) — not carried into this trend in Phase 1.',
+        note: null,
       },
     },
 
@@ -610,7 +610,7 @@
           'R53 (1 Sep)', 'R54 (8 Sep)', 'R55 (16 Sep)', 'R56 (22 Sep)', 'R57 (29 Sep)', 'R58 (7 Oct)',
         ],
         values: [617, 783, 835, 778, 683, 669, 719, 655, 877, 732, 775, 790, 774, 821, 819, 766, 783, 681, 479],
-        note: 'Imported document volume. Older reports (e.g. Report #36) additionally break this down by upload method (Samantha Uploader / Email / Manual) — not carried into this trend in Phase 1.',
+        note: null,
       },
     },
 
@@ -641,7 +641,7 @@
           'R53 (1 Sep)', 'R54 (8 Sep)', 'R55 (16 Sep)', 'R56 (22 Sep)', 'R57 (29 Sep)', 'R58 (7 Oct)', 'R59 (14 Oct)',
         ],
         values: [783, 835, 778, 683, 669, 719, 655, 877, 732, 775, 790, 774, 821, 819, 766, 783, 681, 479, 628],
-        note: 'Imported document volume. Older reports (e.g. Report #36) additionally break this down by upload method (Samantha Uploader / Email / Manual) — not carried into this trend in Phase 1.',
+        note: null,
       },
     },
 
@@ -665,7 +665,7 @@
           'R53 (1 Sep)', 'R54 (8 Sep)', 'R55 (16 Sep)', 'R56 (22 Sep)', 'R57 (29 Sep)', 'R58 (7 Oct)', 'R59 (14 Oct)', 'R60 (20 Oct)',
         ],
         values: [835, 778, 683, 669, 719, 655, 877, 732, 775, 790, 774, 821, 819, 766, 783, 681, 479, 628, 579],
-        note: 'Imported document volume. Older reports (e.g. Report #36) additionally break this down by upload method (Samantha Uploader / Email / Manual) — not carried into this trend in Phase 1.',
+        note: null,
       },
     },
   };

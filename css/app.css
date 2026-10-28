@@ -536,12 +536,6 @@ button.cal-report .cal-daynum { font-weight: 700; }
   .trackers { grid-template-columns: 1fr; }
   .review-clinics { grid-template-columns: 1fr; }
   .review-feed { grid-template-columns: 1fr; }
-  /* The topbar's .spacer is only needed to push the report picker to the
-     right edge on desktop, where .tb-titles doesn't grow; at mobile width
-     .tb-titles itself becomes flex:1 (see the vendored stylesheet), so an
-     equally-growing .spacer would just steal half that space from the
-     page title and truncate it far more than necessary. */
-  .topbar .spacer { flex: 0 0 0; width: 0; }
   .report-picker-panel { right: 8px; left: 8px; width: auto; max-width: none; }
   .report-picker-btn #report-picker-label { max-width: 92px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .export-picker-panel { right: 8px; left: 8px; width: auto; max-width: none; }
@@ -700,7 +694,7 @@ button.cal-report .cal-daynum { font-weight: 700; }
      into #print-page-style (see exportReport() in js/app.js) rather than
      hardcoded here. */
   @page {
-    @top-left { content: "YourGP — Practice Performance Dashboard"; font-family: "Hanken Grotesk", Arial, sans-serif; font-size: 9.5px; font-weight: 800; letter-spacing: .03em; text-transform: uppercase; color: var(--accent-strong); }
+    @top-left { content: "YourGP — Dashy Weekly"; font-family: "Hanken Grotesk", Arial, sans-serif; font-size: 9.5px; font-weight: 800; letter-spacing: .03em; text-transform: uppercase; color: var(--accent-strong); }
   }
 
   /* Running footer — section name (left) + page N of M (right), one

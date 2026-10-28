@@ -2360,7 +2360,7 @@
         subtitle: 'Patients who have not received their rebates since 25th August 2025',
         current: 114,
         currentAmount: 10666.60,
-        note: 'Not present in editions before Report #37 — Report #36 has no Patient Claiming section.',
+        note: null,
         clinics: [
           { clinic: 'Crace', patients: 16, amount: 2196.10 },
           { clinic: 'Crace4Kids', patients: 40, amount: 3046.30 },
@@ -2530,7 +2530,7 @@
         // report's Patient Claiming section has — `trend4` is left out
         // entirely rather than guessed at (renderFollowup() treats it as
         // optional, see js/app.js).
-        note: 'Not present in editions before Report #37 — Report #36 has no Patient Claiming section.',
+        note: null,
         clinics: [
           { clinic: 'Crace', patients: 16, amount: 2196.10 },
           { clinic: 'Crace4Kids', patients: 40, amount: 3046.30 },
@@ -2697,7 +2697,7 @@
         subtitle: 'Patients who have not received their rebates since 25th August 2025',
         current: 118,
         currentAmount: 11122.90,
-        note: 'Not present in editions before Report #37 — Report #36 has no Patient Claiming section.',
+        note: null,
         clinics: [
           { clinic: 'Crace', patients: 17, amount: 2283.20 },
           { clinic: 'Crace4Kids', patients: 42, amount: 3254.90 },
@@ -2872,7 +2872,7 @@
         subtitle: 'Patients who have not received their rebates since 25th August 2025',
         current: 121,
         currentAmount: 11415.65,
-        note: 'Not present in editions before Report #37 — Report #36 has no Patient Claiming section.',
+        note: null,
         clinics: [
           { clinic: 'Crace', patients: 18, amount: 2328.25 },
           { clinic: 'Crace4Kids', patients: 44, amount: 3502.60 },
@@ -3049,7 +3049,7 @@
         subtitle: 'Patients who have not received their rebates since 25th August 2025',
         current: 121,
         currentAmount: 11415.65,
-        note: 'Not present in editions before Report #37 — Report #36 has no Patient Claiming section.',
+        note: null,
         clinics: [
           { clinic: 'Crace', patients: 18, amount: 2328.25 },
           { clinic: 'Crace4Kids', patients: 44, amount: 3502.60 },
@@ -3217,7 +3217,7 @@
         subtitle: 'Patients who have not received their rebates since 25th August 2025',
         current: 97,
         currentAmount: 9737.25,
-        note: 'Not present in editions before Report #37 — Report #36 has no Patient Claiming section.',
+        note: null,
         clinics: [
           { clinic: 'Crace', patients: 14, amount: 1897.60 },
           { clinic: 'Crace4Kids', patients: 38, amount: 3155.40 },
@@ -3385,7 +3385,7 @@
         subtitle: 'Patients who have not received their rebates since 25th August 2025',
         current: 99,
         currentAmount: 9984.95,
-        note: 'Not present in editions before Report #37 — Report #36 has no Patient Claiming section.',
+        note: null,
         clinics: [
           { clinic: 'Crace', patients: 15, amount: 2058.20 },
           { clinic: 'Crace4Kids', patients: 38, amount: 3155.40 },
@@ -3553,7 +3553,7 @@
         subtitle: 'Patients who have not received their rebates since 25th August 2025',
         current: 102,
         currentAmount: 10246.25,
-        note: 'Not present in editions before Report #37 — Report #36 has no Patient Claiming section. The per-clinic breakdown printed this week (15 + 38 + 34 + 12 = 99) does not sum to the headline total of 102 — a discrepancy in the source report itself, transcribed as printed.',
+        note: 'The per-clinic breakdown printed this week (15 + 38 + 34 + 12 = 99) does not sum to the headline total of 102 — a discrepancy in the source report itself, transcribed as printed.',
         clinics: [
           { clinic: 'Crace', patients: 15, amount: 2058.20 },
           { clinic: 'Crace4Kids', patients: 38, amount: 3155.40 },
@@ -3721,7 +3721,7 @@
         subtitle: 'Patients who have not received their rebates since 25th August 2025',
         current: 105,
         currentAmount: 10659.45,
-        note: 'Not present in editions before Report #37 — Report #36 has no Patient Claiming section. The per-clinic breakdown printed this week (15 + 38 + 34 + 12 = 99) does not sum to the headline total of 105 — the same discrepancy seen in the source report since at least Report #59, transcribed as printed.',
+        note: 'The per-clinic breakdown printed this week (15 + 38 + 34 + 12 = 99) does not sum to the headline total of 105 — the same discrepancy seen in the source report since at least Report #59, transcribed as printed.',
         clinics: [
           { clinic: 'Crace', patients: 15, amount: 2058.20 },
           { clinic: 'Crace4Kids', patients: 38, amount: 3155.40 },
