@@ -3984,12 +3984,7 @@
           // Kenny feedback, Category 5: real claim-level data from Best
           // Practice's own online-claiming screen, in its own column
           // order — not a screenshot embedded in the report. Transcribed
-          // from this report's own "Screenshot from BP" slide; Best
-          // Practice doesn't show patient names on this screen, only
-          // claim/provider/billing details, so there's no privacy
-          // concern carrying it across verbatim (contrast Held Billings
-          // and Uncompleted Appointments, whose own BP screens are
-          // per-patient and are deliberately NOT reproduced here).
+          // from this report's own "Screenshot from BP" slide.
           rawDataTable: {
             caption: "This week's claims (Best Practice online claiming)",
             columns: [
@@ -4024,6 +4019,29 @@
           description: 'There are 2 uncompleted appointments.',
           history: ['average', 'good', 'good', 'good', 'good', 'good', 'good', 'average'],
           trend: trend(weekLabels(43, 61), [0, 1, 1, 0, 0, 0, 1, 4, 0, 0, 1, 2, 0, 0, 0, 0, 0, 0, 2]),
+          // Real per-patient data from Best Practice's own "Uncompleted
+          // appointments" screen, transcribed from this report's own
+          // "Screenshot from BP" slide — added once the user explicitly
+          // confirmed including real patient names here. Two of the
+          // Notes cells run off the edge of the source screenshot itself
+          // (cut off there, not trimmed here) and are transcribed as far
+          // as visible.
+          rawDataTable: {
+            caption: "This week's uncompleted appointments (Best Practice)",
+            columns: [
+              { label: 'Patient' }, { label: 'Doctor' }, { label: 'Location' }, { label: 'Appointment date' },
+              { label: 'Appointment time' }, { label: 'Type' }, { label: 'Status' }, { label: 'Notes' },
+            ],
+            rows: [
+              ['Lieutenant Colonel Daniel Gifedder', 'Dr S. Ranasinghe', 'Crace4Kids', '27/10/2026', '10:50 am', 'Express Grey', 'At billing', "[C] Care plan review DVA / Worker's comp update"],
+              ['Miss Mercy Canning', 'Dr V. Thorn', 'Crace4Kids', '27/10/2026', '2:10 pm', 'telePHONE (no PG/1)', 'At billing', '[C]'],
+              ['Mrs Joan Ward', 'Dr J. Kelly', 'Crace', '27/10/2026', '3:30 pm', 'Nursing home (RACF)', 'At billing', ''],
+              ['Ms Catherine Chadwick', 'Dr M. Deery', 'Denman', '27/10/2026', '3:40 pm', 'telePHONE (no PG/1)', 'With doctor', '[C] [HD$] HD: Telehealth (Phone Consult) - Standard Card ston…'],
+              ['Dr Marissa Lewis', 'Dr M. Deery', 'Denman', '27/10/2026', '4:20 pm', 'telePHONE (no PG/1)', 'With doctor', '[C] [HD$] HD: Telehealth (Phone Consult) - StandardCard store…'],
+              ['Marcelis Avery', 'Dr Libby Goodchild', 'Garema Place Surgery', '20/08/2026', '12:30 PM', 'Long appt.', 'At billing', 'DOB, triage 2r VZ'],
+              ['Kanika Kakkad', 'Dr Felicity Donaghy', 'Garema Place Surgery', '19/08/2026', '12:00 PM', 'Standard appt.', 'At billing', 'Dob triage 2hr LM f/u'],
+            ],
+          },
         },
         {
           id: 'held-billings',
@@ -4038,6 +4056,29 @@
           trendSecondary: {
             name: 'Held billings older than 14 days',
             values: [0, 0, 0, null, 2, 1, null, 1, 1, 0, 1, 1, 3, 0, 0, 0, 3, 3, 1],
+          },
+          // Real per-patient data from Best Practice's own "Held
+          // accounts" screen, transcribed from this report's own
+          // "Screenshot from BP" slide — added once the user explicitly
+          // confirmed including real patient names here (held back
+          // initially; see Category 5's commit history).
+          rawDataTable: {
+            caption: "This week's held accounts (Best Practice)",
+            columns: [
+              { label: 'Date' }, { label: 'Invoice No' }, { label: 'Patient' }, { label: 'Provider' }, { label: 'Total', num: true },
+            ],
+            rows: [
+              ['19/10/2026', '1622280', 'Mrs Colleen Irvine', 'Dr Reiham Ibrahim', '$590.00'],
+              ['20/10/2026', '1623053', 'Fiona Wholohan', 'Dr Ian Chan', '$0.00'],
+              ['20/10/2026', '1623440', 'Mr Stephen Batger', 'Dr Tom Wigglesworth', '$253.20'],
+              ['21/10/2026', '1623663', 'Mr Lachlan Buchanan', 'Dr John Pyae', '$1.00'],
+              ['21/10/2026', '1623846', 'Mrs Adrienne Robertson', 'Dr Reiham Ibrahim', '$425.00'],
+              ['22/10/2026', '1624082', 'Ms Natasha Robinson', 'Dr Reiham Ibrahim', '$1.00'],
+              ['23/10/2026', '1624768', 'Ms Allison Kennedy', 'Dr James Manley', '$113.00'],
+              ['23/10/2026', '1625169', 'Mrs Mildred McKeough', 'Dr Reiham Ibrahim', '$1.00'],
+              ['23/10/2026', '1625202', 'Ms Paulette Leo', 'Dr Reiham Ibrahim', '$1.00'],
+              ['12/10/2026', '470326', 'Lesley King', 'Dr Felicity Donaghy', '$67.45'],
+            ],
           },
         },
         {
