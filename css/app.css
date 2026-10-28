@@ -490,7 +490,12 @@
 .result-meta.filters-empty { text-align: center; padding: 18px; background: var(--surface-sunk); border-radius: var(--radius-sm); }
 
 /* ---------- report picker (topbar calendar) ---------- */
-.report-picker { position: relative; }
+/* The search box stops growing at its own max-width (see .gs-wrap), so
+   on a wide screen there's leftover space in the topbar past it —
+   margin-left:auto here claims that space, pushing the report picker
+   and PDF button to the actual right edge instead of sitting wherever
+   the search box happens to end. */
+.report-picker { position: relative; margin-left: auto; }
 .report-picker-btn {
   display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--hairline-strong);
   background: var(--surface); color: var(--ink); font-size: 13.5px; font-weight: 600;
