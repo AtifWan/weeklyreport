@@ -1072,8 +1072,8 @@
   function clinicReviewCardHtml(c) {
     return (
       '<div class="clinic-review-card" data-search="' + esc(c.name.toLowerCase()) + '"><h3>' + esc(c.name) + '</h3><div class="cr-addr">' + esc(c.address) + '</div>' +
-      '<div class="cr-rating"><span class="num">' + c.rating + '</span>' + stars(c.rating) + '<span class="cr-count">' + c.reviewCount.toLocaleString() + ' reviews</span></div>' +
-      '<div class="cr-rolling"><div class="cr-rolling-badge">Average from our last 20 reviews <b>' + c.rolling20Avg + '</b></div>' +
+      '<div class="cr-rating"><span class="num">' + c.rolling20Avg + '</span>' + stars(c.rolling20Avg) + '<span class="cr-count">' + c.reviewCount.toLocaleString() + ' reviews</span></div>' +
+      '<div class="cr-rolling"><div class="cr-rolling-badge">Current Google rating <b>' + c.rating + '</b></div>' +
       '<span class="cr-trend-arrow ' + c.trend + '" data-tip="Rolling average vs. the previous 20 reviews: ' + esc(trendWord(c.trend)) + '">' +
       '<span class="cr-arrow-glyph">' + { increased: '▲', decreased: '▼', unchanged: '↔' }[c.trend] + '</span>' +
       '<span class="cr-arrow-word">' + esc(trendWord(c.trend)) + '</span></span></div>' +
