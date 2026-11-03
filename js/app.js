@@ -682,6 +682,93 @@
     wireReactionBars(root);
   }
 
+  // Kenny feedback, Category 2026-11: location filtering. The three
+  // practices (Crace, Denman, Lyneham) plus Garema Place Surgery — merged
+  // the same way Patient Claiming already merges "Crace4Kids" into
+  // "Crace" (Category 6). Abhi's source names Garema rows just "Garema"
+  // (per Kenny), but the fuller "Garema Place Surgery" already appears
+  // elsewhere (Reviews, Report #61's own raw-data tables) — both
+  // normalize to the same "Garema" bucket.
+  var PRACTICE_NAMES = ['Crace', 'Denman', 'Lyneham'];
+
+  function normalizeLocation(raw) {
+    if (raw == null) return null;
+    var s = String(raw).trim();
+    if (!s) return null;
+    if (s === 'Crace4Kids' || s === 'Crace for Kids') return 'Crace';
+    if (s === 'Garema Place Surgery') return 'Garema';
+    return s;
+  }
+
+  // Whether a set of (already-normalized) row locations supports the
+  // full "All/Crace/Denman/Lyneham/Garema" filter (Kenny's Case 1 — every
+  // row actually names its practice), the narrower "All/YourGP/Garema"
+  // filter (Case 2 — the three practices can't be told apart, but Garema
+  // rows are flagged), or no filter at all — so a tracker only ever gets
+  // this control once its own data actually supports it.
+  function locationFilterKind(locs) {
+    var hasPractice = locs.filter(function (l) { return l && PRACTICE_NAMES.indexOf(l) !== -1; }).length > 0;
+    var hasGarema = locs.filter(function (l) { return l === 'Garema'; }).length > 0;
+    if (hasPractice) return 'four';
+    if (hasGarema) return 'two';
+    return null;
+  }
+
+  function locationFilterBarHtml(kind) {
+    var opts = kind === 'four'
+      ? [['all', 'All'], ['crace', 'Crace'], ['denman', 'Denman'], ['lyneham', 'Lyneham'], ['garema', 'Garema']]
+      : [['all', 'All'], ['yourgp', 'YourGP'], ['garema', 'Garema']];
+    return '<div class="loc-filter" data-kind="' + kind + '">' +
+      opts.map(function (o, i) {
+        return '<button type="button" class="loc-filter-btn' + (i === 0 ? ' active' : '') + '" data-loc="' + o[0] + '">' + o[1] + '</button>';
+      }).join('') +
+      '</div>';
+  }
+
+  function locAttr(loc) {
+    if (!loc) return '';
+    return loc === 'Garema' ? 'garema' : loc.toLowerCase();
+  }
+
+  // Wires every .loc-filter on the page (same once-only pattern as
+  // wireReactionBars) to show/hide whichever rows or clinic tiles sit
+  // inside its enclosing .loc-filter-scope and carry a matching
+  // data-loc. "yourgp" matches anything that isn't Garema, including
+  // rows with no recognisable location at all.
+  //
+  // Raw-data-table rows are only ever touched by this filter, so their
+  // visibility is set directly. .clinic-tile elements are also candidates
+  // in the page's own status/search filter (wireFilters) — setting
+  // .hidden on them here would fight with that, so this only records the
+  // match on data-locMatch and asks the page to re-run its own filter
+  // (passed in as `reapply`), which reads that attribute too.
+  function wireLocationFilters(root, reapply) {
+    root.querySelectorAll('.loc-filter-scope').forEach(function (scope) {
+      var bar = scope.querySelector('.loc-filter');
+      if (!bar || bar.dataset.wired) return;
+      bar.dataset.wired = '1';
+      var items = scope.querySelectorAll('tr[data-loc], .clinic-tile[data-loc]');
+      bar.querySelectorAll('.loc-filter-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          bar.querySelectorAll('.loc-filter-btn').forEach(function (b) { b.classList.toggle('active', b === btn); });
+          var sel = btn.dataset.loc;
+          var touchedShared = false;
+          items.forEach(function (el) {
+            var loc = el.dataset.loc;
+            var show = sel === 'all' || loc === sel || (sel === 'yourgp' && loc !== 'garema');
+            if (el.tagName === 'TR') {
+              el.hidden = !show;
+            } else {
+              el.dataset.locMatch = show ? '1' : '0';
+              touchedShared = true;
+            }
+          });
+          if (touchedShared && reapply) reapply();
+        });
+      });
+    });
+  }
+
   // Kenny feedback, Category 5: a collapsible "Detailed data" dropdown
   // under every tracker, opening the full raw weekly data behind its
   // chart — built entirely from numbers already in the chart itself
@@ -720,17 +807,25 @@
 
     var rawTable = '';
     if (t.rawDataTable) {
+      var locColIdx = -1;
+      t.rawDataTable.columns.forEach(function (c, i) { if (c.label.toLowerCase() === 'location') locColIdx = i; });
+      var rowLocs = locColIdx === -1 ? [] : t.rawDataTable.rows.map(function (row) { return normalizeLocation(row[locColIdx]); });
+      var locKind = locColIdx === -1 ? null : locationFilterKind(rowLocs);
+
       rawTable =
+        (locKind ? '<div class="loc-filter-scope">' + locationFilterBarHtml(locKind) : '') +
         '<h5 class="dd-subhead">' + esc(t.rawDataTable.caption) + '</h5>' +
         '<div class="rtable-wrap"><table class="rtable rtable-dense"><thead><tr>' +
         t.rawDataTable.columns.map(function (c) { return '<th' + (c.num ? ' class="r"' : '') + '>' + esc(c.label) + '</th>'; }).join('') +
         '</tr></thead><tbody>' +
-        t.rawDataTable.rows.map(function (row) {
-          return '<tr>' + row.map(function (cell, i) {
+        t.rawDataTable.rows.map(function (row, ri) {
+          var dataLoc = locKind ? ' data-loc="' + locAttr(rowLocs[ri]) + '"' : '';
+          return '<tr' + dataLoc + '>' + row.map(function (cell, i) {
             return '<td' + (t.rawDataTable.columns[i].num ? ' class="r num"' : '') + '>' + esc(cell) + '</td>';
           }).join('') + '</tr>';
         }).join('') +
-        '</tbody></table></div>';
+        '</tbody></table></div>' +
+        (locKind ? '</div>' : '');
     }
 
     if (!weeklyTable && !rawTable) return '';
@@ -794,6 +889,7 @@
     root.innerHTML = html;
     wireCollapsibles(root);
     pageSearchHandlers.debt = wireFilters(root, 'debt', '.tracker-card');
+    wireLocationFilters(root, pageSearchHandlers.debt);
     loadAndRefreshReactions(root);
   }
 
@@ -803,7 +899,7 @@
     var tiles = folder.clinics
       .map(function (c) {
         return (
-          '<div class="clinic-tile" data-search="' + esc((folder.label + ' ' + c.clinic).toLowerCase()) + '">' +
+          '<div class="clinic-tile" data-loc="' + locAttr(normalizeLocation(c.clinic)) + '" data-search="' + esc((folder.label + ' ' + c.clinic).toLowerCase()) + '">' +
           '<div class="ct-name">' + esc(c.clinic) + '</div>' +
           '<div class="ct-val">' + esc(c.current) + '</div>' +
           '<div class="tl-label ' + (c.status || 'none') + '">' + statusWord(c.status) + '</div>' +
@@ -812,8 +908,16 @@
         );
       })
       .join('');
+    // Garema isn't in this part of Abhi's source yet (Kenny confirmed,
+    // Category 2026-11) — shown as its own tile so the location filter
+    // has somewhere to land, with no figure rather than a guessed one.
+    tiles += '<div class="clinic-tile no-data" data-loc="garema" data-search="' + esc((folder.label + ' garema').toLowerCase()) + '">' +
+      '<div class="ct-name">Garema</div>' +
+      '<div class="ct-val muted">No data yet</div>' +
+      '</div>';
     var sh = sectionHead(folder.label, { right: '<span class="sh-note">Total = ' + esc(folder.current) + ' (was ' + esc(folder.previous) + ') · Target = ' + esc(folder.target) + '</span>' });
-    return sh.openTag + '<div class="clinic-group" id="tr-' + folder.id + '">' + tiles + '</div>' + sh.closeTag;
+    return sh.openTag + '<div class="loc-filter-scope">' + locationFilterBarHtml('four') +
+      '<div class="clinic-group" id="tr-' + folder.id + '">' + tiles + '</div></div>' + sh.closeTag;
   }
 
   // Kenny feedback, Category 6: "Crace" and "Crace4Kids" are one practice
@@ -903,11 +1007,16 @@
         '<div class="tcard"><div class="tcard-label">Total patients</div><div class="tcard-val"><span class="v">' + pc.current + '</span></div></div>' +
         '<div class="tcard"><div class="tcard-label">Unreceived rebates</div><div class="tcard-val"><span class="v">' + money(pc.currentAmount) + '</span></div></div>' +
         '</div>' +
+        '<div class="loc-filter-scope">' + locationFilterBarHtml('four') +
         '<div class="rtable-wrap" style="max-height:none"><table class="rtable"><thead><tr><th>Practice</th><th class="r">Patients</th><th class="r">Amount</th></tr></thead><tbody>' +
         mergedClinics.map(function (c) {
-          return '<tr><td class="strong">' + esc(c.clinic) + '</td><td class="r num">' + c.patients + '</td><td class="r num">' + money(c.amount) + '</td></tr>';
+          return '<tr data-loc="' + locAttr(normalizeLocation(c.clinic)) + '"><td class="strong">' + esc(c.clinic) + '</td><td class="r num">' + c.patients + '</td><td class="r num">' + money(c.amount) + '</td></tr>';
         }).join('') +
-        '</tbody></table></div>' +
+        // Garema isn't in Patient Claiming's source yet (Kenny confirmed,
+        // Category 2026-11) — its own row so the filter has somewhere to
+        // land, with no figure rather than a guessed one.
+        '<tr data-loc="garema"><td class="strong">Garema</td><td class="r num muted">No data yet</td><td class="r num muted">No data yet</td></tr>' +
+        '</tbody></table></div></div>' +
         '<p class="foot-note">Crace and Crace4Kids are combined into one "Crace" row above — the source system (YGP Apps) still splits them; a fix is being raised there separately.</p>' +
         // The backlog is inherently a problem area (every week scores
         // "At risk" — see overview.data.js), so both charts are drawn in
@@ -987,6 +1096,7 @@
     root.innerHTML = html;
     wireCollapsibles(root);
     pageSearchHandlers.followup = wireFilters(root, 'fu', '.tracker-card, .clinic-tile, .brow, #tr-patient-claiming');
+    wireLocationFilters(root, pageSearchHandlers.followup);
     loadAndRefreshReactions(root);
   }
 
@@ -1039,7 +1149,12 @@
         });
         var isLegacy = el.classList.contains('legacy-card');
         var matchesStatus = st === 'all' || (isLegacy ? false : elStatus === st);
-        var show = matchesText && matchesStatus;
+        // Combines with a sibling .loc-filter pill (Kenny feedback,
+        // Category 2026-11) where one is present on this element —
+        // data-locMatch is left unset on anything the location filter
+        // doesn't touch, which always passes.
+        var matchesLoc = el.dataset.locMatch === undefined || el.dataset.locMatch === '1';
+        var show = matchesText && matchesStatus && matchesLoc;
         el.hidden = !show;
         if (show) visibleCount++;
       });
