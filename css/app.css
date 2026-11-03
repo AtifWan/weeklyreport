@@ -363,7 +363,7 @@
 .clinic-review-card .cr-rating .num { font-size: 26px; font-weight: 700; }
 .clinic-review-card .cr-stars { color: #f2a600; letter-spacing: 1px; }
 .clinic-review-card .cr-count { font-size: 12.5px; color: var(--ink-faint); }
-.cr-rolling { display: flex; align-items: center; gap: 10px; }
+.cr-rolling { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
 .cr-rolling-badge {
   background: var(--tl-good); color: #fff; border-radius: var(--radius-sm); padding: 8px 12px;
   font-size: 12px; line-height: 1.3; display: flex; align-items: center; gap: 10px; flex: 1 1 auto;
