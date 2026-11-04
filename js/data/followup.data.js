@@ -4061,23 +4061,29 @@
           // accounts" screen, transcribed from this report's own
           // "Screenshot from BP" slide — added once the user explicitly
           // confirmed including real patient names here (held back
-          // initially; see Category 5's commit history).
+          // initially; see Category 5's commit history). Location column
+          // added later (Kenny feedback, Category 2026-11): the slide
+          // actually carries two separate tables rather than a per-row
+          // location field — the "Held accounts" (Best Practice) list
+          // above, whose 9 rows can't be told apart beyond "YourGP", and
+          // a second, differently-formatted single-row table (Lesley
+          // King) that Kenny confirmed is always Garema's.
           rawDataTable: {
             caption: "This week's held accounts (Best Practice)",
             columns: [
-              { label: 'Date' }, { label: 'Invoice No' }, { label: 'Patient' }, { label: 'Provider' }, { label: 'Total', num: true },
+              { label: 'Date' }, { label: 'Invoice No' }, { label: 'Patient' }, { label: 'Provider' }, { label: 'Location' }, { label: 'Total', num: true },
             ],
             rows: [
-              ['19/10/2026', '1622280', 'Mrs Colleen Irvine', 'Dr Reiham Ibrahim', '$590.00'],
-              ['20/10/2026', '1623053', 'Fiona Wholohan', 'Dr Ian Chan', '$0.00'],
-              ['20/10/2026', '1623440', 'Mr Stephen Batger', 'Dr Tom Wigglesworth', '$253.20'],
-              ['21/10/2026', '1623663', 'Mr Lachlan Buchanan', 'Dr John Pyae', '$1.00'],
-              ['21/10/2026', '1623846', 'Mrs Adrienne Robertson', 'Dr Reiham Ibrahim', '$425.00'],
-              ['22/10/2026', '1624082', 'Ms Natasha Robinson', 'Dr Reiham Ibrahim', '$1.00'],
-              ['23/10/2026', '1624768', 'Ms Allison Kennedy', 'Dr James Manley', '$113.00'],
-              ['23/10/2026', '1625169', 'Mrs Mildred McKeough', 'Dr Reiham Ibrahim', '$1.00'],
-              ['23/10/2026', '1625202', 'Ms Paulette Leo', 'Dr Reiham Ibrahim', '$1.00'],
-              ['12/10/2026', '470326', 'Lesley King', 'Dr Felicity Donaghy', '$67.45'],
+              ['19/10/2026', '1622280', 'Mrs Colleen Irvine', 'Dr Reiham Ibrahim', 'YourGP', '$590.00'],
+              ['20/10/2026', '1623053', 'Fiona Wholohan', 'Dr Ian Chan', 'YourGP', '$0.00'],
+              ['20/10/2026', '1623440', 'Mr Stephen Batger', 'Dr Tom Wigglesworth', 'YourGP', '$253.20'],
+              ['21/10/2026', '1623663', 'Mr Lachlan Buchanan', 'Dr John Pyae', 'YourGP', '$1.00'],
+              ['21/10/2026', '1623846', 'Mrs Adrienne Robertson', 'Dr Reiham Ibrahim', 'YourGP', '$425.00'],
+              ['22/10/2026', '1624082', 'Ms Natasha Robinson', 'Dr Reiham Ibrahim', 'YourGP', '$1.00'],
+              ['23/10/2026', '1624768', 'Ms Allison Kennedy', 'Dr James Manley', 'YourGP', '$113.00'],
+              ['23/10/2026', '1625169', 'Mrs Mildred McKeough', 'Dr Reiham Ibrahim', 'YourGP', '$1.00'],
+              ['23/10/2026', '1625202', 'Ms Paulette Leo', 'Dr Reiham Ibrahim', 'YourGP', '$1.00'],
+              ['12/10/2026', '470326', 'Lesley King', 'Dr Felicity Donaghy', 'Garema', '$67.45'],
             ],
           },
         },
@@ -4091,6 +4097,22 @@
           description: 'There are 0 RTAs older than 7 days.',
           history: ['average', 'good', 'good', 'good', 'average', 'average', 'average', 'good'],
           trend: trend(weekLabels(43, 61), [2, 1, 0, 0, 1, 0, 1, 2, 7, 6, 4, 2, 0, 3, 1, 3, 4, 5, 1]),
+          // Real per-patient data from Best Practice's own "Follow up
+          // inbox" screen, transcribed from this report's own "Screenshot
+          // from BP" slide — this screen already carries its own native
+          // Location column (it even has a "Filter by location" dropdown
+          // built into the software itself), so every row names its
+          // practice directly rather than needing a second table.
+          rawDataTable: {
+            caption: "This week's Reception to Advise (Best Practice)",
+            columns: [
+              { label: 'Patient' }, { label: 'Phone' }, { label: 'Report name' }, { label: 'Date performed' },
+              { label: 'Comment' }, { label: 'Checked by' }, { label: 'Location' },
+            ],
+            rows: [
+              ['Laird, Timothy David', '0422184694(M)', 'Referral letter', '19/10/2026', 'Normal  book initial TH appt please', 'Dr J. Deery', 'Crace'],
+            ],
+          },
         },
         {
           id: 'unallocated-reports',
@@ -4116,6 +4138,33 @@
           trendSecondary: {
             name: 'Age of oldest eReferral (days)',
             values: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 169],
+          },
+          // Real per-entry data from this report's own "Screenshot from
+          // BP" slide, same two-table shape as Held Billings: a general
+          // "eReferral Followup" queue (no location field, and none of
+          // its entries are currently flagged as over 7 days) and a
+          // separate, differently-formatted table that Kenny confirmed is
+          // always Garema's — all 6 of this week's counted eReferrals
+          // come from that second table, so there are no YourGP rows to
+          // list this week. "Invalid namespace ac…" is cut off at the
+          // source screenshot's own edge, not trimmed here. No column
+          // headers are printed on this second table in the source — Date/
+          // Patient/Provider/Messaging Provider/Status/Details match the
+          // first table's own naming for the same fields.
+          rawDataTable: {
+            caption: "This week's eReferrals over 7 days (Garema)",
+            columns: [
+              { label: 'Date' }, { label: 'Patient' }, { label: 'Provider' }, { label: 'Messaging Provider' },
+              { label: 'Status' }, { label: 'Details' }, { label: 'Location' },
+            ],
+            rows: [
+              ['2026-05-12', 'Chloe Crawford', 'Dr Veronica Kolos', 'Healthlink', 'removed', 'Invalid namespace ac…', 'Garema'],
+              ['2026-05-18', 'Devon Sillett', 'Dr Veronica Kolos', 'Healthlink', 'removed', 'Invalid namespace ac…', 'Garema'],
+              ['2026-05-25', 'Jennifer Martin', 'Dr Veronica Kolos', 'Healthlink', 'removed', 'Invalid namespace ac…', 'Garema'],
+              ['2026-05-26', 'Theodore Campbell', 'Dr Veronica Kolos', 'Healthlink', 'removed', 'Invalid namespace ac…', 'Garema'],
+              ['2026-05-26', 'Sarah Webster', 'Dr Veronica Kolos', 'Healthlink', 'removed', 'Invalid namespace ac…', 'Garema'],
+              ['2026-05-27', 'Olivia Weatherstone', 'Dr Veronica Kolos', 'Healthlink', 'removed', 'Invalid namespace ac…', 'Garema'],
+            ],
           },
         },
       ],
