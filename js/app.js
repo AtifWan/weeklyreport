@@ -770,41 +770,12 @@
   }
 
   // Kenny feedback, Category 5: a collapsible "Detailed data" dropdown
-  // under every tracker, opening the full raw weekly data behind its
-  // chart — built entirely from numbers already in the chart itself
-  // (trend/trendSecondary, or the status-only history strip for
-  // trackers that only ever have one), so this is never a second place
-  // to keep data in sync. A tracker can additionally carry its own
-  // `rawDataTable` (currently just Medicare Rejections) for a real
-  // source export shown alongside the weekly figures.
+  // under a tracker, opening its real source export (`rawDataTable`) —
+  // originally also repeated the weekly trend/history figures already
+  // shown in the chart above, but that table was dropped per later
+  // feedback since it was just restating the chart; only a tracker that
+  // actually carries a `rawDataTable` gets this dropdown at all now.
   function detailedDataHtml(t) {
-    var weeklyTable = '';
-    if (t.trend && t.trend.values && t.trend.values.length) {
-      var hasSecondary = t.trendSecondary && t.trendSecondary.values;
-      weeklyTable =
-        '<div class="rtable-wrap"><table class="rtable"><thead><tr>' +
-        '<th>Report</th><th class="r">' + esc(t.label) + '</th>' +
-        (hasSecondary ? '<th class="r">' + esc(t.trendSecondary.name) + '</th>' : '') +
-        '</tr></thead><tbody>' +
-        t.trend.labels.map(function (lbl, i) {
-          var v = t.trend.values[i];
-          var sv = hasSecondary ? t.trendSecondary.values[i] : null;
-          return '<tr><td>' + esc(lbl) + '</td><td class="r num">' + (v == null ? '—' : esc(v)) + '</td>' +
-            (hasSecondary ? '<td class="r num">' + (sv == null ? '—' : esc(sv)) + '</td>' : '') + '</tr>';
-        }).join('') +
-        '</tbody></table></div>';
-    } else if (t.history && t.history.length) {
-      var n = t.history.length;
-      weeklyTable =
-        '<div class="rtable-wrap"><table class="rtable"><thead><tr><th>Week</th><th class="r">Status</th></tr></thead><tbody>' +
-        t.history.map(function (s, i) {
-          var weeksAgo = n - 1 - i;
-          var wlbl = weeksAgo === 0 ? 'Last week' : weeksAgo + ' week' + (weeksAgo === 1 ? '' : 's') + ' ago';
-          return '<tr><td>' + wlbl + '</td><td class="r"><span class="tl-dot ' + (s || 'none') + '"></span> ' + esc(statusWord(s)) + '</td></tr>';
-        }).join('') +
-        '</tbody></table></div>';
-    }
-
     var rawTable = '';
     if (t.rawDataTable) {
       var locColIdx = -1;
@@ -828,11 +799,11 @@
         (locKind ? '</div>' : '');
     }
 
-    if (!weeklyTable && !rawTable) return '';
+    if (!rawTable) return '';
     return (
       '<details class="detailed-data">' +
       '<summary>Detailed data</summary>' +
-      weeklyTable + rawTable +
+      rawTable +
       '</details>'
     );
   }
