@@ -4401,13 +4401,15 @@
           target: 'All entries should have a call daily. No RTAs older than a week.',
           description: 'There are 2 RTAs older than 7 days.',
           history: ['good', 'good', 'good', 'average', 'average', 'average', 'good', 'average'],
-          // This report's own "Trend: RTA" chart is an unchanged copy of
-          // Report #61's — still windowed on Report #43-61 and ending on
-          // 1, not extended to show a Report #62 point at all. Left as
-          // Report #61's own trend rather than inventing where a new
-          // point would sit; current/previous/status above are still this
-          // week's real printed figures.
-          trend: trend(weekLabels(43, 61), [2, 1, 0, 0, 1, 0, 1, 2, 7, 6, 4, 2, 0, 3, 1, 3, 4, 5, 1]),
+          // This report's own "Trend: RTA" chart slide was an unchanged
+          // copy of Report #61's rather than genuinely extended — but
+          // every week in the rolling window is already a real, already-
+          // transcribed printed figure (each prior report's own current
+          // value), plus this week's own current:5, so the window is
+          // simply rolled forward one report (dropping Report #43,
+          // appending Report #62) exactly as weekLabels() does for every
+          // other tracker — no new figure is being guessed at here.
+          trend: trend(weekLabels(44, 62), [1, 0, 0, 1, 0, 1, 2, 7, 6, 4, 2, 0, 3, 1, 3, 4, 5, 1, 5]),
           // Real per-patient data from Best Practice's own "Follow up
           // inbox" screen, transcribed from this report's own "Screenshot
           // from BP" slide — this export additionally shows an Attempts
