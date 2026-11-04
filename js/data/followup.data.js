@@ -4411,11 +4411,15 @@
           // Real per-patient data from Best Practice's own "Follow up
           // inbox" screen, transcribed from this report's own "Screenshot
           // from BP" slide — this export additionally shows an Attempts
-          // column (not present in Report #61's version). All 7 visible
-          // rows are included, not just the 5 boxed as this week's count;
-          // Location is this screen's own native column, same as Report
-          // #61. Comment text cut off at the source screenshot's own
-          // right edge is transcribed with an ellipsis, not trimmed here.
+          // column (not present in Report #61's version). The screen shows
+          // 7 rows total, but only the first 5 are boxed in red (matching
+          // this week's current:5); the remaining 2 (Sun, Veitch) are
+          // marked in blue, not counted this week — left out here to keep
+          // this table matching `current`, same as every other tracker's
+          // rawDataTable. Location is this screen's own native column,
+          // same as Report #61. Comment text cut off at the source
+          // screenshot's own right edge is transcribed with an ellipsis,
+          // not trimmed here.
           rawDataTable: {
             caption: "This week's Reception to Advise (Best Practice)",
             columns: [
@@ -4428,8 +4432,6 @@
               [2, '30/10/2026', 'Ellinas, Abigail L', '0423044557(M)', 'SE-25-OH VIT D.', '29/10/2026', 'Abnormal  Hi Abigail, your blood tests show…', 'Yes', 'Dr J. Lin', 'Crace4Kids', 'Dr J. Lin'],
               [2, '30/10/2026', 'Knox, Sarah', '62478994(H), 0409224987', 'Iron Studies', '28/10/2026', 'Abnormal  Please book Sarah in for recall/…', 'No', 'Dr M. Selvanathan', 'Lyneham', 'Dr M. Selvana…'],
               [2, '30/10/2026', 'Lee, Kylie', '0458567603(M)', 'Discharge Summary - Emerg', '30/10/2026', 'Being treated  As previously discussed, Ky…', 'Yes', 'Dr L. Bron', 'Crace4Kids', 'Dr L. Bron'],
-              [1, '03/11/2026', 'Sun, Qi Li', '', 'Letter', '02/11/2026', 'This patient is not known to our practice/n…', 'Yes', 'Dr K. Chin', 'Crace', 'Dr K. Chin'],
-              [0, '04/11/2026', 'Veitch, Julie', '0438 689 426(M)', 'Letter - Neurology', '04/11/2026', 'Seeing specialist  Please forward a copy to…', 'Yes', "Dr K. O'Brien", 'Denman', "Dr K. O'Brien"],
             ],
           },
         },
