@@ -1631,5 +1631,102 @@
         offboarding: [],
       },
     },
+
+    62: {
+      asOf: 'Report #62 (3rd November 2026)',
+      totals: { total: 7, onboarding: 5, induction: 5, offboarding: 1 },
+      linkToLiveDashboard: '#',
+      columns: {
+        onboarding: [
+          {
+            name: 'Indiana Whitford',
+            role: 'Medical Receptionist',
+            dept: 'RECEPTION',
+            coach: 'Alexandra Cownie',
+            slideStarted: '21 Oct 2026',
+            firstDay: '26 Oct 2026',
+            tasksDone: 14,
+            tasksTotal: 26,
+            pctDone: 54,
+            flag: 'Induction started — onboarding tasks still incomplete. Coach action required.',
+          },
+          {
+            name: 'Dr. Kristin McMahon',
+            role: 'GP',
+            dept: 'GP',
+            // Printed as a combined string this report (three coaches),
+            // unlike Report #61's single-name "Mel Deery" — transcribed
+            // as shown rather than picking one name.
+            coach: 'Mel Deery + Megan Wright + Jess Hinchy',
+            slideStarted: '15 Oct 2026',
+            firstDay: '28 Oct 2026',
+            tasksDone: 17,
+            tasksTotal: 45,
+            pctDone: 38,
+            flag: 'Induction started — onboarding tasks still incomplete. Coach action required.',
+          },
+          {
+            name: 'Dr Irvin Teo',
+            role: 'GP',
+            dept: 'GP',
+            coach: 'Mel Deery + Megan Wright + Jess Hinchy',
+            slideStarted: '28 Sept 2026',
+            firstDay: '16 Nov 2026',
+            tasksDone: 2,
+            tasksTotal: 45,
+            pctDone: 4,
+            flag: 'Induction started — onboarding tasks still incomplete. Coach action required.',
+          },
+          {
+            name: 'Dr Isabelle McGoverne',
+            role: 'JMO Doctor',
+            dept: 'GP',
+            coach: 'Mel Deery + Megan Wright + Jess Hinchy',
+            slideStarted: '15 Sept 2026',
+            firstDay: '2 Nov 2026',
+            tasksDone: 13,
+            tasksTotal: 21,
+            pctDone: 62,
+            flag: 'Induction started — onboarding tasks still incomplete. Coach action required.',
+          },
+          {
+            name: 'Dr Mohammad Asif (Asif)',
+            role: 'GP',
+            dept: 'GP',
+            coach: 'Mel Deery + Megan Wright + Jess Hinchy',
+            slideStarted: '2 Sept 2026',
+            firstDay: '2 Nov 2026',
+            tasksDone: 16,
+            tasksTotal: 45,
+            pctDone: 36,
+            flag: 'Induction started — onboarding tasks still incomplete. Coach action required.',
+          },
+        ],
+        induction: [
+          { name: 'Alexandra Cownie', role: 'Site Manager', dept: 'BUSINESS', coach: 'John Deery', firstDay: '15 July 2026', weekLabel: 'Week 17 of 26' },
+          // Also listed in the Onboarding column above — both are shown
+          // in the source for this report, printed as-is (same source
+          // inconsistency already seen in Report #61).
+          { name: 'Indiana Whitford', role: 'Medical Receptionist', dept: 'RECEPTION', coach: 'Alexandra Cownie', firstDay: '26 Oct 2026', weekLabel: 'Week 2 of 26' },
+          { name: 'Dr. Kristin McMahon', role: 'GP', dept: 'GP', coach: 'Mel Deery + Megan Wright + Jess Hinchy', firstDay: '28 Oct 2026', weekLabel: 'Week 2 of 26' },
+          { name: 'Dr Isabelle McGoverne', role: 'JMO Doctor', dept: 'GP', coach: 'Mel Deery + Megan Wright + Jess Hinchy', firstDay: '2 Nov 2026', weekLabel: 'Week 1 of 26' },
+          { name: 'Dr Mohammad Asif (Asif)', role: 'GP', dept: 'GP', coach: 'Mel Deery + Megan Wright + Jess Hinchy', firstDay: '2 Nov 2026', weekLabel: 'Week 1 of 26' },
+        ],
+        offboarding: [
+          {
+            name: 'Atif Wan',
+            role: 'EA cum Project Support Officer',
+            dept: 'PROJECTS & INNOVATION',
+            coach: 'Kenneth Lobo',
+            offboardStarted: '4 Nov 2026',
+            lastDay: '13 Nov 2026',
+            tasksDone: 0,
+            tasksTotal: 26,
+            pctDone: 0,
+            remote: true,
+          },
+        ],
+      },
+    },
   };
 })();

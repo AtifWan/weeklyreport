@@ -4280,5 +4280,312 @@
       ],
       hotdocCommentary: 'The trend needs attention!',
     },
+
+    62: {
+      queueTrackers: [
+        {
+          id: 'medicare-rejections',
+          label: 'Medicare Rejections',
+          status: 'average',
+          current: 4,
+          previous: 2,
+          target: '0 claims older than 7 days.',
+          description: 'There are 3 claims older than 7 days.',
+          history: ['average', 'average', 'good', 'atrisk', 'atrisk', 'atrisk', 'good', 'average'],
+          trend: trend(weekLabels(44, 62), [4, 0, 2, 3, 11, 17, 6, 8, 6, 8, 13, 2, 2, 7, 18, 20, 25, 2, 4]),
+          trendSecondary: {
+            name: 'Claims older than 7 days',
+            values: [1, 0, null, 2, 2, 11, 5, 5, 3, 1, 7, 1, 0, 1, 14, 15, 16, 0, 3],
+          },
+          // Real claim-level data from Best Practice's own online-claiming
+          // screen, transcribed from this report's own "Screenshot from
+          // BP" slide — this week's export added two columns (Correlation
+          // ID, Adjustment) that weren't in Report #61's own version, kept
+          // here rather than dropped to match the old shape.
+          rawDataTable: {
+            caption: "This week's claims (Best Practice online claiming)",
+            columns: [
+              { label: 'Date' }, { label: 'Claim ID' }, { label: 'Correlation ID' }, { label: 'Provider' }, { label: 'Location' }, { label: 'Type' },
+              { label: 'Vouchers', num: true }, { label: 'Services', num: true }, { label: 'Amount claimed', num: true },
+              { label: 'Paid (this claim)', num: true }, { label: 'Paid (total)', num: true }, { label: 'Adjustment', num: true }, { label: 'Refund', num: true },
+              { label: 'Amount owing', num: true }, { label: 'Status' },
+            ],
+            rows: [
+              ['27/10/2026', 'V0852@', 'BPS05736d29126e321874de3', 'Dr Raymond Liu', 'Crace4Kids', 'Medicare', 5, 10, '$440.55', '$272.45', '$272.45', '$0.00', '$0.00', '$168.10', 'Received'],
+              ['27/10/2026', 'V1695@', 'BPS0573626ab75dac4c94fbc', 'Dr Kristy Muir', 'Crace4Kids', 'Medicare', 1, 2, '$109.50', '$0.00', '$0.00', '$0.00', '$0.00', '$109.50', 'Received'],
+              ['30/10/2026', 'B1419@', 'BPS05736d3484a27364143af', 'Dr Samuel Primrose', 'Crace4Kids', 'Medicare', 4, 10, '$785.70', '$456.45', '$456.45', '$0.00', '$0.00', '$329.25', 'Received'],
+              ['02/11/2026', 'Y2702@', 'BPS05736802b82e6d6244e76', 'Dr Kristy Muir', 'Crace4Kids', 'DVA', 2, 4, '$271.70', '$193.50', '$193.50', '$0.00', '$0.00', '$78.20', 'Received'],
+              ['02/11/2026', 'R6074@', 'BPS0573637809b1b4e064397', 'Dr Lisa Bron', 'Crace4Kids', 'Medicare', 2, 4, '$196.15', '$0.00', '$0.00', '$0.00', '$0.00', '$196.15', 'Unpaid'],
+              ['02/11/2026', 'S0492@', 'BPS0573630eb2e921972483f', 'Dr Janine Kelly', 'Crace', 'Medicare', 7, 16, '$945.95', '$917.90', '$917.90', '$0.00', '$0.00', '$28.05', 'Received'],
+              ['03/11/2026', 'A9070@', 'BPS05736da636a6748274e2e', 'Dr William Fong', 'Crace', 'DVA', 1, 1, '$26.35', '$0.00', '$0.00', '$0.00', '$0.00', '$26.35', 'Received'],
+              ['03/11/2026', 'A9097@', 'BPS057368504386bfea74969', 'Dr Janine Kelly', 'Crace', 'DVA', 2, 6, '$510.95', '$445.15', '$445.15', '$0.00', '$0.00', '$65.80', 'Received'],
+              ['03/11/2026', 'A9806@', 'BPS057366533fc50213c4d1c', 'Dr Tom Wigglesworth', 'Crace4Kids', 'Medicare', 4, 10, '$950.00', '$0.00', '$0.00', '$0.00', '$0.00', '$950.00', 'Unpaid'],
+              ['2026-10-21', 'W2617@', 'BPS2281599e43963e3cd4f09', 'Dr Felicity Donaghy', 'Garema Place Surgery', 'Medicare', 7, 14, '$580.95', '$486.35', '$486.35', '$0.00', '$0.00', '$94.60', 'Received'],
+            ],
+          },
+        },
+        {
+          id: 'uncompleted-appointments',
+          label: 'Uncompleted Appointments',
+          status: 'average',
+          current: 2,
+          previous: 2,
+          target: '0.',
+          description: 'There are 2 uncompleted appointments.',
+          history: ['good', 'good', 'good', 'good', 'good', 'good', 'average', 'average'],
+          trend: trend(weekLabels(44, 62), [1, 1, 0, 0, 0, 1, 4, 0, 0, 1, 2, 0, 0, 0, 0, 0, 0, 2, 2]),
+          // Real per-patient data from Best Practice's own "Uncompleted
+          // appointments" screen, transcribed from this report's own
+          // "Screenshot from BP" slide. Marcelis Avery and Kanika Kakkad
+          // are the same two Garema entries already carried in Report
+          // #61's own table (same dates, since August) — they're still
+          // outstanding, so they're repeated here rather than dropped.
+          rawDataTable: {
+            caption: "This week's uncompleted appointments (Best Practice)",
+            columns: [
+              { label: 'Patient' }, { label: 'Doctor' }, { label: 'Location' }, { label: 'Appointment date' },
+              { label: 'Appointment time' }, { label: 'Type' }, { label: 'Status' }, { label: 'Notes' },
+            ],
+            rows: [
+              ['Mr Michael Kilham', 'Dr S. Ranasinghe', 'Crace4Kids', '03/11/2026', '2:00 pm', '.Recall  ygp', 'At billing', '[C] For DVA forms'],
+              ['Marcelis Avery', 'Dr Libby Goodchild', 'Garema Place Surgery', '2026-08-20', '12:30 PM', 'Long appt.', 'At billing', 'DOB, triage 2r VZ'],
+              ['Kanika Kakkad', 'Dr Felicity Donaghy', 'Garema Place Surgery', '2026-08-19', '12:00 PM', 'Standard appt.', 'At billing', 'Dob triage 2hr LM f/u'],
+            ],
+          },
+        },
+        {
+          id: 'held-billings',
+          label: 'Held Billings',
+          status: 'average',
+          current: 3,
+          previous: 10,
+          target: 'None over 14 days.',
+          description: 'There is 1 held billings over 14 days.',
+          history: ['average', 'good', 'good', 'average', 'average', 'average', 'average', 'average'],
+          trend: trend(weekLabels(44, 62), [3, 5, 3, 6, 6, 8, 7, 5, 3, 4, 6, 5, 4, 4, 9, 11, 12, 10, 3]),
+          trendSecondary: {
+            name: 'Held billings older than 14 days',
+            values: [0, 0, null, 2, 1, null, 1, 1, 0, 1, 1, 3, 0, 0, 0, 3, 3, 1, 1],
+          },
+          // Real per-patient data from Best Practice's own "Held accounts"
+          // screen, transcribed from this report's own "Screenshot from
+          // BP" slide — same two-table shape as Report #61: the main
+          // "Held accounts" list (8 rows, YourGP, practices indistinguishable)
+          // and a second, differently-formatted single-row table (Lesley
+          // King, the same persisting Garema entry as last report) that
+          // Kenny confirmed is always Garema's.
+          rawDataTable: {
+            caption: "This week's held accounts (Best Practice)",
+            columns: [
+              { label: 'Date' }, { label: 'Invoice No' }, { label: 'Patient' }, { label: 'Provider' }, { label: 'Location' }, { label: 'Total', num: true },
+            ],
+            rows: [
+              ['26/10/2026', '1625676', 'Mr Matthew Mann', 'Dr Sheahan Ranasinghe', 'YourGP', '$1.00'],
+              ['30/10/2026', '1627928', 'Ms Alice Jessica Dixon Yeadon', 'Dr Reiham Ibrahim', 'YourGP', '$1.00'],
+              ['02/11/2026', '1628337', 'Ms Amanda Scoltock', 'Dr Reiham Ibrahim', 'YourGP', '$1.00'],
+              ['02/11/2026', '1628605', 'Mr Warwick Budd', 'Dr Ian Chan', 'YourGP', '$1.00'],
+              ['03/11/2026', '1629200', 'Mr James Penny', 'Dr Ian Chan', 'YourGP', '$1.00'],
+              ['03/11/2026', '1629266', 'Andrea Wright', 'Dr Ian Chan', 'YourGP', '$1.00'],
+              ['03/11/2026', '1629319', 'Mrs Charmaine Whyte', 'Dr Ian Chan', 'YourGP', '$1.00'],
+              ['04/11/2026', '1629536', 'Ms Natasha Robinson', 'Dr Reiham Ibrahim', 'YourGP', '$1.00'],
+              ['2026-10-12', '470326', 'Lesley King', 'Dr Felicity Donaghy', 'Garema', '$67.45'],
+            ],
+          },
+        },
+        {
+          id: 'reception-to-advise',
+          label: 'Reception to Advise',
+          status: 'average',
+          current: 5,
+          previous: 1,
+          target: 'All entries should have a call daily. No RTAs older than a week.',
+          description: 'There are 2 RTAs older than 7 days.',
+          history: ['good', 'good', 'good', 'average', 'average', 'average', 'good', 'average'],
+          // This report's own "Trend: RTA" chart is an unchanged copy of
+          // Report #61's — still windowed on Report #43-61 and ending on
+          // 1, not extended to show a Report #62 point at all. Left as
+          // Report #61's own trend rather than inventing where a new
+          // point would sit; current/previous/status above are still this
+          // week's real printed figures.
+          trend: trend(weekLabels(43, 61), [2, 1, 0, 0, 1, 0, 1, 2, 7, 6, 4, 2, 0, 3, 1, 3, 4, 5, 1]),
+          // Real per-patient data from Best Practice's own "Follow up
+          // inbox" screen, transcribed from this report's own "Screenshot
+          // from BP" slide — this export additionally shows an Attempts
+          // column (not present in Report #61's version). All 7 visible
+          // rows are included, not just the 5 boxed as this week's count;
+          // Location is this screen's own native column, same as Report
+          // #61. Comment text cut off at the source screenshot's own
+          // right edge is transcribed with an ellipsis, not trimmed here.
+          rawDataTable: {
+            caption: "This week's Reception to Advise (Best Practice)",
+            columns: [
+              { label: 'Attempts', num: true }, { label: 'Date checked' }, { label: 'Patient' }, { label: 'Phone' }, { label: 'Report name' },
+              { label: 'Date performed' }, { label: 'Comment' }, { label: 'Complete' }, { label: 'Checked by' }, { label: 'Location' }, { label: 'Addressed to' },
+            ],
+            rows: [
+              [4, '21/10/2026', 'Laird, Timothy David', '0422184694(M)', 'Referral letter', '19/10/2026', 'Normal  book initial TH appt please', 'Yes', 'Dr J. Deery', 'Crace', 'Dr J. Deery'],
+              [3, '28/10/2026', 'Conyngham, Stephanie', '0432100902(M)', 'Nucleic Acid Testing NAT Swal', '28/10/2026', 'Abnormal  Could you please confirm that S…', 'No', 'Dr L. Bron', 'Crace4Kids', 'Dr L. Bron'],
+              [2, '30/10/2026', 'Ellinas, Abigail L', '0423044557(M)', 'SE-25-OH VIT D.', '29/10/2026', 'Abnormal  Hi Abigail, your blood tests show…', 'Yes', 'Dr J. Lin', 'Crace4Kids', 'Dr J. Lin'],
+              [2, '30/10/2026', 'Knox, Sarah', '62478994(H), 0409224987', 'Iron Studies', '28/10/2026', 'Abnormal  Please book Sarah in for recall/…', 'No', 'Dr M. Selvanathan', 'Lyneham', 'Dr M. Selvana…'],
+              [2, '30/10/2026', 'Lee, Kylie', '0458567603(M)', 'Discharge Summary - Emerg', '30/10/2026', 'Being treated  As previously discussed, Ky…', 'Yes', 'Dr L. Bron', 'Crace4Kids', 'Dr L. Bron'],
+              [1, '03/11/2026', 'Sun, Qi Li', '', 'Letter', '02/11/2026', 'This patient is not known to our practice/n…', 'Yes', 'Dr K. Chin', 'Crace', 'Dr K. Chin'],
+              [0, '04/11/2026', 'Veitch, Julie', '0438 689 426(M)', 'Letter - Neurology', '04/11/2026', 'Seeing specialist  Please forward a copy to…', 'Yes', "Dr K. O'Brien", 'Denman', "Dr K. O'Brien"],
+            ],
+          },
+        },
+        {
+          id: 'unallocated-reports',
+          label: 'Unallocated Reports',
+          status: 'average',
+          current: 5,
+          previous: 4,
+          target: 'Nothing should be over 1 day old.',
+          // Unlike previous reports' simple "(Garema)" tag, this week's
+          // description partially breaks the 5 down itself — printed
+          // verbatim even though 1+1 doesn't sum to 5.
+          description: 'There are 5 held unallocated reports over 1 day. (1 from YourGP & 1 Garema)',
+          history: ['good', 'good', 'good', 'good', 'good', 'good', 'average', 'average'],
+          trend: trend(weekLabels(44, 62), [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 5]),
+        },
+        {
+          id: 'ereferrals-out',
+          label: 'eReferrals Out',
+          status: 'average',
+          current: 6,
+          previous: 6,
+          target: 'All need to be actioned within 7 days.',
+          description: 'There are 6 e-Referrals over 7 day. (Garema)',
+          history: ['good', 'good', 'good', 'good', 'good', 'good', 'average', 'average'],
+          trend: trend(weekLabels(44, 62), [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 6]),
+          trendSecondary: {
+            name: 'Age of oldest eReferral (days)',
+            values: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 169, 177],
+          },
+          // Same 6 Garema entries as Report #61's own table, now 8 days
+          // older still (hence the oldest-eReferral age moving 169 → 177)
+          // — these are the same real, persisting referrals, not new
+          // ones, so the rows are unchanged from last report.
+          rawDataTable: {
+            caption: "This week's eReferrals over 7 days (Garema)",
+            columns: [
+              { label: 'Date' }, { label: 'Patient' }, { label: 'Provider' }, { label: 'Messaging Provider' },
+              { label: 'Status' }, { label: 'Details' }, { label: 'Location' },
+            ],
+            rows: [
+              ['2026-05-12', 'Chloe Crawford', 'Dr Veronica Kolos', 'Healthlink', 'removed', 'Invalid namespace ac…', 'Garema'],
+              ['2026-05-18', 'Devon Sillett', 'Dr Veronica Kolos', 'Healthlink', 'removed', 'Invalid namespace ac…', 'Garema'],
+              ['2026-05-25', 'Jennifer Martin', 'Dr Veronica Kolos', 'Healthlink', 'removed', 'Invalid namespace ac…', 'Garema'],
+              ['2026-05-26', 'Theodore Campbell', 'Dr Veronica Kolos', 'Healthlink', 'removed', 'Invalid namespace ac…', 'Garema'],
+              ['2026-05-26', 'Sarah Webster', 'Dr Veronica Kolos', 'Healthlink', 'removed', 'Invalid namespace ac…', 'Garema'],
+              ['2026-05-27', 'Olivia Weatherstone', 'Dr Veronica Kolos', 'Healthlink', 'removed', 'Invalid namespace ac…', 'Garema'],
+            ],
+          },
+        },
+      ],
+
+      perClinicFolders: [
+        {
+          id: 'faxes-out-folder',
+          label: 'Faxes Out Folder',
+          current: 0,
+          previous: 6,
+          target: 0,
+          status: 'good',
+          history: ['good', 'good', 'good', 'average', 'good', 'average', 'average', 'good'],
+          clinics: [
+            { clinic: 'Crace', current: 0, previous: 5, status: 'good', history4: ['average', 'good', 'good', 'average'] },
+            { clinic: 'Denman', current: 0, previous: 1, status: 'good', history4: ['good', 'good', 'average', 'average'] },
+            { clinic: 'Lyneham', current: 0, previous: 0, status: 'good', history4: ['good', 'good', 'good', 'good'] },
+          ],
+        },
+        {
+          id: 'direct-to-patient-file-folder',
+          label: 'Direct to Patient File Folder',
+          current: 0,
+          previous: 0,
+          target: 0,
+          clinics: [
+            { clinic: 'Crace', current: 0, previous: 0, status: 'good', history4: ['average', 'good', 'good', 'good'] },
+            { clinic: 'Denman', current: 0, previous: 0, status: 'good', history4: ['good', 'good', 'good', 'good'] },
+            { clinic: 'Lyneham', current: 0, previous: 0, status: 'good', history4: ['average', 'average', 'good', 'good'] },
+          ],
+        },
+      ],
+
+      patientClaiming: {
+        label: 'Patient Claiming',
+        subtitle: 'Patients who have not received their rebates since 25th August 2025',
+        current: 107,
+        currentAmount: 10605.15,
+        note: null,
+        clinics: [
+          { clinic: 'Crace', patients: 16, amount: 2145.30 },
+          { clinic: 'Crace4Kids', patients: 44, amount: 3759.00 },
+          { clinic: 'Denman', patients: 36, amount: 3479.85 },
+          { clinic: 'Lyneham', patients: 11, amount: 1221.00 },
+        ],
+        trend4: {
+          labels: ['R59 (14 Oct)', 'R60 (20 Oct)', 'R61 (27 Oct)', 'R62 (3 Nov)'],
+          patients: [102, 105, 104, 107],
+          amounts: [10246.25, 10659.45, 10385.90, 10605.15],
+        },
+      },
+
+      atAGlance: [
+        { id: 'doctor-to-advise', label: 'Doctor to Advise (Nil)', value: 0, status: 'good' },
+        { id: 'urgent-unbooked', label: 'Urgent (Unbooked) Appointments (Nil)', value: 0, status: 'good' },
+        { id: 'receptionist-to-advise', label: 'Receptionist to Advise (Contacted)', value: 9, status: 'atrisk' },
+        {
+          id: 'healthlink-forms-parked',
+          label: 'Healthlink Forms in Parked',
+          value: null,
+          status: null,
+          olderReportOnly: true,
+          note: 'Shown in Report #36 (6th May 2026) as 12; dropped from the "At a Glance" tile by Report #55 and still absent in Reports #56 through #62.',
+        },
+      ],
+
+      hotdocNuas: [
+        {
+          id: 'hotdoc-to-action',
+          label: 'To Action',
+          status: null,
+          current: null,
+          target: 'Less than 5.',
+          olderReportOnly: true,
+          note: 'Tracked with its own traffic light and trend chart through Report #53 (current position 24); by Report #55 it still appears in the raw HotDoc widget (3), by Report #56 (2), Report #57 (4), Report #58, Report #59 (1), Report #60 (7), Report #61 (12) and Report #62 (17) too — still no dedicated tracker card.',
+        },
+        {
+          id: 'hotdoc-to-call',
+          label: 'To Call',
+          status: 'average',
+          current: 69,
+          previous: null,
+          target: 'Less than 50.',
+          trend: trend(weekLabels(44, 62), [111, 113, 107, 79, 86, 101, 121, 125, 145, 123, 83, 88, 30, 47, 54, 43, 69, 64, 69]),
+          // Calls attempted (the phone-icon count — confirmed again this
+          // report, since the icon layout changed from last time's
+          // export: now 4 icon types per patient instead of 3, with the
+          // phone handset in the 2nd position, not the 3rd), summed
+          // across the three lists Kenny provided (HotDoc_1/2/3.pdf) — 68
+          // of the 69 patients the badge shows were findable across them,
+          // same minor headline-vs-list mismatch as last time.
+          trendSecondary: {
+            name: 'Calls attempted',
+            values: [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 40, 35],
+          },
+        },
+        {
+          id: 'hotdoc-unresolved',
+          label: 'Unresolved',
+          status: 'average',
+          current: 12,
+          previous: null,
+          target: 'Less than 10.',
+          trend: trend(weekLabels(44, 62), [0, 1, 3, 4, 2, 4, 14, 20, 21, 3, 13, 8, 8, 20, 27, 14, 17, 20, 12]),
+        },
+      ],
+      hotdocCommentary: 'The trend needs attention!',
+    },
   };
 })();
