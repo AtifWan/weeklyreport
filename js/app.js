@@ -887,7 +887,7 @@
     if (!rawTable) return '';
     return (
       '<details class="detailed-data">' +
-      '<summary>Detailed data</summary>' +
+      '<summary>Details are here</summary>' +
       rawTable +
       '</details>'
     );
