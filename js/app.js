@@ -767,25 +767,63 @@
       if (!bar || bar.dataset.wired) return;
       bar.dataset.wired = '1';
       var items = scope.querySelectorAll('tr[data-loc], .clinic-tile[data-loc]');
+      var chartSlot = scope.querySelector('.trend-chart-slot');
       bar.querySelectorAll('.loc-filter-btn').forEach(function (btn) {
         btn.addEventListener('click', function () {
           bar.querySelectorAll('.loc-filter-btn').forEach(function (b) { b.classList.toggle('active', b === btn); });
           var sel = btn.dataset.loc;
           var touchedShared = false;
+          var visibleRows = [];
           items.forEach(function (el) {
             var loc = el.dataset.loc;
             var show = sel === 'all' || loc === sel || (sel === 'yourgp' && loc !== 'garema');
             if (el.tagName === 'TR') {
               el.hidden = !show;
+              if (show) visibleRows.push(el);
             } else {
               el.dataset.locMatch = show ? '1' : '0';
               touchedShared = true;
             }
           });
           if (touchedShared && reapply) reapply();
+          if (chartSlot) redrawFilteredChart(chartSlot, sel, visibleRows);
         });
       });
     });
+  }
+
+  // Kenny feedback, Category 2026-11 (live filtered chart): redraws a
+  // tracker's trend chart to match the location just selected — "All"
+  // always restores the exact series the report printed; any specific
+  // location recomputes only the chart's last point (this report's own
+  // week) from however many of the now-visible rows remain, since that's
+  // the only week with real per-row location data to count. Every earlier
+  // week on the chart stays exactly as printed, because there's no
+  // per-location breakdown on record for them to recompute from.
+  function redrawFilteredChart(slot, sel, visibleRows) {
+    var meta;
+    try { meta = JSON.parse(slot.dataset.chartMeta); } catch (e) { return; }
+    var series = { labels: meta.labels, values: meta.values };
+    var secondary = meta.secondaryName ? { name: meta.secondaryName, values: meta.secondaryValues } : null;
+
+    if (sel !== 'all') {
+      series = { labels: meta.labels, values: meta.values.slice() };
+      series.values[series.values.length - 1] = visibleRows.length;
+      if (secondary) {
+        secondary = { name: secondary.name, values: secondary.values.slice() };
+        var last = secondary.values.length - 1;
+        if (meta.secondaryMode === 'overdueCount') {
+          secondary.values[last] = visibleRows.filter(function (r) { return r.classList.contains('row-overdue'); }).length;
+        } else if (meta.secondaryMode === 'maxAge') {
+          var ages = visibleRows
+            .map(function (r) { return r.dataset.age != null ? Number(r.dataset.age) : null; })
+            .filter(function (a) { return a != null; });
+          secondary.values[last] = ages.length ? Math.max.apply(null, ages) : 0;
+        }
+      }
+    }
+
+    slot.innerHTML = trendChartSVG(series, { secondary: secondary, primaryName: meta.primaryName });
   }
 
   // Kenny feedback, Category 2026-11 (overdue colouring): a raw-data row's
@@ -838,9 +876,13 @@
   // the row's background colour and its status-column tick (Kenny
   // feedback, Category 2026-11) read this one function, so they can never
   // disagree with each other.
-  function rowOverdueState(rule, row, columns) {
-    if (!rule) return null;
-    if (rule.always) return 'overdue';
+  // How many days old a row is, per its overdueRule's own date column —
+  // shared by rowOverdueState() below and by the live-filtered chart's
+  // "maxAge" mode (Kenny feedback, Category 2026-11), which needs the raw
+  // age rather than just the overdue/not-overdue verdict. null for an
+  // "always" rule (no date column to speak of) or anything unparseable.
+  function rowAgeDays(rule, row, columns) {
+    if (!rule || rule.always) return null;
     var snap = reportSnapshotDate(state.reportId);
     if (!snap) return null;
     var colIdx = -1;
@@ -848,7 +890,14 @@
     if (colIdx === -1) return null;
     var rowDate = parseRowDate(row[colIdx]);
     if (!rowDate) return null;
-    var age = daysBetween(rowDate, snap);
+    return daysBetween(rowDate, snap);
+  }
+
+  function rowOverdueState(rule, row, columns) {
+    if (!rule) return null;
+    if (rule.always) return 'overdue';
+    var age = rowAgeDays(rule, row, columns);
+    if (age == null) return null;
     var overdue = rule.inclusive ? age >= rule.thresholdDays : age > rule.thresholdDays;
     return overdue ? 'overdue' : 'ontrack';
   }
@@ -893,7 +942,13 @@
         t.rawDataTable.rows.map(function (row, ri) {
           var dataLoc = locInfo ? ' data-loc="' + locAttr(locInfo.rowLocs[ri]) + '"' : '';
           var overdueState = rowOverdueState(t.rawDataTable.overdueRule, row, t.rawDataTable.columns);
-          return '<tr class="' + overdueClassFor(overdueState).trim() + '"' + dataLoc + '>' +
+          // Kenny feedback, Category 2026-11 (live filtered chart): each
+          // row's own age, so a "maxAge"-mode secondary trend line (e.g.
+          // eReferrals Out's "Age of oldest eReferral") can recompute
+          // itself from whichever rows are visible after filtering.
+          var age = rowAgeDays(t.rawDataTable.overdueRule, row, t.rawDataTable.columns);
+          var dataAge = age != null ? ' data-age="' + age + '"' : '';
+          return '<tr class="' + overdueClassFor(overdueState).trim() + '"' + dataLoc + dataAge + '>' +
             (hasOverdueRule ? overdueTickHtml(overdueState) : '') +
             row.map(function (cell, i) {
               return '<td' + (t.rawDataTable.columns[i].num ? ' class="r num"' : '') + '>' + esc(cell) + '</td>';
@@ -909,6 +964,27 @@
       rawTable +
       '</details>'
     );
+  }
+
+  // Kenny feedback, Category 2026-11 (live filtered chart): wraps the
+  // trend chart in a slot carrying everything wireLocationFilters needs
+  // to redraw it when the location filter changes — the original,
+  // unfiltered series (so "All" can always restore exactly what the
+  // report actually printed) plus the secondary line's own mode, if it
+  // has one. Only trackers with a location filter get this wrapper;
+  // everything else renders the chart exactly as before.
+  function trendChartHtml(t, locInfo) {
+    var chart = trendChartSVG(t.trend, { secondary: t.trendSecondary, primaryName: t.label });
+    if (!locInfo) return chart;
+    var meta = {
+      labels: t.trend.labels,
+      values: t.trend.values,
+      primaryName: t.label,
+      secondaryName: t.trendSecondary ? t.trendSecondary.name : null,
+      secondaryValues: t.trendSecondary ? t.trendSecondary.values : null,
+      secondaryMode: t.trendSecondary ? t.trendSecondary.mode || null : null,
+    };
+    return '<div class="trend-chart-slot" data-chart-meta="' + esc(JSON.stringify(meta)) + '">' + chart + '</div>';
   }
 
   function trackerCardHtml(t) {
@@ -933,7 +1009,7 @@
       '</div>' +
       (t.description ? '<p class="tracker-desc">' + esc(t.description) + '</p>' : '') +
       (locInfo ? locationFilterBarHtml(locInfo.kind) : '') +
-      (t.trend ? trendChartSVG(t.trend, { secondary: t.trendSecondary, primaryName: t.label }) : (t.trend === null && t.history ? '<p class="tracker-desc muted-note">Trend chart not available for this report — see the README for why.</p>' : '')) +
+      (t.trend ? trendChartHtml(t, locInfo) : (t.trend === null && t.history ? '<p class="tracker-desc muted-note">Trend chart not available for this report — see the README for why.</p>' : '')) +
       '<div class="tracker-foot">' +
       (t.previous != null ? '<span class="tracker-vs">Was ' + esc(t.previous) + '</span>' : '<span></span>') +
       histStripHtml(t.history) +

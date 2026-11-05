@@ -3977,9 +3977,14 @@
           description: 'There are 0 claims older than 7 days.',
           history: ['average', 'average', 'average', 'good', 'atrisk', 'atrisk', 'atrisk', 'good'],
           trend: trend(weekLabels(43, 61), [0, 4, 0, 2, 3, 11, 17, 6, 8, 6, 8, 13, 2, 2, 7, 18, 20, 25, 2]),
+          // Kenny feedback, Category 2026-11 (live filtered chart): mode
+          // tells the location filter's chart-redraw how to recompute
+          // this line's last point from the visible rows — a plain count
+          // of overdue ones, for this tracker.
           trendSecondary: {
             name: 'Claims older than 7 days',
             values: [0, 1, 0, null, 2, 2, 11, 5, 5, 3, 1, 7, 1, 0, 1, 14, 15, 16, 0],
+            mode: 'overdueCount',
           },
           // Kenny feedback, Category 5: real claim-level data from Best
           // Practice's own online-claiming screen, in its own column
@@ -4061,6 +4066,7 @@
           trendSecondary: {
             name: 'Held billings older than 14 days',
             values: [0, 0, 0, null, 2, 1, null, 1, 1, 0, 1, 1, 3, 0, 0, 0, 3, 3, 1],
+            mode: 'overdueCount',
           },
           // Real per-patient data from Best Practice's own "Held
           // accounts" screen, transcribed from this report's own
@@ -4153,9 +4159,14 @@
           description: 'There are 6 e-Referrals over 7 day. (Garema)',
           history: ['good', 'good', 'good', 'good', 'good', 'good', 'good', 'average'],
           trend: trend(weekLabels(43, 61), [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6]),
+          // mode:'maxAge' (Kenny feedback, Category 2026-11) — this line
+          // isn't a count, it's the oldest single item's age, so a
+          // location filter's redraw recomputes it as the max age among
+          // whichever rows are currently visible.
           trendSecondary: {
             name: 'Age of oldest eReferral (days)',
             values: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 169],
+            mode: 'maxAge',
           },
           // Real per-entry data from this report's own "Screenshot from
           // BP" slide, same two-table shape as Held Billings: a general
@@ -4318,6 +4329,7 @@
           trendSecondary: {
             name: 'Claims older than 7 days',
             values: [1, 0, null, 2, 2, 11, 5, 5, 3, 1, 7, 1, 0, 1, 14, 15, 16, 0, 3],
+            mode: 'overdueCount',
           },
           // Real claim-level data from Best Practice's own online-claiming
           // screen, transcribed from this report's own "Screenshot from
@@ -4401,6 +4413,7 @@
           trendSecondary: {
             name: 'Held billings older than 14 days',
             values: [0, 0, null, 2, 1, null, 1, 1, 0, 1, 1, 3, 0, 0, 0, 3, 3, 1, 1],
+            mode: 'overdueCount',
           },
           // Real per-patient data from Best Practice's own "Held accounts"
           // screen, transcribed from this report's own "Screenshot from
@@ -4511,6 +4524,7 @@
           trendSecondary: {
             name: 'Age of oldest eReferral (days)',
             values: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 169, 177],
+            mode: 'maxAge',
           },
           // Same 6 Garema entries as Report #61's own table, now 8 days
           // older still (hence the oldest-eReferral age moving 169 → 177)
