@@ -715,8 +715,12 @@
   }
 
   function locationFilterBarHtml(kind) {
+    // "YourGP" (Kenny feedback, Category 2026-11) groups Crace+Denman+
+    // Lyneham together on the 4-way filter too, same as it already does
+    // on the 2-way one — the click handler's own "yourgp" matching (any
+    // row that isn't Garema) already covers both without changes there.
     var opts = kind === 'four'
-      ? [['all', 'All'], ['crace', 'Crace'], ['denman', 'Denman'], ['lyneham', 'Lyneham'], ['garema', 'Garema']]
+      ? [['all', 'All'], ['yourgp', 'YourGP'], ['crace', 'Crace'], ['denman', 'Denman'], ['lyneham', 'Lyneham'], ['garema', 'Garema']]
       : [['all', 'All'], ['yourgp', 'YourGP'], ['garema', 'Garema']];
     return '<div class="loc-filter" data-kind="' + kind + '">' +
       opts.map(function (o, i) {
@@ -728,6 +732,21 @@
   function locAttr(loc) {
     if (!loc) return '';
     return loc === 'Garema' ? 'garema' : loc.toLowerCase();
+  }
+
+  // Kenny feedback, Category 2026-11: the location filter pill bar now
+  // sits above a tracker's chart (trackerCardHtml) rather than inside its
+  // "Details are here" dropdown (detailedDataHtml) — both need the same
+  // {kind, rowLocs} worked out from the tracker's own rawDataTable, so
+  // it's shared here rather than computed twice.
+  function rawDataTableLocationInfo(rawDataTable) {
+    if (!rawDataTable) return null;
+    var locColIdx = -1;
+    rawDataTable.columns.forEach(function (c, i) { if (c.label.toLowerCase() === 'location') locColIdx = i; });
+    if (locColIdx === -1) return null;
+    var rowLocs = rawDataTable.rows.map(function (row) { return normalizeLocation(row[locColIdx]); });
+    var kind = locationFilterKind(rowLocs);
+    return kind ? { kind: kind, rowLocs: rowLocs } : null;
   }
 
   // Wires every .loc-filter on the page (same once-only pattern as
@@ -844,19 +863,20 @@
     return '<td class="od-tick ' + overdueState + '"><span aria-label="' + (overdueState === 'overdue' ? 'Overdue' : 'Not overdue') + '">' + glyph + '</span></td>';
   }
 
-  // Kenny feedback, Category 5: a collapsible "Detailed data" dropdown
+  // Kenny feedback, Category 5: a collapsible "Details are here" dropdown
   // under a tracker, opening its real source export (`rawDataTable`) —
   // originally also repeated the weekly trend/history figures already
   // shown in the chart above, but that table was dropped per later
   // feedback since it was just restating the chart; only a tracker that
-  // actually carries a `rawDataTable` gets this dropdown at all now.
+  // actually carries a `rawDataTable` gets this dropdown at all now. The
+  // location filter bar that used to sit at the top of this dropdown now
+  // renders in trackerCardHtml() instead (Kenny feedback, Category
+  // 2026-11) — this still tags each row with data-loc so that bar, up in
+  // the card's own header area, can still find and filter these rows.
   function detailedDataHtml(t) {
     var rawTable = '';
     if (t.rawDataTable) {
-      var locColIdx = -1;
-      t.rawDataTable.columns.forEach(function (c, i) { if (c.label.toLowerCase() === 'location') locColIdx = i; });
-      var rowLocs = locColIdx === -1 ? [] : t.rawDataTable.rows.map(function (row) { return normalizeLocation(row[locColIdx]); });
-      var locKind = locColIdx === -1 ? null : locationFilterKind(rowLocs);
+      var locInfo = rawDataTableLocationInfo(t.rawDataTable);
       // Kenny feedback, Category 2026-11 (status column): a leading
       // tick-only column, shown only where the tracker actually has an
       // overdueRule to check against — reads rowOverdueState() once per
@@ -865,14 +885,13 @@
       var hasOverdueRule = !!t.rawDataTable.overdueRule;
 
       rawTable =
-        (locKind ? '<div class="loc-filter-scope">' + locationFilterBarHtml(locKind) : '') +
         '<h5 class="dd-subhead">' + esc(t.rawDataTable.caption) + '</h5>' +
         '<div class="rtable-wrap"><table class="rtable rtable-dense"><thead><tr>' +
         (hasOverdueRule ? '<th class="od-tick-head"></th>' : '') +
         t.rawDataTable.columns.map(function (c) { return '<th' + (c.num ? ' class="r"' : '') + '>' + esc(c.label) + '</th>'; }).join('') +
         '</tr></thead><tbody>' +
         t.rawDataTable.rows.map(function (row, ri) {
-          var dataLoc = locKind ? ' data-loc="' + locAttr(rowLocs[ri]) + '"' : '';
+          var dataLoc = locInfo ? ' data-loc="' + locAttr(locInfo.rowLocs[ri]) + '"' : '';
           var overdueState = rowOverdueState(t.rawDataTable.overdueRule, row, t.rawDataTable.columns);
           return '<tr class="' + overdueClassFor(overdueState).trim() + '"' + dataLoc + '>' +
             (hasOverdueRule ? overdueTickHtml(overdueState) : '') +
@@ -880,8 +899,7 @@
               return '<td' + (t.rawDataTable.columns[i].num ? ' class="r num"' : '') + '>' + esc(cell) + '</td>';
             }).join('') + '</tr>';
         }).join('') +
-        '</tbody></table></div>' +
-        (locKind ? '</div>' : '');
+        '</tbody></table></div>';
     }
 
     if (!rawTable) return '';
@@ -894,8 +912,15 @@
   }
 
   function trackerCardHtml(t) {
+    // Kenny feedback, Category 2026-11: the location filter now sits
+    // above the chart rather than inside the "Details are here" dropdown
+    // it used to open into — the card itself becomes the .loc-filter-scope
+    // (it already carries this tracker's own id, so no extra wrapper is
+    // needed), and wireLocationFilters finds the real rows regardless of
+    // how deep inside the collapsed dropdown they sit.
+    var locInfo = t.rawDataTable ? rawDataTableLocationInfo(t.rawDataTable) : null;
     return (
-      '<div class="tracker-card" id="tr-' + t.id + '">' +
+      '<div class="tracker-card' + (locInfo ? ' loc-filter-scope' : '') + '" id="tr-' + t.id + '">' +
       '<div class="tr-print-head"><span class="tr-print-dot ' + (t.status || 'none') + '"></span>' +
       '<h2>' + esc(t.label) + ' = ' + esc(t.current == null ? '—' : t.current) + '</h2>' +
       (t.previous != null ? '<span class="tr-print-was">(was ' + esc(t.previous) + ')</span>' : '') +
@@ -907,6 +932,7 @@
       '<div class="tracker-current ' + (t.status || 'none') + '"><b>Current: ' + esc(t.current) + '</b>Target: ' + esc(t.target) + '</div>' +
       '</div>' +
       (t.description ? '<p class="tracker-desc">' + esc(t.description) + '</p>' : '') +
+      (locInfo ? locationFilterBarHtml(locInfo.kind) : '') +
       (t.trend ? trendChartSVG(t.trend, { secondary: t.trendSecondary, primaryName: t.label }) : (t.trend === null && t.history ? '<p class="tracker-desc muted-note">Trend chart not available for this report — see the README for why.</p>' : '')) +
       '<div class="tracker-foot">' +
       (t.previous != null ? '<span class="tracker-vs">Was ' + esc(t.previous) + '</span>' : '<span></span>') +
