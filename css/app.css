@@ -294,6 +294,11 @@
 .loc-filter {
   display: inline-flex; flex-wrap: wrap; gap: 2px; background: var(--surface-sunk);
   border: 1px solid var(--hairline); border-radius: 999px; padding: 3px; margin: 10px 0;
+  /* Sitting directly in .tracker-card (a column flexbox with the default
+     align-items:stretch) would otherwise stretch this to the card's full
+     width even though it only ever shows its own buttons — align-self
+     both keeps it sized to its content and centres it horizontally. */
+  align-self: center;
 }
 .loc-filter-btn {
   border: none; background: transparent; font: inherit; cursor: pointer;
