@@ -808,27 +808,39 @@
     return new Date(parts[0], parts[1] - 1, parts[2]);
   }
 
-  // Decides a raw-data row's overdue class from its tracker's own
+  // Decides a raw-data row's overdue state from its tracker's own
   // overdueRule (set per tracker in the data — each source screen's own
   // "older than N days" wording, and whether N itself counts as overdue,
   // turned out to differ between Best Practice's claiming/billing screens
   // and its follow-up inbox screen, calibrated against each report's own
-  // already-printed overdue counts rather than assumed). Returns '' when
+  // already-printed overdue counts rather than assumed). Returns null when
   // there's no rule, no snapshot date on record for this report, or the
-  // row's own date column doesn't parse — never guesses a verdict.
-  function rowOverdueClass(rule, row, columns) {
-    if (!rule) return '';
-    if (rule.always) return ' row-overdue';
+  // row's own date column doesn't parse — never guesses a verdict. Both
+  // the row's background colour and its status-column tick (Kenny
+  // feedback, Category 2026-11) read this one function, so they can never
+  // disagree with each other.
+  function rowOverdueState(rule, row, columns) {
+    if (!rule) return null;
+    if (rule.always) return 'overdue';
     var snap = reportSnapshotDate(state.reportId);
-    if (!snap) return '';
+    if (!snap) return null;
     var colIdx = -1;
     columns.forEach(function (c, i) { if (c.label === rule.dateColumn) colIdx = i; });
-    if (colIdx === -1) return '';
+    if (colIdx === -1) return null;
     var rowDate = parseRowDate(row[colIdx]);
-    if (!rowDate) return '';
+    if (!rowDate) return null;
     var age = daysBetween(rowDate, snap);
     var overdue = rule.inclusive ? age >= rule.thresholdDays : age > rule.thresholdDays;
-    return overdue ? ' row-overdue' : ' row-ontrack';
+    return overdue ? 'overdue' : 'ontrack';
+  }
+
+  function overdueClassFor(overdueState) {
+    return overdueState === 'overdue' ? ' row-overdue' : overdueState === 'ontrack' ? ' row-ontrack' : '';
+  }
+
+  function overdueTickHtml(overdueState) {
+    if (!overdueState) return '<td class="od-tick"></td>';
+    return '<td class="od-tick ' + overdueState + '"><span aria-label="' + (overdueState === 'overdue' ? 'Overdue' : 'Not overdue') + '">✓</span></td>';
   }
 
   // Kenny feedback, Category 5: a collapsible "Detailed data" dropdown
@@ -844,19 +856,28 @@
       t.rawDataTable.columns.forEach(function (c, i) { if (c.label.toLowerCase() === 'location') locColIdx = i; });
       var rowLocs = locColIdx === -1 ? [] : t.rawDataTable.rows.map(function (row) { return normalizeLocation(row[locColIdx]); });
       var locKind = locColIdx === -1 ? null : locationFilterKind(rowLocs);
+      // Kenny feedback, Category 2026-11 (status column): a leading
+      // tick-only column, shown only where the tracker actually has an
+      // overdueRule to check against — reads rowOverdueState() once per
+      // row and feeds both this tick and the row's background colour, so
+      // the two can never disagree.
+      var hasOverdueRule = !!t.rawDataTable.overdueRule;
 
       rawTable =
         (locKind ? '<div class="loc-filter-scope">' + locationFilterBarHtml(locKind) : '') +
         '<h5 class="dd-subhead">' + esc(t.rawDataTable.caption) + '</h5>' +
         '<div class="rtable-wrap"><table class="rtable rtable-dense"><thead><tr>' +
+        (hasOverdueRule ? '<th class="od-tick-head"></th>' : '') +
         t.rawDataTable.columns.map(function (c) { return '<th' + (c.num ? ' class="r"' : '') + '>' + esc(c.label) + '</th>'; }).join('') +
         '</tr></thead><tbody>' +
         t.rawDataTable.rows.map(function (row, ri) {
           var dataLoc = locKind ? ' data-loc="' + locAttr(rowLocs[ri]) + '"' : '';
-          var overdueClass = rowOverdueClass(t.rawDataTable.overdueRule, row, t.rawDataTable.columns);
-          return '<tr class="' + overdueClass.trim() + '"' + dataLoc + '>' + row.map(function (cell, i) {
-            return '<td' + (t.rawDataTable.columns[i].num ? ' class="r num"' : '') + '>' + esc(cell) + '</td>';
-          }).join('') + '</tr>';
+          var overdueState = rowOverdueState(t.rawDataTable.overdueRule, row, t.rawDataTable.columns);
+          return '<tr class="' + overdueClassFor(overdueState).trim() + '"' + dataLoc + '>' +
+            (hasOverdueRule ? overdueTickHtml(overdueState) : '') +
+            row.map(function (cell, i) {
+              return '<td' + (t.rawDataTable.columns[i].num ? ' class="r num"' : '') + '>' + esc(cell) + '</td>';
+            }).join('') + '</tr>';
         }).join('') +
         '</tbody></table></div>' +
         (locKind ? '</div>' : '');

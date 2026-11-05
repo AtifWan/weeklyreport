@@ -307,12 +307,21 @@
 /* ---------- Overdue row colouring (Kenny feedback, Category 2026-11) ----------
    Soft red = overdue, soft blue = not overdue, per row of a raw-data
    table — only applied where the tracker's data carries an overdueRule
-   (see rowOverdueClass() in app.js). td-level rather than tr-level so it
+   (see rowOverdueState() in app.js). td-level rather than tr-level so it
    wins over .rtable tbody td:first-child's own explicit background,
    which keeps the sticky first column tinted too. */
 .rtable tbody tr.row-overdue td { background: var(--tl-bad-soft); }
 .rtable tbody tr.row-ontrack td { background: var(--accent-weak); }
 .rtable tbody tr.row-overdue:hover td, .rtable tbody tr.row-ontrack:hover td { filter: brightness(0.97); }
+
+/* ---------- Overdue status column (Kenny feedback, Category 2026-11) ----------
+   A leading tick-only column — green tick = not overdue, red tick =
+   overdue — reading the exact same rowOverdueState() value as the row's
+   own background colour above, so the two never disagree. */
+.od-tick-head, .rtable td.od-tick { width: 1%; text-align: center; padding-left: 14px; padding-right: 14px; }
+.od-tick span { font-weight: 700; font-size: 15px; }
+.od-tick.overdue span { color: var(--tl-bad); }
+.od-tick.ontrack span { color: var(--tl-good); }
 
 .card-reactions { display: flex; gap: 6px; margin-top: 10px; }
 .reaction-btn {
