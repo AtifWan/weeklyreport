@@ -3628,6 +3628,48 @@
           trendSecondary: {
             name: 'Claims older than 7 days',
             values: [1, 2, 0, 1, 0, null, 2, 2, 11, 5, 5, 3, 1, 7, 1, 0, 1, 14, 15],
+            mode: 'overdueCount',
+          },
+          // Real claim-level data from Best Practice's own online-claiming
+          // screen, transcribed from this report's own "Screenshot from
+          // BP" slide (Kenny feedback, Category 2026-11 — retrofitting
+          // #59/#60 the same way as #61/#62). All 20 boxed rows are within
+          // this report's own tracking period (ends 9th Oct) — none to
+          // split into the out-of-period table. Overdue count checks out:
+          // 15 of 20 rows are more than 7 days old from this report's real
+          // snapshot (14th Oct), matching "15 claims older than 7 days."
+          // exactly. No Garema entry in this week's export at all.
+          rawDataTable: {
+            overdueRule: { dateColumn: 'Date', thresholdDays: 7 },
+            caption: "This week's claims (Best Practice online claiming)",
+            columns: [
+              { label: 'Date' }, { label: 'Claim ID' }, { label: 'Correlation ID' }, { label: 'Provider' }, { label: 'Location' }, { label: 'Type' },
+              { label: 'Vouchers', num: true }, { label: 'Services', num: true }, { label: 'Amount claimed', num: true },
+              { label: 'Paid (this claim)', num: true }, { label: 'Paid (total)', num: true }, { label: 'Adjustment', num: true }, { label: 'Refund', num: true },
+              { label: 'Amount owing', num: true }, { label: 'Status' },
+            ],
+            rows: [
+              ['21/09/2026', 'L6880@', 'BPS0573634c820c8292c4b17', 'Dr Janine Kelly', 'Crace', 'Medicare', 2, 4, '$219.00', '$109.50', '$109.50', '$0.00', '$0.00', '$109.50', 'Received'],
+              ['22/09/2026', 'W5040@', 'BPS057366bb881eb8f0a4490', 'Dr William Fong', 'Crace', 'Medicare', 8, 16, '$424.05', '$314.55', '$314.55', '$0.00', '$0.00', '$109.50', 'Received'],
+              ['22/09/2026', 'W5352@', 'BPS0573611a046406b3247d8', 'Dr Sheahan Ranasinghe', 'Crace4Kids', 'Medicare', 5, 10, '$434.35', '$266.25', '$266.25', '$0.00', '$0.00', '$168.10', 'Received'],
+              ['23/09/2026', 'H5965@', 'BPS05736e306c1eef9da42ea', 'Dr William Fong', 'Crace', 'Medicare', 15, 30, '$740.25', '$572.15', '$572.15', '$0.00', '$0.00', '$168.10', 'Received'],
+              ['24/09/2026', 'P4773@', 'BPS05736f4664d5495764a1f', 'Dr Reiham Ibrahim', 'Crace4Kids', 'Medicare', 2, 4, '$134.90', '$67.45', '$67.45', '$0.00', '$0.00', '$67.45', 'Received'],
+              ['28/09/2026', 'N8253@', 'BPS05736d8ee74f230a44251', 'Dr Raymond Liu', 'Lyneham', 'Medicare', 2, 4, '$144.65', '$0.00', '$0.00', '$0.00', '$0.00', '$144.65', 'Received'],
+              ['28/09/2026', 'P0359@', 'BPS057364ec6125c849e4bfe', 'Dr Lisa Bron', 'Crace4Kids', 'Medicare', 1, 2, '$168.10', '$0.00', '$0.00', '$0.00', '$0.00', '$168.10', 'Received'],
+              ['28/09/2026', 'P0581@', 'BPS05736ecd2b1d6c9f74e99', 'Dr William Fong', 'Crace', 'Medicare', 10, 20, '$398.70', '$370.65', '$370.65', '$0.00', '$0.00', '$28.05', 'Received'],
+              ['29/09/2026', 'Y5758@', 'BPS057364ec7f814c33548d2', 'Dr Janine Kelly', 'Crace', 'Medicare', 2, 4, '$219.00', '$109.50', '$109.50', '$0.00', '$0.00', '$109.50', 'Received'],
+              ['29/09/2026', 'Z4618@', 'BPS0573641f7460e2754460', 'Dr Raymond Liu', 'Crace4Kids', 'Medicare', 7, 16, '$967.80', '$799.70', '$799.70', '$0.00', '$0.00', '$168.10', 'Received'],
+              ['30/09/2026', 'K8148@', 'BPS057367e5a512af40f4533', 'Dr Roslyn Mackenzie', 'Crace4Kids', 'Medicare', 2, 4, '$176.95', '$67.45', '$67.45', '$0.00', '$0.00', '$109.50', 'Received'],
+              ['01/10/2026', 'U0029@', 'BPS05736870885f179cc4b6e', 'Dr Sandeep Pratap', 'Crace', 'Medicare', 3, 6, '$205.00', '$95.50', '$95.50', '$0.00', '$0.00', '$109.50', 'Received'],
+              ['01/10/2026', 'V1121@', 'BPS05736623876abec764eb1', 'Dr Tom Wigglesworth', 'Crace4Kids', 'Medicare', 2, 6, '$665.45', '$497.35', '$497.35', '$0.00', '$0.00', '$168.10', 'Received'],
+              ['02/10/2026', 'E1235@', 'BPS0573cf9ac3f1d4144d7b', 'Dr Roslyn Mackenzie', 'Crace4Kids', 'Medicare', 1, 2, '$109.50', '$0.00', '$0.00', '$0.00', '$0.00', '$109.50', 'Received'],
+              ['06/10/2026', 'Y5678@', 'BPS057364baee63a9ac54fb8', 'Dr Tom Wigglesworth', 'Crace4Kids', 'Medicare', 5, 10, '$739.85', '$571.75', '$571.75', '$0.00', '$0.00', '$168.10', 'Received'],
+              ['07/10/2026', 'K7644@', 'BPS057364f1b9d5ebd3144d6', 'Dr William Fong', 'Crace', 'DVA', 1, 2, '$78.20', '$0.00', '$0.00', '$0.00', '$0.00', '$78.20', 'Received'],
+              ['08/10/2026', 'S3991@', 'BPS057360c05773b7d2e4a28', 'Dr Raymond Liu', 'Lyneham', 'Medicare', 6, 12, '$347.75', '$179.65', '$179.65', '$0.00', '$0.00', '$168.10', 'Received'],
+              ['08/10/2026', 'U6467@', 'BPS05736bebc364c024a4c4f', 'Dr Tom Wigglesworth', 'Crace4Kids', 'Medicare', 4, 10, '$699.70', '$632.25', '$632.25', '$0.00', '$0.00', '$67.45', 'Received'],
+              ['09/10/2026', 'O7183@', 'BPS05736e569333e6a124e36', 'Dr Elliott Missen', 'Denman', 'DVA', 1, 3, '$717.85', '$193.50', '$193.50', '$0.00', '$0.00', '$524.35', 'Received'],
+              ['09/10/2026', 'C4290@', 'BPS057361e4358e4d2974939', 'Dr Janine Kelly', 'Crace', 'Medicare', 3, 8, '$674.30', '$506.20', '$506.20', '$0.00', '$0.00', '$168.10', 'Received'],
+            ],
           },
         },
         {
@@ -3640,6 +3682,19 @@
           description: 'There are 0 uncompleted appointments.',
           history: ['good', 'good', 'average', 'average', 'good', 'good', 'good', 'good'],
           trend: trend(weekLabels(41, 59), [3, 4, 0, 1, 1, 0, 0, 0, 1, 4, 0, 0, 1, 2, 0, 0, 0, 0, 0]),
+          // This report's own "Screenshot from BP" slide shows a genuinely
+          // empty Uncompleted Appointments list, matching current:0 — not
+          // a tracker we lack data for, the real screen just has nothing
+          // on it this week.
+          rawDataTable: {
+            overdueRule: { always: true },
+            caption: "This week's uncompleted appointments (Best Practice)",
+            columns: [
+              { label: 'Patient' }, { label: 'Doctor' }, { label: 'Location' }, { label: 'Appointment date' },
+              { label: 'Appointment time' }, { label: 'Type' }, { label: 'Status' }, { label: 'Notes' },
+            ],
+            rows: [],
+          },
         },
         {
           id: 'held-billings',
@@ -3654,6 +3709,35 @@
           trendSecondary: {
             name: 'Held billings older than 14 days',
             values: [2, 1, 0, 0, 0, null, 2, 1, null, 1, 1, 0, 1, 1, 3, 0, 0, 0, 3],
+            mode: 'overdueCount',
+          },
+          // Real per-patient data from Best Practice's own "Held accounts"
+          // screen — unlike #61/#62, this week's slide has only the one
+          // table, no second Garema-only table at all, so no Location
+          // column is transcribed here (nothing to tell apart this week,
+          // not the same as the "YourGP" case where a column exists but
+          // can't distinguish practices). Overdue count checks out: 3 of
+          // 11 rows are more than 14 days old from the real snapshot
+          // (14th Oct), matching "3 held billings over 14 days." exactly.
+          rawDataTable: {
+            overdueRule: { dateColumn: 'Date', thresholdDays: 14 },
+            caption: "This week's held accounts (Best Practice)",
+            columns: [
+              { label: 'Date' }, { label: 'Invoice No' }, { label: 'Patient' }, { label: 'Provider' }, { label: 'Total', num: true },
+            ],
+            rows: [
+              ['25/09/2026', '1614075', 'Mr Kirk Johnstone', 'Dr Reiham Ibrahim', '$312.90'],
+              ['29/09/2026', '1615366', 'Mr Robert Pierson', 'Dr Julie Beuth', '$1.00'],
+              ['29/09/2026', '1615395', 'Miss Seybelle Tracy Paler', 'Dr Raymond Liu', '$117.00'],
+              ['30/09/2026', '1615661', 'Mr Reece Wilson', 'Dr William Fong', '$213.00'],
+              ['01/10/2026', '1616228', 'Mr Edward Hatch', 'Dr Raymond Liu', '$1.00'],
+              ['07/10/2026', '1617595', 'Mr Andrew McKune', 'Dr Tom Wigglesworth', '$707.75'],
+              ['08/10/2026', '1618186', 'Suzana Turcin', 'Dr Reiham Ibrahim', '$540.00'],
+              ['08/10/2026', '1618362', 'Ms Tania Logus', 'Dr Chi So', '$1.00'],
+              ['08/10/2026', '1618549', 'Mr Barry McCarthy', 'Dr Samuel Primrose', '$1.00'],
+              ['08/10/2026', '1618660', 'Mr RODERICK Menzies', 'Dr Tom Wigglesworth', '$253.20'],
+              ['08/10/2026', '1618663', 'Mr Andrew Digan', 'Dr Samuel Primrose', '$1.00'],
+            ],
           },
         },
         {
@@ -3666,6 +3750,28 @@
           description: 'There are 3 RTAs older than 7 days.',
           history: ['average', 'good', 'average', 'good', 'good', 'good', 'average', 'average'],
           trend: trend(weekLabels(41, 59), [5, 2, 2, 1, 0, 0, 1, 0, 1, 2, 7, 6, 4, 2, 0, 3, 1, 3, 4]),
+          // Real per-patient data from Best Practice's own "Follow up
+          // inbox" screen — this week's export has a native Location
+          // column (Case 1), and its own "Date checked" column reproduces
+          // the real printed "3 RTAs older than 7 days" exactly, using
+          // this report's real snapshot (14th Oct) and the inclusive
+          // "7 days or more" rule. Kristin Greenhalgh's row (13/10) is on
+          // the same screenshot but not boxed — left out, same convention
+          // as every other tracker's not-boxed rows.
+          rawDataTable: {
+            overdueRule: { dateColumn: 'Date checked', thresholdDays: 7, inclusive: true },
+            caption: "This week's Reception to Advise (Best Practice)",
+            columns: [
+              { label: 'Attempts', num: true }, { label: 'Date checked' }, { label: 'Patient' }, { label: 'Phone' }, { label: 'Report name' },
+              { label: 'Date performed' }, { label: 'Comment' }, { label: 'Complete' }, { label: 'Checked by' }, { label: 'Location' }, { label: 'Addressed to' },
+            ],
+            rows: [
+              [1, '23/09/2026', 'Bailie, Grahame', '0262581349(H), 04072950…', 'Letter - eReferral Pendin…', '23/09/2026', 'Being treated', 'Yes', 'Dr S. Ranasinghe', 'Crace4Kids', 'Dr S. Ranasin…'],
+              [4, '02/10/2026', 'Wyatt, Sarah Teresa', '62429796(H), 0438639708', 'SARS-CoV-2 and Respiratory V…', '01/10/2026', 'Abnormal  Rhinovirsu (common cold), plea…', 'Yes', 'Dr L. Bron', 'Crace4Kids', 'Dr L. Bron'],
+              [1, '06/10/2026', 'Thomson, Liam James', '0412758804(M)', 'DEFULT LETTER', '06/10/2026', 'Abnormal  please can you check all okay …', 'Yes', 'Dr T. Wigglesworth', 'Crace4Kids', 'Dr T. Wigglesw…'],
+              [1, '12/10/2026', 'Tune, David John', '0411720446(M)', 'Renal Disease Sum…', '09/10/2026', 'Abnormal  please call to see when he’s be…', 'No', 'Dr R. Mackenzie', 'Crace4Kids', 'Dr R. Macken…'],
+            ],
+          },
         },
         {
           id: 'unallocated-reports',
@@ -3691,6 +3797,20 @@
           trendSecondary: {
             name: 'Age of oldest eReferral (days)',
             values: [7, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+            mode: 'maxAge',
+          },
+          // This report's own "Screenshot from BP" slide shows only the
+          // general eReferral Followup queue, no second Garema-style table
+          // and nothing boxed — genuinely zero counted this week, matching
+          // current:0.
+          rawDataTable: {
+            overdueRule: { dateColumn: 'Date', thresholdDays: 7 },
+            caption: "This week's eReferrals over 7 days",
+            columns: [
+              { label: 'Date' }, { label: 'Patient' }, { label: 'Provider' }, { label: 'Messaging Provider' },
+              { label: 'Status' }, { label: 'Details' },
+            ],
+            rows: [],
           },
         },
       ],
@@ -3804,6 +3924,48 @@
           trendSecondary: {
             name: 'Claims older than 7 days',
             values: [2, 0, 1, 0, null, 2, 2, 11, 5, 5, 3, 1, 7, 1, 0, 1, 14, 15, 16],
+            mode: 'overdueCount',
+          },
+          // Real per-claim data from Best Practice's own "Online claiming"
+          // screen — native Location column again this week (Case 1). 16
+          // of 25 rows are more than 7 days old from the real snapshot
+          // (20th Oct), matching "16 claims older than 7 days." exactly.
+          rawDataTable: {
+            overdueRule: { dateColumn: 'Date', thresholdDays: 7 },
+            caption: "This week's Medicare claims (Best Practice)",
+            columns: [
+              { label: 'Date' }, { label: 'Claim ID' }, { label: 'Correlation ID' }, { label: 'Provider' }, { label: 'Location' },
+              { label: 'Type' }, { label: 'Vouchers', num: true }, { label: 'Services', num: true }, { label: 'Amount claimed', num: true },
+              { label: 'Paid (this claim)', num: true }, { label: 'Paid (total)', num: true }, { label: 'Adjustment', num: true },
+              { label: 'Refund', num: true }, { label: 'Amount owing', num: true }, { label: 'Status' },
+            ],
+            rows: [
+              ['21/09/2026', 'L6880@', 'BPS0573634c820c8292c4b17', 'Dr Janine Kelly', 'Crace', 'Medicare', 2, 4, '$219.00', '$109.50', '$109.50', '$0.00', '$0.00', '$109.50', 'Received'],
+              ['22/09/2026', 'W5040@', 'BPS057366bb881eb8f0a4490', 'Dr William Fong', 'Crace', 'Medicare', 8, 16, '$424.05', '$314.55', '$314.55', '$0.00', '$0.00', '$109.50', 'Received'],
+              ['23/09/2026', 'H5965@', 'BPS05736e306c1eef9da42ea', 'Dr William Fong', 'Crace', 'Medicare', 15, 30, '$740.25', '$572.15', '$572.15', '$0.00', '$0.00', '$168.10', 'Received'],
+              ['28/09/2026', 'P0359@', 'BPS057364ec6125c849e4bfe', 'Dr Lisa Bron', 'Crace4Kids', 'Medicare', 1, 2, '$168.10', '$0.00', '$0.00', '$0.00', '$0.00', '$168.10', 'Received'],
+              ['29/09/2026', 'Y5758@', 'BPS057364ec7f814c33548d2', 'Dr Janine Kelly', 'Crace', 'Medicare', 2, 4, '$219.00', '$109.50', '$109.50', '$0.00', '$0.00', '$109.50', 'Received'],
+              ['29/09/2026', 'Z4618@', 'BPS05736641f7460e2754460', 'Dr Raymond Liu', 'Crace4Kids', 'Medicare', 7, 16, '$967.80', '$799.70', '$799.70', '$0.00', '$0.00', '$168.10', 'Received'],
+              ['30/09/2026', 'K8148@', 'BPS057367e5a512af40f4533', 'Dr Roslyn Mackenzie', 'Crace4Kids', 'Medicare', 2, 4, '$176.95', '$67.45', '$67.45', '$0.00', '$0.00', '$109.50', 'Received'],
+              ['01/10/2026', 'U0029@', 'BPS05736870885f179cc4b6e', 'Dr Sandeep Pratap', 'Crace', 'Medicare', 3, 6, '$205.00', '$95.50', '$95.50', '$0.00', '$0.00', '$109.50', 'Received'],
+              ['01/10/2026', 'V1121@', 'BPS057366239876abec764eb1', 'Dr Tom Wigglesworth', 'Crace4Kids', 'Medicare', 2, 6, '$665.45', '$497.35', '$497.35', '$0.00', '$0.00', '$168.10', 'Received'],
+              ['02/10/2026', 'E1235@', 'BPS05736cf9ac3f1d4144d7b', 'Dr Roslyn Mackenzie', 'Crace4Kids', 'Medicare', 1, 2, '$109.50', '$0.00', '$0.00', '$0.00', '$0.00', '$109.50', 'Received'],
+              ['06/10/2026', 'Y5678@', 'BPS057364baee63a9ac54fb8', 'Dr Tom Wigglesworth', 'Crace4Kids', 'Medicare', 5, 10, '$739.85', '$571.75', '$571.75', '$0.00', '$0.00', '$168.10', 'Received'],
+              ['07/10/2026', 'K7644@', 'BPS057364f1b9d5ebd3144d6', 'Dr William Fong', 'Crace', 'DVA', 1, 2, '$78.20', '$0.00', '$0.00', '$0.00', '$0.00', '$78.20', 'Received'],
+              ['08/10/2026', 'S3991@', 'BPS057360c05773b7d2e4a28', 'Dr Raymond Liu', 'Lyneham', 'Medicare', 6, 12, '$347.75', '$179.65', '$179.65', '$0.00', '$0.00', '$168.10', 'Received'],
+              ['08/10/2026', 'U6467@', 'BPS05736bebc364c024a4c4f', 'Dr Tom Wigglesworth', 'Crace4Kids', 'Medicare', 4, 10, '$699.70', '$632.25', '$632.25', '$0.00', '$0.00', '$67.45', 'Received'],
+              ['09/10/2026', 'C4290@', 'BPS057361e4358e4d2974939', 'Dr Janine Kelly', 'Crace', 'Medicare', 3, 8, '$674.30', '$506.20', '$506.20', '$0.00', '$0.00', '$168.10', 'Received'],
+              ['12/10/2026', 'T0928@', 'BPS057365fe5087d9f024948', 'Dr Mano Selvanathan', 'Lyneham', 'Medicare', 2, 6, '$665.45', '$497.35', '$497.35', '$0.00', '$0.00', '$168.10', 'Received'],
+              ['13/10/2026', 'C1941@', 'BPS05736f9a662535b41426f', 'Dr Mara Matic', 'Crace4Kids', 'Medicare', 1, 2, '$168.10', '$0.00', '$0.00', '$0.00', '$0.00', '$168.10', 'Received'],
+              ['14/10/2026', 'O6884@', 'BPS05736164329f229704e52', 'Dr Mel Deery', 'Denman', 'Medicare', 3, 6, '$162.95', '$95.50', '$95.50', '$0.00', '$0.00', '$67.45', 'Received'],
+              ['15/10/2026', 'B0298@', 'BPS057366f144745f9f14e6f', 'Dr Tom Mills', 'Crace', 'Medicare', 1, 2, '$192.85', '$0.00', '$0.00', '$0.00', '$0.00', '$192.85', 'Received'],
+              ['15/10/2026', 'C3131@', 'BPS05736b0b791cdb27542a8', 'Dr Roslyn Mackenzie', 'Crace4Kids', 'Medicare', 1, 2, '$109.50', '$0.00', '$0.00', '$0.00', '$0.00', '$109.50', 'Received'],
+              ['16/10/2026', 'K4722@', 'BPS05736c6db2635bff6486b', 'Dr Roslyn Mackenzie', 'Crace4Kids', 'Medicare', 1, 2, '$168.10', '$0.00', '$0.00', '$0.00', '$0.00', '$168.10', 'Received'],
+              ['16/10/2026', 'K9493@', 'BPS05736516bb604c0f24b21', 'Dr Raymond Liu', 'Lyneham', 'Medicare', 1, 1, '$22.40', '$0.00', '$0.00', '$0.00', '$0.00', '$22.40', 'Received'],
+              ['16/10/2026', 'L4367@', 'BPS05736a42c8f642f9c4999', 'Dr John Pyae', 'Crace4Kids', 'Medicare', 5, 14, '$946.10', '$778.00', '$778.00', '$0.00', '$0.00', '$168.10', 'Received'],
+              ['16/10/2026', 'M2640@', 'BPS057362e11ac74a6b542f5', 'Dr William Fong', 'Crace', 'Medicare', 8, 16, '$643.80', '$615.75', '$615.75', '$0.00', '$0.00', '$28.05', 'Received'],
+              ['16/10/2026', 'M2183@', 'BPS057362fa78d8fc0f5462e', 'Dr Tom Wigglesworth', 'Crace4Kids', 'Medicare', 4, 10, '$760.95', '$424.75', '$424.75', '$0.00', '$0.00', '$336.20', 'Received'],
+            ],
           },
         },
         {
@@ -3816,6 +3978,21 @@
           description: 'There are 0 uncompleted appointments.',
           history: ['good', 'average', 'average', 'good', 'good', 'good', 'good', 'good'],
           trend: trend(weekLabels(42, 60), [4, 0, 1, 1, 0, 0, 0, 1, 4, 0, 0, 1, 2, 0, 0, 0, 0, 0, 0]),
+          // This report's own screenshot actually lists 6 appointments
+          // (Brearley, Tunks, Goddard, Jeffress, Liebowitz, Munro, all
+          // dated 17th–19th Oct — after this report's period end) but
+          // none is boxed in red, same convention as every other
+          // not-boxed row elsewhere in this engagement — matching
+          // current:0 exactly, so nothing is transcribed as counted.
+          rawDataTable: {
+            overdueRule: { always: true },
+            caption: "This week's uncompleted appointments (Best Practice)",
+            columns: [
+              { label: 'Patient' }, { label: 'Doctor' }, { label: 'Location' }, { label: 'Appointment date' },
+              { label: 'Appointment time' }, { label: 'Type' }, { label: 'Status' }, { label: 'Notes' },
+            ],
+            rows: [],
+          },
         },
         {
           id: 'held-billings',
@@ -3830,6 +4007,33 @@
           trendSecondary: {
             name: 'Held billings older than 14 days',
             values: [1, 0, 0, 0, null, 2, 1, null, 1, 1, 0, 1, 1, 3, 0, 0, 0, 3, 3],
+            mode: 'overdueCount',
+          },
+          // Same single-table shape as #59 — no Location column this
+          // week either. 3 of 12 rows are more than 14 days old from the
+          // real snapshot (20th Oct), matching "3 held billings over 14
+          // days." exactly. Four further rows (19th–20th Oct) are on the
+          // same screenshot but not boxed — left out per usual convention.
+          rawDataTable: {
+            overdueRule: { dateColumn: 'Date', thresholdDays: 14 },
+            caption: "This week's held accounts (Best Practice)",
+            columns: [
+              { label: 'Date' }, { label: 'Invoice No' }, { label: 'Patient' }, { label: 'Provider' }, { label: 'Total', num: true },
+            ],
+            rows: [
+              ['29/09/2026', '1615366', 'Mr Robert Pierson', 'Dr Julie Beuth', '$1.00'],
+              ['29/09/2026', '1615395', 'Miss Seybelle Tracy Paler', 'Dr Raymond Liu', '$117.00'],
+              ['01/10/2026', '1616228', 'Mr Edward Hatch', 'Dr Raymond Liu', '$1.00'],
+              ['08/10/2026', '1618663', 'Mr Andrew Digan', 'Dr Samuel Primrose', '$1.00'],
+              ['12/10/2026', '1619861', 'Miss Kerri-Anne Anderson', 'Dr William Fong', '$230.00'],
+              ['13/10/2026', '1620207', 'Mrs Donna White', 'Dr Reiham Ibrahim', '$540.00'],
+              ['14/10/2026', '1620699', 'Mrs Cassandra Price', 'Dr Reiham Ibrahim', '$540.00'],
+              ['15/10/2026', '1620929', 'Ms Tracy Montgomery', 'Dr Reiham Ibrahim', '$1.00'],
+              ['15/10/2026', '1621172', 'Liana Steer', 'Dr Reiham Ibrahim', '$1.00'],
+              ['15/10/2026', '1621357', 'Mrs Pamela Phillips', 'Dr Roslyn Mackenzie', '$1.00'],
+              ['15/10/2026', '1621522', 'Mr Randolph Albrecht', 'Dr Tom Wigglesworth', '$447.20'],
+              ['16/10/2026', '1621533', 'Ms Natasha Robinson', 'Dr Reiham Ibrahim', '$810.00'],
+            ],
           },
         },
         {
@@ -3842,6 +4046,26 @@
           description: 'There are 3 RTAs older than 7 days.',
           history: ['good', 'average', 'good', 'good', 'good', 'average', 'average', 'average'],
           trend: trend(weekLabels(42, 60), [2, 2, 1, 0, 0, 1, 0, 1, 2, 7, 6, 4, 2, 0, 3, 1, 3, 4, 5]),
+          // Native Location column again this week (Case 1); the "Date
+          // checked" column with the inclusive 7-day rule against this
+          // report's real snapshot (20th Oct) reproduces "3 RTAs older
+          // than 7 days" exactly. Ten further rows are on the same
+          // screenshot but not boxed — left out per the usual convention.
+          rawDataTable: {
+            overdueRule: { dateColumn: 'Date checked', thresholdDays: 7, inclusive: true },
+            caption: "This week's Reception to Advise (Best Practice)",
+            columns: [
+              { label: 'Attempts', num: true }, { label: 'Date checked' }, { label: 'Patient' }, { label: 'Phone' }, { label: 'Report name' },
+              { label: 'Date performed' }, { label: 'Comment' }, { label: 'Complete' }, { label: 'Checked by' }, { label: 'Location' }, { label: 'Addressed to' },
+            ],
+            rows: [
+              [1, '23/09/2026', 'Bailie, Grahame', '0262581349(H), 04072950…', 'Letter - eReferral Pendin…', '23/09/2026', 'Being treated', 'Yes', 'Dr S. Ranasinghe', 'Crace4Kids', 'Dr S. Ranasin…'],
+              [1, '06/10/2026', 'Thomson, Liam James', '0412758804(M)', 'DEFULT LETTER', '06/10/2026', 'Abnormal  please can you check all okay …', 'Yes', 'Dr T. Wigglesworth', 'Crace4Kids', 'Dr T. Wigglesw…'],
+              [4, '12/10/2026', 'Tune, David John', '0411720446(M)', 'Renal Disease Sum…', '09/10/2026', 'Abnormal  please call to see when he’s be…', 'No', 'Dr R. Mackenzie', 'Crace4Kids', 'Dr R. Macken…'],
+              [2, '14/10/2026', 'Barnsley, Mikayla', '0450991496(M), 04123214', 'Email', '14/10/2026', 'Normal  Can you check wth Mikayla that s…', 'Yes', 'Dr S. Jhorar', 'Denman', 'Dr S. Jhorar'],
+              [2, '16/10/2026', 'Forsyth, Jacqualyn', '0460421256(M)', 'Letter - Gastroenterology', '16/10/2026', 'Please advise this to the patient. Thanks.', 'Yes', 'Dr J. Pyae', 'Crace4Kids', 'Dr J. Pyae'],
+            ],
+          },
         },
         {
           id: 'unallocated-reports',
@@ -3867,6 +4091,19 @@
           trendSecondary: {
             name: 'Age of oldest eReferral (days)',
             values: [6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+            mode: 'maxAge',
+          },
+          // Same as #59 — the general eReferral Followup queue, no second
+          // Garema-style table and nothing boxed — genuinely zero counted
+          // this week, matching current:0.
+          rawDataTable: {
+            overdueRule: { dateColumn: 'Date', thresholdDays: 7 },
+            caption: "This week's eReferrals over 7 days",
+            columns: [
+              { label: 'Date' }, { label: 'Patient' }, { label: 'Provider' }, { label: 'Messaging Provider' },
+              { label: 'Status' }, { label: 'Details' },
+            ],
+            rows: [],
           },
         },
       ],

@@ -39,10 +39,13 @@
   // real "as of" reference for deciding whether a raw-data row is overdue
   // — it's consistently a day later than the date this registry otherwise
   // keys reports by (RAW above; that date comes from each report's PDF
-  // filename, not its cover page). Only populated for the two reports that
-  // actually carry real raw-data tables with dated rows so far; every
-  // other report has no overdue colouring to compute regardless.
-  var SNAPSHOT_ISO = { 61: '2026-10-28', 62: '2026-11-04' };
+  // filename, not its cover page) for #61/#62, but #59 and #60's own
+  // cover pages print the same date as RAW — read directly rather than
+  // assumed, since the offset doesn't hold for every report. Only
+  // populated for the four reports that actually carry real raw-data
+  // tables with dated rows so far; every other report has no overdue
+  // colouring to compute regardless.
+  var SNAPSHOT_ISO = { 59: '2026-10-14', 60: '2026-10-20', 61: '2026-10-28', 62: '2026-11-04' };
 
   // Kenny feedback, Category 2026-11 (tracking period): each report's own
   // cover page also prints "Reporting on the period <start> – <end>" —
@@ -50,11 +53,11 @@
   // days after that period closes (see snapshotIso above), so it
   // sometimes already shows the *next* period's earliest rows. Those get
   // split into their own reference table rather than counted; this is
-  // what decides the split. Same two reports as SNAPSHOT_ISO, for the
+  // what decides the split. Same four reports as SNAPSHOT_ISO, for the
   // same reason — only they have row-level data to split in the first
   // place.
-  var PERIOD_END_ISO = { 61: '2026-10-23', 62: '2026-10-30' };
-  var PERIOD_LABEL = { 61: '19th–23rd Oct 2026', 62: '26th–30th Oct 2026' };
+  var PERIOD_END_ISO = { 59: '2026-10-09', 60: '2026-10-16', 61: '2026-10-23', 62: '2026-10-30' };
+  var PERIOD_LABEL = { 59: '5th–9th Oct 2026', 60: '12th–16th Oct 2026', 61: '19th–23rd Oct 2026', 62: '26th–30th Oct 2026' };
 
   var reports = RAW.map(function (row) {
     var num = row[0], iso = row[1];
