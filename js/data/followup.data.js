@@ -4004,11 +4004,13 @@
             // rows dated 27/10 are all after that period ends, meaning
             // they're the live claiming screen bleeding into the *next*
             // period (the screenshot was taken on the 28th, several days
-            // after this period closed). Dropped them: only rows dated on
-            // or before the period's own end date, or older/still-
-            // persisting ones like the Garema row, actually belong to
-            // this report. The remaining 2 rows now match current:2
-            // exactly.
+            // after this period closed). Kept here rather than dropped —
+            // detailedDataHtml() in app.js splits any row dated after
+            // reports.registry.js's own periodEndIso into a separate
+            // "outside tracking period" reference table automatically, so
+            // `current`/the overdue tally/the chart still only ever count
+            // the 2 that are genuinely this report's own (the 23/10 row
+            // plus the still-persisting Garema one).
             caption: "This week's claims (Best Practice online claiming)",
             columns: [
               { label: 'Date' }, { label: 'Claim ID' }, { label: 'Provider' }, { label: 'Location' }, { label: 'Type' },
@@ -4018,6 +4020,16 @@
             ],
             rows: [
               ['23/10/2026', 'K7817@', 'Dr Julie Beuth', 'Crace', 'DVA', 1, 1, '$524.35', '$0.00', '$0.00', '$0.00', '$524.35', 'Received'],
+              ['27/10/2026', 'P6696@', 'Dr William Fong', 'Crace', 'DVA', 1, 2, '$78.20', '$0.00', '$0.00', '$0.00', '$78.20', 'Received'],
+              ['27/10/2026', 'P7249@', 'Dr Samuel Primrose', 'Crace4Kids', 'DVA', 2, 4, '$387.00', '$0.00', '$0.00', '$0.00', '$387.00', 'Unpaid'],
+              ['27/10/2026', 'U8305@', 'Dr Lisa Bron', 'Crace4Kids', 'Medicare', 2, 4, '$497.35', '$0.00', '$0.00', '$0.00', '$497.35', 'Unpaid'],
+              ['27/10/2026', 'U8368@', 'Dr William Fong', 'Crace', 'Medicare', 6, 12, '$587.70', '$559.65', '$559.65', '$0.00', '$28.05', 'Received'],
+              ['27/10/2026', 'U9239@', 'Dr Reiham Ibrahim', 'Crace4Kids', 'Medicare', 6, 12, '$404.70', '$134.90', '$134.90', '$0.00', '$269.80', 'Received'],
+              ['27/10/2026', 'V0852@', 'Dr Raymond Liu', 'Crace4Kids', 'Medicare', 5, 10, '$440.55', '$272.45', '$272.45', '$0.00', '$168.10', 'Received'],
+              ['27/10/2026', 'V0390@', 'Dr Roslyn Mackenzie', 'Crace4Kids', 'Medicare', 5, 10, '$626.25', '$297.75', '$297.75', '$0.00', '$328.50', 'Received'],
+              ['27/10/2026', 'V1695@', 'Dr Kristy Muir', 'Crace4Kids', 'Medicare', 1, 2, '$109.50', '$0.00', '$0.00', '$0.00', '$109.50', 'Unpaid'],
+              ['27/10/2026', 'V1909@', 'Dr Samuel Primrose', 'Crace4Kids', 'Medicare', 2, 4, '$196.15', '$28.05', '$28.05', '$0.00', '$168.10', 'Received'],
+              ['27/10/2026', 'V2046@', 'Dr John Pyae', 'Crace4Kids', 'Medicare', 1, 2, '$168.10', '$0.00', '$0.00', '$0.00', '$168.10', 'Received'],
               ['21/10/2026', 'W2617@', 'Dr Felicity Donaghy', 'Garema Place Surgery', 'Medicare', 7, 14, '$580.95', '$486.35', '$486.35', '$0.00', '$94.60', 'Received'],
             ],
           },
@@ -4346,13 +4358,11 @@
             overdueRule: { dateColumn: 'Date', thresholdDays: 7 },
             // Kenny feedback, Category 2026-11 (tracking period): this
             // report's own tracking period is 26th-30th Oct 2026 — the 6
-            // rows dated 02/11-03/11 are from after that period ends
-            // (the live claiming screen bleeding into the *next* period,
-            // since the screenshot was taken on the 4th). Dropped them for
-            // the same reason as Report #61's own table; the remaining 4
-            // rows now match current:4 exactly, and the 3-overdue figure
-            // above is unaffected since none of the dropped rows were old
-            // enough to count anyway.
+            // rows dated 02/11-03/11 are from after that period ends (the
+            // live claiming screen bleeding into the *next* period, since
+            // the screenshot was taken on the 4th). Kept here rather than
+            // dropped — see Report #61's own comment above for how
+            // detailedDataHtml() splits these out automatically.
             caption: "This week's claims (Best Practice online claiming)",
             columns: [
               { label: 'Date' }, { label: 'Claim ID' }, { label: 'Correlation ID' }, { label: 'Provider' }, { label: 'Location' }, { label: 'Type' },
@@ -4364,6 +4374,12 @@
               ['27/10/2026', 'V0852@', 'BPS05736d29126e321874de3', 'Dr Raymond Liu', 'Crace4Kids', 'Medicare', 5, 10, '$440.55', '$272.45', '$272.45', '$0.00', '$0.00', '$168.10', 'Received'],
               ['27/10/2026', 'V1695@', 'BPS0573626ab75dac4c94fbc', 'Dr Kristy Muir', 'Crace4Kids', 'Medicare', 1, 2, '$109.50', '$0.00', '$0.00', '$0.00', '$0.00', '$109.50', 'Received'],
               ['30/10/2026', 'B1419@', 'BPS05736d3484a27364143af', 'Dr Samuel Primrose', 'Crace4Kids', 'Medicare', 4, 10, '$785.70', '$456.45', '$456.45', '$0.00', '$0.00', '$329.25', 'Received'],
+              ['02/11/2026', 'Y2702@', 'BPS05736802b82e6d6244e76', 'Dr Kristy Muir', 'Crace4Kids', 'DVA', 2, 4, '$271.70', '$193.50', '$193.50', '$0.00', '$0.00', '$78.20', 'Received'],
+              ['02/11/2026', 'R6074@', 'BPS0573637809b1b4e064397', 'Dr Lisa Bron', 'Crace4Kids', 'Medicare', 2, 4, '$196.15', '$0.00', '$0.00', '$0.00', '$0.00', '$196.15', 'Unpaid'],
+              ['02/11/2026', 'S0492@', 'BPS0573630eb2e921972483f', 'Dr Janine Kelly', 'Crace', 'Medicare', 7, 16, '$945.95', '$917.90', '$917.90', '$0.00', '$0.00', '$28.05', 'Received'],
+              ['03/11/2026', 'A9070@', 'BPS05736da636a6748274e2e', 'Dr William Fong', 'Crace', 'DVA', 1, 1, '$26.35', '$0.00', '$0.00', '$0.00', '$0.00', '$26.35', 'Received'],
+              ['03/11/2026', 'A9097@', 'BPS057368504386bfea74969', 'Dr Janine Kelly', 'Crace', 'DVA', 2, 6, '$510.95', '$445.15', '$445.15', '$0.00', '$0.00', '$65.80', 'Received'],
+              ['03/11/2026', 'A9806@', 'BPS057366533fc50213c4d1c', 'Dr Tom Wigglesworth', 'Crace4Kids', 'Medicare', 4, 10, '$950.00', '$0.00', '$0.00', '$0.00', '$0.00', '$950.00', 'Unpaid'],
               ['2026-10-21', 'W2617@', 'BPS2281599e43963e3cd4f09', 'Dr Felicity Donaghy', 'Garema Place Surgery', 'Medicare', 7, 14, '$580.95', '$486.35', '$486.35', '$0.00', '$0.00', '$94.60', 'Received'],
             ],
           },
@@ -4436,10 +4452,10 @@
             // report's own tracking period is 26th-30th Oct 2026 — the 6
             // rows dated 02/11-04/11 are from after that period ends (the
             // live held-accounts screen bleeding into the *next* period,
-            // same issue as Medicare Rejections above). Dropped them; the
-            // remaining 3 rows now match current:3 exactly, and the
-            // 1-overdue figure is unaffected (none of the dropped rows
-            // were old enough to count anyway).
+            // same issue as Medicare Rejections above). Kept here rather
+            // than dropped — see Report #61 Medicare Rejections' own
+            // comment for how detailedDataHtml() splits these out
+            // automatically.
             caption: "This week's held accounts (Best Practice)",
             columns: [
               { label: 'Date' }, { label: 'Invoice No' }, { label: 'Patient' }, { label: 'Provider' }, { label: 'Location' }, { label: 'Total', num: true },
@@ -4447,6 +4463,12 @@
             rows: [
               ['26/10/2026', '1625676', 'Mr Matthew Mann', 'Dr Sheahan Ranasinghe', 'YourGP', '$1.00'],
               ['30/10/2026', '1627928', 'Ms Alice Jessica Dixon Yeadon', 'Dr Reiham Ibrahim', 'YourGP', '$1.00'],
+              ['02/11/2026', '1628337', 'Ms Amanda Scoltock', 'Dr Reiham Ibrahim', 'YourGP', '$1.00'],
+              ['02/11/2026', '1628605', 'Mr Warwick Budd', 'Dr Ian Chan', 'YourGP', '$1.00'],
+              ['03/11/2026', '1629200', 'Mr James Penny', 'Dr Ian Chan', 'YourGP', '$1.00'],
+              ['03/11/2026', '1629266', 'Andrea Wright', 'Dr Ian Chan', 'YourGP', '$1.00'],
+              ['03/11/2026', '1629319', 'Mrs Charmaine Whyte', 'Dr Ian Chan', 'YourGP', '$1.00'],
+              ['04/11/2026', '1629536', 'Ms Natasha Robinson', 'Dr Reiham Ibrahim', 'YourGP', '$1.00'],
               ['2026-10-12', '470326', 'Lesley King', 'Dr Felicity Donaghy', 'Garema', '$67.45'],
             ],
           },

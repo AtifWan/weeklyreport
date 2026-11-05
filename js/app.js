@@ -865,6 +865,19 @@
     return new Date(parts[0], parts[1] - 1, parts[2]);
   }
 
+  // The real end date of a report's own "Reporting on the period ..."
+  // window (Kenny feedback, Category 2026-11) — a raw-data row dated
+  // after this isn't really this report's data at all, it's the live
+  // export bleeding into the *next* period, since the screenshot behind
+  // it is always taken some days after the period closes. null for any
+  // report without one on record, same as reportSnapshotDate() above.
+  function reportPeriodEndDate(reportId) {
+    var reg = REG.byNumber[reportId];
+    if (!reg || !reg.periodEndIso) return null;
+    var parts = reg.periodEndIso.split('-').map(Number);
+    return new Date(parts[0], parts[1] - 1, parts[2]);
+  }
+
   // Decides a raw-data row's overdue state from its tracker's own
   // overdueRule (set per tracker in the data — each source screen's own
   // "older than N days" wording, and whether N itself counts as overdue,
@@ -933,28 +946,67 @@
       // the two can never disagree.
       var hasOverdueRule = !!t.rawDataTable.overdueRule;
 
+      // Kenny feedback, Category 2026-11 (tracking period): a row dated
+      // after this report's own tracking period ends isn't really this
+      // report's data — it's the live export bleeding into the *next*
+      // period. Split those out into their own reference table below,
+      // rather than counting them toward `current`, the overdue tally or
+      // the location filter/chart. Only trackers whose overdueRule names a
+      // real date column can be checked this way (the "always" rule — e.g.
+      // Uncompleted Appointments — has no such column, so nothing is ever
+      // split out for those).
+      var periodEnd = reportPeriodEndDate(state.reportId);
+      var periodDateColIdx = -1;
+      if (t.rawDataTable.overdueRule && t.rawDataTable.overdueRule.dateColumn) {
+        t.rawDataTable.columns.forEach(function (c, i) { if (c.label === t.rawDataTable.overdueRule.dateColumn) periodDateColIdx = i; });
+      }
+      var inRows = [], outRows = [];
+      t.rawDataTable.rows.forEach(function (row, ri) {
+        var d = periodDateColIdx !== -1 ? parseRowDate(row[periodDateColIdx]) : null;
+        (periodEnd && d && d > periodEnd ? outRows : inRows).push(ri);
+      });
+
+      function rawRowHtml(ri, withOverdue) {
+        var row = t.rawDataTable.rows[ri];
+        // data-loc is left off out-of-period rows (withOverdue false) so
+        // they're never touched by the location filter either — a plain,
+        // always-visible reference list, same as having no tick column.
+        var dataLoc = withOverdue && locInfo ? ' data-loc="' + locAttr(locInfo.rowLocs[ri]) + '"' : '';
+        var overdueState = withOverdue ? rowOverdueState(t.rawDataTable.overdueRule, row, t.rawDataTable.columns) : null;
+        // Kenny feedback, Category 2026-11 (live filtered chart): each
+        // row's own age, so a "maxAge"-mode secondary trend line (e.g.
+        // eReferrals Out's "Age of oldest eReferral") can recompute
+        // itself from whichever rows are visible after filtering.
+        var age = withOverdue ? rowAgeDays(t.rawDataTable.overdueRule, row, t.rawDataTable.columns) : null;
+        var dataAge = age != null ? ' data-age="' + age + '"' : '';
+        return '<tr class="' + overdueClassFor(overdueState).trim() + '"' + dataLoc + dataAge + '>' +
+          (withOverdue && hasOverdueRule ? overdueTickHtml(overdueState) : '') +
+          row.map(function (cell, i) {
+            return '<td' + (t.rawDataTable.columns[i].num ? ' class="r num"' : '') + '>' + esc(cell) + '</td>';
+          }).join('') + '</tr>';
+      }
+
       rawTable =
         '<h5 class="dd-subhead">' + esc(t.rawDataTable.caption) + '</h5>' +
         '<div class="rtable-wrap"><table class="rtable rtable-dense"><thead><tr>' +
         (hasOverdueRule ? '<th class="od-tick-head"></th>' : '') +
         t.rawDataTable.columns.map(function (c) { return '<th' + (c.num ? ' class="r"' : '') + '>' + esc(c.label) + '</th>'; }).join('') +
         '</tr></thead><tbody>' +
-        t.rawDataTable.rows.map(function (row, ri) {
-          var dataLoc = locInfo ? ' data-loc="' + locAttr(locInfo.rowLocs[ri]) + '"' : '';
-          var overdueState = rowOverdueState(t.rawDataTable.overdueRule, row, t.rawDataTable.columns);
-          // Kenny feedback, Category 2026-11 (live filtered chart): each
-          // row's own age, so a "maxAge"-mode secondary trend line (e.g.
-          // eReferrals Out's "Age of oldest eReferral") can recompute
-          // itself from whichever rows are visible after filtering.
-          var age = rowAgeDays(t.rawDataTable.overdueRule, row, t.rawDataTable.columns);
-          var dataAge = age != null ? ' data-age="' + age + '"' : '';
-          return '<tr class="' + overdueClassFor(overdueState).trim() + '"' + dataLoc + dataAge + '>' +
-            (hasOverdueRule ? overdueTickHtml(overdueState) : '') +
-            row.map(function (cell, i) {
-              return '<td' + (t.rawDataTable.columns[i].num ? ' class="r num"' : '') + '>' + esc(cell) + '</td>';
-            }).join('') + '</tr>';
-        }).join('') +
+        inRows.map(function (ri) { return rawRowHtml(ri, true); }).join('') +
         '</tbody></table></div>';
+
+      if (outRows.length) {
+        var reg = REG.byNumber[state.reportId];
+        rawTable +=
+          '<h5 class="dd-subhead dd-subhead-muted">Outside this report’s tracking period' +
+          (reg && reg.periodLabel ? ' (' + esc(reg.periodLabel) + ')' : '') +
+          ' — shown for reference, not counted in Current</h5>' +
+          '<div class="rtable-wrap rtable-outperiod"><table class="rtable rtable-dense"><thead><tr>' +
+          t.rawDataTable.columns.map(function (c) { return '<th' + (c.num ? ' class="r"' : '') + '>' + esc(c.label) + '</th>'; }).join('') +
+          '</tr></thead><tbody>' +
+          outRows.map(function (ri) { return rawRowHtml(ri, false); }).join('') +
+          '</tbody></table></div>';
+      }
     }
 
     if (!rawTable) return '';

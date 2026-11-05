@@ -286,6 +286,13 @@
 .detailed-data .dd-subhead { font-size: 12.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; color: var(--ink-faint); margin: 16px 0 0; }
 .rtable-dense th, .rtable-dense td { padding: 8px 12px !important; font-size: 13px; }
 
+/* ---------- Outside-tracking-period reference table (Kenny feedback,
+   Category 2026-11) — a plain, non-interactive list of rows the live
+   export picked up from the next period; visually muted so it reads as
+   reference material, not part of this week's counted data. */
+.detailed-data .dd-subhead-muted { text-transform: none; font-style: italic; font-weight: 600; letter-spacing: 0; }
+.rtable-outperiod { opacity: .7; }
+
 /* ---------- Location filter pills (Kenny feedback, Category 2026-11) ----------
    A segmented-pill control filtering a raw-data table's rows, or a
    per-clinic group's tiles, down to one location. Built only where the

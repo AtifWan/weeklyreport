@@ -44,6 +44,18 @@
   // other report has no overdue colouring to compute regardless.
   var SNAPSHOT_ISO = { 61: '2026-10-28', 62: '2026-11-04' };
 
+  // Kenny feedback, Category 2026-11 (tracking period): each report's own
+  // cover page also prints "Reporting on the period <start> – <end>" —
+  // the live claiming/billing export behind a raw-data table is taken
+  // days after that period closes (see snapshotIso above), so it
+  // sometimes already shows the *next* period's earliest rows. Those get
+  // split into their own reference table rather than counted; this is
+  // what decides the split. Same two reports as SNAPSHOT_ISO, for the
+  // same reason — only they have row-level data to split in the first
+  // place.
+  var PERIOD_END_ISO = { 61: '2026-10-23', 62: '2026-10-30' };
+  var PERIOD_LABEL = { 61: '19th–23rd Oct 2026', 62: '26th–30th Oct 2026' };
+
   var reports = RAW.map(function (row) {
     var num = row[0], iso = row[1];
     var parts = iso.split('-').map(Number);
@@ -55,6 +67,8 @@
       dateLabel: d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + parts[0],
       hasData: !!LOADED[num],
       snapshotIso: SNAPSHOT_ISO[num] || null,
+      periodEndIso: PERIOD_END_ISO[num] || null,
+      periodLabel: PERIOD_LABEL[num] || null,
     };
   });
 
