@@ -769,6 +769,68 @@
     });
   }
 
+  // Kenny feedback, Category 2026-11 (overdue colouring): a raw-data row's
+  // date columns are free-text, transcribed exactly as each source screen
+  // prints them — either dd/mm/yyyy (Best Practice's claiming/billing
+  // screens) or yyyy-mm-dd (the eReferral exports) — never real Date
+  // values. This parses either, returning null for anything else (blank
+  // cells, unrecognised formats) rather than guessing.
+  function parseRowDate(str) {
+    if (!str) return null;
+    var s = String(str).trim();
+    var m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (m) return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+    m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+    if (m) return new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1]));
+    return null;
+  }
+
+  // Whole calendar days between two dates, computed off UTC day-number so
+  // daylight-saving transitions never shift the count by an hour's worth
+  // of a day.
+  function daysBetween(a, b) {
+    var utcA = Date.UTC(a.getFullYear(), a.getMonth(), a.getDate());
+    var utcB = Date.UTC(b.getFullYear(), b.getMonth(), b.getDate());
+    return Math.round((utcB - utcA) / 86400000);
+  }
+
+  // The real "Snapshot @ 10:00am on <date>" printed on a report's own
+  // cover page — the correct "today" for deciding whether a row in that
+  // report's own raw-data tables is overdue. Not every loaded report has
+  // one on record (reports.registry.js only carries it for editions that
+  // actually have a raw-data table with dated rows); returns null
+  // otherwise, same as the date parser above, rather than guessing at the
+  // registry's own (filename-derived, consistently a day earlier) date.
+  function reportSnapshotDate(reportId) {
+    var reg = REG.byNumber[reportId];
+    if (!reg || !reg.snapshotIso) return null;
+    var parts = reg.snapshotIso.split('-').map(Number);
+    return new Date(parts[0], parts[1] - 1, parts[2]);
+  }
+
+  // Decides a raw-data row's overdue class from its tracker's own
+  // overdueRule (set per tracker in the data — each source screen's own
+  // "older than N days" wording, and whether N itself counts as overdue,
+  // turned out to differ between Best Practice's claiming/billing screens
+  // and its follow-up inbox screen, calibrated against each report's own
+  // already-printed overdue counts rather than assumed). Returns '' when
+  // there's no rule, no snapshot date on record for this report, or the
+  // row's own date column doesn't parse — never guesses a verdict.
+  function rowOverdueClass(rule, row, columns) {
+    if (!rule) return '';
+    if (rule.always) return ' row-overdue';
+    var snap = reportSnapshotDate(state.reportId);
+    if (!snap) return '';
+    var colIdx = -1;
+    columns.forEach(function (c, i) { if (c.label === rule.dateColumn) colIdx = i; });
+    if (colIdx === -1) return '';
+    var rowDate = parseRowDate(row[colIdx]);
+    if (!rowDate) return '';
+    var age = daysBetween(rowDate, snap);
+    var overdue = rule.inclusive ? age >= rule.thresholdDays : age > rule.thresholdDays;
+    return overdue ? ' row-overdue' : ' row-ontrack';
+  }
+
   // Kenny feedback, Category 5: a collapsible "Detailed data" dropdown
   // under a tracker, opening its real source export (`rawDataTable`) —
   // originally also repeated the weekly trend/history figures already
@@ -791,7 +853,8 @@
         '</tr></thead><tbody>' +
         t.rawDataTable.rows.map(function (row, ri) {
           var dataLoc = locKind ? ' data-loc="' + locAttr(rowLocs[ri]) + '"' : '';
-          return '<tr' + dataLoc + '>' + row.map(function (cell, i) {
+          var overdueClass = rowOverdueClass(t.rawDataTable.overdueRule, row, t.rawDataTable.columns);
+          return '<tr class="' + overdueClass.trim() + '"' + dataLoc + '>' + row.map(function (cell, i) {
             return '<td' + (t.rawDataTable.columns[i].num ? ' class="r num"' : '') + '>' + esc(cell) + '</td>';
           }).join('') + '</tr>';
         }).join('') +

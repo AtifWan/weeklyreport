@@ -3986,6 +3986,13 @@
           // order — not a screenshot embedded in the report. Transcribed
           // from this report's own "Screenshot from BP" slide.
           rawDataTable: {
+            // Kenny feedback, Category 2026-11 (overdue colouring): "0
+            // claims older than 7 days" (this report's own printed
+            // figure) only holds true measuring age from this report's
+            // own real cover-page snapshot (28th Oct) with a strict "more
+            // than 7" — the Garema row below is exactly 7 days old at
+            // that date, and doesn't count as overdue.
+            overdueRule: { dateColumn: 'Date', thresholdDays: 7 },
             caption: "This week's claims (Best Practice online claiming)",
             columns: [
               { label: 'Date' }, { label: 'Claim ID' }, { label: 'Provider' }, { label: 'Location' }, { label: 'Type' },
@@ -4021,23 +4028,21 @@
           trend: trend(weekLabels(43, 61), [0, 1, 1, 0, 0, 0, 1, 4, 0, 0, 1, 2, 0, 0, 0, 0, 0, 0, 2]),
           // Real per-patient data from Best Practice's own "Uncompleted
           // appointments" screen, transcribed from this report's own
-          // "Screenshot from BP" slide — added once the user explicitly
-          // confirmed including real patient names here. Two of the
-          // Notes cells run off the edge of the source screenshot itself
-          // (cut off there, not trimmed here) and are transcribed as far
-          // as visible.
+          // "Screenshot from BP" slide. Originally transcribed with 7
+          // rows, but current:2 only ever counted the 2 Garema entries —
+          // same red/blue-boxed convention confirmed on Report #62's own
+          // identical screenshot (Kenny feedback, Category 2026-11), so
+          // the other 5 (all dated within this report's own week, not
+          // boxed) are dropped here to match `current` exactly, same as
+          // every other tracker's rawDataTable.
           rawDataTable: {
+            overdueRule: { always: true },
             caption: "This week's uncompleted appointments (Best Practice)",
             columns: [
               { label: 'Patient' }, { label: 'Doctor' }, { label: 'Location' }, { label: 'Appointment date' },
               { label: 'Appointment time' }, { label: 'Type' }, { label: 'Status' }, { label: 'Notes' },
             ],
             rows: [
-              ['Lieutenant Colonel Daniel Gifedder', 'Dr S. Ranasinghe', 'Crace4Kids', '27/10/2026', '10:50 am', 'Express Grey', 'At billing', "[C] Care plan review DVA / Worker's comp update"],
-              ['Miss Mercy Canning', 'Dr V. Thorn', 'Crace4Kids', '27/10/2026', '2:10 pm', 'telePHONE (no PG/1)', 'At billing', '[C]'],
-              ['Mrs Joan Ward', 'Dr J. Kelly', 'Crace', '27/10/2026', '3:30 pm', 'Nursing home (RACF)', 'At billing', ''],
-              ['Ms Catherine Chadwick', 'Dr M. Deery', 'Denman', '27/10/2026', '3:40 pm', 'telePHONE (no PG/1)', 'With doctor', '[C] [HD$] HD: Telehealth (Phone Consult) - Standard Card ston…'],
-              ['Dr Marissa Lewis', 'Dr M. Deery', 'Denman', '27/10/2026', '4:20 pm', 'telePHONE (no PG/1)', 'With doctor', '[C] [HD$] HD: Telehealth (Phone Consult) - StandardCard store…'],
               ['Marcelis Avery', 'Dr Libby Goodchild', 'Garema Place Surgery', '20/08/2026', '12:30 PM', 'Long appt.', 'At billing', 'DOB, triage 2r VZ'],
               ['Kanika Kakkad', 'Dr Felicity Donaghy', 'Garema Place Surgery', '19/08/2026', '12:00 PM', 'Standard appt.', 'At billing', 'Dob triage 2hr LM f/u'],
             ],
@@ -4069,6 +4074,11 @@
           // a second, differently-formatted single-row table (Lesley
           // King) that Kenny confirmed is always Garema's.
           rawDataTable: {
+            // Kenny feedback, Category 2026-11 (overdue colouring):
+            // matches "1 held billings over 14 days" using this report's
+            // own cover-page snapshot (28th Oct) and a strict "more than
+            // 14" — only the Garema row (16 days old) clears it.
+            overdueRule: { dateColumn: 'Date', thresholdDays: 14 },
             caption: "This week's held accounts (Best Practice)",
             columns: [
               { label: 'Date' }, { label: 'Invoice No' }, { label: 'Patient' }, { label: 'Provider' }, { label: 'Location' }, { label: 'Total', num: true },
@@ -4104,6 +4114,14 @@
           // built into the software itself), so every row names its
           // practice directly rather than needing a second table.
           rawDataTable: {
+            // Kenny feedback, Category 2026-11 (overdue colouring): this
+            // export has no "Date checked" column at all (added only from
+            // Report #62 onward), so the rule below simply can't find a
+            // column to check and no colouring is drawn here — left as
+            // 'Date checked' rather than falling back to 'Date performed',
+            // since the two produce different verdicts (confirmed on
+            // Report #62's own figures) and only one is the real rule.
+            overdueRule: { dateColumn: 'Date checked', thresholdDays: 7, inclusive: true },
             caption: "This week's Reception to Advise (Best Practice)",
             columns: [
               { label: 'Patient' }, { label: 'Phone' }, { label: 'Report name' }, { label: 'Date performed' },
@@ -4152,6 +4170,10 @@
           // Patient/Provider/Messaging Provider/Status/Details match the
           // first table's own naming for the same fields.
           rawDataTable: {
+            // Kenny feedback, Category 2026-11 (overdue colouring): all 6
+            // rows are from May 2026, hugely clear of 7 days from this
+            // report's own cover-page snapshot (28th Oct) either way.
+            overdueRule: { dateColumn: 'Date', thresholdDays: 7 },
             caption: "This week's eReferrals over 7 days (Garema)",
             columns: [
               { label: 'Date' }, { label: 'Patient' }, { label: 'Provider' }, { label: 'Messaging Provider' },
@@ -4303,6 +4325,12 @@
           // ID, Adjustment) that weren't in Report #61's own version, kept
           // here rather than dropped to match the old shape.
           rawDataTable: {
+            // Kenny feedback, Category 2026-11 (overdue colouring):
+            // matches "3 claims older than 7 days" using this report's
+            // own cover-page snapshot (4th Nov) and a strict "more than
+            // 7" — the two 27/10 rows (8 days) and the Garema row (14
+            // days) clear it; everything else is well under.
+            overdueRule: { dateColumn: 'Date', thresholdDays: 7 },
             caption: "This week's claims (Best Practice online claiming)",
             columns: [
               { label: 'Date' }, { label: 'Claim ID' }, { label: 'Correlation ID' }, { label: 'Provider' }, { label: 'Location' }, { label: 'Type' },
@@ -4340,15 +4368,22 @@
           // are the same two Garema entries already carried in Report
           // #61's own table (same dates, since August) — they're still
           // outstanding, so they're repeated here rather than dropped.
+          // Michael Kilham's row is on the same screenshot but highlighted
+          // blue, not boxed red — not one of the counted 2, so left out to
+          // match current:2 exactly (Kenny feedback, Category 2026-11,
+          // confirmed against the screenshot's own colour-coding). Marcelis
+          // Avery's appointment time is corrected to 2:30 PM, matching
+          // this report's own screenshot — Report #61's "12:30 PM" was
+          // carried over without re-checking this report's own copy.
           rawDataTable: {
+            overdueRule: { always: true },
             caption: "This week's uncompleted appointments (Best Practice)",
             columns: [
               { label: 'Patient' }, { label: 'Doctor' }, { label: 'Location' }, { label: 'Appointment date' },
               { label: 'Appointment time' }, { label: 'Type' }, { label: 'Status' }, { label: 'Notes' },
             ],
             rows: [
-              ['Mr Michael Kilham', 'Dr S. Ranasinghe', 'Crace4Kids', '03/11/2026', '2:00 pm', '.Recall  ygp', 'At billing', '[C] For DVA forms'],
-              ['Marcelis Avery', 'Dr Libby Goodchild', 'Garema Place Surgery', '2026-08-20', '12:30 PM', 'Long appt.', 'At billing', 'DOB, triage 2r VZ'],
+              ['Marcelis Avery', 'Dr Libby Goodchild', 'Garema Place Surgery', '2026-08-20', '2:30 PM', 'Long appt.', 'At billing', 'DOB, triage 2r VZ'],
               ['Kanika Kakkad', 'Dr Felicity Donaghy', 'Garema Place Surgery', '2026-08-19', '12:00 PM', 'Standard appt.', 'At billing', 'Dob triage 2hr LM f/u'],
             ],
           },
@@ -4375,6 +4410,11 @@
           // King, the same persisting Garema entry as last report) that
           // Kenny confirmed is always Garema's.
           rawDataTable: {
+            // Kenny feedback, Category 2026-11 (overdue colouring):
+            // matches "1 held billings over 14 days" using this report's
+            // own cover-page snapshot (4th Nov) and a strict "more than
+            // 14" — only the Garema row (23 days old) clears it.
+            overdueRule: { dateColumn: 'Date', thresholdDays: 14 },
             caption: "This week's held accounts (Best Practice)",
             columns: [
               { label: 'Date' }, { label: 'Invoice No' }, { label: 'Patient' }, { label: 'Provider' }, { label: 'Location' }, { label: 'Total', num: true },
@@ -4423,6 +4463,13 @@
           // screenshot's own right edge is transcribed with an ellipsis,
           // not trimmed here.
           rawDataTable: {
+            // Kenny feedback, Category 2026-11 (overdue colouring):
+            // matches "2 RTAs older than 7 days" using this report's own
+            // cover-page snapshot (4th Nov), Date checked, and "7 days or
+            // more" (not strict) — Laird (14 days) and Conyngham (exactly
+            // 7) both clear it; this screen rounds its own boundary
+            // differently from the claiming/billing screens above.
+            overdueRule: { dateColumn: 'Date checked', thresholdDays: 7, inclusive: true },
             caption: "This week's Reception to Advise (Best Practice)",
             columns: [
               { label: 'Attempts', num: true }, { label: 'Date checked' }, { label: 'Patient' }, { label: 'Phone' }, { label: 'Report name' },
@@ -4470,6 +4517,10 @@
           // — these are the same real, persisting referrals, not new
           // ones, so the rows are unchanged from last report.
           rawDataTable: {
+            // Kenny feedback, Category 2026-11 (overdue colouring): all 6
+            // rows are from May 2026, hugely clear of 7 days from this
+            // report's own cover-page snapshot (4th Nov) either way.
+            overdueRule: { dateColumn: 'Date', thresholdDays: 7 },
             caption: "This week's eReferrals over 7 days (Garema)",
             columns: [
               { label: 'Date' }, { label: 'Patient' }, { label: 'Provider' }, { label: 'Messaging Provider' },

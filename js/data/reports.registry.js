@@ -34,6 +34,16 @@
   var LOADED = { 36: true, 38: true, 39: true, 41: true, 42: true, 43: true, 44: true, 45: true, 46: true, 47: true, 48: true, 49: true, 50: true, 51: true, 52: true, 53: true, 54: true, 55: true, 56: true, 57: true, 58: true, 59: true, 60: true, 61: true, 62: true };
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
+  // Kenny feedback, Category 2026-11 (overdue colouring): each report's own
+  // cover page prints a "Snapshot @ 10:00am on <date>" line, which is the
+  // real "as of" reference for deciding whether a raw-data row is overdue
+  // — it's consistently a day later than the date this registry otherwise
+  // keys reports by (RAW above; that date comes from each report's PDF
+  // filename, not its cover page). Only populated for the two reports that
+  // actually carry real raw-data tables with dated rows so far; every
+  // other report has no overdue colouring to compute regardless.
+  var SNAPSHOT_ISO = { 61: '2026-10-28', 62: '2026-11-04' };
+
   var reports = RAW.map(function (row) {
     var num = row[0], iso = row[1];
     var parts = iso.split('-').map(Number);
@@ -44,6 +54,7 @@
       label: 'Report #' + num,
       dateLabel: d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + parts[0],
       hasData: !!LOADED[num],
+      snapshotIso: SNAPSHOT_ISO[num] || null,
     };
   });
 

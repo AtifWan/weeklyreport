@@ -304,6 +304,16 @@
 .clinic-tile .ct-val.muted { font-size: 13px; font-weight: 600; color: var(--ink-faint); }
 .rtable td.muted { color: var(--ink-faint); font-style: italic; }
 
+/* ---------- Overdue row colouring (Kenny feedback, Category 2026-11) ----------
+   Soft red = overdue, soft blue = not overdue, per row of a raw-data
+   table — only applied where the tracker's data carries an overdueRule
+   (see rowOverdueClass() in app.js). td-level rather than tr-level so it
+   wins over .rtable tbody td:first-child's own explicit background,
+   which keeps the sticky first column tinted too. */
+.rtable tbody tr.row-overdue td { background: var(--tl-bad-soft); }
+.rtable tbody tr.row-ontrack td { background: var(--accent-weak); }
+.rtable tbody tr.row-overdue:hover td, .rtable tbody tr.row-ontrack:hover td { filter: brightness(0.97); }
+
 .card-reactions { display: flex; gap: 6px; margin-top: 10px; }
 .reaction-btn {
   display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--hairline-strong);
