@@ -840,7 +840,8 @@
 
   function overdueTickHtml(overdueState) {
     if (!overdueState) return '<td class="od-tick"></td>';
-    return '<td class="od-tick ' + overdueState + '"><span aria-label="' + (overdueState === 'overdue' ? 'Overdue' : 'Not overdue') + '">✓</span></td>';
+    var glyph = overdueState === 'overdue' ? '✕' : '✓';
+    return '<td class="od-tick ' + overdueState + '"><span aria-label="' + (overdueState === 'overdue' ? 'Overdue' : 'Not overdue') + '">' + glyph + '</span></td>';
   }
 
   // Kenny feedback, Category 5: a collapsible "Detailed data" dropdown
