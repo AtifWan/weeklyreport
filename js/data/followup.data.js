@@ -5056,29 +5056,27 @@
           history: ['good', 'good', 'average', 'average', 'average', 'good', 'average', 'average'],
           trend: trend(weekLabels(45, 63), [0, 0, 1, 0, 1, 2, 7, 6, 4, 2, 0, 3, 1, 3, 4, 5, 1, 5, 2]),
           // Built from a standalone screenshot of Best Practice's own
-          // "Follow up inbox" screen. Only Date checked, Patient and
-          // Location were confirmed this time — Attempts, Phone, Report
-          // name, Date performed, Comment, Complete and Checked by (used
-          // in Reports #59-62) weren't captured and are left out rather
-          // than guessed at.
+          // "Follow up inbox" screen — full column set confirmed in a
+          // follow-up screenshot covering all 11 rows.
           rawDataTable: {
             overdueRule: { dateColumn: 'Date checked', thresholdDays: 7, inclusive: true },
             caption: "This week's Reception to Advise (Best Practice)",
             columns: [
-              { label: 'Date checked' }, { label: 'Patient' }, { label: 'Location' },
+              { label: 'Attempts', num: true }, { label: 'Date checked' }, { label: 'Patient' }, { label: 'Phone' }, { label: 'Report name' },
+              { label: 'Date performed' }, { label: 'Comment' }, { label: 'Complete' }, { label: 'Checked by' }, { label: 'Location' }, { label: 'Addressed to' },
             ],
             rows: [
-              ['21/10/2026', 'Laird, Timothy David', 'Crace'],
-              ['04/11/2026', 'Cheah, Genevieve', 'Crace4Kids'],
-              ['07/11/2026', 'Boyer, Tabitha', 'Crace4Kids'],
-              ['09/11/2026', 'Lloyd, Daniel', 'Crace4Kids'],
-              ['09/11/2026', 'Stensrud, Finn', 'Crace4Kids'],
-              ['10/11/2026', 'Bardelang, Astrid', 'Crace4Kids'],
-              ['10/11/2026', 'Collins, Susanne', 'Crace4Kids'],
-              ['10/11/2026', 'Hazlewood, Judith Anne', 'Crace'],
-              ['10/11/2026', 'Miller, Harrison', 'Crace4Kids'],
-              ['10/11/2026', 'Shaw, Joan', 'Crace'],
-              ['10/11/2026', 'Weaver, Lynette Ann', 'Crace'],
+              [6, '21/10/2026', 'Laird, Timothy David', '0422184694(M)', 'Referral letter', '19/10/2026', 'Normal  book initial TH appt please', 'Yes', 'Dr J. Deery', 'Crace', 'Dr J. Deery'],
+              [3, '04/11/2026', 'Cheah, Genevieve', '0417653100(M)', 'Letter', '22/10/2026', 'Abnormal  Hi Genevieve, we have receive…', 'Yes', 'Dr J. Lin', 'Crace4Kids', 'Dr J. Lin'],
+              [2, '07/11/2026', 'Boyer, Tabitha', '0414372105(M)', 'Letter', '07/11/2026', 'Being treated  Could you please ring Tabit…', 'Yes', 'Dr L. Bron', 'Crace4Kids', 'Dr L. Bron'],
+              [1, '09/11/2026', 'Lloyd, Daniel', '0403 199 070(M), 0406 37…', 'MRI Pelvis, MRI Contrast, Exam…', '05/11/2026', 'Abnormal  For specialist as planned.  Pleas…', 'Yes', 'Dr T. Wigglesworth', 'Crace4Kids', 'Dr T. Wigglesw…'],
+              [0, '09/11/2026', 'Stensrud, Finn', '0428910010(M)', 'MRI Right Knee, Exam Time 12…', '06/11/2026', 'Abnormal  Mild-to-moderate chondromalac…', 'Yes', 'Dr T. Wigglesworth', 'Crace4Kids', 'Dr T. Wigglesw…'],
+              [0, '10/11/2026', 'Bardelang, Astrid', '0401 978 967(M)', 'Nuclear Antibodies', '05/11/2026', 'Abnormal  please call to advise one test of…', 'No', 'Dr R. Mackenzie', 'Crace4Kids', 'Dr R. Macken…'],
+              [0, '10/11/2026', 'Collins, Susanne', '02 6258 4155(H), 0405217…', 'Home BP', '10/11/2026', 'Abnormal  please can you book her into a…', 'Yes', 'Dr T. Wigglesworth', 'Crace4Kids', 'Dr T. Wigglesw…'],
+              [0, '10/11/2026', 'Hazlewood, Judith Anne', '6255 1048(H)', 'Letter - Mental Health', '30/10/2026', 'Being treated  Please ask Judith to come i…', 'Yes', 'Dr J. Beuth', 'Crace', 'Dr J. Beuth'],
+              [0, '10/11/2026', 'Miller, Harrison', '0402475273(M), 62023716', 'Specialist letter', '10/11/2026', 'Seeing specialist  please advise him to boo…', 'Yes', 'Dr T. Wigglesworth', 'Crace4Kids', 'Dr T. Wigglesw…'],
+              [0, '10/11/2026', 'Shaw, Joan', '0418979263(M), 6102 703…', 'Xray Right Foot', '10/11/2026', 'X-ray looks OK but it may still just be arthrit…', 'Yes', 'Dr J. Beuth', 'Crace', 'Dr J. Beuth'],
+              [0, '10/11/2026', 'Weaver, Lynette Ann', '6254 1000(H), 0418679015', 'ED-HAEMATOLOGY', '09/11/2026', 'Please forward to HealthPlus at Casey', 'Yes', 'Dr J. Beuth', 'Crace', 'Dr J. Beuth'],
             ],
           },
         },
