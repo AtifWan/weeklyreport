@@ -1406,42 +1406,89 @@
     );
   }
 
+  function reviewCardHtml(rv) {
+    var search = (rv.author + ' ' + (rv.text || '')).toLowerCase();
+    return (
+      '<div class="review-card" data-search="' + esc(search) + '"><div class="rc-top"><div class="review-avatar">' + esc(rv.author[0]) + '</div>' +
+      '<div><div class="rc-name">' + esc(rv.author) + (rv.isNew ? ' <span class="rc-new">New</span>' : '') + '</div>' +
+      '<div class="rc-meta">' + esc(rv.reviewerMeta) + '</div></div></div>' +
+      stars(rv.rating) + ' <span class="rc-when">' + esc(rv.when) + '</span>' +
+      (rv.text ? '<p class="rc-text">' + esc(rv.text) + '</p>' : '') +
+      (rv.ownerReply ? '<p class="rc-reply"><b>YourGP (owner):</b> ' + esc(rv.ownerReply) + '</p>' : '') +
+      '</div>'
+    );
+  }
+
+  // A clinic's own card name ("YourGP@Crace", "Garema Place Surgery") ->
+  // the short site key a weekReviews row tags itself with ("Crace",
+  // "Garema") — only used to group the weekly feed under each site's own
+  // heading, kept separate from normalizeLocation() since clinic names
+  // carry the "YourGP@" prefix that raw-data Location columns never do.
+  function clinicSiteKey(name) {
+    if (name.indexOf('YourGP@') === 0) return name.slice(7);
+    if (name === 'Garema Place Surgery') return 'Garema';
+    return name;
+  }
+
   function renderReviews() {
     var root = document.getElementById('view-reviews');
     var r = D.reviews[state.reportId];
 
     var clinics = r.clinics.map(clinicReviewCardHtml).join('');
 
-    var feed = r.weekReviews
-      .map(function (rv) {
-        var search = (rv.author + ' ' + (rv.text || '')).toLowerCase();
-        return (
-          '<div class="review-card" data-search="' + esc(search) + '"><div class="rc-top"><div class="review-avatar">' + esc(rv.author[0]) + '</div>' +
-          '<div><div class="rc-name">' + esc(rv.author) + (rv.isNew ? ' <span class="rc-new">New</span>' : '') + '</div>' +
-          '<div class="rc-meta">' + esc(rv.reviewerMeta) + '</div></div></div>' +
-          stars(rv.rating) + ' <span class="rc-when">' + esc(rv.when) + '</span>' +
-          (rv.text ? '<p class="rc-text">' + esc(rv.text) + '</p>' : '') +
-          (rv.ownerReply ? '<p class="rc-reply"><b>YourGP (owner):</b> ' + esc(rv.ownerReply) + '</p>' : '') +
-          '</div>'
-        );
-      })
-      .join('');
+    // Kenny feedback: reviews must stay grouped under their own site, never
+    // mixed together — only reports whose weekReviews rows actually carry
+    // a `site` tag get this grouped layout; older reports without one fall
+    // back to the single flat feed exactly as before.
+    var hasSites = r.weekReviews.some(function (rv) { return !!rv.site; });
+    var feed;
+    if (hasSites) {
+      var order = r.clinics.map(function (c) { return clinicSiteKey(c.name); });
+      var bySite = {};
+      r.weekReviews.forEach(function (rv) {
+        var key = rv.site || 'Other';
+        (bySite[key] = bySite[key] || []).push(rv);
+      });
+      order.forEach(function (key) { if (!bySite[key]) delete bySite[key]; });
+      var siteKeys = order.filter(function (key) { return bySite[key]; });
+      Object.keys(bySite).forEach(function (key) { if (siteKeys.indexOf(key) === -1) siteKeys.push(key); });
+      feed = siteKeys
+        .map(function (key) {
+          return (
+            '<h3 class="review-site-head">' + esc(key) + ' <span class="review-site-count">' + bySite[key].length + '</span></h3>' +
+            '<div class="review-feed">' + bySite[key].map(reviewCardHtml).join('') + '</div>'
+          );
+        })
+        .join('');
+    } else {
+      feed = '<div class="review-feed">' + r.weekReviews.map(reviewCardHtml).join('') + '</div>';
+    }
 
     root.innerHTML =
       '<div class="section-head"><h2>Google Reviews</h2></div>' +
       '<div class="review-clinics">' + clinics + '</div>' +
       '<div class="section-head"><h2>Reviews Over the Week</h2></div>' +
-      '<div class="review-feed">' + feed + '</div>';
+      feed;
     wireCollapsibles(root);
 
     // Kenny feedback, Category 4: sticky topbar search — by clinic name
     // on the score cards, by reviewer/review text on the feed below.
     var searchCandidates = Array.prototype.slice.call(root.querySelectorAll('.clinic-review-card, .review-card'));
+    var feedGroups = Array.prototype.slice.call(root.querySelectorAll('.review-feed'));
     function applySearch() {
       var q = state.globalSearch;
       searchCandidates.forEach(function (el) {
         var text = (el.dataset.search || el.textContent || '').toLowerCase();
         el.hidden = !!q && text.indexOf(q) === -1;
+      });
+      // Grouped-by-site layout: hide a site's heading along with its grid
+      // once every card inside it is filtered out, so search doesn't leave
+      // a dangling "Crace (10)" heading over an empty grid.
+      feedGroups.forEach(function (grid) {
+        var anyVisible = Array.prototype.slice.call(grid.querySelectorAll('.review-card')).some(function (c) { return !c.hidden; });
+        grid.hidden = !anyVisible;
+        var heading = grid.previousElementSibling;
+        if (heading && heading.classList.contains('review-site-head')) heading.hidden = !anyVisible;
       });
     }
     applySearch();

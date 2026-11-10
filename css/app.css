@@ -429,6 +429,9 @@
 .cr-trend-arrow.unchanged { color: var(--tl-avg); }
 
 /* ---------- individual review feed ---------- */
+.review-site-head { font-size: 12.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; color: var(--ink-faint); margin: 20px 0 10px; }
+.review-site-head:first-child { margin-top: 0; }
+.review-site-count { font-weight: 600; color: var(--ink-faint); text-transform: none; letter-spacing: 0; }
 .review-feed { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
 .review-card { border: 1px solid var(--hairline); border-radius: var(--radius-sm); padding: 12px 14px; background: var(--surface); }
 .review-card .rc-top { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
