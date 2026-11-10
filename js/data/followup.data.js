@@ -5215,12 +5215,21 @@
           target: 'Less than 50.',
           trend: trend(weekLabels(45, 63), [113, 107, 79, 86, 101, 121, 125, 145, 123, 83, 88, 30, 47, 54, 43, 69, 64, 69, 68]),
           // Confirmed directly as 68/8 against HotDoc's own "Results
-          // Activity" screen (To Call/Unresolved tabs) and three exported
-          // PDFs whose row counts sum to exactly 68 — the per-row phone-
-          // icon "Calls attempted" sub-count used in Reports #61/#62
-          // wasn't re-derived this time (icon identity isn't reliable
-          // from this export), so trendSecondary is left out rather than
-          // guessed at.
+          // Activity" screen (To Call/Unresolved tabs). The three exported
+          // PDFs' own row counts only sum to 67, one short of the 68
+          // badge — same minor headline-vs-list mismatch Report #62 had
+          // (69 badge, 68 found).
+          trendSecondary: {
+            // "Calls attempted" — each row's Attempts group has 4 icons in
+            // this export (envelope, @, phone handset, document); the
+            // phone handset is the 3rd of the 4 (re-rendered the PDFs at
+            // 400dpi to confirm the icon order unambiguously, since a
+            // flattened text read can't distinguish them). Summed the 3rd
+            // number across all 67 found rows: 12 (To_Call_4) + 23
+            // (To_Call_5) + 23 (To_Call_6) = 58.
+            name: 'Calls attempted',
+            values: [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 40, 35, 58],
+          },
         },
         {
           id: 'hotdoc-unresolved',

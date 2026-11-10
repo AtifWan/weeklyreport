@@ -759,16 +759,18 @@
     // Garema; Lyneham had no new reviews this week), rather than the full
     // PDF deck. Every review shown counts as an addition to the rolling
     // window, edited or not — confirmed this report, unlike earlier
-    // reports which may have filtered edits out. `rating` and
-    // `reviewCount` (Google's own all-time aggregate figures, separate
-    // from the rolling-20) weren't given fresh this report — carried
+    // reports which may have filtered edits out. `reviewCount` is Report
+    // #62's own count plus the number of reviews sent this report, per
+    // site (Crace +10, Denman +3, Garema +4, Lyneham +0) — `rating`
+    // (Google's own all-time overall average, not recomputable from a
+    // handful of new reviews without its underlying total) is carried
     // forward unchanged from Report #62 rather than guessed at.
     63: {
       clinics: [
-        { name: 'YourGP@Crace', address: '5 Baratta St, Crace ACT 2911, Australia', rating: 4.8, reviewCount: 1316, rolling20Avg: 5, trend: 'unchanged' },
-        { name: 'YourGP@Denman', address: '1B Felstead Vis, Denman Prospect ACT 2611, Australia', rating: 4.8, reviewCount: 406, rolling20Avg: 4.65, trend: 'unchanged' },
+        { name: 'YourGP@Crace', address: '5 Baratta St, Crace ACT 2911, Australia', rating: 4.8, reviewCount: 1326, rolling20Avg: 5, trend: 'unchanged' },
+        { name: 'YourGP@Denman', address: '1B Felstead Vis, Denman Prospect ACT 2611, Australia', rating: 4.8, reviewCount: 409, rolling20Avg: 4.65, trend: 'unchanged' },
         { name: 'YourGP@Lyneham', address: '62 Brigalow St, Lyneham ACT 2602, Australia', rating: 4.8, reviewCount: 236, rolling20Avg: 4.8, trend: 'unchanged' },
-        { name: 'Garema Place Surgery', address: 'Florina Building, 1 Garema Pl, Canberra ACT 2601, Australia', rating: 3.8, reviewCount: 86, rolling20Avg: 4.85, trend: 'increased' },
+        { name: 'Garema Place Surgery', address: 'Florina Building, 1 Garema Pl, Canberra ACT 2601, Australia', rating: 3.8, reviewCount: 90, rolling20Avg: 4.85, trend: 'increased' },
       ],
       weekReviews: [
         { author: 'Natasha', reviewerMeta: '13 reviews', rating: 5, when: '4 days ago', isNew: true, text: 'I see Dr Ibrahim yearly for a skin check and she is absolutely wonderful. She performs a thorough check whilst being friendly and professional, making it a comfortable experience. Reception staff always provide exceptional service.' },
