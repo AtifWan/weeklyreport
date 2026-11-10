@@ -4921,5 +4921,322 @@
       ],
       hotdocCommentary: 'The trend needs attention!',
     },
+
+    // Report #63 — built from standalone screenshots of each BP/source
+    // screen rather than the full PPT/PDF deck, as a trial run. Tracking
+    // period 2nd-6th Nov 2026 (Mon-Fri), snapshot Tue 10th Nov 2026 —
+    // both independently confirmed from the Medicare Rejections and
+    // Patient Claiming screenshots' own date ranges.
+    63: {
+      queueTrackers: [
+        {
+          id: 'medicare-rejections',
+          label: 'Medicare Rejections',
+          status: 'average',
+          current: 8,
+          previous: 4,
+          target: '0 claims older than 7 days.',
+          description: 'There are 2 claims older than 7 days.',
+          history: ['good', 'average', 'atrisk', 'atrisk', 'atrisk', 'good', 'average', 'average'],
+          trend: trend(weekLabels(45, 63), [0, 2, 3, 11, 17, 6, 8, 6, 8, 13, 2, 2, 7, 18, 20, 25, 2, 4, 8]),
+          trendSecondary: {
+            name: 'Claims older than 7 days',
+            values: [0, null, 2, 2, 11, 5, 5, 3, 1, 7, 1, 0, 1, 14, 15, 16, 0, 3, 2],
+            mode: 'overdueCount',
+          },
+          // Built from standalone screenshots of Best Practice's own
+          // online-claiming screen (no cover page), not the full PDF
+          // deck. Only the columns actually legible/confirmed in that
+          // exchange are kept — the fuller financial columns (Correlation
+          // ID, Vouchers, Services, dollar amounts) used in Reports
+          // #59-62 weren't captured this time and are left out rather
+          // than guessed at.
+          rawDataTable: {
+            overdueRule: { dateColumn: 'Date', thresholdDays: 7 },
+            caption: "This week's claims (Best Practice online claiming)",
+            columns: [
+              { label: 'Date' }, { label: 'Claim ID' }, { label: 'Provider' }, { label: 'Location' }, { label: 'Type' }, { label: 'Status' },
+            ],
+            rows: [
+              ['21/10/2026', 'W2617@', 'Dr Felicity Donaghy', 'Garema', 'Medicare', 'Received'],
+              ['27/10/2026', 'V1695@', 'Dr Kristy Muir', 'Crace4Kids', 'Medicare', 'Received'],
+              ['03/11/2026', 'A9070@', 'Dr William Fong', 'Crace', 'DVA', 'Received'],
+              ['03/11/2026', 'A9097@', 'Dr Janine Kelly', 'Crace', 'DVA', 'Received'],
+              ['04/11/2026', 'C4151@', 'Dr Kristy Muir', 'Crace4Kids', 'DVA', 'Received'],
+              ['05/11/2026', 'F1290@', 'Dr Janine Kelly', 'Crace', 'DVA', 'Received'],
+              ['05/11/2026', 'T3973@', 'Dr Lisa Bron', 'Crace4Kids', 'Medicare', 'Received'],
+              ['05/11/2026', 'V6007@', 'Dr Raymond Liu', 'Lyneham', 'Medicare', 'Received'],
+              ['09/11/2026', 'J4337@', 'Dr Sheahan Ranasinghe', 'Crace4Kids', 'DVA', 'Unpaid'],
+              ['09/11/2026', 'J4549@', 'Dr Kristy Muir', 'Crace4Kids', 'DVA', 'Unpaid'],
+              ['09/11/2026', 'J5566@', 'Dr James Manley', 'Denman', 'DVA', 'Unpaid'],
+              ['09/11/2026', 'J5831@', 'Dr Tom Mills', 'Crace', 'DVA', 'Unpaid'],
+              ['09/11/2026', 'U7078@', 'Dr Raymond Liu', 'Crace4Kids', 'Medicare', 'Unpaid'],
+              ['09/11/2026', 'U7130@', 'Dr Sarah Lee', 'Crace', 'Medicare', 'Received'],
+              ['10/11/2026', 'D5889@', 'Dr James Manley', 'Denman', 'Medicare', 'Unpaid'],
+            ],
+          },
+        },
+        {
+          id: 'uncompleted-appointments',
+          label: 'Uncompleted Appointments',
+          status: 'average',
+          current: 2,
+          previous: 2,
+          target: '0.',
+          description: 'There are 2 uncompleted appointments.',
+          history: ['good', 'good', 'good', 'good', 'good', 'average', 'average', 'average'],
+          trend: trend(weekLabels(45, 63), [1, 0, 0, 0, 1, 4, 0, 0, 1, 2, 0, 0, 0, 0, 0, 0, 2, 2, 2]),
+          // Same two persisting Garema entries as every report since #61
+          // — main YourGP "Uncompleted appointments" screen was fully
+          // empty this week.
+          rawDataTable: {
+            overdueRule: { always: true },
+            caption: "This week's uncompleted appointments (Best Practice)",
+            columns: [
+              { label: 'Patient' }, { label: 'Doctor' }, { label: 'Location' }, { label: 'Appointment date' },
+              { label: 'Appointment time' }, { label: 'Type' }, { label: 'Status' }, { label: 'Notes' },
+            ],
+            rows: [
+              ['Marcelis Avery', 'Dr Libby Goodchild', 'Garema Place Surgery', '2026-08-20', '2:30 PM', 'Long appt.', 'At billing', 'DOB, triage 2r VZ'],
+              ['Kanika Kakkad', 'Dr Felicity Donaghy', 'Garema Place Surgery', '2026-08-19', '12:00 PM', 'Standard appt.', 'At billing', 'Dob triage 2hr LM f/u'],
+            ],
+          },
+        },
+        {
+          id: 'held-billings',
+          label: 'Held Billings',
+          status: 'average',
+          current: 7,
+          previous: 3,
+          target: 'None over 14 days.',
+          description: 'There are 2 held billings over 14 days.',
+          history: ['good', 'good', 'average', 'average', 'average', 'average', 'average', 'average'],
+          trend: trend(weekLabels(45, 63), [5, 3, 6, 6, 8, 7, 5, 3, 4, 6, 5, 4, 4, 9, 11, 12, 10, 3, 7]),
+          trendSecondary: {
+            name: 'Held billings older than 14 days',
+            values: [0, null, 2, 1, null, 1, 1, 0, 1, 1, 3, 0, 0, 0, 3, 3, 1, 1, 2],
+            mode: 'overdueCount',
+          },
+          // Built from standalone screenshots of Best Practice's own
+          // "Held accounts" screen. Invoice No and Total are left as "—"
+          // for the six next-period rows and the two brand-new in-period
+          // patients (Simon Kerr, Barbara Baranowski) where that detail
+          // wasn't captured in the screenshot exchange — not guessed at.
+          // Provider is left out of this report's table altogether since
+          // it was confirmed for only a minority of rows this time.
+          rawDataTable: {
+            overdueRule: { dateColumn: 'Date', thresholdDays: 14 },
+            caption: "This week's held accounts (Best Practice)",
+            columns: [
+              { label: 'Date' }, { label: 'Invoice No' }, { label: 'Patient' }, { label: 'Location' }, { label: 'Total', num: true },
+            ],
+            rows: [
+              ['26/10/2026', '1625676', 'Mr Matthew Mann', 'YourGP', '$1.00'],
+              ['30/10/2026', '1627928', 'Ms Alice Jessica Dixon Yeadon', 'YourGP', '$450.00'],
+              ['02/11/2026', '1628337', 'Ms Amanda Scoltock', 'YourGP', '$450.00'],
+              ['04/11/2026', '1629536', 'Ms Natasha Robinson', 'YourGP', '$1.00'],
+              ['05/11/2026', '1630382', 'Simon Kerr', 'YourGP', '—'],
+              ['05/11/2026', '1630629', 'Barbara Baranowski', 'YourGP', '—'],
+              ['09/11/2026', '—', "Roxanne O'Sullivan", 'YourGP', '$0.00'],
+              ['09/11/2026', '—', 'William Miller', 'YourGP', '$1.00'],
+              ['09/11/2026', '—', 'Joan Nichols', 'YourGP', '$808.00'],
+              ['10/11/2026', '—', 'Ryan Ferdinand', 'YourGP', '$1.00'],
+              ['10/11/2026', '—', 'Margaret Kahn', 'YourGP', '$1.00'],
+              ['10/11/2026', '—', 'Amaya Buffier', 'YourGP', '$1.00'],
+              ['2026-10-12', '470326', 'Lesley King', 'Garema', '$67.45'],
+            ],
+          },
+        },
+        {
+          id: 'reception-to-advise',
+          label: 'Reception to Advise',
+          status: 'average',
+          current: 2,
+          previous: 5,
+          target: 'All entries should have a call daily. No RTAs older than a week.',
+          description: 'There is 1 RTA older than 7 days.',
+          history: ['good', 'good', 'average', 'average', 'average', 'good', 'average', 'average'],
+          trend: trend(weekLabels(45, 63), [0, 0, 1, 0, 1, 2, 7, 6, 4, 2, 0, 3, 1, 3, 4, 5, 1, 5, 2]),
+          // Built from a standalone screenshot of Best Practice's own
+          // "Follow up inbox" screen. Only Date checked, Patient and
+          // Location were confirmed this time — Attempts, Phone, Report
+          // name, Date performed, Comment, Complete and Checked by (used
+          // in Reports #59-62) weren't captured and are left out rather
+          // than guessed at.
+          rawDataTable: {
+            overdueRule: { dateColumn: 'Date checked', thresholdDays: 7, inclusive: true },
+            caption: "This week's Reception to Advise (Best Practice)",
+            columns: [
+              { label: 'Date checked' }, { label: 'Patient' }, { label: 'Location' },
+            ],
+            rows: [
+              ['21/10/2026', 'Laird, Timothy David', 'Crace'],
+              ['04/11/2026', 'Cheah, Genevieve', 'Crace4Kids'],
+              ['07/11/2026', 'Boyer, Tabitha', 'Crace4Kids'],
+              ['09/11/2026', 'Lloyd, Daniel', 'Crace4Kids'],
+              ['09/11/2026', 'Stensrud, Finn', 'Crace4Kids'],
+              ['10/11/2026', 'Bardelang, Astrid', 'Crace4Kids'],
+              ['10/11/2026', 'Collins, Susanne', 'Crace4Kids'],
+              ['10/11/2026', 'Hazlewood, Judith Anne', 'Crace'],
+              ['10/11/2026', 'Miller, Harrison', 'Crace4Kids'],
+              ['10/11/2026', 'Shaw, Joan', 'Crace'],
+              ['10/11/2026', 'Weaver, Lynette Ann', 'Crace'],
+            ],
+          },
+        },
+        {
+          id: 'unallocated-reports',
+          label: 'Unallocated Reports',
+          status: 'average',
+          current: 1,
+          previous: 5,
+          target: 'Nothing should be over 1 day old.',
+          description: 'There is 1 held unallocated report over 1 day. (1 from Garema)',
+          history: ['good', 'good', 'good', 'good', 'good', 'average', 'average', 'average'],
+          trend: trend(weekLabels(45, 63), [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 5, 1]),
+        },
+        {
+          id: 'ereferrals-out',
+          label: 'eReferrals Out',
+          status: 'average',
+          current: 6,
+          previous: 6,
+          target: 'All need to be actioned within 7 days.',
+          description: 'There are 6 e-Referrals over 7 day. (Garema)',
+          history: ['good', 'good', 'good', 'good', 'good', 'average', 'average', 'average'],
+          trend: trend(weekLabels(45, 63), [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 6, 6]),
+          trendSecondary: {
+            name: 'Age of oldest eReferral (days)',
+            values: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 169, 177, 182],
+            mode: 'maxAge',
+          },
+          // Same 6 Garema entries as Report #62's own table, now 5 days
+          // older still. The status text printed on this report's own
+          // screen was fuller than before ("removed / Invalid namespace
+          // address of receiving facility" in full) — only that status
+          // counts toward this tracker; everything else on the same
+          // screen (blank status, "Waiting for Acknowledgement…") is
+          // already actioned, just not yet accepted, and doesn't count —
+          // confirmed this report none of YourGP's own rows carry that
+          // status, so YourGP contributes 0.
+          rawDataTable: {
+            overdueRule: { dateColumn: 'Date', thresholdDays: 7 },
+            caption: "This week's eReferrals over 7 days (Garema)",
+            columns: [
+              { label: 'Date' }, { label: 'Patient' }, { label: 'Provider' }, { label: 'Messaging Provider' },
+              { label: 'Status' }, { label: 'Details' }, { label: 'Location' },
+            ],
+            rows: [
+              ['2026-05-12', 'Chloe Crawford', 'Dr Veronica Kolos', 'Healthlink', 'removed', 'Invalid namespace address of receiving facility', 'Garema'],
+              ['2026-05-18', 'Devon Sillett', 'Dr Veronica Kolos', 'Healthlink', 'removed', 'Invalid namespace address of receiving facility', 'Garema'],
+              ['2026-05-25', 'Jennifer Martin', 'Dr Veronica Kolos', 'Healthlink', 'removed', 'Invalid namespace address of receiving facility', 'Garema'],
+              ['2026-05-26', 'Theodore Campbell', 'Dr Veronica Kolos', 'Healthlink', 'removed', 'Invalid namespace address of receiving facility', 'Garema'],
+              ['2026-05-26', 'Sarah Webster', 'Dr Veronica Kolos', 'Healthlink', 'removed', 'Invalid namespace address of receiving facility', 'Garema'],
+              ['2026-05-27', 'Olivia Weatherstone', 'Dr Veronica Kolos', 'Healthlink', 'removed', 'Invalid namespace address of receiving facility', 'Garema'],
+            ],
+          },
+        },
+      ],
+
+      perClinicFolders: [
+        {
+          id: 'faxes-out-folder',
+          label: 'Faxes Out Folder',
+          current: 1,
+          previous: 0,
+          target: 0,
+          status: 'average',
+          history: ['good', 'good', 'average', 'good', 'average', 'average', 'good', 'average'],
+          clinics: [
+            { clinic: 'Crace', current: 1, previous: 0, status: 'average', history4: ['good', 'good', 'average', 'average'] },
+            { clinic: 'Denman', current: 0, previous: 0, status: 'good', history4: ['good', 'average', 'average', 'good'] },
+            { clinic: 'Lyneham', current: 0, previous: 0, status: 'good', history4: ['good', 'good', 'good', 'good'] },
+          ],
+        },
+        {
+          id: 'direct-to-patient-file-folder',
+          label: 'Direct to Patient File Folder',
+          current: 0,
+          previous: 0,
+          target: 0,
+          clinics: [
+            { clinic: 'Crace', current: 0, previous: 0, status: 'good', history4: ['good', 'good', 'good', 'good'] },
+            { clinic: 'Denman', current: 0, previous: 0, status: 'good', history4: ['good', 'good', 'good', 'good'] },
+            { clinic: 'Lyneham', current: 0, previous: 0, status: 'good', history4: ['average', 'good', 'good', 'good'] },
+          ],
+        },
+      ],
+
+      patientClaiming: {
+        label: 'Patient Claiming',
+        subtitle: 'Patients who have not received their rebates since 25th August 2025',
+        current: 109,
+        currentAmount: 10999.65,
+        note: null,
+        clinics: [
+          { clinic: 'Crace', patients: 17, amount: 2379.20 },
+          { clinic: 'Crace4Kids', patients: 44, amount: 3759.00 },
+          { clinic: 'Denman', patients: 36, amount: 3479.85 },
+          { clinic: 'Lyneham', patients: 12, amount: 1381.60 },
+        ],
+        trend4: {
+          labels: ['R60 (20 Oct)', 'R61 (27 Oct)', 'R62 (3 Nov)', 'R63 (10 Nov)'],
+          patients: [105, 104, 107, 109],
+          amounts: [10659.45, 10385.90, 10605.15, 10999.65],
+        },
+      },
+
+      atAGlance: [
+        { id: 'doctor-to-advise', label: 'Doctor to Advise', value: 2, status: 'average' },
+        { id: 'urgent-unbooked', label: 'Urgent (Unbooked) Appointments (Nil)', value: 0, status: 'good' },
+        { id: 'receptionist-to-advise', label: 'Receptionist to Advise (Contacted)', value: 5, status: 'average' },
+        {
+          id: 'healthlink-forms-parked',
+          label: 'Healthlink Forms in Parked',
+          value: null,
+          status: null,
+          olderReportOnly: true,
+          note: 'Shown in Report #36 (6th May 2026) as 12; dropped from the "At a Glance" tile by Report #55 and still absent in Reports #56 through #63.',
+        },
+      ],
+
+      hotdocNuas: [
+        {
+          id: 'hotdoc-to-action',
+          label: 'To Action',
+          status: null,
+          current: null,
+          target: 'Less than 5.',
+          olderReportOnly: true,
+          note: 'Tracked with its own traffic light and trend chart through Report #53 (current position 24); by Report #55 it still appears in the raw HotDoc widget (3), by Report #56 (2), Report #57 (4), Report #58, Report #59 (1), Report #60 (7), Report #61 (12) and Report #62 (17) too — still no dedicated tracker card. Not provided for Report #63 either.',
+        },
+        {
+          id: 'hotdoc-to-call',
+          label: 'To Call',
+          status: 'average',
+          current: 68,
+          previous: 69,
+          target: 'Less than 50.',
+          trend: trend(weekLabels(45, 63), [113, 107, 79, 86, 101, 121, 125, 145, 123, 83, 88, 30, 47, 54, 43, 69, 64, 69, 68]),
+          // Confirmed directly as 68/8 against HotDoc's own "Results
+          // Activity" screen (To Call/Unresolved tabs) and three exported
+          // PDFs whose row counts sum to exactly 68 — the per-row phone-
+          // icon "Calls attempted" sub-count used in Reports #61/#62
+          // wasn't re-derived this time (icon identity isn't reliable
+          // from this export), so trendSecondary is left out rather than
+          // guessed at.
+        },
+        {
+          id: 'hotdoc-unresolved',
+          label: 'Unresolved',
+          status: 'average',
+          current: 8,
+          previous: 12,
+          target: 'Less than 10.',
+          trend: trend(weekLabels(45, 63), [1, 3, 4, 2, 4, 14, 20, 21, 3, 13, 8, 8, 20, 27, 14, 17, 20, 12, 8]),
+        },
+      ],
+      hotdocCommentary: 'The trend needs attention!',
+    },
   };
 })();

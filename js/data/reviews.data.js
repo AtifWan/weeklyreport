@@ -753,5 +753,51 @@
         note: null,
       },
     },
+
+    // Report #63 — rolling-20 averages built from a standalone baseline
+    // spreadsheet plus per-site new-review screenshots (Crace, Denman,
+    // Garema; Lyneham had no new reviews this week), rather than the full
+    // PDF deck. Every review shown counts as an addition to the rolling
+    // window, edited or not — confirmed this report, unlike earlier
+    // reports which may have filtered edits out. `rating` and
+    // `reviewCount` (Google's own all-time aggregate figures, separate
+    // from the rolling-20) weren't given fresh this report — carried
+    // forward unchanged from Report #62 rather than guessed at.
+    63: {
+      clinics: [
+        { name: 'YourGP@Crace', address: '5 Baratta St, Crace ACT 2911, Australia', rating: 4.8, reviewCount: 1316, rolling20Avg: 5, trend: 'unchanged' },
+        { name: 'YourGP@Denman', address: '1B Felstead Vis, Denman Prospect ACT 2611, Australia', rating: 4.8, reviewCount: 406, rolling20Avg: 4.65, trend: 'unchanged' },
+        { name: 'YourGP@Lyneham', address: '62 Brigalow St, Lyneham ACT 2602, Australia', rating: 4.8, reviewCount: 236, rolling20Avg: 4.8, trend: 'unchanged' },
+        { name: 'Garema Place Surgery', address: 'Florina Building, 1 Garema Pl, Canberra ACT 2601, Australia', rating: 3.8, reviewCount: 86, rolling20Avg: 4.85, trend: 'increased' },
+      ],
+      weekReviews: [
+        { author: 'Natasha', reviewerMeta: '13 reviews', rating: 5, when: '4 days ago', isNew: true, text: 'I see Dr Ibrahim yearly for a skin check and she is absolutely wonderful. She performs a thorough check whilst being friendly and professional, making it a comfortable experience. Reception staff always provide exceptional service.' },
+        { author: 'B.B. Designs Australia', reviewerMeta: '1 review', rating: 5, when: '2 days ago', isNew: true, text: 'Very organised and swift response to my appointment', ownerReply: 'Hi there, thank you for the kind words! So glad we got you in swiftly.' },
+        { author: 'Nick Gray', reviewerMeta: '1 review', rating: 5, when: '4 days ago', isNew: true, text: 'John was very professional with both the pre-op teli health and the procedure. Was still a bit anxious about the procedure for obvious reasons. … More', ownerReply: 'Thanks, Nick. Would you be happy to cut and paste that to my Canberra vasectomy review page? https://yourgp.group/VasectomyReviews Cheers, JD' },
+        { author: 'Wendy Lissing', reviewerMeta: '', rating: 5, when: 'a day ago', isNew: true, text: null, ownerReply: 'Cheers for the 5 stars Wendy!!!' },
+        { author: 'Delia Witney', reviewerMeta: '', rating: 5, when: '7 hours ago', isNew: true, text: 'Polite, professional staff and there was minimum delay in waiting to see the doctor.' },
+        { author: 'Brenda McCowen', reviewerMeta: 'Local Guide · 78 reviews · 35 photos', rating: 5, when: 'Edited 4 days ago', isNew: false, text: 'My husband and I see Dr Lisa Bron as our GP at My GP at Crace. On arriving Receptions are always on the ball and very pleasant. We see our GP who is so lovely. A good down to earth Dr that you can comfortably talk to. We never go away … More', ownerReply: "Hi Brenda and Gary, thank you for coming back to share this again. Being described as down to earth, easy to talk to and great at instilling confidence is about the best thing a GP can read, and Dr Bron is getting a copy of this. We're glad the whole practice, from reception through to the nurses and doctors, has looked after you both so well." },
+        { author: 'Jan McGuinness', reviewerMeta: '10 reviews', rating: 5, when: 'Edited a day ago', isNew: true, text: 'On time and very well Organised Information was clearly presented with the treatment plan for a melanoma that I had not noticed myself', ownerReply: "Hi Jan, thank you for coming back to add more detail. We're so glad everything was explained clearly and that you felt well looked after. This one is getting passed around the team." },
+        { author: 'desiree rees', reviewerMeta: '1 review', rating: 5, when: 'Edited 2 days ago', isNew: false, text: 'Compassionate, on the ball and I appreciate the electronic reminders for blood tests.' },
+        { author: 'Greg', reviewerMeta: '4 reviews', rating: 5, when: 'Edited 22 hours ago', isNew: false, text: 'A very good GP practice with knowledgeable and helpful clinicians. They provide a wide range of services.', ownerReply: "Thanks so much, Greg! We're really glad to hear you've had such a good experience with our team and the care we provide. Appreciate you taking the time to share this!" },
+        { author: 'Julie Shain', reviewerMeta: '7 reviews · 1 photo', rating: 5, when: 'Edited a day ago', isNew: false, text: 'Satisfied with professionalism and advice.', ownerReply: 'Hi Julie, thank you for the kind words! So glad the visit left you feeling well advised.' },
+        { author: 'Chris Kim', reviewerMeta: '4 reviews', rating: 5, when: '14 minutes ago', isNew: true, text: 'Excellent care' },
+        { author: 'Christina Maxymenko', reviewerMeta: '5 reviews', rating: 5, when: '6 days ago', isNew: true, text: 'Doctor Chi treated me as a person. He was extremely informative and professional.', ownerReply: "Hi Christina, \"treated me as a person\" is lovely to read. Thank you for the kind words! So glad Dr So was informative and professional with you. He'll be very happy to hear this." },
+        { author: 'Nicole Taylor', reviewerMeta: '2 reviews', rating: 5, when: 'a week ago', isNew: true, text: null, ownerReply: 'Thanks for the 5 stars Nicole!' },
+        { author: 'Libby Vogt', reviewerMeta: '4 reviews', rating: 5, when: '5 days ago', isNew: true, text: null, ownerReply: 'Appreciate the 5 stars Libby!!' },
+        { author: 'Jane Spittle', reviewerMeta: '', rating: 4, when: '5 days ago', isNew: true, text: null, ownerReply: 'Thanks for the 5 stars Jane. Appreciate you taking the time!' },
+        { author: 'Robert and Dancice Duffield', reviewerMeta: 'Local Guide · 27 reviews · 8 photos', rating: 5, when: 'a day ago', isNew: true, text: 'Very nice staff and easily accessed.', ownerReply: 'Hi Robert and Danice, thank you for the kind words! So glad the staff made you feel welcome and that getting in was easy.' },
+        { author: 'J M', reviewerMeta: '3 reviews', rating: 5, when: '4 days ago', isNew: true, text: 'Good practice and good staff. Bookings etc are easy. Doctors (Rachel Lay) are good listeners and provide good advice.', ownerReply: "Hi there, thank you for the kind words! So glad bookings are easy and that Dr Lay has been a good listener. We'll make sure she hears this." },
+      ],
+      documentAudit: {
+        labels: [
+          'R45 (7 Jul)', 'R46 (14 Jul)', 'R47 (21 Jul)',
+          'R48 (28 Jul)', 'R49 (4 Aug)', 'R50 (11 Aug)', 'R51 (18 Aug)', 'R52 (25 Aug)',
+          'R53 (1 Sep)', 'R54 (8 Sep)', 'R55 (16 Sep)', 'R56 (22 Sep)', 'R57 (29 Sep)', 'R58 (7 Oct)', 'R59 (14 Oct)', 'R60 (20 Oct)', 'R61 (27 Oct)', 'R62 (3 Nov)', 'R63 (10 Nov)',
+        ],
+        values: [669, 719, 655, 877, 732, 775, 790, 774, 821, 819, 766, 783, 681, 479, 628, 579, 740, 917, 722],
+        note: null,
+      },
+    },
   };
 })();
