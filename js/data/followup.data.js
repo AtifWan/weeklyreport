@@ -4946,33 +4946,35 @@
           },
           // Built from standalone screenshots of Best Practice's own
           // online-claiming screen (no cover page), not the full PDF
-          // deck. Only the columns actually legible/confirmed in that
-          // exchange are kept — the fuller financial columns (Correlation
-          // ID, Vouchers, Services, dollar amounts) used in Reports
-          // #59-62 weren't captured this time and are left out rather
-          // than guessed at.
+          // deck — full financial columns confirmed in a follow-up
+          // screenshot. Adjustment and Refund are $0.00 on every row
+          // (verified: Amount claimed − Paid (total) = Amount owing
+          // exactly throughout).
           rawDataTable: {
             overdueRule: { dateColumn: 'Date', thresholdDays: 7 },
             caption: "This week's claims (Best Practice online claiming)",
             columns: [
-              { label: 'Date' }, { label: 'Claim ID' }, { label: 'Provider' }, { label: 'Location' }, { label: 'Type' }, { label: 'Status' },
+              { label: 'Date' }, { label: 'Claim ID' }, { label: 'Correlation ID' }, { label: 'Provider' }, { label: 'Location' }, { label: 'Type' },
+              { label: 'Vouchers', num: true }, { label: 'Services', num: true }, { label: 'Amount claimed', num: true },
+              { label: 'Paid (this claim)', num: true }, { label: 'Paid (total)', num: true }, { label: 'Adjustment', num: true }, { label: 'Refund', num: true },
+              { label: 'Amount owing', num: true }, { label: 'Status' },
             ],
             rows: [
-              ['21/10/2026', 'W2617@', 'Dr Felicity Donaghy', 'Garema', 'Medicare', 'Received'],
-              ['27/10/2026', 'V1695@', 'Dr Kristy Muir', 'Crace4Kids', 'Medicare', 'Received'],
-              ['03/11/2026', 'A9070@', 'Dr William Fong', 'Crace', 'DVA', 'Received'],
-              ['03/11/2026', 'A9097@', 'Dr Janine Kelly', 'Crace', 'DVA', 'Received'],
-              ['04/11/2026', 'C4151@', 'Dr Kristy Muir', 'Crace4Kids', 'DVA', 'Received'],
-              ['05/11/2026', 'F1290@', 'Dr Janine Kelly', 'Crace', 'DVA', 'Received'],
-              ['05/11/2026', 'T3973@', 'Dr Lisa Bron', 'Crace4Kids', 'Medicare', 'Received'],
-              ['05/11/2026', 'V6007@', 'Dr Raymond Liu', 'Lyneham', 'Medicare', 'Received'],
-              ['09/11/2026', 'J4337@', 'Dr Sheahan Ranasinghe', 'Crace4Kids', 'DVA', 'Unpaid'],
-              ['09/11/2026', 'J4549@', 'Dr Kristy Muir', 'Crace4Kids', 'DVA', 'Unpaid'],
-              ['09/11/2026', 'J5566@', 'Dr James Manley', 'Denman', 'DVA', 'Unpaid'],
-              ['09/11/2026', 'J5831@', 'Dr Tom Mills', 'Crace', 'DVA', 'Unpaid'],
-              ['09/11/2026', 'U7078@', 'Dr Raymond Liu', 'Crace4Kids', 'Medicare', 'Unpaid'],
-              ['09/11/2026', 'U7130@', 'Dr Sarah Lee', 'Crace', 'Medicare', 'Received'],
-              ['10/11/2026', 'D5889@', 'Dr James Manley', 'Denman', 'Medicare', 'Unpaid'],
+              ['21/10/2026', 'W2617@', 'BPS2281599e43963e3cd4f09', 'Dr Felicity Donaghy', 'Garema Place Surgery', 'Medicare', 7, 14, '$580.95', '$486.35', '$486.35', '$0.00', '$0.00', '$94.60', 'Received'],
+              ['27/10/2026', 'V1695@', 'BPS0573626ab75dac4c94fbc', 'Dr Kristy Muir', 'Crace4Kids', 'Medicare', 1, 2, '$109.50', '$0.00', '$0.00', '$0.00', '$0.00', '$109.50', 'Received'],
+              ['03/11/2026', 'A9070@', 'BPS05736da636a6748274e2e', 'Dr William Fong', 'Crace', 'DVA', 1, 1, '$26.35', '$0.00', '$0.00', '$0.00', '$0.00', '$26.35', 'Received'],
+              ['03/11/2026', 'A9097@', 'BPS057368504386bfea74969', 'Dr Janine Kelly', 'Crace', 'DVA', 2, 6, '$510.95', '$445.15', '$445.15', '$0.00', '$0.00', '$65.80', 'Received'],
+              ['04/11/2026', 'C4151@', 'BPS05736fcfec7f2b44d439e', 'Dr Kristy Muir', 'Crace4Kids', 'DVA', 1, 2, '$78.20', '$0.00', '$0.00', '$0.00', '$0.00', '$78.20', 'Received'],
+              ['05/11/2026', 'F1290@', 'BPS057369fab36b510ae4842', 'Dr Janine Kelly', 'Crace', 'DVA', 1, 3, '$318.60', '$252.80', '$252.80', '$0.00', '$0.00', '$65.80', 'Received'],
+              ['05/11/2026', 'T3973@', 'BPS0573602f364ad0c774ea5', 'Dr Lisa Bron', 'Crace4Kids', 'Medicare', 1, 2, '$168.10', '$0.00', '$0.00', '$0.00', '$0.00', '$168.10', 'Received'],
+              ['05/11/2026', 'V6007@', 'BPS057369a115cab358c64766', 'Dr Raymond Liu', 'Lyneham', 'Medicare', 8, 18, '$1,162.35', '$1,011.60', '$1,011.60', '$0.00', '$0.00', '$150.75', 'Received'],
+              ['09/11/2026', 'J4337@', 'BPS05736c300fc64e8f24a4d', 'Dr Sheahan Ranasinghe', 'Crace4Kids', 'DVA', 4, 5, '$1,682.05', '$0.00', '$0.00', '$0.00', '$0.00', '$1,682.05', 'Unpaid'],
+              ['09/11/2026', 'J4549@', 'BPS05736ffe4d75fef994751', 'Dr Kristy Muir', 'Crace4Kids', 'DVA', 2, 3, '$695.95', '$0.00', '$0.00', '$0.00', '$0.00', '$695.95', 'Unpaid'],
+              ['09/11/2026', 'J5566@', 'BPS05736fcdaa16dcad741b5', 'Dr James Manley', 'Denman', 'DVA', 2, 2, '$1,048.70', '$0.00', '$0.00', '$0.00', '$0.00', '$1,048.70', 'Unpaid'],
+              ['09/11/2026', 'J5831@', 'BPS057362b0eefdc934b46bb', 'Dr Tom Mills', 'Crace', 'DVA', 8, 12, '$2,521.95', '$0.00', '$0.00', '$0.00', '$0.00', '$2,521.95', 'Unpaid'],
+              ['09/11/2026', 'U7078@', 'BPS057365ee21186c1f74197', 'Dr Raymond Liu', 'Crace4Kids', 'Medicare', 8, 16, '$706.00', '$0.00', '$0.00', '$0.00', '$0.00', '$706.00', 'Unpaid'],
+              ['09/11/2026', 'U7130@', 'BPS05736f7681294da864068', 'Dr Sarah Lee', 'Crace', 'Medicare', 2, 2, '$350.45', '$0.00', '$0.00', '$0.00', '$0.00', '$350.45', 'Received'],
+              ['10/11/2026', 'D5889@', 'BPS05736883170d80d4047c1', 'Dr James Manley', 'Denman', 'Medicare', 2, 4, '$134.90', '$0.00', '$0.00', '$0.00', '$0.00', '$134.90', 'Unpaid'],
             ],
           },
         },
