@@ -5020,32 +5020,28 @@
             mode: 'overdueCount',
           },
           // Built from standalone screenshots of Best Practice's own
-          // "Held accounts" screen. Invoice No and Total are left as "—"
-          // for the six next-period rows and the two brand-new in-period
-          // patients (Simon Kerr, Barbara Baranowski) where that detail
-          // wasn't captured in the screenshot exchange — not guessed at.
-          // Provider is left out of this report's table altogether since
-          // it was confirmed for only a minority of rows this time.
+          // "Held accounts" screen — full Provider/Invoice No/Total
+          // confirmed in a follow-up screenshot covering all 13 rows.
           rawDataTable: {
             overdueRule: { dateColumn: 'Date', thresholdDays: 14 },
             caption: "This week's held accounts (Best Practice)",
             columns: [
-              { label: 'Date' }, { label: 'Invoice No' }, { label: 'Patient' }, { label: 'Location' }, { label: 'Total', num: true },
+              { label: 'Date' }, { label: 'Invoice No' }, { label: 'Patient' }, { label: 'Provider' }, { label: 'Location' }, { label: 'Total', num: true },
             ],
             rows: [
-              ['26/10/2026', '1625676', 'Mr Matthew Mann', 'YourGP', '$1.00'],
-              ['30/10/2026', '1627928', 'Ms Alice Jessica Dixon Yeadon', 'YourGP', '$450.00'],
-              ['02/11/2026', '1628337', 'Ms Amanda Scoltock', 'YourGP', '$450.00'],
-              ['04/11/2026', '1629536', 'Ms Natasha Robinson', 'YourGP', '$1.00'],
-              ['05/11/2026', '1630382', 'Simon Kerr', 'YourGP', '—'],
-              ['05/11/2026', '1630629', 'Barbara Baranowski', 'YourGP', '—'],
-              ['09/11/2026', '—', "Roxanne O'Sullivan", 'YourGP', '$0.00'],
-              ['09/11/2026', '—', 'William Miller', 'YourGP', '$1.00'],
-              ['09/11/2026', '—', 'Joan Nichols', 'YourGP', '$808.00'],
-              ['10/11/2026', '—', 'Ryan Ferdinand', 'YourGP', '$1.00'],
-              ['10/11/2026', '—', 'Margaret Kahn', 'YourGP', '$1.00'],
-              ['10/11/2026', '—', 'Amaya Buffier', 'YourGP', '$1.00'],
-              ['2026-10-12', '470326', 'Lesley King', 'Garema', '$67.45'],
+              ['26/10/2026', '1625676', 'Mr Matthew Mann', 'Dr Sheahan Ranasinghe', 'YourGP', '$1.00'],
+              ['30/10/2026', '1627928', 'Ms Alice Jessica Dixon Yeadon', 'Dr Reiham Ibrahim', 'YourGP', '$450.00'],
+              ['02/11/2026', '1628337', 'Ms Amanda Scoltock', 'Dr Reiham Ibrahim', 'YourGP', '$450.00'],
+              ['04/11/2026', '1629536', 'Ms Natasha Robinson', 'Dr Reiham Ibrahim', 'YourGP', '$1.00'],
+              ['05/11/2026', '1630382', 'Mr Simon Kerr', 'Dr Mohammed Asif', 'YourGP', '$1.00'],
+              ['05/11/2026', '1630629', 'Ms Barbara Baranowski', 'Dr Sheahan Ranasinghe', 'YourGP', '$1.00'],
+              ['09/11/2026', '1631571', "Ms Roxanne O'Sullivan", 'Dr Reiham Ibrahim', 'YourGP', '$0.00'],
+              ['09/11/2026', '1631615', 'Mr William Miller', 'Dr Ian Chan', 'YourGP', '$1.00'],
+              ['09/11/2026', '1631617', 'Mrs Joan Nichols', 'Dr Ian Chan', 'YourGP', '$808.00'],
+              ['10/11/2026', '1631929', 'Mr Ryan Ferdinand', 'Dr Ian Chan', 'YourGP', '$1.00'],
+              ['10/11/2026', '1632254', 'Mrs Margaret Kahn', 'Dr Ian Chan', 'YourGP', '$1.00'],
+              ['10/11/2026', '1632295', 'Miss Amaya Buffier', 'Dr Mara Matic', 'YourGP', '$1.00'],
+              ['2026-10-12', '470326', 'Lesley King', 'Dr Felicity Donaghy', 'Garema', '$67.45'],
             ],
           },
         },
