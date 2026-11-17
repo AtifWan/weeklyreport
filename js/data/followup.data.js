@@ -5416,7 +5416,7 @@
           trend: trend(weekLabels(46, 64), [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 6, 6, 6]),
           trendSecondary: {
             name: 'Age of oldest eReferral (days)',
-            values: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 169, 177, 182, 189],
+            values: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 169, 177, 182, 189],
             mode: 'maxAge',
           },
           // Same 6 Garema entries as Report #63, now 7 days older still.
