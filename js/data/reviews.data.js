@@ -801,5 +801,54 @@
         note: null,
       },
     },
+
+    // Report #64 — same screenshot-based process as #63, but this time
+    // each clinic's own Google Reviews card screenshot showed its live
+    // overall rating/reviewCount directly (e.g. "4.0★, 107 reviews" for
+    // Garema) rather than needing to be estimated by addition — used
+    // those printed figures as-is rather than Report #63's add-on-top
+    // workaround. Reviews that matched ones already added into the
+    // rolling window last report (same reviewer, same text, now dated
+    // "a week ago") were confirmed with Kenny as repeats and dropped
+    // rather than double-counted.
+    64: {
+      clinics: [
+        { name: 'YourGP@Crace', address: '5 Baratta St, Crace ACT 2911, Australia', rating: 4.8, reviewCount: 1329, rolling20Avg: 5, trend: 'unchanged' },
+        { name: 'YourGP@Denman', address: '1B Felstead Vis, Denman Prospect ACT 2611, Australia', rating: 4.8, reviewCount: 409, rolling20Avg: 4.65, trend: 'unchanged' },
+        { name: 'YourGP@Lyneham', address: '62 Brigalow St, Lyneham ACT 2602, Australia', rating: 4.8, reviewCount: 236, rolling20Avg: 4.8, trend: 'unchanged' },
+        { name: 'Garema Place Surgery', address: 'Florina Building, 1 Garema Pl, Canberra ACT 2601, Australia', rating: 4.0, reviewCount: 107, rolling20Avg: 4.9, trend: 'increased' },
+      ],
+      weekReviews: [
+        { author: 'John Gladwin', site: 'Crace', reviewerMeta: '', rating: 5, when: '2 hours ago', isNew: true, text: 'Excellent service and Dr Liu is awesome.' },
+        { author: 'Michael Ovchinnikov', site: 'Crace', reviewerMeta: 'Local Guide · 189 reviews · 252 photos', rating: 5, when: '4 hours ago', isNew: true, text: 'Rayond was very lovely, polite and knowledgeable. Will definitely be back.' },
+        { author: 'Patrick Green', site: 'Crace', reviewerMeta: '3 reviews', rating: 5, when: '6 hours ago', isNew: true, text: null },
+        { author: 'Rachel Newman', site: 'Crace', reviewerMeta: '', rating: 5, when: '7 hours ago', isNew: true, text: null },
+        { author: 'John Deery', site: 'Crace', reviewerMeta: '3 reviews', rating: 5, when: 'a day ago', isNew: true, text: 'Of course I am giving this 5 stars!' },
+        { author: 'Alexander Kachalkov', site: 'Crace', reviewerMeta: 'Local Guide · 13 reviews · 238 photos', rating: 5, when: 'Edited a day ago', isNew: false, text: null, ownerReply: 'Appreciate the boost AGAIN, Alexander! Very thankful for the 5 star rating.' },
+        { author: 'Corina White', site: 'Crace', reviewerMeta: '11 reviews', rating: 5, when: '3 days ago', isNew: true, text: 'Top-Shelf Doctor and Fantastic Practice! I first met Dr Sheahan Raanasinghe at YourGP in Lyneham, shortly after moving to … More', ownerReply: "Hi Corina, following your GP from Lyneham to Crace is about the biggest compliment a patient can give, and Dr Sheahan's quirky personality is well known around here. Saturday appointments and telehealth are there for busy families like yours, so it's good to hear they help. Thank you for taking the time to write all this." },
+        { author: 'Warren Cox', site: 'Crace', reviewerMeta: '1 review', rating: 5, when: 'Edited 6 days ago', isNew: false, text: 'All Good', ownerReply: 'Hi Warren! Thanks for taking the time to leave us a review again. Appreciate the 5 stars second round! :)' },
+        { author: 'Chris Harris', site: 'Crace', reviewerMeta: '1 review', rating: 5, when: 'a week ago', isNew: true, text: 'Always kept informed of my health. Dr Liu is great', ownerReply: 'Hi Chris, thank you for the kind words! So glad you feel kept in the loop with your health. Dr Liu will enjoy this one.' },
+        { author: 'Michelle Searle', site: 'Denman', reviewerMeta: '2 reviews', rating: 5, when: '9 hours ago', isNew: true, text: "Dr Manly is an outstanding Dr, he has gone above and beyond to help me with my issues. He's very caring, listens and I feel heard, not rushed out the door or off the phone like I'm just a number. … More" },
+        { author: 'Tamem Merzadah', site: 'Denman', reviewerMeta: '7 reviews · 2 photos', rating: 5, when: '4 days ago', isNew: true, text: 'Very helpful', ownerReply: 'Thank you for taking the time to leave us a 5 stars and a kind comment Tamem!' },
+        { author: 'Sarah', site: 'Garema', reviewerMeta: '1 review', rating: 4, when: '23 hours ago', isNew: true, text: null },
+        { author: 'Jem Hamilton', site: 'Garema', reviewerMeta: '2 reviews', rating: 5, when: 'a day ago', isNew: true, text: 'To find a family dr that is exceptionally capable of looking after all of our family medical needs (some quiet complex) is not an easy thing anymore. Dr Katherine Simpson is that Dr. She is kind, respectful, she really listens, thorough and … More' },
+        { author: 'Helen Marks', site: 'Garema', reviewerMeta: 'Local Guide · 135 reviews · 19 photos', rating: 5, when: 'Edited a day ago', isNew: false, text: 'I have been seeing my Dr there for many years and I have always received first class attention from Dr and staff. Very caring.' },
+        { author: 'Max Aitkin', site: 'Garema', reviewerMeta: '', rating: 5, when: 'a day ago', isNew: true, text: null },
+        { author: 'John McManus', site: 'Garema', reviewerMeta: '11 reviews', rating: 5, when: '4 days ago', isNew: true, text: 'Dr Barger is caring, insightful and a wonderful listener. What a gifted doctor.', ownerReply: 'Hi John, Dr Barger will be pleased to read this, especially the part about being a wonderful listener. Thank you for the review.' },
+        { author: 'John chordata', site: 'Garema', reviewerMeta: '3 reviews', rating: 5, when: '6 days ago', isNew: true, text: 'Dr Donaghy is the best !', ownerReply: 'Thank you John for the review. We happen to agree about Dr Donaghy, and she\'s getting a copy of this today.' },
+        { author: 'Alison Kay', site: 'Garema', reviewerMeta: '3 reviews', rating: 5, when: '6 days ago', isNew: true, text: 'Always have a very good experience, excellent care', ownerReply: 'Really appreciate the kind comment Alison. Cheers for the 5 stars!!' },
+        { author: 'Leonie Ripper', site: 'Garema', reviewerMeta: '1 review', rating: 5, when: 'a week ago', isNew: true, text: 'I have been a patient since 2008! The care, the kindness and the service is exceptional', ownerReply: "Hi Leonie, since 2008! Thank you so much for the loyalty and the kind words. We'll make sure the team hears this." },
+        { author: 'Susan Little', site: 'Garema', reviewerMeta: '2 reviews', rating: 5, when: 'a week ago', isNew: true, text: 'Lovely staff, appointments on time and I especially appreciate dr Katherine Simpson. Kind caring and knowledgeable.' },
+      ],
+      documentAudit: {
+        labels: [
+          'R46 (14 Jul)', 'R47 (21 Jul)',
+          'R48 (28 Jul)', 'R49 (4 Aug)', 'R50 (11 Aug)', 'R51 (18 Aug)', 'R52 (25 Aug)',
+          'R53 (1 Sep)', 'R54 (8 Sep)', 'R55 (16 Sep)', 'R56 (22 Sep)', 'R57 (29 Sep)', 'R58 (7 Oct)', 'R59 (14 Oct)', 'R60 (20 Oct)', 'R61 (27 Oct)', 'R62 (3 Nov)', 'R63 (10 Nov)', 'R64 (17 Nov)',
+        ],
+        values: [719, 655, 877, 732, 775, 790, 774, 821, 819, 766, 783, 681, 479, 628, 579, 740, 917, 722, 785],
+        note: null,
+      },
+    },
   };
 })();
