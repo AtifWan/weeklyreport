@@ -5521,7 +5521,9 @@
         {
           id: 'hotdoc-to-call',
           label: 'To Call',
-          status: 'average',
+          // Below the "Less than 50" target this report (unlike Reports
+          // #59-63, all of which sat above it) — scored Green here.
+          status: 'good',
           current: 27,
           previous: 68,
           target: 'Less than 50.',
