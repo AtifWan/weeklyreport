@@ -1455,7 +1455,7 @@
       feed = siteKeys
         .map(function (key) {
           return (
-            '<h3 class="review-site-head">' + esc(key) + ' <span class="review-site-count">' + bySite[key].length + '</span></h3>' +
+            '<h3 class="review-site-head">' + esc(key) + ' <span class="review-site-count">' + bySite[key].length + (bySite[key].length === 1 ? ' review' : ' reviews') + '</span></h3>' +
             '<div class="review-feed">' + bySite[key].map(reviewCardHtml).join('') + '</div>'
           );
         })
