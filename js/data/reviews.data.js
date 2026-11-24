@@ -850,5 +850,41 @@
         note: null,
       },
     },
+
+    // Report #65 — same screenshot-based process. Went back to "Most
+    // relevant" sort by mistake this round (confirmed with Kenny: sort
+    // by "Newest" going forward) — duplicates from Report #64 dropped as
+    // usual. `rating`/`reviewCount` read directly off each clinic's own
+    // screenshot again.
+    65: {
+      clinics: [
+        { name: 'YourGP@Crace', address: '5 Baratta St, Crace ACT 2911, Australia', rating: 4.8, reviewCount: 1333, rolling20Avg: 5, trend: 'unchanged' },
+        { name: 'YourGP@Denman', address: '1B Felstead Vis, Denman Prospect ACT 2611, Australia', rating: 4.8, reviewCount: 410, rolling20Avg: 4.65, trend: 'unchanged' },
+        { name: 'YourGP@Lyneham', address: '62 Brigalow St, Lyneham ACT 2602, Australia', rating: 4.8, reviewCount: 236, rolling20Avg: 4.85, trend: 'increased' },
+        { name: 'Garema Place Surgery', address: 'Florina Building, 1 Garema Pl, Canberra ACT 2601, Australia', rating: 4.1, reviewCount: 123, rolling20Avg: 4.85, trend: 'decreased' },
+      ],
+      weekReviews: [
+        { author: 'Len Button', site: 'Crace', reviewerMeta: '3 reviews', rating: 5, when: '5 days ago', isNew: true, text: 'I had my annual skin check with Dr Kit Wong. He was very thorough and most professional. He explained everything to me a lovely gentle soul who reassured me my skin was in good shape apart from the normal sun spots. I would highly recommend Dr Wong to any patient looking for an excellent skin GP.', ownerReply: 'Hi Len, Dr Wong will be pleased to read this, especially the part about being a gentle soul. Thank you for the review.' },
+        { author: 'Lauren M', site: 'Denman', reviewerMeta: '1 review', rating: 5, when: '2 days ago', isNew: true, text: null },
+        { author: 'Tamem Merzadah', site: 'Lyneham', reviewerMeta: '8 reviews · 2 photos', rating: 5, when: '6 days ago', isNew: true, text: 'Very helpful', ownerReply: 'Thanks, Tamem.' },
+        { author: 'Jane Graham', site: 'Garema', reviewerMeta: 'Local Guide · 72 reviews · 94 photos', rating: 5, when: '3 weeks ago', isNew: true, text: 'I saw Dr Peter Barger this morning and always extremely impressed. He was exceptionally thorough, taking the time to review my medical history and previous investigations. He listened carefully, explained everything clearly and never made … More' },
+        { author: 'Neil Rodgers', site: 'Garema', reviewerMeta: '7 reviews', rating: 5, when: '13 hours ago', isNew: true, text: 'Dr Rachael Lay is knowledgeable, thorough, supportive, has great interpersonal skills and a lively sense of appropriate humour. Highly recommended.' },
+        { author: 'Sean Macgillicuddy', site: 'Garema', reviewerMeta: '6 reviews', rating: 5, when: '19 hours ago', isNew: true, text: 'As a long-time patient at the surgery as both a father and not a father the doctors and the service are exceptional.' },
+        { author: 'Sue Doyle', site: 'Garema', reviewerMeta: '1 review', rating: 5, when: 'a day ago', isNew: true, text: 'Very thorough and thoughtful interaction. I was sent a pre consult form to fill out prior, on arrival I was seen by the nurse. Dr Donaghy is very thorough and willing to listen and advise. She clearly outlined next steps. And was pleasant to deal with' },
+        { author: 'Trent Winter-Perry', site: 'Garema', reviewerMeta: '', rating: 5, when: 'a day ago', isNew: true, text: null },
+        { author: 'Janet Fabbri', site: 'Garema', reviewerMeta: '7 reviews · 4 photos', rating: 5, when: '2 days ago', isNew: true, text: 'The Doctors are thorough and caring. Excellent service' },
+        { author: 'Liz & Mav Mackney', site: 'Garema', reviewerMeta: '4 reviews', rating: 4, when: '3 days ago', isNew: true, text: 'The practice is always friendly and the doctors are all helpful (Dr Barger), listen to concerns, offering good advice & treatments.' },
+        { author: 'Lucy Kopp', site: 'Garema', reviewerMeta: 'Local Guide · 18 reviews · 3 photos', rating: 5, when: '4 days ago', isNew: true, text: "I've attended Garema Place Surgery for 3 years and they have always been fantastic! DR Peter Barger and DR Delaram Sadreddini are both fantastic doctors! They are both caring and the best at what they do! The receptionist staff are all … More", ownerReply: 'Hi Lucy, three years at Garema and a special mention for Lisa on the front desk is lovely to read. Dr Barger will be glad to see his name in there, and the reception team will enjoy this one. Thank you for the review.' },
+      ],
+      documentAudit: {
+        labels: [
+          'R47 (21 Jul)',
+          'R48 (28 Jul)', 'R49 (4 Aug)', 'R50 (11 Aug)', 'R51 (18 Aug)', 'R52 (25 Aug)',
+          'R53 (1 Sep)', 'R54 (8 Sep)', 'R55 (16 Sep)', 'R56 (22 Sep)', 'R57 (29 Sep)', 'R58 (7 Oct)', 'R59 (14 Oct)', 'R60 (20 Oct)', 'R61 (27 Oct)', 'R62 (3 Nov)', 'R63 (10 Nov)', 'R64 (17 Nov)', 'R65 (24 Nov)',
+        ],
+        values: [655, 877, 732, 775, 790, 774, 821, 819, 766, 783, 681, 479, 628, 579, 740, 917, 722, 785, 784],
+        note: null,
+      },
+    },
   };
 })();
