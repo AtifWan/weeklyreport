@@ -10,18 +10,19 @@ This doc exists so you can pick up the weekly report-generation process in your 
 - Feature branch: `kenny-overdue-colouring` — do all work here.
 - Production branch: `claude/gallant-darwin-h33xbk` — backs the live site at `weeklyreport-zeta.vercel.app`. Only merge into it when explicitly told "merge to production" / "merge to main" — never automatically.
 - Latest report loaded: **#65** (24th Nov 2026). The next one will be **#66**.
+- **Who approves:** Joshua took over this process from Atif in Nov 2026 and now sends the screenshots, confirms each read-back, and gives the "create the report" / "merge to production" go-aheads (previously Kenny).
 
 ## The trial run we're in
 
-For the last several reports, instead of being handed the full PPT/PDF deck, the report has been built entirely from **standalone screenshots** of each source screen (Best Practice, HotDoc, Google Reviews, Joshua/Leh Peng's dashboards, file explorers, etc.) plus short text messages giving numbers directly. This is a deliberate choice — it tests whether Claude can independently reconstruct the report tracker-by-tracker, verifying each one conversationally with Kenny before anything is written to the codebase.
+For the last several reports, instead of being handed the full PPT/PDF deck, the report has been built entirely from **standalone screenshots** of each source screen (Best Practice, HotDoc, Google Reviews, Joshua/Leh Peng's dashboards, file explorers, etc.) plus short text messages giving numbers directly. This is a deliberate choice — it tests whether Claude can independently reconstruct the report tracker-by-tracker, verifying each one conversationally with Joshua before anything is written to the codebase.
 
 **The process for each new report:**
-1. Kenny sends screenshots/numbers for one tracker at a time, in no fixed order.
+1. Joshua sends screenshots/numbers for one tracker at a time, in no fixed order.
 2. Claude transcribes what's visible, works out the tracking period and classifies rows (see rules below), and presents its read-back **before** treating anything as final.
-3. Kenny confirms or corrects. Only once confirmed does it count as locked in.
+3. Joshua confirms or corrects. Only once confirmed does it count as locked in.
 4. This repeats for every section of the report (see the full list below).
-5. Only when Kenny explicitly says "create/generate the report" does Claude actually write the data into the `js/data/*.js` files.
-6. Only when Kenny explicitly says "merge to production/main" does Claude fast-forward merge the feature branch into the production branch and push.
+5. Only when Joshua explicitly says "create/generate the report" does Claude actually write the data into the `js/data/*.js` files.
+6. Only when Joshua explicitly says "merge to production/main" does Claude fast-forward merge the feature branch into the production branch and push.
 
 **Do not skip the back-and-forth confirmation step.** Several rounds of this process caught real transcription errors, wrong assumptions about date ranges, and sorting-order mistakes that would have silently corrupted the data if Claude had just written first drafts straight to the codebase.
 
@@ -32,7 +33,7 @@ For the last several reports, instead of being handed the full PPT/PDF deck, the
 - **Crace + Crace4Kids are the same real practice** (a source-system quirk splits them) — always merge into one "Crace" row for dashboard display, but keep them as separate entries in the underlying `clinics` array (e.g. in `patientClaiming.clinics`), since the merge happens at render time.
 - **Garema identification** on a Best Practice screen follows one of two patterns: either it has its own native "Location" column (most trackers), or — where the screen can't distinguish practices at all — it shows up as a second, differently-formatted table/screenshot on its own (Held Billings, Uncompleted Appointments, eReferrals Out have used this pattern).
 - **A tracker's raw-data table should match its printed `current` figure exactly** — except rows dated *after* the report's own tracking period end, which go into a separate, muted "outside tracking period" reference table instead of being counted or dropped. This splitting happens automatically in `js/app.js`'s `detailedDataHtml()` based on each row's `overdueRule.dateColumn` vs. the report's own `periodEndIso` — you don't need to manually separate rows into two arrays, just put everything in one `rows` array.
-- **Pre-period rows can still count** as "persisting" unresolved items if they're verifiably the same still-open claim/invoice/report carried forward (same Claim ID / Invoice No / Correlation ID as a previously-recorded row), not just because they're old. Conversely, a row that's 2+ periods old but genuinely new to the data (never seen before) can still count if Kenny confirms it represents a real still-outstanding item — don't assume staleness alone disqualifies it.
+- **Pre-period rows can still count** as "persisting" unresolved items if they're verifiably the same still-open claim/invoice/report carried forward (same Claim ID / Invoice No / Correlation ID as a previously-recorded row), not just because they're old. Conversely, a row that's 2+ periods old but genuinely new to the data (never seen before) can still count if Joshua confirms it represents a real still-outstanding item — don't assume staleness alone disqualifies it.
 - **Each tracker has its own overdue threshold and date column** — these are calibrated once per tracker (not guessed per report) and have stayed stable across reports #59–65:
   - Medicare Rejections: `Date` column, **>7 days strict**
   - Held Billings: `Date` column, **>14 days strict**
