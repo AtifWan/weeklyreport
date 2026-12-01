@@ -932,11 +932,11 @@
           'R48 (28 Jul)', 'R49 (4 Aug)', 'R50 (11 Aug)', 'R51 (18 Aug)', 'R52 (25 Aug)',
           'R53 (1 Sep)', 'R54 (8 Sep)', 'R55 (16 Sep)', 'R56 (22 Sep)', 'R57 (29 Sep)', 'R58 (7 Oct)', 'R59 (14 Oct)', 'R60 (20 Oct)', 'R61 (27 Oct)', 'R62 (3 Nov)', 'R63 (10 Nov)', 'R64 (17 Nov)', 'R65 (24 Nov)', 'R66 (1 Dec)',
         ],
-        values: [877, 732, 775, 790, 774, 821, 819, 766, 783, 681, 479, 628, 579, 740, 917, 722, 785, 784, 1117],
+        values: [877, 732, 775, 790, 774, 821, 819, 766, 783, 681, 479, 628, 579, 740, 917, 722, 785, 784, 878],
         // Read from Care GP Samantha's Document Audit page (default 7-day
-        // range, 24 Nov – 1 Dec): total documents across all upload
-        // methods, including the 239 deleted (878 imported) — the total is
-        // the figure Joshua chose.
+        // range, 24 Nov – 1 Dec): the "Imported" total (878), matching the
+        // chart's "Imported document volume" caption — not the 1,117 total,
+        // which also counts 239 deleted documents. Confirmed with Joshua.
         note: null,
       },
     },
