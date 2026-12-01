@@ -886,5 +886,59 @@
         note: null,
       },
     },
+
+    // Report #66 — every clinic sorted by "Newest" this time. Repeats of
+    // reviews already added in Reports #64/#65 dropped (Crace: Len Button,
+    // John Gladwin; Denman: Lauren M, Michelle Searle; Lyneham: Tamem
+    // Merzadah; Garema: Neil Rodgers, Sean Macgillicuddy, Sue Doyle, Trent
+    // Winter-Perry, Janet Fabbri, Lucy Kopp). Also includes reviews from
+    // before Report #65's snapshot that its "Most relevant" sort missed
+    // (Crace: David Pereira through Alison Chandra; Garema: Jenni Oliver
+    // onward) — included on Joshua's instruction. Only what was visible
+    // in the screenshots is recorded: two Garema reviews whose star rating
+    // was cut off ("S", Rosemary Clarke) are left out. Garema's rolling-20
+    // = the 19 most recent visible 5-star reviews plus Liz & Mav Mackney's
+    // 4 stars (from Report #65's own ordering) = 4.95.
+    66: {
+      clinics: [
+        { name: 'YourGP@Crace', address: '5 Baratta St, Crace ACT 2911, Australia', rating: 4.8, reviewCount: 1334, rolling20Avg: 5, trend: 'unchanged' },
+        { name: 'YourGP@Denman', address: '1B Felstead Vis, Denman Prospect ACT 2611, Australia', rating: 4.8, reviewCount: 410, rolling20Avg: 4.65, trend: 'unchanged' },
+        { name: 'YourGP@Lyneham', address: '62 Brigalow St, Lyneham ACT 2602, Australia', rating: 4.8, reviewCount: 236, rolling20Avg: 4.85, trend: 'unchanged' },
+        { name: 'Garema Place Surgery', address: 'Florina Building, 1 Garema Pl, Canberra ACT 2601, Australia', rating: 4.2, reviewCount: 131, rolling20Avg: 4.95, trend: 'increased' },
+      ],
+      weekReviews: [
+        { author: 'Jess C', site: 'Crace', reviewerMeta: '6 reviews', rating: 5, when: '3 days ago', isNew: true, text: null },
+        { author: 'David Pereira', site: 'Crace', reviewerMeta: '1 review', rating: 5, when: 'a week ago', isNew: true, text: null, ownerReply: 'Appreciate the 5 stars David!' },
+        { author: 'David Fernandez', site: 'Crace', reviewerMeta: '3 reviews', rating: 5, when: 'Edited a week ago', isNew: false, text: 'Dr Raymond Liu has been always a great support. Thank you', ownerReply: 'Thanks David, "always a great support" is a good thing to be known for, and Dr Liu is getting a copy of this today. Appreciate the review.' },
+        { author: 'Patricia Duzevich', site: 'Crace', reviewerMeta: '2 reviews', rating: 5, when: 'a week ago', isNew: true, text: null, ownerReply: 'Thanks for the 5 stars Patricia!' },
+        { author: 'Paul Gordon', site: 'Crace', reviewerMeta: '5 reviews', rating: 5, when: 'a week ago', isNew: true, text: 'Timeliness and ease of booking. Great staff', ownerReply: "Thank you Paul for the review. Easy booking and on-time appointments are what we're after, so we'll keep it up." },
+        { author: 'Alison Chandra', site: 'Crace', reviewerMeta: '2 reviews', rating: 5, when: 'a week ago', isNew: true, text: 'Polite, efficient and friendly reception staff. Excellent and highly skilled service from Dr Ian Chan and RN Micah. Thank you all.', ownerReply: "Hi Alison, polite, efficient reception and skilled care from Dr Chan and Micah is the combination we're after, so it's good to hear you got all of it. Thank you for the review, and for the thanks to the whole team." },
+        { author: 'Trish Dyer', site: 'Garema', reviewerMeta: '', rating: 5, when: '2 hours ago', isNew: true, text: null },
+        { author: 'Luisa Capezio', site: 'Garema', reviewerMeta: 'Local Guide · 17 reviews · 3 photos', rating: 5, when: 'a day ago', isNew: true, text: 'Considered, well informed and also empathetic.', ownerReply: 'Thank you for the kind words, Luisa.' },
+        { author: 'Alicia Keers', site: 'Garema', reviewerMeta: '1 review', rating: 5, when: '3 days ago', isNew: true, text: null },
+        { author: 'Felix MacNeill', site: 'Garema', reviewerMeta: '4 reviews', rating: 5, when: '4 days ago', isNew: true, text: "As ever, I was very happy with every aspect of my appointment at Garema Place Surgery. I would definitely recommend this as one of Canberra's best GP practices." },
+        { author: 'Tania Baker', site: 'Garema', reviewerMeta: '4 reviews', rating: 5, when: '4 days ago', isNew: true, text: 'Felicity is fantastic! Very thorough, calm and an amazing doctor' },
+        { author: 'SQS MHH', site: 'Garema', reviewerMeta: '5 reviews · 2 photos', rating: 5, when: '4 days ago', isNew: true, text: "Dr Donaghy is respectful, kind and engenders extreme confidence that she is treating you knowledgeably and efficiently. She is extremely experienced and she's whip-smart. She's what GP is meant to be. And her …" },
+        { author: 'Jen Van Lennep', site: 'Garema', reviewerMeta: '8 reviews', rating: 5, when: '4 days ago', isNew: true, text: 'I saw Dr Felicity Donaghy today and as always thorough, friendly and professional Simply the best' },
+        { author: "Larry O'Loughlin", site: 'Garema', reviewerMeta: 'Local Guide · 61 reviews · 41 photos', rating: 5, when: 'a week ago', isNew: true, text: 'Luckily perhaps, but I got a short notice appointment through the AMSconnect app and it all went swimmingly. Good location with lift or stairs to first floor level and counter staff are fast, efficient, courteous and friendly. Doctors are … More' },
+        { author: 'Jazz Smith', site: 'Garema', reviewerMeta: '2 reviews · 2 photos', rating: 5, when: 'a week ago', isNew: true, text: null, ownerReply: 'Appreciate the 5 stars Jazz!' },
+        { author: 'Jenni Oliver', site: 'Garema', reviewerMeta: 'Local Guide · 17 reviews · 2 photos', rating: 5, when: 'a week ago', isNew: true, text: 'Friendly professional doctors. I feel my health is in good care.', ownerReply: "Thank you Jenni for the review. Knowing you feel your health is in good care is what we're after, so we'll keep it up." },
+        { author: 'Nick Harvey', site: 'Garema', reviewerMeta: '1 review', rating: 5, when: 'a week ago', isNew: true, text: 'Very caring. They are upstairs but there is a lift. Lovely atmosphere for a doctor.', ownerReply: 'Thanks Nick, glad the lift got you up easily and that the atmosphere felt calm. Appreciate the review.' },
+        { author: 'Katie S', site: 'Garema', reviewerMeta: '12 reviews', rating: 5, when: 'a week ago', isNew: true, text: 'Always very proactive and thoughtful medical care by Dr Felicity Donaghy at Garema Place.', ownerReply: "Hi Katie, proactive and thoughtful is the standard we want from every consult, so it's good to hear Dr Donaghy is delivering that for you at Garema. Thanks for taking the time to review us." },
+        { author: 'Sharyn Strawford', site: 'Garema', reviewerMeta: '', rating: 5, when: 'a week ago', isNew: true, text: null, ownerReply: 'Thanks for the 5 stars Sharyn!' },
+      ],
+      documentAudit: {
+        labels: [
+          'R48 (28 Jul)', 'R49 (4 Aug)', 'R50 (11 Aug)', 'R51 (18 Aug)', 'R52 (25 Aug)',
+          'R53 (1 Sep)', 'R54 (8 Sep)', 'R55 (16 Sep)', 'R56 (22 Sep)', 'R57 (29 Sep)', 'R58 (7 Oct)', 'R59 (14 Oct)', 'R60 (20 Oct)', 'R61 (27 Oct)', 'R62 (3 Nov)', 'R63 (10 Nov)', 'R64 (17 Nov)', 'R65 (24 Nov)', 'R66 (1 Dec)',
+        ],
+        values: [877, 732, 775, 790, 774, 821, 819, 766, 783, 681, 479, 628, 579, 740, 917, 722, 785, 784, 1117],
+        // Read from Care GP Samantha's Document Audit page (default 7-day
+        // range, 24 Nov – 1 Dec): total documents across all upload
+        // methods, including the 239 deleted (878 imported) — the total is
+        // the figure Joshua chose.
+        note: null,
+      },
+    },
   };
 })();
