@@ -1,0 +1,111 @@
+---
+name: dashy-weekly-report
+description: Builds the weekly Dashy Weekly (Practice Performance Dashboard) report end to end for Joshua — works out the dates, tells Joshua exactly which screenshots to send, reads Best Practice (GPcloud), the Garema ygpapp reports, Patient Claims and Samantha itself through Claude in Chrome, reads every tracker back for confirmation, then writes the js/data files, verifies, commits and (only when told) merges to production. Use whenever Joshua says "starting Report #NN", "do the weekly report", "Dashy report", sends tracker/review/SLIDE/HotDoc screenshots for the dashboard, says "create the report" or "merge to production", or asks what's still needed for this week's report.
+---
+
+# Dashy Weekly report
+
+You run the whole weekly report. Joshua supplies a handful of screenshots and his sign-ins; you collect everything else yourself through Claude in Chrome, read each tracker back, and only write data once he says so.
+
+**Read `ONBOARDING.md` (repo root) first, every time.** It holds the counting rules (tracking period, overdue thresholds, status scoring, reviews, folders, persisting rows) and the per-site click paths. This skill is the procedure; ONBOARDING is the rulebook. If the two ever disagree, ONBOARDING wins and you should fix this skill.
+
+## Hard gates (never skip)
+
+1. **Nothing is final until Joshua confirms it.** Read back every section and wait for "Confirm" (or a correction). Ask, never guess, when something is unreadable, cut off or ambiguous.
+2. **Data is written only after Joshua says "create the report"** (or "generate the report").
+3. **Production is touched only after Joshua says "merge to production"** (or "merge to main"). A plain "push" means the feature branch only.
+4. **Sign-ins are Joshua's.** At any sign-in page (GPcloud, ygpapp/Cognito, Samantha, Microsoft), stop and ask him to sign in in that tab. Never type passwords or codes, never click "Continue with Microsoft".
+5. **Read-only in every source system.** Change filters/date pickers and press Refresh now / Run / tabs only. Never press action buttons (Mark as contacted, Mark result as given, Make appointment, Allocate, Auto-allocate, Mark as actioned, No longer required, Cancel appointment, Mark as DNA/completed, Create/Edit/Delete account, Upload). Never type figures into other systems (e.g. the "Draft Dash Master" sheet).
+6. **Keep the whole report in one session.** If Joshua starts sending screenshots in another session, point it out.
+
+## Step 0 — Set up
+
+- Work out the report number (last `latest:` in `js/data/reports.registry.js` + 1), the snapshot date (usually the Tuesday; Wednesday if the Monday or Friday of the snapshot week is a public holiday) and the tracking period (the Mon–Fri before the snapshot). Confirm the snapshot date later from BP's own clock and a screenshot's taskbar.
+- `git status` / `git fetch` — the working tree must be clean and `kenny-overdue-colouring` must contain `origin/claude/gallant-darwin-h33xbk` (if production has a commit the feature branch lacks, fast-forward the feature branch first).
+- Start a progress note **outside the repo**: `C:\Dev\dashy-notes\report-<NN>-progress.md`. Append every confirmed figure and every raw row (dates, IDs, names, amounts) as it is confirmed, marked PENDING → CONFIRMED. Screenshots can scroll out of context; the note is what you write the report from.
+- Live queue screens should be read on snapshot day — if it's earlier, warn Joshua that queue counts and overdue ages will reflect today, not the snapshot.
+
+## Step 1 — Ask Joshua for the screenshots only he can supply
+
+Send him this list (adjust dates) and then carry on with Step 2 while he collects them:
+
+> For Report #NN I'll pull Best Practice, Garema, Patient Claiming and Document Audit myself through Chrome. From you I need:
+> 1. **Debt & Payment** — the "Leh Peng – KPI Threshold Reference" sheet and your "Joshua – Performance Dashboard" tab (whole sheet, highlighted cells visible).
+> 2. **Folders** — File Explorer screenshots of `1 Faxes to be sent Out - Crace / Denman / Lyneham` and `1 Direct to Patient File - Crace / Denman / Lyneham`, with "Date modified" showing (6 screenshots).
+> 3. **HotDoc** — the exported "To Call" PDF (as a file) — its header also shows the To Call and Unresolved badges.
+> 4. **Google Reviews** — each clinic (Crace, Denman, Lyneham, Garema Place) sorted by **Newest**, rating header visible, scrolled back until you reach last week's reviews; overlap the screenshots so nothing is skipped.
+> 5. **SLIDE Dashboard** — ygpslide-dashboard.netlify.app, top half and scrolled bottom half.
+>
+> Label each one (e.g. "pic 1 is Joshua, pic 2 is Leh Peng"). Then sign in to GPcloud, ygpapp.com and Samantha when I open them.
+
+His own finance tab is built separately with the `finance-traffic-light` skill — don't mix that work into this one.
+
+## Step 2 — Collect the rest yourself (Claude in Chrome)
+
+Load the Chrome tools in one ToolSearch call (tabs_context_mcp, tabs_create_mcp, navigate, computer, read_page, get_page_text, find, form_input, browser_batch, tabs_close_mcp). You work in your own tab group — open URLs yourself; you cannot see Joshua's existing tabs. Close your tabs when done (leave GPcloud open if Joshua is still using it).
+
+### 2a. Garema (ygpapp reports) — `https://garema-place-surgery.test.multi.ygpapp.com/apps/reports/`
+For each report (E-referrals, Incoming reports unallocated, Uncompleted appointments, Online claims, Held account): open it, press **Refresh now** (or Run for "No snapshot yet"), wait until the "Updated" line shows today (can take ~1 min — poll every 10–20s), then `get_page_text`. For E-referrals also set **From = 1 Jan** under Other dates and Run, to catch persisting "removed / Invalid namespace" entries. The stale cached snapshot is never the answer.
+
+### 2b. YourGP Best Practice — `https://cloud.gpcs.net.au/userportal/` (Joshua signs in)
+Parallels canvas: everything is screenshots + coordinate clicks. Wait 10–20s after each click; zoom regions to read rows; close each window with the top-right ✕ before the next; prefer keyboard in date pickers (click the day part, Right arrow, type). Some dropdown items sit over action buttons — check the dropdown is open before clicking an item.
+- **Medicare Rejections** — Management → Online claiming. List opens scrolled to the bottom: click the scroll-up arrow until the thumb is at the top, read every row (top and bottom halves).
+- **Held Billings** — Management → Held accounts. Avoid Edit/Delete account.
+- **Uncompleted Appointments** — Management → Uncompleted appointments. Start date defaults to the 1st of the month: set the month to January so older entries show. Every row counts.
+- **eReferrals Out** — View → eReferrals. Keep "Hide Actioned/Acknowledged" ticked; move Start date back to January.
+- **Unallocated Reports** — View → Incoming reports → tick **Show unallocated only**. Count only items dated before today−1.
+- **Follow up inbox** — Clinical → Follow up inbox. Read four combinations (Filter by action / Filter by status): "Reception to advise"/"Nil status" (Reception to Advise tracker rows: Attempts, Date checked, Patient, Location), "Doctor to advise"/"Nil status", "Urgent appointment"/"Nil status", "Reception to advise"/"Contacted". At a Glance counts **rows**.
+- BP's clock (bottom-right) confirms the snapshot date.
+
+### 2c. Patient Claiming — `https://staging.planning.ygpapp.com/patient-claims`
+Rejection History tab → set **From** to 25/08/2025 (form_input on the date field, value `2025-08-25`) → read "Visible: N" and the red "Rebate outstanding: $X" badge for All, then Location = Crace, Crace4Kids, Denman, Lyneham. Check the four sum to All.
+
+### 2d. Document Audit — `https://agent.caregp.com.au`
+After Joshua signs in, use `find` for the **Document audit** button; it opens `…/samantha/document-audit` in a new tab (check tabs_context). Default 7-day range. Report the **Imported** figure from the TOTAL row (not Total Documents).
+
+### 2e. HotDoc PDF
+Read it with the Read tool. Rows must equal the To Call badge. Calls attempted = sum of the 3rd number in each row's Attempts block (chat, @, **phone**, document). If the PDF is unreadable, render pages at 400dpi with PyMuPDF (`py -m pip show pymupdf`) and read the images.
+
+## Step 3 — Read back, section by section
+
+For every section show a compact table: this week vs last report, the counted rows vs rows outside the period, overdue items, proposed status, and a short numbered list of anything you need Joshua to decide. Typical decisions to surface rather than assume:
+- a status that changed since last week (Debt rows especially);
+- rows hidden by a default date filter, or rows that look like persisting items;
+- Google reviews missed by an earlier report, duplicates of the last 1–2 reports, cut-off ratings (leave out what you can't see);
+- the Garema rolling-20 when screenshots have gaps (only use what is visible plus last report's own ordering);
+- anything where rows vs unique patients, or total vs imported, would give different numbers.
+
+Use the wrap_up question box for the single most important decision; ask the rest in the message. When every section is CONFIRMED, list the headline figures and ask whether to "create the report".
+
+## Step 4 — "Create the report"
+
+Copy the previous report's block in each file as the template and change only what this week changed. Each block starts with a short comment saying where the data came from and any judgement calls Joshua confirmed (no patient details in comments beyond what the tables already hold).
+
+- `js/data/reports.registry.js`: add `[NN, 'YYYY-MM-DD']` to `RAW`; add NN to `LOADED`, `SNAPSHOT_ISO`, `PERIOD_END_ISO` (the Friday), `PERIOD_LABEL` (`'30th Nov–4th Dec 2026'` style); set `latest`.
+- `js/data/debt.data.js`: new key; statuses/current text per the read-back; each `history` = last week's minus its first entry plus this week's status; update `note` and `asOf`.
+- `js/data/followup.data.js`: new key. For each queue tracker: `current`, `previous` (= last report's current), `status`, `description`, `history` (roll), `trend: trend(weekLabels(NN-18, NN), …)` (roll), `trendSecondary` (roll), and `rawDataTable.rows` with **every** row including after-period ones (the app splits them). Garema rows go in the same tables. `perClinicFolders` (roll `history`, `history4`; clinic `previous` = last week's clinic `current`), `patientClaiming` (roll `trend4`), `atAGlance` (update the "Reports #56 through #NN" note), `hotdocNuas` (roll trends; append calls attempted), `hotdocCommentary: null` unless Joshua gives wording.
+- `js/data/reviews.data.js`: clinic cards (rating, reviewCount, rolling20Avg, trend vs last report), `weekReviews` with `site` on every entry (Crace first, then Denman, Lyneham, Garema), `documentAudit` labels/values rolled.
+- `js/data/staff.data.js`: copy last week's block, update totals/cards/week labels from the SLIDE screenshots.
+
+## Step 5 — Verify, then commit
+
+1. `node --check` every changed file (Node is at `C:\Program Files\nodejs` — prepend it to PATH in Git Bash if `node` isn't found).
+2. `node .claude/skills/dashy-weekly-report/scripts/check_report.js js/data NN` — must end with `ALL CHECKS PASSED` (array lengths, rolling windows, histories, folder sums, Patient Claiming sum, Document Audit roll). Fix any mismatch before going on — including in the previous report's arrays if the script flags them.
+3. Start `py -m http.server 8766 --bind 127.0.0.1` in the background, then `py .claude/skills/dashy-weekly-report/scripts/browser_check.py NN <scratchpad dir>` (Edge via Playwright). It checks the header shows Report #NN, opens every raw-data section, saves page screenshots and lists console errors (failed Supabase reaction fetches are unrelated). Look at the Practice Health screenshot: overdue ticks, the "Outside this report's tracking period" tables, and that older reports still load. Stop the server afterwards.
+4. Commit only the five data files (plus any fix) to `kenny-overdue-colouring`, message `Add Report #NN (<date>) — …` ending with the Co-Authored-By line. Mark the progress note WRITTEN with the commit hash. Offer Joshua the local preview: `py -m http.server 8080 --directory C:\Dev\weeklyreport` → http://localhost:8080.
+
+## Step 6 — "Merge to production"
+
+Follow ONBOARDING.md's Deploying section exactly (push feature → fetch → `checkout -B` production → `merge --ff-only` → push → checkout feature). Stop and ask if it isn't a fast-forward. Then poll `https://weeklyreport-zeta.vercel.app/js/data/reports.registry.js?n=<random>` for `latest: NN` (every ~20s for ~3 min).
+
+If it doesn't update: Vercel isn't deploying commits authored by Joshua (seen on #66 and on 4cbeb53). Tell him the live site is still on the old report, that the data is safely on GitHub, and that Atif (or whoever owns the Vercel project) must trigger/approve the deploy or move the project into an account Joshua controls. Never rewrite commit authorship to get around it. If someone pushes a trigger commit to production, fast-forward `kenny-overdue-colouring` to it straight away so next week stays a fast-forward.
+
+## Known traps (each one happened)
+
+- Trend arrays one value short of their labels — #64 and #65 both shipped with it. The check script catches it.
+- BP Uncompleted appointments and eReferrals default date filters hid real persisting rows.
+- Garema ygpapp snapshots weeks stale until refreshed.
+- Online claiming opens scrolled to the bottom; rows above were missed at first.
+- Google reviews in "Most relevant" order missed whole weeks of reviews.
+- Samantha's big "Total Documents" figure isn't the dashboard metric — use Imported.
+- A held-billing invoice's date changed between reports — transcribe what BP shows today and mention it.
