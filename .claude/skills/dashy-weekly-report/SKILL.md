@@ -1,6 +1,6 @@
 ---
 name: dashy-weekly-report
-description: Builds the weekly Dashy Weekly (Practice Performance Dashboard) report end to end for Joshua — works out the dates, tells Joshua exactly which screenshots to send, reads Best Practice (GPcloud), the Garema ygpapp reports, Patient Claims and Samantha itself through Claude in Chrome, reads every tracker back for confirmation, then writes the js/data files, verifies, commits and (only when told) merges to production. Use whenever Joshua says "starting Report #NN", "do the weekly report", "Dashy report", sends tracker/review/SLIDE/HotDoc screenshots for the dashboard, says "create the report" or "merge to production", or asks what's still needed for this week's report.
+description: Builds the weekly Dashy Weekly (Practice Performance Dashboard) report end to end for Joshua — works out the dates, tells Joshua exactly which screenshots to send, reads Best Practice (GPcloud), the Garema ygpapp reports, Patient Claims, Samantha, Google Reviews, the SLIDE dashboard and HotDoc itself through Claude in Chrome, reads every tracker back for confirmation, then writes the js/data files, verifies, commits and (only when told) merges to production. Use whenever Joshua says "starting Report #NN", "do the weekly report", "Dashy report", sends tracker/review/SLIDE/HotDoc screenshots for the dashboard, says "create the report" or "merge to production", or asks what's still needed for this week's report.
 ---
 
 # Dashy Weekly report
@@ -29,14 +29,13 @@ You run the whole weekly report. Joshua supplies a handful of screenshots and hi
 
 Send him this list (adjust dates) and then carry on with Step 2 while he collects them:
 
-> For Report #NN I'll pull Best Practice, Garema, Patient Claiming and Document Audit myself through Chrome. From you I need:
+> For Report #NN I'll pull Best Practice, Garema, Patient Claiming, Document Audit, Google Reviews, SLIDE and HotDoc myself through Chrome. From you I need:
 > 1. **Debt & Payment** — the "Leh Peng – KPI Threshold Reference" sheet and your "Joshua – Performance Dashboard" tab (whole sheet, highlighted cells visible).
 > 2. **Folders** — File Explorer screenshots of `1 Faxes to be sent Out - Crace / Denman / Lyneham` and `1 Direct to Patient File - Crace / Denman / Lyneham`, with "Date modified" showing (6 screenshots).
-> 3. **HotDoc** — the exported "To Call" PDF (as a file) — its header also shows the To Call and Unresolved badges.
-> 4. **Google Reviews** — each clinic (Crace, Denman, Lyneham, Garema Place) sorted by **Newest**, rating header visible, scrolled back until you reach last week's reviews; overlap the screenshots so nothing is skipped.
-> 5. **SLIDE Dashboard** — ygpslide-dashboard.netlify.app, top half and scrolled bottom half.
 >
-> Label each one (e.g. "pic 1 is Joshua, pic 2 is Leh Peng"). Then sign in to GPcloud, ygpapp.com and Samantha when I open them.
+> Label each one (e.g. "pic 1 is Joshua, pic 2 is Leh Peng"). Then sign in to GPcloud, ygpapp.com, Samantha and HotDoc when I open them. I'll only ask for the HotDoc "To Call" PDF if I can't read the call attempts on screen.
+
+(The folders stay manual until the path to the `Scans` share inside the remote desktop is known — see 2h.)
 
 His own finance tab is built separately with the `finance-traffic-light` skill — don't mix that work into this one.
 
@@ -63,8 +62,22 @@ Rejection History tab → set **From** to 25/08/2025 (form_input on the date fie
 ### 2d. Document Audit — `https://agent.caregp.com.au`
 After Joshua signs in, use `find` for the **Document audit** button; it opens `…/samantha/document-audit` in a new tab (check tabs_context). Default 7-day range. Report the **Imported** figure from the TOTAL row (not Total Documents).
 
-### 2e. HotDoc PDF
-Read it with the Read tool. Rows must equal the To Call badge. Calls attempted = sum of the 3rd number in each row's Attempts block (chat, @, **phone**, document). If the PDF is unreadable, render pages at 400dpi with PyMuPDF (`py -m pip show pymupdf`) and read the images.
+### 2e. SLIDE Dashboard — `https://ygpslide-dashboard.netlify.app/`
+No sign-in. Works in Claude in Chrome or the built-in browser. Wait for "Loading staff data…" to clear, then `get_page_text` for the tiles and cards. The "Tasks completed" numbers are input boxes and don't appear in the page text: read them with JavaScript (`[...document.querySelectorAll('input')].map(i=>i.value)` — they come in card order: onboarding cards, then offboarding). **The "Week N of 26" labels are computed live from today's date**, so read it on snapshot day (or adjust the week numbers back to the snapshot date and say so). Never click the Admin button or edit anything.
+
+### 2f. Google Reviews (Google Maps, one clinic at a time)
+Search Google Maps for each clinic — YourGP@Crace (5 Baratta St, Crace), YourGP@Denman (1B Felstead Vis, Denman Prospect), YourGP@Lyneham (62 Brigalow St, Lyneham), Garema Place Surgery (1 Garema Pl, Canberra) — open **Reviews**, choose **Sort → Newest**, and read the header (rating and review count) first.
+- **Timeframe:** every review newer than the newest one already recorded for that clinic in the previous report's `weekReviews` (in `js/data/reviews.data.js`). Keep scrolling past that point until you hit **two consecutive reviews already recorded in the last one or two reports** — that proves the overlap and catches reviews an earlier report missed. Google's dates are coarse ("a week ago", "2 weeks ago"), so go by the overlap, not the date text.
+- For each review record author, reviewer meta (e.g. "Local Guide · 17 reviews"), stars, "when" text, New/Edited tag, full text (click **More**) and any owner reply.
+- Rolling-20 = average stars of the 20 most recent reviews; keep scrolling until you have 20 for each clinic.
+- Save a zoomed screenshot (`save_to_disk`) of each clinic's header and of any review you're unsure about, so Joshua can check the read-back.
+- If Google Maps is too slow or blocks the session, fall back to asking Joshua for screenshots sorted by Newest.
+
+### 2g. HotDoc — try on screen first
+Ask Joshua to sign in to HotDoc in your Chrome tab, open **Results Activity**, and read the **To Call** and **Unresolved** badges. Open the To Call tab: if every row's Attempts block (chat, @, **phone**, document) is visible, count rows (must equal the To Call badge) and sum the **3rd number** (phone) yourself, scrolling through every page. Only if the attempts can't be read on screen, ask Joshua to export the "To Call" PDF and read it with the Read tool (render at 400dpi with PyMuPDF if it's unreadable). Read only — never mark results or send messages.
+
+### 2h. Folders — still screenshots from Joshua
+The folders (`…\Scans\1 Faxes to be sent Out - <clinic>` and `…\Scans\1 Direct to Patient File - <clinic>`) live on the remote desktop Joshua reaches through RDCMan. The full path, and whether that share is reachable from the GPcloud session, aren't known yet. Until they are, use Joshua's six File Explorer screenshots. Once Joshua supplies the full path, try browsing it inside the remote session and update this section.
 
 ## Step 3 — Read back, section by section
 
@@ -109,3 +122,4 @@ If it doesn't update: Vercel isn't deploying commits authored by Joshua (seen on
 - Google reviews in "Most relevant" order missed whole weeks of reviews.
 - Samantha's big "Total Documents" figure isn't the dashboard metric — use Imported.
 - A held-billing invoice's date changed between reports — transcribe what BP shows today and mention it.
+- The SLIDE dashboard's "Week N of 26" labels move with today's date — read it on snapshot day.
