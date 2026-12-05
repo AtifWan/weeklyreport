@@ -2,7 +2,7 @@
 
 This project is **Dashy Weekly** (aka "Practice Performance Dashboard"), YourGP's internal, mobile-friendly operations dashboard. It's a static HTML/CSS/vanilla-JS site that used to be built from a weekly ~30-page source deck Kenny's team produced, covering four practices: **Crace, Denman, Lyneham**, and **Garema Place Surgery**.
 
-This doc exists so you can pick up the weekly report-generation process in your own Claude Code session without re-deriving the conventions below from scratch. Read it, then tell Claude "Starting Report #NN, read ONBOARDING.md" and it should be able to continue.
+This doc exists so you can pick up the weekly report-generation process in your own Claude Code session without re-deriving the conventions below from scratch. Read it, then open a Claude Code session **in `C:\Dev\weeklyreport`** and type `/dashy-weekly-report` (or say "Starting Report #NN"). That project skill (`.claude/skills/dashy-weekly-report/`) runs the whole procedure and uses this file as its rulebook.
 
 ## Current state
 
@@ -34,13 +34,13 @@ Since Report #66 the report is built from a mix of **screenshots Joshua sends** 
 | Debt & Payment Processing | Joshua — 2 screenshots | "Leh Peng – KPI Threshold Reference" sheet and "Joshua – Performance Dashboard" sheet (Joshua builds his own tab with the `finance-traffic-light` project skill, kept out of git) |
 | Follow-Up queues — YourGP (Crace, Crace4Kids, Denman, Lyneham) | Claude, via Claude in Chrome | Best Practice in the GPcloud remote desktop |
 | Follow-Up queues — Garema | Claude, via Claude in Chrome | Garema ygpapp reports |
-| Faxes Out / Direct to Patient File folders | Joshua — 6 screenshots | File Explorer, one per clinic per folder |
+| Faxes Out / Direct to Patient File folders | Joshua — 6 screenshots | File Explorer on the practice remote desktop (reached through RDCMan), one per clinic per folder. Full path not recorded yet — once known, Claude may be able to browse it |
 | Reception to Advise + At a Glance | Claude, via Claude in Chrome | Best Practice Follow up inbox (GPcloud) |
 | Patient Claiming | Claude, via Claude in Chrome | Admin Dashboard (Planning app) → Patient Claims → Rejection History |
-| HotDoc NUAs | Joshua — PDF file | HotDoc "To Call" export (e.g. `HotDoc Dashboard.pdf` on the Desktop) |
-| Google Reviews | Joshua — screenshots | Google Maps reviews panel per clinic, sorted **Newest** |
+| HotDoc NUAs | Claude, via Claude in Chrome (Joshua signs in) | HotDoc Results Activity badges and the To Call list on screen; Joshua exports the "To Call" PDF only if the call attempts can't be read on screen |
+| Google Reviews | Claude, via Claude in Chrome | Google Maps reviews panel per clinic, sorted **Newest** (Joshua's screenshots as a fallback) |
 | Document Audit | Claude, via Claude in Chrome | Care GP Samantha → Document audit |
-| SLIDE Dashboard | Joshua — 2 screenshots | ygpslide-dashboard.netlify.app (top half + scrolled bottom half) |
+| SLIDE Dashboard | Claude (no sign-in needed) | `https://ygpslide-dashboard.netlify.app/` |
 
 ### Using Claude in Chrome
 
@@ -77,7 +77,7 @@ Claude works in its **own tab group** in Joshua's Chrome — it can't see or dri
   - Uncompleted Appointments: no date column, always-overdue (zero-tolerance target). Every entry counts, however old (confirmed in #66).
   - Unallocated Reports: `current` has always specifically meant the **count of items over 1 day old**, not the size of the whole unallocated queue.
 - **Status scoring**: when a tracker's target is phrased as a day-threshold ("0 claims older than 7 days", "None over 14 days"), status is `'good'` whenever the overdue count is 0 (even if `current` itself is nonzero), and `'average'` whenever there's at least one overdue item. For simple presence/absence trackers (target "0."), any nonzero `current` is `'average'`.
-- **Reviews**: every review shown counts as an addition to the rolling-20 window **regardless of whether it's tagged "New" or "Edited"** — but drop **duplicates** of reviews already added in the previous one or two reports (same reviewer, same text, now "a week ago"). Reviews that were never recorded because an earlier report used the wrong sort are included (confirmed in #66). **Screenshots must be sorted by "Newest"**. Record only what's visible — a review whose star rating is cut off is left out rather than guessed. Each clinic's `rating`/`reviewCount` is read directly off that clinic's own header.
+- **Reviews**: every review shown counts as an addition to the rolling-20 window **regardless of whether it's tagged "New" or "Edited"** — but drop **duplicates** of reviews already added in the previous one or two reports (same reviewer, same text, now "a week ago"). Reviews that were never recorded because an earlier report used the wrong sort are included (confirmed in #66). **Timeframe:** take every review newer than the newest one recorded for that clinic last report, and keep going until two consecutive reviews already recorded in the last one or two reports appear — go by that overlap, not Google's coarse "a week ago" dates. **Screenshots must be sorted by "Newest"**. Record only what's visible — a review whose star rating is cut off is left out rather than guessed. Each clinic's `rating`/`reviewCount` is read directly off that clinic's own header.
 - **Reviews must be grouped by site** in the dashboard's weekly feed, never mixed — this is handled in `js/app.js`'s `renderReviews()` via each `weekReviews` entry's `site` field (`'Crace'`, `'Denman'`, `'Lyneham'`, or `'Garema'`).
 - **Patient privacy**: real patient names are fine in raw tables — this has been established and repeatedly confirmed throughout the engagement — but never invent or guess a name/detail that isn't actually shown. Keep patient details out of commit messages and notes outside the data files.
 
@@ -92,7 +92,7 @@ Use this as a checklist before considering a report complete:
 5. **HotDoc NUAs** — To Call and Unresolved from the HotDoc "Results Activity" tab badges, which also appear at the top of the exported "To Call" PDF. "Calls attempted" = the sum of the **3rd of 4 icon columns** (chat bubble, @, phone, document — phone is 3rd) across every row. Claude's own PDF reader renders the export upright and its text layer gives the same digits; if a PDF ever comes out unreadable, re-render it at 400dpi with PyMuPDF. Always check the row count equals the "To Call" badge. `hotdocCommentary` isn't shown by `app.js`; set it to `null` unless Joshua gives wording.
 6. **Google Reviews** — 4 clinic cards (rolling-20 average + trend arrow + live rating/reviewCount) and the weekly feed (site-grouped). Rolling-20 = average stars of each clinic's 20 most recent reviews; trend arrow compares with last report's rolling-20.
 7. **Document Audit** — the Samantha **Imported** total for the default 7-day range (see above). Recent weekly values have run ~480–920.
-8. **SLIDE Dashboard (Staff)** — onboarding/induction/offboarding totals and per-person detail. Usually unchanged week to week apart from induction "Week N of 26" labels moving on one.
+8. **SLIDE Dashboard (Staff)** — onboarding/induction/offboarding totals and per-person detail. Usually unchanged week to week apart from induction "Week N of 26" labels moving on one. The live page computes those week labels from today's date, so read it on snapshot day.
 
 ## Where things live
 
@@ -133,4 +133,4 @@ git checkout kenny-overdue-colouring
 
 If the merge isn't a clean fast-forward, stop and ask rather than force anything.
 
-Then **check the live site actually updated** — fetch `https://weeklyreport-zeta.vercel.app/js/data/reports.registry.js` and look for the new `latest:` value (Vercel normally redeploys within a minute or two). Vercel's free plan blocks deploys of commits by authors it doesn't recognise; for #66 the deploy only went through after Joshua created his own Vercel account and an empty "Trigger Vercel deploy" commit was pushed to production. If production ever gains a commit the feature branch doesn't have, fast-forward `kenny-overdue-colouring` to it straight away so next week's merge stays a fast-forward. Never rewrite commit authorship to get around a blocked deploy.
+Then **check the live site actually updated** — fetch `https://weeklyreport-zeta.vercel.app/js/data/reports.registry.js` and look for the new `latest:` value (Vercel normally redeploys within a minute or two). Vercel's free plan blocks deploys of commits by authors it doesn't recognise. For #66 the deploy only went through after an empty "Trigger Vercel deploy" commit authored by Atif's Claude setup was pushed to production; Joshua-authored commits (e.g. `4cbeb53`) still didn't deploy even after Joshua created his own Vercel account. Until the Vercel project is moved to (or shared with) an account Joshua controls, each production merge needs Atif to trigger or approve the deploy. If production ever gains a commit the feature branch doesn't have, fast-forward `kenny-overdue-colouring` to it straight away so next week's merge stays a fast-forward. Never rewrite commit authorship to get around a blocked deploy.
