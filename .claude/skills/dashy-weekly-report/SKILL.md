@@ -22,7 +22,7 @@ You run the whole weekly report. Joshua supplies a handful of screenshots and hi
 
 - Work out the report number (last `latest:` in `js/data/reports.registry.js` + 1), the snapshot date (usually the Tuesday; Wednesday if the Monday or Friday of the snapshot week is a public holiday) and the tracking period (the Mon–Fri before the snapshot). Confirm the snapshot date later from BP's own clock and a screenshot's taskbar.
 - `git status` / `git fetch` — the working tree must be clean and `kenny-overdue-colouring` must contain `origin/claude/gallant-darwin-h33xbk` (if production has a commit the feature branch lacks, fast-forward the feature branch first).
-- Start a progress note **outside the repo**: `C:\Dev\dashy-notes\report-<NN>-progress.md`. Append every confirmed figure and every raw row (dates, IDs, names, amounts) as it is confirmed, marked PENDING → CONFIRMED. Screenshots can scroll out of context; the note is what you write the report from.
+- Start a progress note **outside the repo**: `C:\Dev\dashy-notes\report-<NN>-progress.md`. Put the **start time** at the top, and at the end the time the live site showed the report — "weekly report live on time" is Joshua's Q4 KPI (milestone M7 / Measure 13) and there's no time-per-report baseline yet. Append every confirmed figure and every raw row (dates, IDs, names, amounts) as it is confirmed, marked PENDING → CONFIRMED. Screenshots can scroll out of context; the note is what you write the report from.
 - Live queue screens should be read on snapshot day — if it's earlier, warn Joshua that queue counts and overdue ages will reflect today, not the snapshot.
 
 ## Step 1 — Ask Joshua for the screenshots only he can supply
