@@ -125,3 +125,6 @@ If it doesn't update: Vercel isn't deploying commits authored by Joshua (seen on
 - Samantha's big "Total Documents" figure isn't the dashboard metric — use Imported.
 - A held-billing invoice's date changed between reports — transcribe what BP shows today and mention it.
 - The SLIDE dashboard's "Week N of 26" labels move with today's date — read it on snapshot day.
+- RDCMan without NordLayer on Australia sits on "Connecting" then "Disconnected" with no prompt; opened from its taskbar pin (without ygp.rdg) it has no server tree.
+- The posted Enter after the MFA code didn't reach the lock screen (code left in the box until it expired) — the script now also clicks Continue. Joshua runs that script; Claude never enters MFA codes, even when asked.
+- Re-running the sign-in while RDCMan already sits on the lock screen costs ~75 s (disconnect, stuck-detector, reconnect) — start it with RDCMan closed.
