@@ -42,6 +42,7 @@ NOTES = Path(r"C:\Dev\dashy-notes")
 MFA_SCALES = [s / 100 for s in range(85, 241, 5)]  # lock screen isn't drawn at a fixed size
 MFA_CODE_BOX_OFFSET = (211, 96)                    # from the MFA dialog picture's top-left
 HOTDOC_CLOSE_FROM_RIGHT = 28
+CONTINUE_BELOW_BOX = 75  # lock screen at 1920x1200: box centre y=720, Continue y=795 (7 Dec 2026)
 STUCK_AFTER = 75
 MAX_RETRIES = 3
 STOP_AT_MFA = "--stop-at-mfa" in sys.argv
@@ -140,6 +141,7 @@ def type_mfa_code():
     if remaining < 5:
         time.sleep(remaining + 0.5)  # don't type a code that's about to expire
     rdp_bg.type_text(totp.now())
+    time.sleep(0.5)
     rdp_bg.press("enter")
 
 
@@ -171,6 +173,7 @@ def main():
 
     say("Step 3: certificate warning / MFA / desktop...")
     mfa_done, mfa_attempts, mfa_time, retries = False, 0, 0.0, 0
+    last_box = None
     start = last_progress = time.time()
     logged_in = False
     while time.time() - start < 360 + STUCK_AFTER * MAX_RETRIES:
@@ -230,8 +233,33 @@ def main():
             rdp_bg.press("end")
             rdp_bg.press("backspace", presses=12, interval=0.03)  # clear a failed attempt
             type_mfa_code()
+            # 7 Dec 2026: the posted Enter didn't always reach the lock screen (code left
+            # sitting in the box). Also click Continue, which sits ~75 px below the box centre.
+            time.sleep(3)
+            if not signed_in():
+                rdp_bg.click(box[0] - 10, box[1] + CONTINUE_BELOW_BOX)
             say("MFA code entered.")
-            mfa_done, mfa_time = True, time.time()
+            mfa_done, mfa_time, last_box = True, time.time(), box
+            time.sleep(10)
+            continue
+
+        # Once digits are typed, the "Enter code" placeholder is gone and the box no longer
+        # matches. If we're still not signed in 25 s after a submit, clear and try again.
+        if mfa_done and last_box and not signed_in() and time.time() - mfa_time > 25 and remote_showing():
+            if mfa_attempts >= 3:
+                banner("STOP: the MFA code was not accepted after 3 attempts.")
+                sys.exit(6)
+            mfa_attempts += 1
+            say(f"Still on the sign-in screen - retyping the code (attempt {mfa_attempts}).")
+            rdp_bg.click(*last_box)
+            time.sleep(0.5)
+            rdp_bg.press("end")
+            rdp_bg.press("backspace", presses=12, interval=0.03)
+            type_mfa_code()
+            time.sleep(3)
+            if not signed_in():
+                rdp_bg.click(last_box[0] - 10, last_box[1] + CONTINUE_BELOW_BOX)
+            mfa_time = time.time()
             time.sleep(10)
             continue
 

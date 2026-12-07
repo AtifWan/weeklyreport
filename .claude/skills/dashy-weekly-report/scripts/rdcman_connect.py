@@ -111,9 +111,14 @@ def connect(win):
     node.select()
     time.sleep(0.5)
     if not menu("Session", "Connect"):
+        # Already connected (e.g. left on the lock screen): disconnect, then keep trying
+        # Connect until RDCMan offers it again (7 Dec 2026: one try after 3 s left it
+        # sitting on "Disconnected" until the 75 s stuck-retry kicked in).
         menu("Session", "Disconnect")
-        time.sleep(3)
-        menu("Session", "Connect")
+        for _ in range(10):
+            time.sleep(2)
+            if menu("Session", "Connect"):
+                break
     time.sleep(2)
     menu("View", "Server tree visibility", "Hide")
     menu("View", "Client size", "1920 x 1200")
