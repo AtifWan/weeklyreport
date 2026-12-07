@@ -35,7 +35,7 @@ Send him this list (adjust dates) and then carry on with Step 2 while he collect
 >
 > Label each one (e.g. "pic 1 is Joshua, pic 2 is Leh Peng"). Then sign in to GPcloud, ygpapp.com, Samantha and HotDoc when I open them. I'll only ask for the HotDoc "To Call" PDF if I can't read the call attempts on screen.
 
-(The folders stay manual until the path to the `Scans` share inside the remote desktop is known — see 2h.)
+(For #67 on 8 Dec, try reading the folders through RDCMan first — see 2h — and only ask for the 6 screenshots if that doesn't work.)
 
 His own finance tab is built separately with the `finance-traffic-light` skill — don't mix that work into this one.
 
@@ -76,8 +76,10 @@ Search Google Maps for each clinic — YourGP@Crace (5 Baratta St, Crace), YourG
 ### 2g. HotDoc — try on screen first
 Ask Joshua to sign in to HotDoc in your Chrome tab, open **Results Activity**, and read the **To Call** and **Unresolved** badges. Open the To Call tab: if every row's Attempts block (chat, @, **phone**, document) is visible, count rows (must equal the To Call badge) and sum the **3rd number** (phone) yourself, scrolling through every page. Only if the attempts can't be read on screen, ask Joshua to export the "To Call" PDF and read it with the Read tool (render at 400dpi with PyMuPDF if it's unreadable). Read only — never mark results or send messages.
 
-### 2h. Folders — still screenshots from Joshua
-The folders (`…\Scans\1 Faxes to be sent Out - <clinic>` and `…\Scans\1 Direct to Patient File - <clinic>`) live on the remote desktop Joshua reaches through RDCMan. The full path, and whether that share is reachable from the GPcloud session, aren't known yet. Until they are, use Joshua's six File Explorer screenshots. Once Joshua supplies the full path, try browsing it inside the remote session and update this section.
+### 2h. Folders — screenshots from Joshua (first RDCMan try planned for #67, 8 Dec 2026)
+The folders are `…\Scanner\1 Faxes to be sent Out - <clinic>` and `…\Scanner\1 Direct to Patient File - <clinic>` (Crace, Denman, Lyneham; skip the plain `1 Faxes to be sent Out` with no clinic name). On Atif's remote desktop (ygp-rds4) they're at `This PC > General (G:) > Scanner`. Joshua's own RDCMan connects to **ygp-ts04**, where the drive letter or path may differ — not checked yet.
+
+**Plan agreed 7 Dec, to try live on #67's snapshot day (8 Dec):** drive Joshua's RDCMan with the existing background helpers in `C:\Dev\YGP-Claude\Scripts\your_gp\doc_disburse\other\rdp_bg.py` (`capture()`/`save()` to see, `click()`, `type_text()`, `press()`; no Ctrl/Alt/Shift/Win combos in the background). Joshua opens RDCMan, connects and signs in himself. Then, one step at a time with a capture after each (ygp-ts04's layout is unknown): open File Explorer from the remote taskbar → look under This PC for a "General" drive / Scanner folder → if absent, type the network path into the address bar → if still not found, ask Atif for the network path (right-click `General (G:)` → Properties on his remote desktop). In each folder use Details view, sort and widen **Date modified**, and save the capture to the progress note's folder. Read the folders on snapshot day only. If it works, record the path and coordinates here and script it; if ygp-ts04 can't reach the share, say so here and keep Joshua's six screenshots.
 
 ## Step 3 — Read back, section by section
 
