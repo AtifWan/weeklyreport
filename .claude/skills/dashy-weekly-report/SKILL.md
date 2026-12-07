@@ -31,7 +31,7 @@ Send him this list (adjust dates) and then carry on with Step 2 while he collect
 
 > For Report #NN I'll pull Best Practice, Garema, Patient Claiming, Document Audit, Google Reviews, SLIDE and HotDoc myself through Chrome. From you I need:
 > 1. **Debt & Payment** — the "Leh Peng – KPI Threshold Reference" sheet and your "Joshua – Performance Dashboard" tab (whole sheet, highlighted cells visible).
-> 2. **Remote desktop** — run `py C:\Dev\weeklyreport\.claude\skills\dashy-weekly-report\scriptsdcman_login.py` and tell me when it says "Done" (it signs RDCMan in, MFA code included); I read the Scanner folders from there.
+> 2. **Remote desktop** — run `py C:\Dev\weeklyreport\.claude\skills\dashy-weekly-report\scripts\rdcman_login.py` and tell me when it says "Done" (it signs RDCMan in, MFA code included); I read the Scanner folders from there.
 >
 > Label each one (e.g. "pic 1 is Joshua, pic 2 is Leh Peng"). Then sign in to GPcloud, ygpapp.com, Samantha and HotDoc when I open them. I'll only ask for the HotDoc "To Call" PDF if I can't read the call attempts on screen.
 
