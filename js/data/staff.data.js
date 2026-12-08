@@ -2157,5 +2157,78 @@
         ],
       },
     },
+
+    // Report #67 — SLIDE Dashboard read live on snapshot day (8 Dec 2026).
+    // Diana Saed, Indiana Whitford and Dr Isabelle McGoverne have finished
+    // onboarding; Dr Teo and Dr Asif have progressed. Every induction card
+    // moved on one week. Confirmed with Joshua.
+    67: {
+      asOf: 'Report #67 (8th December 2026)',
+      totals: { total: 8, onboarding: 3, induction: 7, offboarding: 1 },
+      linkToLiveDashboard: '#',
+      columns: {
+        onboarding: [
+          {
+            name: 'Dr. Kristin McMahon',
+            role: 'GP',
+            dept: 'GP',
+            coach: 'Mel Deery + Megan Wright + Jess Hinchy',
+            slideStarted: '15 Oct 2026',
+            firstDay: '28 Oct 2026',
+            tasksDone: 17,
+            tasksTotal: 45,
+            pctDone: 38,
+            flag: 'Induction started — onboarding tasks still incomplete. Coach action required.',
+          },
+          {
+            name: 'Dr Irvin Teo',
+            role: 'GP',
+            dept: 'GP',
+            coach: 'Mel Deery + Megan Wright + Jess Hinchy',
+            slideStarted: '29 Sept 2026',
+            firstDay: '16 Nov 2026',
+            tasksDone: 23,
+            tasksTotal: 45,
+            pctDone: 51,
+            flag: 'Induction started — onboarding tasks still incomplete. Coach action required.',
+          },
+          {
+            name: 'Dr Mohammad Asif (Asif)',
+            role: 'GP',
+            dept: 'GP',
+            coach: 'Mel Deery + Megan Wright + Jess Hinchy',
+            slideStarted: '2 Sept 2026',
+            firstDay: '2 Nov 2026',
+            tasksDone: 26,
+            tasksTotal: 45,
+            pctDone: 58,
+            flag: 'Induction started — onboarding tasks still incomplete. Coach action required.',
+          },
+        ],
+        induction: [
+          { name: 'Alexandra Cownie', role: 'Site Manager', dept: 'BUSINESS', coach: 'John Deery', firstDay: '15 July 2026', weekLabel: 'Week 21 of 26' },
+          { name: 'Diana Saed', role: 'Medical Receptionist', dept: 'RECEPTION', coach: 'Alexandra Cownie', firstDay: '16 Nov 2026', weekLabel: 'Week 4 of 26' },
+          { name: 'Indiana Whitford', role: 'Medical Receptionist', dept: 'RECEPTION', coach: 'Alexandra Cownie', firstDay: '26 Oct 2026', weekLabel: 'Week 7 of 26' },
+          { name: 'Dr. Kristin McMahon', role: 'GP', dept: 'GP', coach: 'Mel Deery + Megan Wright + Jess Hinchy', firstDay: '28 Oct 2026', weekLabel: 'Week 6 of 26' },
+          { name: 'Dr Irvin Teo', role: 'GP', dept: 'GP', coach: 'Mel Deery + Megan Wright + Jess Hinchy', firstDay: '16 Nov 2026', weekLabel: 'Week 4 of 26' },
+          { name: 'Dr Isabelle McGoverne', role: 'JMO Doctor', dept: 'GP', coach: 'Mel Deery + Megan Wright + Jess Hinchy', firstDay: '2 Nov 2026', weekLabel: 'Week 6 of 26' },
+          { name: 'Dr Mohammad Asif (Asif)', role: 'GP', dept: 'GP', coach: 'Mel Deery + Megan Wright + Jess Hinchy', firstDay: '2 Nov 2026', weekLabel: 'Week 6 of 26' },
+        ],
+        offboarding: [
+          {
+            name: 'Atif Wan',
+            role: 'EA cum Project Support Officer',
+            dept: 'PROJECTS & INNOVATION',
+            coach: 'Kenneth Lobo',
+            offboardStarted: '4 Nov 2026',
+            lastDay: '13 Nov 2026',
+            tasksDone: 7,
+            tasksTotal: 26,
+            pctDone: 27,
+            remote: true,
+          },
+        ],
+      },
+    },
   };
 })();

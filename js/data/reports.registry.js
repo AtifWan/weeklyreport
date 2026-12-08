@@ -30,9 +30,10 @@
     [57, '2026-09-29'], [58, '2026-10-07'], [59, '2026-10-14'], [60, '2026-10-20'],
     [61, '2026-10-27'], [62, '2026-11-03'], [63, '2026-11-10'], [64, '2026-11-17'], [65, '2026-11-24'],
     [66, '2026-12-01'],
+    [67, '2026-12-08'],
   ];
 
-  var LOADED = { 36: true, 38: true, 39: true, 41: true, 42: true, 43: true, 44: true, 45: true, 46: true, 47: true, 48: true, 49: true, 50: true, 51: true, 52: true, 53: true, 54: true, 55: true, 56: true, 57: true, 58: true, 59: true, 60: true, 61: true, 62: true, 63: true, 64: true, 65: true, 66: true };
+  var LOADED = { 36: true, 38: true, 39: true, 41: true, 42: true, 43: true, 44: true, 45: true, 46: true, 47: true, 48: true, 49: true, 50: true, 51: true, 52: true, 53: true, 54: true, 55: true, 56: true, 57: true, 58: true, 59: true, 60: true, 61: true, 62: true, 63: true, 64: true, 65: true, 66: true, 67: true };
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
   // Kenny feedback, Category 2026-11 (overdue colouring): each report's own
@@ -46,7 +47,7 @@
   // populated for the four reports that actually carry real raw-data
   // tables with dated rows so far; every other report has no overdue
   // colouring to compute regardless.
-  var SNAPSHOT_ISO = { 59: '2026-10-14', 60: '2026-10-20', 61: '2026-10-28', 62: '2026-11-04', 63: '2026-11-10', 64: '2026-11-17', 65: '2026-11-24', 66: '2026-12-01' };
+  var SNAPSHOT_ISO = { 59: '2026-10-14', 60: '2026-10-20', 61: '2026-10-28', 62: '2026-11-04', 63: '2026-11-10', 64: '2026-11-17', 65: '2026-11-24', 66: '2026-12-01', 67: '2026-12-08' };
 
   // Kenny feedback, Category 2026-11 (tracking period): each report's own
   // cover page also prints "Reporting on the period <start> – <end>" —
@@ -57,8 +58,8 @@
   // what decides the split. Same four reports as SNAPSHOT_ISO, for the
   // same reason — only they have row-level data to split in the first
   // place.
-  var PERIOD_END_ISO = { 59: '2026-10-09', 60: '2026-10-16', 61: '2026-10-23', 62: '2026-10-30', 63: '2026-11-06', 64: '2026-11-13', 65: '2026-11-20', 66: '2026-11-27' };
-  var PERIOD_LABEL = { 59: '5th–9th Oct 2026', 60: '12th–16th Oct 2026', 61: '19th–23rd Oct 2026', 62: '26th–30th Oct 2026', 63: '2nd–6th Nov 2026', 64: '9th–13th Nov 2026', 65: '16th–20th Nov 2026', 66: '23rd–27th Nov 2026' };
+  var PERIOD_END_ISO = { 59: '2026-10-09', 60: '2026-10-16', 61: '2026-10-23', 62: '2026-10-30', 63: '2026-11-06', 64: '2026-11-13', 65: '2026-11-20', 66: '2026-11-27', 67: '2026-12-04' };
+  var PERIOD_LABEL = { 59: '5th–9th Oct 2026', 60: '12th–16th Oct 2026', 61: '19th–23rd Oct 2026', 62: '26th–30th Oct 2026', 63: '2nd–6th Nov 2026', 64: '9th–13th Nov 2026', 65: '16th–20th Nov 2026', 66: '23rd–27th Nov 2026', 67: '30th Nov–4th Dec 2026' };
 
   var reports = RAW.map(function (row) {
     var num = row[0], iso = row[1];
@@ -78,7 +79,7 @@
 
   window.DASHBOARD_DATA.reportsRegistry = {
     reports: reports,
-    latest: 66,
+    latest: 67,
     byNumber: reports.reduce(function (acc, r) { acc[r.number] = r; return acc; }, {}),
     byIso: reports.reduce(function (acc, r) { acc[r.iso] = r; return acc; }, {}),
   };

@@ -940,5 +940,49 @@
         note: null,
       },
     },
+
+    // Report #67 — every clinic sorted by "Newest" in Google Maps (Chrome,
+    // signed in), 8 Dec 2026. New reviews are those above the first two
+    // consecutive reviews already recorded in Report #66. Crace's Prabha
+    // Sharma review is an edited older review (last recorded long ago).
+    // Lyneham had no new reviews; its rolling-20 is kept at 4.85 at
+    // Joshua's request (today's Newest order gives 4.80). Every figure
+    // confirmed with Joshua.
+    67: {
+      clinics: [
+        { name: 'YourGP@Crace', address: '5 Baratta St, Crace ACT 2911, Australia', rating: 4.8, reviewCount: 1340, rolling20Avg: 4.95, trend: 'decreased' },
+        { name: 'YourGP@Denman', address: '1B Felstead Vis, Denman Prospect ACT 2611, Australia', rating: 4.8, reviewCount: 411, rolling20Avg: 4.65, trend: 'unchanged' },
+        { name: 'YourGP@Lyneham', address: '62 Brigalow St, Lyneham ACT 2602, Australia', rating: 4.8, reviewCount: 236, rolling20Avg: 4.85, trend: 'unchanged' },
+        { name: 'Garema Place Surgery', address: 'Florina Building, 1 Garema Pl, Canberra ACT 2601, Australia', rating: 4.2, reviewCount: 137, rolling20Avg: 5, trend: 'increased' },
+      ],
+      weekReviews: [
+        { author: "jodie umback", site: 'Crace', reviewerMeta: "5 reviews", rating: 5, when: '2 hours ago', isNew: true, text: null },
+        { author: "Leonard Scott", site: 'Crace', reviewerMeta: "1 review", rating: 5, when: '3 days ago', isNew: true, text: "As always, professional and friendly.", ownerReply: "Thanks, Leonard. We appreciate your encouraging words." },
+        { author: "Prabha Sharma", site: 'Crace', reviewerMeta: "7 reviews", rating: 5, when: 'Edited 4 days ago', isNew: false, text: "I am going here from the time it is open and always had a nice experience. Dr Beuth is my GP and she is the most caring person I ever met,she goes out of her way to help. I am very lucky to have such a beautiful Dr.", ownerReply: "Coming back to say it again means a lot, Prabha. Dr Beuth going out of her way for you is what we hope every patient gets, and it's lovely to know you've been with us since the doors opened." },
+        { author: "C F", site: 'Crace', reviewerMeta: "Local Guide · 6 reviews", rating: 5, when: '5 days ago', isNew: true, text: null, ownerReply: "Thanks, C F." },
+        { author: "Guy Thomson", site: 'Crace', reviewerMeta: "5 reviews", rating: 5, when: '5 days ago', isNew: true, text: "Dr Ian Chan was friendly and efficient. I always enjoy going to this practice. They are super busy but always polite and cheerful.", ownerReply: "Thanks, Guy. We think Ian is great, too. Thanks for the kind words regarding our service." },
+        { author: "Mark Eyles", site: 'Crace', reviewerMeta: "", rating: 5, when: '5 days ago', isNew: true, text: null, ownerReply: "Thanks, Mark." },
+        { author: "Miporn Sorn", site: 'Crace', reviewerMeta: "", rating: 4, when: '6 days ago', isNew: true, text: null, ownerReply: "Thanks, Miporn." },
+        { author: "Jake Helgs", site: 'Denman', reviewerMeta: "6 reviews · 2 photos", rating: 5, when: '3 days ago', isNew: true, text: null, ownerReply: "Thanks, Jake." },
+        { author: "Patrick Bordier", site: 'Garema', reviewerMeta: "", rating: 5, when: '2 hours ago', isNew: true, text: null },
+        { author: "Richard", site: 'Garema', reviewerMeta: "9 reviews", rating: 5, when: '19 hours ago', isNew: true, text: "The Garema Surgery is very well managed, with an efficient reception team and nursing staff. I barely had to wait, and I was very impressed with Dr Rachael Lay. She immediately puts you at ease with an appropriate sense of humour that helps you forget you’re at the doctor’s. She listens, shows empathy and is knowledgeable. I felt valued as a person, not just a name on the appointment list. I highly recommend the Garema Surgery and Dr Lay." },
+        { author: "Justin Ray", site: 'Garema', reviewerMeta: "8 reviews", rating: 5, when: '3 days ago', isNew: true, text: null, ownerReply: "Thanks, Justin." },
+        { author: "Janelle Stacey", site: 'Garema', reviewerMeta: "4 reviews", rating: 5, when: '4 days ago', isNew: true, text: "On time, excellent service", ownerReply: "Appreciate the kind comments Janelle! Thank you for the 5 stars." },
+        { author: "Jane Thomson", site: 'Garema', reviewerMeta: "4 reviews", rating: 5, when: '4 days ago', isNew: true, text: "Lovely doctor. Knows her stuff. Easy to talk to. Very happy with my appointment", ownerReply: "Thanks, Jane. Would you mind letting us know which doctor?" },
+        { author: "Christine Goodwin", site: 'Garema', reviewerMeta: "1 review", rating: 5, when: '6 days ago', isNew: true, text: null, ownerReply: "Thanks, Christine." },
+      ],
+      documentAudit: {
+        labels: [
+          'R49 (4 Aug)', 'R50 (11 Aug)', 'R51 (18 Aug)', 'R52 (25 Aug)',
+          'R53 (1 Sep)', 'R54 (8 Sep)', 'R55 (16 Sep)', 'R56 (22 Sep)', 'R57 (29 Sep)', 'R58 (7 Oct)', 'R59 (14 Oct)', 'R60 (20 Oct)', 'R61 (27 Oct)', 'R62 (3 Nov)', 'R63 (10 Nov)', 'R64 (17 Nov)', 'R65 (24 Nov)', 'R66 (1 Dec)', 'R67 (8 Dec)',
+        ],
+        values: [732, 775, 790, 774, 821, 819, 766, 783, 681, 479, 628, 579, 740, 917, 722, 785, 784, 878, 722],
+        // Read from Care GP Samantha's Document Audit page (default 7-day
+        // range, 1 Dec – 8 Dec): the "Imported" total (722) — not the 983
+        // total, which also counts 236 deleted and 25 reviewing documents.
+        // Confirmed with Joshua.
+        note: null,
+      },
+    },
   };
 })();
