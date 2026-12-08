@@ -8,9 +8,9 @@ This doc exists so you can pick up the weekly report-generation process in your 
 
 - Repo: `AtifWan/weeklyreport` on GitHub.
 - Feature branch: `kenny-overdue-colouring` — do all work here.
-- Production branch: `claude/gallant-darwin-h33xbk` — backs the live site at `weeklyreport-zeta.vercel.app`. Only merge into it when explicitly told "merge to production" / "merge to main" — never automatically.
+- Production branch: `claude/gallant-darwin-h33xbk` — backs the live site at `weeklyreport-zeta.vercel.app`. Only merge into it when explicitly told "merge to production" / "merge to main" — never automatically. **Read "Deployment & Infrastructure" near the end before your first push to this branch** — there's a known Vercel limitation that's silently blocked deploys from anyone other than Atif's own session so far.
 - Latest report loaded: **#66** (1st Dec 2026, period 23rd–27th Nov). The next one will be **#67** (snapshot Tue 8th Dec, period 30th Nov – 4th Dec — confirm from the screens).
-- **Who approves:** Joshua took over this process from Atif in Nov 2026. Joshua supplies the screenshots, confirms each read-back, and gives the "create the report" / "merge to production" go-aheads (previously Kenny). Joshua has GitHub push access and his own Vercel account (see "Deploying").
+- **Who approves:** Joshua took over this process from Atif in Nov 2026. Joshua supplies the screenshots, confirms each read-back, and gives the "create the report" / "merge to production" go-aheads (previously Kenny). Joshua has GitHub push access and his own Vercel account (see "Deployment & Infrastructure").
 
 ## How a report is built
 
@@ -133,4 +133,37 @@ git checkout kenny-overdue-colouring
 
 If the merge isn't a clean fast-forward, stop and ask rather than force anything.
 
-Then **check the live site actually updated** — fetch `https://weeklyreport-zeta.vercel.app/js/data/reports.registry.js` and look for the new `latest:` value (Vercel normally redeploys within a minute or two). Vercel's free plan blocks deploys of commits by authors it doesn't recognise. For #66 the deploy only went through after an empty "Trigger Vercel deploy" commit authored by Atif's Claude setup was pushed to production; Joshua-authored commits (e.g. `4cbeb53`) still didn't deploy even after Joshua created his own Vercel account. Until the Vercel project is moved to (or shared with) an account Joshua controls, each production merge needs Atif to trigger or approve the deploy. If production ever gains a commit the feature branch doesn't have, fast-forward `kenny-overdue-colouring` to it straight away so next week's merge stays a fast-forward. Never rewrite commit authorship to get around a blocked deploy.
+Then **check the live site actually updated** — fetch `https://weeklyreport-zeta.vercel.app/js/data/reports.registry.js` and look for the new `latest:` value (Vercel normally redeploys within a minute or two). If production ever gains a commit the feature branch doesn't have, fast-forward `kenny-overdue-colouring` to it straight away so next week's merge stays a fast-forward.
+
+## Deployment & Infrastructure (GitHub + Vercel)
+
+- **GitHub**: repo is `AtifWan/weeklyreport` (private). Atif is the account owner; Joshua has collaborator (push) access.
+- **Vercel**: the project backing `weeklyreport-zeta.vercel.app` is connected to this GitHub repo's **`claude/gallant-darwin-h33xbk`** branch specifically — a push to that branch is what triggers a deploy. Vercel access is entirely separate from GitHub access; Joshua has his own Vercel account, but being a GitHub collaborator or having *a* Vercel account does *not* by itself give someone deploy access to *this* Vercel project.
+
+### Known limitation: Vercel Hobby blocks non-owner deploys
+
+As of Dec 2026, this project's Vercel team is on the free **Hobby** plan, which **does not support collaboration on a private repo**. Vercel checks that a commit's Git author matches the Hobby team's owner (Atif). A commit authored by anyone else — including Joshua's own account, or even a different Claude session using a different git identity — can get **silently blocked**: the deployment just doesn't start, and clicking "Redeploy" on the blocked deployment in the Vercel dashboard often doesn't clear it either. This held true for Report #66 even after Joshua created his own Vercel account — that alone didn't unblock anything, it's not a substitute for being added to *this* project.
+
+**How to tell this has happened:** fetch `https://weeklyreport-zeta.vercel.app/js/data/reports.registry.js` and check its `latest:` value against the latest commit on `claude/gallant-darwin-h33xbk` in GitHub. If GitHub has a newer commit than what the site is serving (and it's been a few minutes), check the Vercel dashboard → **Deployments** for that commit's SHA — it'll show as blocked, ignored, or simply absent from the list.
+
+**The workaround that's worked every time so far:** an *empty* commit, authored by Atif's own Claude session (which Vercel already trusts, since its git identity matches the Hobby owner), pushed to the production branch. This re-triggers a deploy that picks up whatever's already sitting on that branch — including work someone else pushed earlier that got blocked:
+
+```
+git fetch origin
+git checkout claude/gallant-darwin-h33xbk
+git pull
+git commit --allow-empty -m "Trigger Vercel deploy for Report #<n>"
+git push
+```
+
+This only works run from **Atif's own session** — the same empty-commit trick run from Joshua's account hits the identical block, since the gate is about *who authored the commit*, not whether it's empty. Running `vercel --prod` from the Vercel CLI has the same owner-matching requirement, so it doesn't bypass this either.
+
+**Never rename or re-author a commit to make it look like it came from someone else purely to dodge this block** — that misattributes real work and hides who actually made a change. An empty *trigger* commit is fine because it's honestly empty and honestly authored by whoever ran it; it just exists to nudge Vercel, not to disguise anything.
+
+### Permanent fixes (none chosen yet as of Report #66 — expect to need the workaround above until one is)
+
+1. **Upgrade the Vercel project to Pro** (~US$20/seat/month; Vercel offers a 14-day Pro trial with full collaboration features to test this first). Once on Pro, go to the team/project's **Settings → Members** and invite Joshua by email (`joshua.saw@ygp.au`) — his own commits would then deploy directly, no more trigger commits needed.
+2. **Migrate hosting to Cloudflare Pages** (free tier, no seat cap, and critically — no commit-author-matching restriction at all). This is the cheapest real fix. Since this is a plain static HTML/CSS/JS site with nothing Vercel-specific in it, migration should be close to a drop-in move, but it's still a real piece of work: new project setup on Cloudflare, and the live URL changes from `weeklyreport-zeta.vercel.app` to a Cloudflare one unless a custom domain is set up to point at the new host instead.
+3. **Migrate to GitHub Pages.** Cheaper than Vercel Pro (GitHub Pro is roughly US$4/month), but GitHub Pages on a *private* repo requires at least a paid GitHub plan (the Free tier only gives Pages on public repos). Once Pro is enabled on the GitHub account/org, Pages deploys are gated by ordinary repo write access — which Joshua already has — not by any owner-matching rule, so it would just work without a trigger-commit workaround.
+
+Whoever is reading this in a fresh chat: if the live site looks stale, first check whether the deploy is blocked (see above) before assuming anything is wrong with the report data itself — this has been the actual cause every time so far. This has been a clean fast-forward every merge so far (no divergence to reconcile) — if that ever stops being true, stop and ask rather than force anything.
