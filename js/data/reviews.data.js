@@ -984,5 +984,54 @@
         note: null,
       },
     },
+
+    // Report #68 — every clinic sorted by "Newest" in Google Maps (signed in),
+    // 15 Dec 2026. New reviews are those above the reviews already recorded
+    // in Report #67 (overlap proven for all four clinics). Steve Hart (Crace)
+    // and Joan Dickinson (Denman) are edited older reviews. Lyneham had no
+    // new reviews, so its rolling-20 stays at last report's 4.85 (today's
+    // Newest order would give 4.80), as agreed for #67. Owner replies are as
+    // they showed when the reviews were re-read. Every figure confirmed with
+    // Joshua.
+    68: {
+      clinics: [
+        { name: 'YourGP@Crace', address: '5 Baratta St, Crace ACT 2911, Australia', rating: 4.8, reviewCount: 1349, rolling20Avg: 4.9, trend: 'decreased' },
+        { name: 'YourGP@Denman', address: '1B Felstead Vis, Denman Prospect ACT 2611, Australia', rating: 4.8, reviewCount: 413, rolling20Avg: 4.75, trend: 'increased' },
+        { name: 'YourGP@Lyneham', address: '62 Brigalow St, Lyneham ACT 2602, Australia', rating: 4.8, reviewCount: 236, rolling20Avg: 4.85, trend: 'unchanged' },
+        { name: 'Garema Place Surgery', address: 'Florina Building, 1 Garema Pl, Canberra ACT 2601, Australia', rating: 4.2, reviewCount: 142, rolling20Avg: 5, trend: 'unchanged' },
+      ],
+      weekReviews: [
+        { author: "Yvonne Hutchison", site: 'Crace', reviewerMeta: "4 reviews · 3 photos", rating: 5, when: '2 hours ago', isNew: true, text: "First time at this practice and I was very impressed.  The reception staff were very helpful and Dr Thorne was very attentive and  informative. As a newcomer to the ACT, I believe I've found my practice." },
+        { author: "Nick Sorohan", site: 'Crace', reviewerMeta: "Local Guide · 24 reviews", rating: 5, when: '21 hours ago', isNew: true, text: "Had a skin checkup by Dr Ian Chan.  He was very thorough and courteous. Checked every skin spot carefully and I have great confidence in his ability.", ownerReply: "Hi Nick, thanks for the kind words. Would you be kind enough to copy/paste your words here? https://g.page/r/CdRC4oxLCs8eEBM/review" },
+        { author: "Alex Tricolas", site: 'Crace', reviewerMeta: "5 reviews · 11 photos", rating: 5, when: '22 hours ago', isNew: true, text: null },
+        { author: "Mel Skeates", site: 'Crace', reviewerMeta: "11 reviews", rating: 5, when: '2 days ago', isNew: true, text: "Big sized clinic with great drs. Has a nurse on-site also for vaccinations and rooms for small procedures eg mole removals." },
+        { author: "Bob Perrin", site: 'Crace', reviewerMeta: "1 review", rating: 5, when: '4 days ago', isNew: true, text: null },
+        { author: "Scott lilley", site: 'Crace', reviewerMeta: "10 reviews", rating: 5, when: '4 days ago', isNew: true, text: null },
+        { author: "anu radhakrishnan", site: 'Crace', reviewerMeta: "1 review · 1 photo", rating: 5, when: '4 days ago', isNew: true, text: null, ownerReply: "Appreciate the 5 stars Anu! Cheers!!" },
+        { author: "Andrew Jones", site: 'Crace', reviewerMeta: "", rating: 5, when: '5 days ago', isNew: true, text: null, ownerReply: "Thanks for the 5 stars Andrew! Appreciate it. :)" },
+        { author: "Ella Noble", site: 'Crace', reviewerMeta: "", rating: 5, when: '5 days ago', isNew: true, text: null, ownerReply: "Ella! Thank you for the 5 stars. We're so happy!" },
+        { author: "Steve Hart", site: 'Crace', reviewerMeta: "3 reviews", rating: 4, when: 'Edited a week ago', isNew: false, text: "Up to the usual professional standard", ownerReply: "Thanks Steve, \"the usual professional standard\" is exactly what we aim to deliver every visit. Good to know it's holding up for you. Appreciate!" },
+        { author: "Fiona Stevens", site: 'Denman', reviewerMeta: "13 reviews · 1 photo", rating: 5, when: '20 hours ago', isNew: true, text: "Friendly staff, clean and modern reception area, the doctor I saw (Dr Chi So)was extremely professional and helpful.", ownerReply: "Thanks Fiona, a clean, modern reception and a friendly front desk are a good start to a visit. Dr So being professional and helpful is the follow through. Glad it all came together for you." },
+        { author: "Joan Dickinson", site: 'Denman', reviewerMeta: "5 reviews", rating: 5, when: 'Edited 4 days ago', isNew: false, text: "Excellent.Dr James Manly is the best Doctor, I have had the fortune to meet..Still the best!", ownerReply: "Twice now, and still \"the best.\" Dr Manley has a loyal fan in you, Joan. Thanks for coming back to say it again." },
+        { author: "Nigel Peckham", site: 'Denman', reviewerMeta: "8 reviews · 3 photos", rating: 4, when: '5 days ago', isNew: true, text: "Professional practice but prone to delays with appointments", ownerReply: "Thanks Nigel, we appreciate the honest feedback. Waiting past your appointment time is frustrating, and we're sorry it has happened. We're glad the care itself has been professional, and we'd like to keep working on the timing." },
+        { author: "Karl Miller", site: 'Garema', reviewerMeta: "1 review", rating: 5, when: '20 hours ago', isNew: true, text: null },
+        { author: "Sabine at Turner", site: 'Garema', reviewerMeta: "", rating: 5, when: 'a day ago', isNew: true, text: "All diagnosis is spot on - all medical help is quick and targeted, thoroughly backed up with newest research. Very nice and attentive doctors and staff, every one of them. Happy with them for now more than two decades." },
+        { author: "Barbara Bankovsky", site: 'Garema', reviewerMeta: "1 review", rating: 5, when: 'a day ago', isNew: true, text: "Excellent service. Very proactive." },
+        { author: "Sally Bee", site: 'Garema', reviewerMeta: "5 reviews · 1 photo", rating: 5, when: '6 days ago', isNew: true, text: "Exceptional GP practice!", ownerReply: "Thanks for the kind words Sally! Appreciate the 5 stars!!" },
+        { author: "Robyn Bryant", site: 'Garema', reviewerMeta: "Local Guide · 7 reviews · 6 photos", rating: 5, when: 'a week ago', isNew: true, text: "I can't speak highly enough about this, kind, professional and immaculate practice. I am an 83 year old patient of many years standing and I believe my excellent health and well being are due in no small part to their GP's sound advice, expertise and patient advocacy. The ancillary and clerical staff are faultless as well - always patient, respectful and jolly.\nI count myself very lucky to have access to this group of supporters. Thank you Garema.", ownerReply: "Many years of patient advocacy and \"jolly\" admin staff is a lovely combination to be remembered for, Robyn. Thank you for being part of the Garema family, and for such kind words." },
+      ],
+      documentAudit: {
+        labels: [
+          'R50 (11 Aug)', 'R51 (18 Aug)', 'R52 (25 Aug)',
+          'R53 (1 Sep)', 'R54 (8 Sep)', 'R55 (16 Sep)', 'R56 (22 Sep)', 'R57 (29 Sep)', 'R58 (7 Oct)', 'R59 (14 Oct)', 'R60 (20 Oct)', 'R61 (27 Oct)', 'R62 (3 Nov)', 'R63 (10 Nov)', 'R64 (17 Nov)', 'R65 (24 Nov)', 'R66 (1 Dec)', 'R67 (8 Dec)', 'R68 (15 Dec)',
+        ],
+        values: [775, 790, 774, 821, 819, 766, 783, 681, 479, 628, 579, 740, 917, 722, 785, 784, 878, 722, 700],
+        // Read from Care GP Samantha's Document Audit page (default 7-day
+        // range, 8 Dec – 15 Dec): the "Imported" total (700: Uploader 265,
+        // Email 378, Manual 57) — not the 919 total, which also counts 187
+        // deleted and 32 reviewing documents. Confirmed with Joshua.
+        note: null,
+      },
+    },
   };
 })();
