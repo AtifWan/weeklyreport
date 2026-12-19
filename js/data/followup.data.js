@@ -3726,17 +3726,17 @@
               { label: 'Date' }, { label: 'Invoice No' }, { label: 'Patient' }, { label: 'Provider' }, { label: 'Total', num: true },
             ],
             rows: [
-              ['25/09/2026', '1614075', 'Mr Kirk Johnstone', 'Dr Reiham Ibrahim', '$312.90'],
-              ['29/09/2026', '1615366', 'Mr Robert Pierson', 'Dr Julie Beuth', '$1.00'],
-              ['29/09/2026', '1615395', 'Miss Seybelle Tracy Paler', 'Dr Raymond Liu', '$117.00'],
-              ['30/09/2026', '1615661', 'Mr Reece Wilson', 'Dr William Fong', '$213.00'],
-              ['01/10/2026', '1616228', 'Mr Edward Hatch', 'Dr Raymond Liu', '$1.00'],
-              ['07/10/2026', '1617595', 'Mr Andrew McKune', 'Dr Tom Wigglesworth', '$707.75'],
-              ['08/10/2026', '1618186', 'Suzana Turcin', 'Dr Reiham Ibrahim', '$540.00'],
-              ['08/10/2026', '1618362', 'Ms Tania Logus', 'Dr Chi So', '$1.00'],
-              ['08/10/2026', '1618549', 'Mr Barry McCarthy', 'Dr Samuel Primrose', '$1.00'],
-              ['08/10/2026', '1618660', 'Mr RODERICK Menzies', 'Dr Tom Wigglesworth', '$253.20'],
-              ['08/10/2026', '1618663', 'Mr Andrew Digan', 'Dr Samuel Primrose', '$1.00'],
+              ['25/09/2026', '1614075', '', 'Dr Reiham Ibrahim', '$312.90'],
+              ['29/09/2026', '1615366', '', 'Dr Julie Beuth', '$1.00'],
+              ['29/09/2026', '1615395', '', 'Dr Raymond Liu', '$117.00'],
+              ['30/09/2026', '1615661', '', 'Dr William Fong', '$213.00'],
+              ['01/10/2026', '1616228', '', 'Dr Raymond Liu', '$1.00'],
+              ['07/10/2026', '1617595', '', 'Dr Tom Wigglesworth', '$707.75'],
+              ['08/10/2026', '1618186', '', 'Dr Reiham Ibrahim', '$540.00'],
+              ['08/10/2026', '1618362', '', 'Dr Chi So', '$1.00'],
+              ['08/10/2026', '1618549', '', 'Dr Samuel Primrose', '$1.00'],
+              ['08/10/2026', '1618660', '', 'Dr Tom Wigglesworth', '$253.20'],
+              ['08/10/2026', '1618663', '', 'Dr Samuel Primrose', '$1.00'],
             ],
           },
         },
@@ -3755,7 +3755,7 @@
           // column (Case 1), and its own "Date checked" column reproduces
           // the real printed "3 RTAs older than 7 days" exactly, using
           // this report's real snapshot (14th Oct) and the inclusive
-          // "7 days or more" rule. Kristin Greenhalgh's row (13/10) is on
+          // "7 days or more" rule. [patient]'s row (13/10) is on
           // the same screenshot but not boxed — left out, same convention
           // as every other tracker's not-boxed rows.
           rawDataTable: {
@@ -3766,10 +3766,10 @@
               { label: 'Date performed' }, { label: 'Comment' }, { label: 'Complete' }, { label: 'Checked by' }, { label: 'Location' }, { label: 'Addressed to' },
             ],
             rows: [
-              [1, '23/09/2026', 'Bailie, Grahame', '0262581349(H), 04072950…', 'Letter - eReferral Pendin…', '23/09/2026', 'Being treated', 'Yes', 'Dr S. Ranasinghe', 'Crace4Kids', 'Dr S. Ranasin…'],
-              [4, '02/10/2026', 'Wyatt, Sarah Teresa', '62429796(H), 0438639708', 'SARS-CoV-2 and Respiratory V…', '01/10/2026', 'Abnormal  Rhinovirsu (common cold), plea…', 'Yes', 'Dr L. Bron', 'Crace4Kids', 'Dr L. Bron'],
-              [1, '06/10/2026', 'Thomson, Liam James', '0412758804(M)', 'DEFULT LETTER', '06/10/2026', 'Abnormal  please can you check all okay …', 'Yes', 'Dr T. Wigglesworth', 'Crace4Kids', 'Dr T. Wigglesw…'],
-              [1, '12/10/2026', 'Tune, David John', '0411720446(M)', 'Renal Disease Sum…', '09/10/2026', 'Abnormal  please call to see when he’s be…', 'No', 'Dr R. Mackenzie', 'Crace4Kids', 'Dr R. Macken…'],
+              [1, '23/09/2026', '', '', '', '23/09/2026', '', 'Yes', 'Dr S. Ranasinghe', 'Crace4Kids', 'Dr S. Ranasin…'],
+              [4, '02/10/2026', '', '', '', '01/10/2026', '', 'Yes', 'Dr L. Bron', 'Crace4Kids', 'Dr L. Bron'],
+              [1, '06/10/2026', '', '', '', '06/10/2026', '', 'Yes', 'Dr T. Wigglesworth', 'Crace4Kids', 'Dr T. Wigglesw…'],
+              [1, '12/10/2026', '', '', '', '09/10/2026', '', 'No', 'Dr R. Mackenzie', 'Crace4Kids', 'Dr R. Macken…'],
             ],
           },
         },
@@ -4021,18 +4021,18 @@
               { label: 'Date' }, { label: 'Invoice No' }, { label: 'Patient' }, { label: 'Provider' }, { label: 'Total', num: true },
             ],
             rows: [
-              ['29/09/2026', '1615366', 'Mr Robert Pierson', 'Dr Julie Beuth', '$1.00'],
-              ['29/09/2026', '1615395', 'Miss Seybelle Tracy Paler', 'Dr Raymond Liu', '$117.00'],
-              ['01/10/2026', '1616228', 'Mr Edward Hatch', 'Dr Raymond Liu', '$1.00'],
-              ['08/10/2026', '1618663', 'Mr Andrew Digan', 'Dr Samuel Primrose', '$1.00'],
-              ['12/10/2026', '1619861', 'Miss Kerri-Anne Anderson', 'Dr William Fong', '$230.00'],
-              ['13/10/2026', '1620207', 'Mrs Donna White', 'Dr Reiham Ibrahim', '$540.00'],
-              ['14/10/2026', '1620699', 'Mrs Cassandra Price', 'Dr Reiham Ibrahim', '$540.00'],
-              ['15/10/2026', '1620929', 'Ms Tracy Montgomery', 'Dr Reiham Ibrahim', '$1.00'],
-              ['15/10/2026', '1621172', 'Liana Steer', 'Dr Reiham Ibrahim', '$1.00'],
-              ['15/10/2026', '1621357', 'Mrs Pamela Phillips', 'Dr Roslyn Mackenzie', '$1.00'],
-              ['15/10/2026', '1621522', 'Mr Randolph Albrecht', 'Dr Tom Wigglesworth', '$447.20'],
-              ['16/10/2026', '1621533', 'Ms Natasha Robinson', 'Dr Reiham Ibrahim', '$810.00'],
+              ['29/09/2026', '1615366', '', 'Dr Julie Beuth', '$1.00'],
+              ['29/09/2026', '1615395', '', 'Dr Raymond Liu', '$117.00'],
+              ['01/10/2026', '1616228', '', 'Dr Raymond Liu', '$1.00'],
+              ['08/10/2026', '1618663', '', 'Dr Samuel Primrose', '$1.00'],
+              ['12/10/2026', '1619861', '', 'Dr William Fong', '$230.00'],
+              ['13/10/2026', '1620207', '', 'Dr Reiham Ibrahim', '$540.00'],
+              ['14/10/2026', '1620699', '', 'Dr Reiham Ibrahim', '$540.00'],
+              ['15/10/2026', '1620929', '', 'Dr Reiham Ibrahim', '$1.00'],
+              ['15/10/2026', '1621172', '', 'Dr Reiham Ibrahim', '$1.00'],
+              ['15/10/2026', '1621357', '', 'Dr Roslyn Mackenzie', '$1.00'],
+              ['15/10/2026', '1621522', '', 'Dr Tom Wigglesworth', '$447.20'],
+              ['16/10/2026', '1621533', '', 'Dr Reiham Ibrahim', '$810.00'],
             ],
           },
         },
@@ -4059,11 +4059,11 @@
               { label: 'Date performed' }, { label: 'Comment' }, { label: 'Complete' }, { label: 'Checked by' }, { label: 'Location' }, { label: 'Addressed to' },
             ],
             rows: [
-              [1, '23/09/2026', 'Bailie, Grahame', '0262581349(H), 04072950…', 'Letter - eReferral Pendin…', '23/09/2026', 'Being treated', 'Yes', 'Dr S. Ranasinghe', 'Crace4Kids', 'Dr S. Ranasin…'],
-              [1, '06/10/2026', 'Thomson, Liam James', '0412758804(M)', 'DEFULT LETTER', '06/10/2026', 'Abnormal  please can you check all okay …', 'Yes', 'Dr T. Wigglesworth', 'Crace4Kids', 'Dr T. Wigglesw…'],
-              [4, '12/10/2026', 'Tune, David John', '0411720446(M)', 'Renal Disease Sum…', '09/10/2026', 'Abnormal  please call to see when he’s be…', 'No', 'Dr R. Mackenzie', 'Crace4Kids', 'Dr R. Macken…'],
-              [2, '14/10/2026', 'Barnsley, Mikayla', '0450991496(M), 04123214', 'Email', '14/10/2026', 'Normal  Can you check wth Mikayla that s…', 'Yes', 'Dr S. Jhorar', 'Denman', 'Dr S. Jhorar'],
-              [2, '16/10/2026', 'Forsyth, Jacqualyn', '0460421256(M)', 'Letter - Gastroenterology', '16/10/2026', 'Please advise this to the patient. Thanks.', 'Yes', 'Dr J. Pyae', 'Crace4Kids', 'Dr J. Pyae'],
+              [1, '23/09/2026', '', '', '', '23/09/2026', '', 'Yes', 'Dr S. Ranasinghe', 'Crace4Kids', 'Dr S. Ranasin…'],
+              [1, '06/10/2026', '', '', '', '06/10/2026', '', 'Yes', 'Dr T. Wigglesworth', 'Crace4Kids', 'Dr T. Wigglesw…'],
+              [4, '12/10/2026', '', '', '', '09/10/2026', '', 'No', 'Dr R. Mackenzie', 'Crace4Kids', 'Dr R. Macken…'],
+              [2, '14/10/2026', '', '', '', '14/10/2026', '', 'Yes', 'Dr S. Jhorar', 'Denman', 'Dr S. Jhorar'],
+              [2, '16/10/2026', '', '', '', '16/10/2026', '', 'Yes', 'Dr J. Pyae', 'Crace4Kids', 'Dr J. Pyae'],
             ],
           },
         },
@@ -4298,8 +4298,8 @@
               { label: 'Appointment time' }, { label: 'Type' }, { label: 'Status' }, { label: 'Notes' },
             ],
             rows: [
-              ['Marcelis Avery', 'Dr Libby Goodchild', 'Garema Place Surgery', '20/08/2026', '12:30 PM', 'Long appt.', 'At billing', 'DOB, triage 2r VZ'],
-              ['Kanika Kakkad', 'Dr Felicity Donaghy', 'Garema Place Surgery', '19/08/2026', '12:00 PM', 'Standard appt.', 'At billing', 'Dob triage 2hr LM f/u'],
+              ['', 'Dr Libby Goodchild', 'Garema Place Surgery', '20/08/2026', '12:30 PM', 'Long appt.', 'At billing', ''],
+              ['', 'Dr Felicity Donaghy', 'Garema Place Surgery', '19/08/2026', '12:00 PM', 'Standard appt.', 'At billing', ''],
             ],
           },
         },
@@ -4327,8 +4327,8 @@
           // actually carries two separate tables rather than a per-row
           // location field — the "Held accounts" (Best Practice) list
           // above, whose 9 rows can't be told apart beyond "YourGP", and
-          // a second, differently-formatted single-row table (Lesley
-          // King) that Kenny confirmed is always Garema's.
+          // a second, differently-formatted single-row table ([patient])
+          // that Kenny confirmed is always Garema's.
           rawDataTable: {
             // Kenny feedback, Category 2026-11 (overdue colouring):
             // matches "1 held billings over 14 days" using this report's
@@ -4340,16 +4340,16 @@
               { label: 'Date' }, { label: 'Invoice No' }, { label: 'Patient' }, { label: 'Provider' }, { label: 'Location' }, { label: 'Total', num: true },
             ],
             rows: [
-              ['19/10/2026', '1622280', 'Mrs Colleen Irvine', 'Dr Reiham Ibrahim', 'YourGP', '$590.00'],
-              ['20/10/2026', '1623053', 'Fiona Wholohan', 'Dr Ian Chan', 'YourGP', '$0.00'],
-              ['20/10/2026', '1623440', 'Mr Stephen Batger', 'Dr Tom Wigglesworth', 'YourGP', '$253.20'],
-              ['21/10/2026', '1623663', 'Mr Lachlan Buchanan', 'Dr John Pyae', 'YourGP', '$1.00'],
-              ['21/10/2026', '1623846', 'Mrs Adrienne Robertson', 'Dr Reiham Ibrahim', 'YourGP', '$425.00'],
-              ['22/10/2026', '1624082', 'Ms Natasha Robinson', 'Dr Reiham Ibrahim', 'YourGP', '$1.00'],
-              ['23/10/2026', '1624768', 'Ms Allison Kennedy', 'Dr James Manley', 'YourGP', '$113.00'],
-              ['23/10/2026', '1625169', 'Mrs Mildred McKeough', 'Dr Reiham Ibrahim', 'YourGP', '$1.00'],
-              ['23/10/2026', '1625202', 'Ms Paulette Leo', 'Dr Reiham Ibrahim', 'YourGP', '$1.00'],
-              ['12/10/2026', '470326', 'Lesley King', 'Dr Felicity Donaghy', 'Garema', '$67.45'],
+              ['19/10/2026', '1622280', '', 'Dr Reiham Ibrahim', 'YourGP', '$590.00'],
+              ['20/10/2026', '1623053', '', 'Dr Ian Chan', 'YourGP', '$0.00'],
+              ['20/10/2026', '1623440', '', 'Dr Tom Wigglesworth', 'YourGP', '$253.20'],
+              ['21/10/2026', '1623663', '', 'Dr John Pyae', 'YourGP', '$1.00'],
+              ['21/10/2026', '1623846', '', 'Dr Reiham Ibrahim', 'YourGP', '$425.00'],
+              ['22/10/2026', '1624082', '', 'Dr Reiham Ibrahim', 'YourGP', '$1.00'],
+              ['23/10/2026', '1624768', '', 'Dr James Manley', 'YourGP', '$113.00'],
+              ['23/10/2026', '1625169', '', 'Dr Reiham Ibrahim', 'YourGP', '$1.00'],
+              ['23/10/2026', '1625202', '', 'Dr Reiham Ibrahim', 'YourGP', '$1.00'],
+              ['12/10/2026', '470326', '', 'Dr Felicity Donaghy', 'Garema', '$67.45'],
             ],
           },
         },
@@ -4384,7 +4384,7 @@
               { label: 'Comment' }, { label: 'Checked by' }, { label: 'Location' },
             ],
             rows: [
-              ['Laird, Timothy David', '0422184694(M)', 'Referral letter', '19/10/2026', 'Normal  book initial TH appt please', 'Dr J. Deery', 'Crace'],
+              ['', '', '', '19/10/2026', '', 'Dr J. Deery', 'Crace'],
             ],
           },
         },
@@ -4441,12 +4441,12 @@
               { label: 'Status' }, { label: 'Details' }, { label: 'Location' },
             ],
             rows: [
-              ['2026-05-12', 'Chloe Crawford', 'Dr Veronica Kolos', 'Healthlink', 'removed', 'Invalid namespace ac…', 'Garema'],
-              ['2026-05-18', 'Devon Sillett', 'Dr Veronica Kolos', 'Healthlink', 'removed', 'Invalid namespace ac…', 'Garema'],
-              ['2026-05-25', 'Jennifer Martin', 'Dr Veronica Kolos', 'Healthlink', 'removed', 'Invalid namespace ac…', 'Garema'],
-              ['2026-05-26', 'Theodore Campbell', 'Dr Veronica Kolos', 'Healthlink', 'removed', 'Invalid namespace ac…', 'Garema'],
-              ['2026-05-26', 'Sarah Webster', 'Dr Veronica Kolos', 'Healthlink', 'removed', 'Invalid namespace ac…', 'Garema'],
-              ['2026-05-27', 'Olivia Weatherstone', 'Dr Veronica Kolos', 'Healthlink', 'removed', 'Invalid namespace ac…', 'Garema'],
+              ['2026-05-12', '', 'Dr Veronica Kolos', 'Healthlink', 'removed', 'Invalid namespace ac…', 'Garema'],
+              ['2026-05-18', '', 'Dr Veronica Kolos', 'Healthlink', 'removed', 'Invalid namespace ac…', 'Garema'],
+              ['2026-05-25', '', 'Dr Veronica Kolos', 'Healthlink', 'removed', 'Invalid namespace ac…', 'Garema'],
+              ['2026-05-26', '', 'Dr Veronica Kolos', 'Healthlink', 'removed', 'Invalid namespace ac…', 'Garema'],
+              ['2026-05-26', '', 'Dr Veronica Kolos', 'Healthlink', 'removed', 'Invalid namespace ac…', 'Garema'],
+              ['2026-05-27', '', 'Dr Veronica Kolos', 'Healthlink', 'removed', 'Invalid namespace ac…', 'Garema'],
             ],
           },
         },
@@ -4633,15 +4633,15 @@
           trend: trend(weekLabels(44, 62), [1, 1, 0, 0, 0, 1, 4, 0, 0, 1, 2, 0, 0, 0, 0, 0, 0, 2, 2]),
           // Real per-patient data from Best Practice's own "Uncompleted
           // appointments" screen, transcribed from this report's own
-          // "Screenshot from BP" slide. Marcelis Avery and Kanika Kakkad
+          // "Screenshot from BP" slide. [patient A] and [patient B]
           // are the same two Garema entries already carried in Report
           // #61's own table (same dates, since August) — they're still
           // outstanding, so they're repeated here rather than dropped.
-          // Michael Kilham's row is on the same screenshot but highlighted
+          // [patient]'s row is on the same screenshot but highlighted
           // blue, not boxed red — not one of the counted 2, so left out to
           // match current:2 exactly (Kenny feedback, Category 2026-11,
-          // confirmed against the screenshot's own colour-coding). Marcelis
-          // Avery's appointment time is corrected to 2:30 PM, matching
+          // confirmed against the screenshot's own colour-coding). [patient]'s
+          // appointment time is corrected to 2:30 PM, matching
           // this report's own screenshot — Report #61's "12:30 PM" was
           // carried over without re-checking this report's own copy.
           rawDataTable: {
@@ -4652,8 +4652,8 @@
               { label: 'Appointment time' }, { label: 'Type' }, { label: 'Status' }, { label: 'Notes' },
             ],
             rows: [
-              ['Marcelis Avery', 'Dr Libby Goodchild', 'Garema Place Surgery', '2026-08-20', '2:30 PM', 'Long appt.', 'At billing', 'DOB, triage 2r VZ'],
-              ['Kanika Kakkad', 'Dr Felicity Donaghy', 'Garema Place Surgery', '2026-08-19', '12:00 PM', 'Standard appt.', 'At billing', 'Dob triage 2hr LM f/u'],
+              ['', 'Dr Libby Goodchild', 'Garema Place Surgery', '2026-08-20', '2:30 PM', 'Long appt.', 'At billing', ''],
+              ['', 'Dr Felicity Donaghy', 'Garema Place Surgery', '2026-08-19', '12:00 PM', 'Standard appt.', 'At billing', ''],
             ],
           },
         },
@@ -4676,8 +4676,8 @@
           // screen, transcribed from this report's own "Screenshot from
           // BP" slide — same two-table shape as Report #61: the main
           // "Held accounts" list (8 rows, YourGP, practices indistinguishable)
-          // and a second, differently-formatted single-row table (Lesley
-          // King, the same persisting Garema entry as last report) that
+          // and a second, differently-formatted single-row table ([patient],
+          // the same persisting Garema entry as last report) that
           // Kenny confirmed is always Garema's.
           rawDataTable: {
             // Kenny feedback, Category 2026-11 (overdue colouring):
@@ -4698,15 +4698,15 @@
               { label: 'Date' }, { label: 'Invoice No' }, { label: 'Patient' }, { label: 'Provider' }, { label: 'Location' }, { label: 'Total', num: true },
             ],
             rows: [
-              ['26/10/2026', '1625676', 'Mr Matthew Mann', 'Dr Sheahan Ranasinghe', 'YourGP', '$1.00'],
-              ['30/10/2026', '1627928', 'Ms Alice Jessica Dixon Yeadon', 'Dr Reiham Ibrahim', 'YourGP', '$1.00'],
-              ['02/11/2026', '1628337', 'Ms Amanda Scoltock', 'Dr Reiham Ibrahim', 'YourGP', '$1.00'],
-              ['02/11/2026', '1628605', 'Mr Warwick Budd', 'Dr Ian Chan', 'YourGP', '$1.00'],
-              ['03/11/2026', '1629200', 'Mr James Penny', 'Dr Ian Chan', 'YourGP', '$1.00'],
-              ['03/11/2026', '1629266', 'Andrea Wright', 'Dr Ian Chan', 'YourGP', '$1.00'],
-              ['03/11/2026', '1629319', 'Mrs Charmaine Whyte', 'Dr Ian Chan', 'YourGP', '$1.00'],
-              ['04/11/2026', '1629536', 'Ms Natasha Robinson', 'Dr Reiham Ibrahim', 'YourGP', '$1.00'],
-              ['2026-10-12', '470326', 'Lesley King', 'Dr Felicity Donaghy', 'Garema', '$67.45'],
+              ['26/10/2026', '1625676', '', 'Dr Sheahan Ranasinghe', 'YourGP', '$1.00'],
+              ['30/10/2026', '1627928', '', 'Dr Reiham Ibrahim', 'YourGP', '$1.00'],
+              ['02/11/2026', '1628337', '', 'Dr Reiham Ibrahim', 'YourGP', '$1.00'],
+              ['02/11/2026', '1628605', '', 'Dr Ian Chan', 'YourGP', '$1.00'],
+              ['03/11/2026', '1629200', '', 'Dr Ian Chan', 'YourGP', '$1.00'],
+              ['03/11/2026', '1629266', '', 'Dr Ian Chan', 'YourGP', '$1.00'],
+              ['03/11/2026', '1629319', '', 'Dr Ian Chan', 'YourGP', '$1.00'],
+              ['04/11/2026', '1629536', '', 'Dr Reiham Ibrahim', 'YourGP', '$1.00'],
+              ['2026-10-12', '470326', '', 'Dr Felicity Donaghy', 'Garema', '$67.45'],
             ],
           },
         },
@@ -4754,11 +4754,11 @@
               { label: 'Date performed' }, { label: 'Comment' }, { label: 'Complete' }, { label: 'Checked by' }, { label: 'Location' }, { label: 'Addressed to' },
             ],
             rows: [
-              [4, '21/10/2026', 'Laird, Timothy David', '0422184694(M)', 'Referral letter', '19/10/2026', 'Normal  book initial TH appt please', 'Yes', 'Dr J. Deery', 'Crace', 'Dr J. Deery'],
-              [3, '28/10/2026', 'Conyngham, Stephanie', '0432100902(M)', 'Nucleic Acid Testing NAT Swal', '28/10/2026', 'Abnormal  Could you please confirm that S…', 'No', 'Dr L. Bron', 'Crace4Kids', 'Dr L. Bron'],
-              [2, '30/10/2026', 'Ellinas, Abigail L', '0423044557(M)', 'SE-25-OH VIT D.', '29/10/2026', 'Abnormal  Hi Abigail, your blood tests show…', 'Yes', 'Dr J. Lin', 'Crace4Kids', 'Dr J. Lin'],
-              [2, '30/10/2026', 'Knox, Sarah', '62478994(H), 0409224987', 'Iron Studies', '28/10/2026', 'Abnormal  Please book Sarah in for recall/…', 'No', 'Dr M. Selvanathan', 'Lyneham', 'Dr M. Selvana…'],
-              [2, '30/10/2026', 'Lee, Kylie', '0458567603(M)', 'Discharge Summary - Emerg', '30/10/2026', 'Being treated  As previously discussed, Ky…', 'Yes', 'Dr L. Bron', 'Crace4Kids', 'Dr L. Bron'],
+              [4, '21/10/2026', '', '', '', '19/10/2026', '', 'Yes', 'Dr J. Deery', 'Crace', 'Dr J. Deery'],
+              [3, '28/10/2026', '', '', '', '28/10/2026', '', 'No', 'Dr L. Bron', 'Crace4Kids', 'Dr L. Bron'],
+              [2, '30/10/2026', '', '', '', '29/10/2026', '', 'Yes', 'Dr J. Lin', 'Crace4Kids', 'Dr J. Lin'],
+              [2, '30/10/2026', '', '', '', '28/10/2026', '', 'No', 'Dr M. Selvanathan', 'Lyneham', 'Dr M. Selvana…'],
+              [2, '30/10/2026', '', '', '', '30/10/2026', '', 'Yes', 'Dr L. Bron', 'Crace4Kids', 'Dr L. Bron'],
             ],
           },
         },
@@ -4806,12 +4806,12 @@
               { label: 'Status' }, { label: 'Details' }, { label: 'Location' },
             ],
             rows: [
-              ['2026-05-12', 'Chloe Crawford', 'Dr Veronica Kolos', 'Healthlink', 'removed', 'Invalid namespace ac…', 'Garema'],
-              ['2026-05-18', 'Devon Sillett', 'Dr Veronica Kolos', 'Healthlink', 'removed', 'Invalid namespace ac…', 'Garema'],
-              ['2026-05-25', 'Jennifer Martin', 'Dr Veronica Kolos', 'Healthlink', 'removed', 'Invalid namespace ac…', 'Garema'],
-              ['2026-05-26', 'Theodore Campbell', 'Dr Veronica Kolos', 'Healthlink', 'removed', 'Invalid namespace ac…', 'Garema'],
-              ['2026-05-26', 'Sarah Webster', 'Dr Veronica Kolos', 'Healthlink', 'removed', 'Invalid namespace ac…', 'Garema'],
-              ['2026-05-27', 'Olivia Weatherstone', 'Dr Veronica Kolos', 'Healthlink', 'removed', 'Invalid namespace ac…', 'Garema'],
+              ['2026-05-12', '', 'Dr Veronica Kolos', 'Healthlink', 'removed', 'Invalid namespace ac…', 'Garema'],
+              ['2026-05-18', '', 'Dr Veronica Kolos', 'Healthlink', 'removed', 'Invalid namespace ac…', 'Garema'],
+              ['2026-05-25', '', 'Dr Veronica Kolos', 'Healthlink', 'removed', 'Invalid namespace ac…', 'Garema'],
+              ['2026-05-26', '', 'Dr Veronica Kolos', 'Healthlink', 'removed', 'Invalid namespace ac…', 'Garema'],
+              ['2026-05-26', '', 'Dr Veronica Kolos', 'Healthlink', 'removed', 'Invalid namespace ac…', 'Garema'],
+              ['2026-05-27', '', 'Dr Veronica Kolos', 'Healthlink', 'removed', 'Invalid namespace ac…', 'Garema'],
             ],
           },
         },
@@ -4999,8 +4999,8 @@
               { label: 'Appointment time' }, { label: 'Type' }, { label: 'Status' }, { label: 'Notes' },
             ],
             rows: [
-              ['Marcelis Avery', 'Dr Libby Goodchild', 'Garema Place Surgery', '2026-08-20', '2:30 PM', 'Long appt.', 'At billing', 'DOB, triage 2r VZ'],
-              ['Kanika Kakkad', 'Dr Felicity Donaghy', 'Garema Place Surgery', '2026-08-19', '12:00 PM', 'Standard appt.', 'At billing', 'Dob triage 2hr LM f/u'],
+              ['', 'Dr Libby Goodchild', 'Garema Place Surgery', '2026-08-20', '2:30 PM', 'Long appt.', 'At billing', ''],
+              ['', 'Dr Felicity Donaghy', 'Garema Place Surgery', '2026-08-19', '12:00 PM', 'Standard appt.', 'At billing', ''],
             ],
           },
         },
@@ -5029,19 +5029,19 @@
               { label: 'Date' }, { label: 'Invoice No' }, { label: 'Patient' }, { label: 'Provider' }, { label: 'Location' }, { label: 'Total', num: true },
             ],
             rows: [
-              ['26/10/2026', '1625676', 'Mr Matthew Mann', 'Dr Sheahan Ranasinghe', 'YourGP', '$1.00'],
-              ['30/10/2026', '1627928', 'Ms Alice Jessica Dixon Yeadon', 'Dr Reiham Ibrahim', 'YourGP', '$450.00'],
-              ['02/11/2026', '1628337', 'Ms Amanda Scoltock', 'Dr Reiham Ibrahim', 'YourGP', '$450.00'],
-              ['04/11/2026', '1629536', 'Ms Natasha Robinson', 'Dr Reiham Ibrahim', 'YourGP', '$1.00'],
-              ['05/11/2026', '1630382', 'Mr Simon Kerr', 'Dr Mohammed Asif', 'YourGP', '$1.00'],
-              ['05/11/2026', '1630629', 'Ms Barbara Baranowski', 'Dr Sheahan Ranasinghe', 'YourGP', '$1.00'],
-              ['09/11/2026', '1631571', "Ms Roxanne O'Sullivan", 'Dr Reiham Ibrahim', 'YourGP', '$0.00'],
-              ['09/11/2026', '1631615', 'Mr William Miller', 'Dr Ian Chan', 'YourGP', '$1.00'],
-              ['09/11/2026', '1631617', 'Mrs Joan Nichols', 'Dr Ian Chan', 'YourGP', '$808.00'],
-              ['10/11/2026', '1631929', 'Mr Ryan Ferdinand', 'Dr Ian Chan', 'YourGP', '$1.00'],
-              ['10/11/2026', '1632254', 'Mrs Margaret Kahn', 'Dr Ian Chan', 'YourGP', '$1.00'],
-              ['10/11/2026', '1632295', 'Miss Amaya Buffier', 'Dr Mara Matic', 'YourGP', '$1.00'],
-              ['2026-10-12', '470326', 'Lesley King', 'Dr Felicity Donaghy', 'Garema', '$67.45'],
+              ['26/10/2026', '1625676', '', 'Dr Sheahan Ranasinghe', 'YourGP', '$1.00'],
+              ['30/10/2026', '1627928', '', 'Dr Reiham Ibrahim', 'YourGP', '$450.00'],
+              ['02/11/2026', '1628337', '', 'Dr Reiham Ibrahim', 'YourGP', '$450.00'],
+              ['04/11/2026', '1629536', '', 'Dr Reiham Ibrahim', 'YourGP', '$1.00'],
+              ['05/11/2026', '1630382', '', 'Dr Mohammed Asif', 'YourGP', '$1.00'],
+              ['05/11/2026', '1630629', '', 'Dr Sheahan Ranasinghe', 'YourGP', '$1.00'],
+              ['09/11/2026', '1631571', '', 'Dr Reiham Ibrahim', 'YourGP', '$0.00'],
+              ['09/11/2026', '1631615', '', 'Dr Ian Chan', 'YourGP', '$1.00'],
+              ['09/11/2026', '1631617', '', 'Dr Ian Chan', 'YourGP', '$808.00'],
+              ['10/11/2026', '1631929', '', 'Dr Ian Chan', 'YourGP', '$1.00'],
+              ['10/11/2026', '1632254', '', 'Dr Ian Chan', 'YourGP', '$1.00'],
+              ['10/11/2026', '1632295', '', 'Dr Mara Matic', 'YourGP', '$1.00'],
+              ['2026-10-12', '470326', '', 'Dr Felicity Donaghy', 'Garema', '$67.45'],
             ],
           },
         },
@@ -5066,17 +5066,17 @@
               { label: 'Date performed' }, { label: 'Comment' }, { label: 'Complete' }, { label: 'Checked by' }, { label: 'Location' }, { label: 'Addressed to' },
             ],
             rows: [
-              [6, '21/10/2026', 'Laird, Timothy David', '0422184694(M)', 'Referral letter', '19/10/2026', 'Normal  book initial TH appt please', 'Yes', 'Dr J. Deery', 'Crace', 'Dr J. Deery'],
-              [3, '04/11/2026', 'Cheah, Genevieve', '0417653100(M)', 'Letter', '22/10/2026', 'Abnormal  Hi Genevieve, we have receive…', 'Yes', 'Dr J. Lin', 'Crace4Kids', 'Dr J. Lin'],
-              [2, '07/11/2026', 'Boyer, Tabitha', '0414372105(M)', 'Letter', '07/11/2026', 'Being treated  Could you please ring Tabit…', 'Yes', 'Dr L. Bron', 'Crace4Kids', 'Dr L. Bron'],
-              [1, '09/11/2026', 'Lloyd, Daniel', '0403 199 070(M), 0406 37…', 'MRI Pelvis, MRI Contrast, Exam…', '05/11/2026', 'Abnormal  For specialist as planned.  Pleas…', 'Yes', 'Dr T. Wigglesworth', 'Crace4Kids', 'Dr T. Wigglesw…'],
-              [0, '09/11/2026', 'Stensrud, Finn', '0428910010(M)', 'MRI Right Knee, Exam Time 12…', '06/11/2026', 'Abnormal  Mild-to-moderate chondromalac…', 'Yes', 'Dr T. Wigglesworth', 'Crace4Kids', 'Dr T. Wigglesw…'],
-              [0, '10/11/2026', 'Bardelang, Astrid', '0401 978 967(M)', 'Nuclear Antibodies', '05/11/2026', 'Abnormal  please call to advise one test of…', 'No', 'Dr R. Mackenzie', 'Crace4Kids', 'Dr R. Macken…'],
-              [0, '10/11/2026', 'Collins, Susanne', '02 6258 4155(H), 0405217…', 'Home BP', '10/11/2026', 'Abnormal  please can you book her into a…', 'Yes', 'Dr T. Wigglesworth', 'Crace4Kids', 'Dr T. Wigglesw…'],
-              [0, '10/11/2026', 'Hazlewood, Judith Anne', '6255 1048(H)', 'Letter - Mental Health', '30/10/2026', 'Being treated  Please ask Judith to come i…', 'Yes', 'Dr J. Beuth', 'Crace', 'Dr J. Beuth'],
-              [0, '10/11/2026', 'Miller, Harrison', '0402475273(M), 62023716', 'Specialist letter', '10/11/2026', 'Seeing specialist  please advise him to boo…', 'Yes', 'Dr T. Wigglesworth', 'Crace4Kids', 'Dr T. Wigglesw…'],
-              [0, '10/11/2026', 'Shaw, Joan', '0418979263(M), 6102 703…', 'Xray Right Foot', '10/11/2026', 'X-ray looks OK but it may still just be arthrit…', 'Yes', 'Dr J. Beuth', 'Crace', 'Dr J. Beuth'],
-              [0, '10/11/2026', 'Weaver, Lynette Ann', '6254 1000(H), 0418679015', 'ED-HAEMATOLOGY', '09/11/2026', 'Please forward to HealthPlus at Casey', 'Yes', 'Dr J. Beuth', 'Crace', 'Dr J. Beuth'],
+              [6, '21/10/2026', '', '', '', '19/10/2026', '', 'Yes', 'Dr J. Deery', 'Crace', 'Dr J. Deery'],
+              [3, '04/11/2026', '', '', '', '22/10/2026', '', 'Yes', 'Dr J. Lin', 'Crace4Kids', 'Dr J. Lin'],
+              [2, '07/11/2026', '', '', '', '07/11/2026', '', 'Yes', 'Dr L. Bron', 'Crace4Kids', 'Dr L. Bron'],
+              [1, '09/11/2026', '', '', '', '05/11/2026', '', 'Yes', 'Dr T. Wigglesworth', 'Crace4Kids', 'Dr T. Wigglesw…'],
+              [0, '09/11/2026', '', '', '', '06/11/2026', '', 'Yes', 'Dr T. Wigglesworth', 'Crace4Kids', 'Dr T. Wigglesw…'],
+              [0, '10/11/2026', '', '', '', '05/11/2026', '', 'No', 'Dr R. Mackenzie', 'Crace4Kids', 'Dr R. Macken…'],
+              [0, '10/11/2026', '', '', '', '10/11/2026', '', 'Yes', 'Dr T. Wigglesworth', 'Crace4Kids', 'Dr T. Wigglesw…'],
+              [0, '10/11/2026', '', '', '', '30/10/2026', '', 'Yes', 'Dr J. Beuth', 'Crace', 'Dr J. Beuth'],
+              [0, '10/11/2026', '', '', '', '10/11/2026', '', 'Yes', 'Dr T. Wigglesworth', 'Crace4Kids', 'Dr T. Wigglesw…'],
+              [0, '10/11/2026', '', '', '', '10/11/2026', '', 'Yes', 'Dr J. Beuth', 'Crace', 'Dr J. Beuth'],
+              [0, '10/11/2026', '', '', '', '09/11/2026', '', 'Yes', 'Dr J. Beuth', 'Crace', 'Dr J. Beuth'],
             ],
           },
         },
@@ -5123,12 +5123,12 @@
               { label: 'Status' }, { label: 'Details' }, { label: 'Location' },
             ],
             rows: [
-              ['2026-05-12', 'Chloe Crawford', 'Dr Veronica Kolos', 'Healthlink', 'removed', 'Invalid namespace address of receiving facility', 'Garema'],
-              ['2026-05-18', 'Devon Sillett', 'Dr Veronica Kolos', 'Healthlink', 'removed', 'Invalid namespace address of receiving facility', 'Garema'],
-              ['2026-05-25', 'Jennifer Martin', 'Dr Veronica Kolos', 'Healthlink', 'removed', 'Invalid namespace address of receiving facility', 'Garema'],
-              ['2026-05-26', 'Theodore Campbell', 'Dr Veronica Kolos', 'Healthlink', 'removed', 'Invalid namespace address of receiving facility', 'Garema'],
-              ['2026-05-26', 'Sarah Webster', 'Dr Veronica Kolos', 'Healthlink', 'removed', 'Invalid namespace address of receiving facility', 'Garema'],
-              ['2026-05-27', 'Olivia Weatherstone', 'Dr Veronica Kolos', 'Healthlink', 'removed', 'Invalid namespace address of receiving facility', 'Garema'],
+              ['2026-05-12', '', 'Dr Veronica Kolos', 'Healthlink', 'removed', 'Invalid namespace address of receiving facility', 'Garema'],
+              ['2026-05-18', '', 'Dr Veronica Kolos', 'Healthlink', 'removed', 'Invalid namespace address of receiving facility', 'Garema'],
+              ['2026-05-25', '', 'Dr Veronica Kolos', 'Healthlink', 'removed', 'Invalid namespace address of receiving facility', 'Garema'],
+              ['2026-05-26', '', 'Dr Veronica Kolos', 'Healthlink', 'removed', 'Invalid namespace address of receiving facility', 'Garema'],
+              ['2026-05-26', '', 'Dr Veronica Kolos', 'Healthlink', 'removed', 'Invalid namespace address of receiving facility', 'Garema'],
+              ['2026-05-27', '', 'Dr Veronica Kolos', 'Healthlink', 'removed', 'Invalid namespace address of receiving facility', 'Garema'],
             ],
           },
         },
@@ -5313,10 +5313,10 @@
               { label: 'Appointment time' }, { label: 'Type' }, { label: 'Status' }, { label: 'Notes' },
             ],
             rows: [
-              ['Mr David Churches', 'Dr W. Fong', 'Crace', '2026-10-07', '2:30 PM', 'Express Grey', 'At billing', '[C]'],
-              ['Ms Natasha Robinson', 'Dr R. Ibrahim', 'Crace4Kids', '2026-10-12', '12:40 PM', 'Procedure dr+theatre', 'At billing', '[C] X2 exc shoulder and calf'],
-              ['Ms Kanika Kakkad', 'Dr F. Donaghy', 'Garema Place Surgery', '2026-08-19', '12:00 PM', 'Standard appt.', 'At billing', 'Dob triage 2hr LM f/u from 30/7'],
-              ['Mr Marcelis Avery', 'Dr L. Goodchild', 'Garema Place Surgery', '2026-08-20', '12:30 PM', 'Long appt.', 'At billing', 'DOB, triage 2r VZ'],
+              ['', 'Dr W. Fong', 'Crace', '2026-10-07', '2:30 PM', 'Express Grey', 'At billing', ''],
+              ['', 'Dr R. Ibrahim', 'Crace4Kids', '2026-10-12', '12:40 PM', 'Procedure dr+theatre', 'At billing', ''],
+              ['', 'Dr F. Donaghy', 'Garema Place Surgery', '2026-08-19', '12:00 PM', 'Standard appt.', 'At billing', ''],
+              ['', 'Dr L. Goodchild', 'Garema Place Surgery', '2026-08-20', '12:30 PM', 'Long appt.', 'At billing', ''],
             ],
           },
         },
@@ -5336,7 +5336,7 @@
             mode: 'overdueCount',
           },
           // Garema's own "Held accounts" screen is completely empty this
-          // report — the long-persisting Lesley King entry is gone too,
+          // report — the long-persisting [patient] entry is gone too,
           // same pattern as Medicare Rejections' old Garema claim.
           // Provider confirmed for every row this time (unlike earlier
           // reports' gaps).
@@ -5347,17 +5347,17 @@
               { label: 'Date' }, { label: 'Invoice No' }, { label: 'Patient' }, { label: 'Provider' }, { label: 'Location' }, { label: 'Total', num: true },
             ],
             rows: [
-              ['05/11/2026', '1630629', 'Ms Barbara Baranowski', 'Dr Sheahan Ranasinghe', 'YourGP', '$1.00'],
-              ['05/11/2026', '1631571', "Ms Roxanne O'Sullivan", 'Dr Reiham Ibrahim', 'YourGP', '$0.00'],
-              ['09/11/2026', '1632347', 'Mr Bradley Shields', 'Dr Hayden Henry', 'YourGP', '$123.00'],
-              ['10/11/2026', '1632444', 'Ms Effie Polyzos', 'YourGP', 'YourGP', '$6.50'],
-              ['10/11/2026', '1632661', 'Mr Aiden Dooley', 'Dr John Pyae', 'YourGP', '$1.00'],
-              ['12/11/2026', '1633312', 'Mrs Robyn Knight', 'Dr Raymond Liu', 'YourGP', '$1.00'],
-              ['12/11/2026', '1634931', 'Mrs Penny Price', 'Dr Ian Chan', 'YourGP', '$1.00'],
-              ['17/11/2026', '1635108', 'Mr Raymond Funnell', 'Dr William Fong', 'YourGP', '$224.00'],
-              ['17/11/2026', '1635205', 'Miss Katherine Maree Power', 'Dr Mohammed Asif', 'YourGP', '$1.00'],
-              ['17/11/2026', '1635290', 'Ms Anita Jenkins', 'Dr Ian Chan', 'YourGP', '$1.00'],
-              ['17/11/2026', '1635373', 'Mrs Colleen Nielsen', 'Dr Ian Chan', 'YourGP', '$1.00'],
+              ['05/11/2026', '1630629', '', 'Dr Sheahan Ranasinghe', 'YourGP', '$1.00'],
+              ['05/11/2026', '1631571', '', 'Dr Reiham Ibrahim', 'YourGP', '$0.00'],
+              ['09/11/2026', '1632347', '', 'Dr Hayden Henry', 'YourGP', '$123.00'],
+              ['10/11/2026', '1632444', '', 'YourGP', 'YourGP', '$6.50'],
+              ['10/11/2026', '1632661', '', 'Dr John Pyae', 'YourGP', '$1.00'],
+              ['12/11/2026', '1633312', '', 'Dr Raymond Liu', 'YourGP', '$1.00'],
+              ['12/11/2026', '1634931', '', 'Dr Ian Chan', 'YourGP', '$1.00'],
+              ['17/11/2026', '1635108', '', 'Dr William Fong', 'YourGP', '$224.00'],
+              ['17/11/2026', '1635205', '', 'Dr Mohammed Asif', 'YourGP', '$1.00'],
+              ['17/11/2026', '1635290', '', 'Dr Ian Chan', 'YourGP', '$1.00'],
+              ['17/11/2026', '1635373', '', 'Dr Ian Chan', 'YourGP', '$1.00'],
             ],
           },
         },
@@ -5383,13 +5383,13 @@
               { label: 'Date checked' }, { label: 'Patient' }, { label: 'Report name' }, { label: 'Complete' },
             ],
             rows: [
-              ['16/11/2026', 'Fieldsend, Colin', 'HbA1c', 'No'],
-              ['16/11/2026', 'Moran, Nina Tessa', 'Letter - Walk in Centre', 'No'],
-              ['16/11/2026', 'Ward, Caitlin', 'Genital Culture', 'No'],
-              ['17/11/2026', 'Graham, Karen Louise', 'IFOBT GP E-REPORT', 'Yes'],
-              ['17/11/2026', 'Hogan, Melissa', 'ED-HAEMATOLOGY', 'Yes'],
-              ['17/11/2026', 'Kaurah, Tahlia Nadine', 'Rnd Npt', 'Yes'],
-              ['17/11/2026', 'Stumford, Astrid', 'US Paediatric Hip Bilateral', 'Yes'],
+              ['16/11/2026', '', '', 'No'],
+              ['16/11/2026', '', '', 'No'],
+              ['16/11/2026', '', '', 'No'],
+              ['17/11/2026', '', '', 'Yes'],
+              ['17/11/2026', '', '', 'Yes'],
+              ['17/11/2026', '', '', 'Yes'],
+              ['17/11/2026', '', '', 'Yes'],
             ],
           },
         },
@@ -5421,7 +5421,7 @@
           },
           // Same 6 Garema entries as Report #63, now 7 days older still.
           // Two new YourGP rows also carry the "removed/Invalid namespace"
-          // status this time (Sahar Shafik, Libby Grant), but both are
+          // status this time ([patient A], [patient B]), but both are
           // dated 17/11 — after this period ends — so they're next-period
           // bleed-through, not counted, same treatment as Reception to
           // Advise's own bleed-through rows this report.
@@ -5433,14 +5433,14 @@
               { label: 'Status' }, { label: 'Details' }, { label: 'Location' },
             ],
             rows: [
-              ['2026-05-12', 'Chloe Crawford', 'Dr Veronica Kolos', 'Healthlink', 'removed', 'Invalid namespace address of receiving facility', 'Garema'],
-              ['2026-05-18', 'Devon Sillett', 'Dr Veronica Kolos', 'Healthlink', 'removed', 'Invalid namespace address of receiving facility', 'Garema'],
-              ['2026-05-25', 'Jennifer Martin', 'Dr Veronica Kolos', 'Healthlink', 'removed', 'Invalid namespace address of receiving facility', 'Garema'],
-              ['2026-05-26', 'Theodore Campbell', 'Dr Veronica Kolos', 'Healthlink', 'removed', 'Invalid namespace address of receiving facility', 'Garema'],
-              ['2026-05-26', 'Sarah Webster', 'Dr Veronica Kolos', 'Healthlink', 'removed', 'Invalid namespace address of receiving facility', 'Garema'],
-              ['2026-05-27', 'Olivia Weatherstone', 'Dr Veronica Kolos', 'Healthlink', 'removed', 'Invalid namespace address of receiving facility', 'Garema'],
-              ['17/11/2026', 'Sahar Shafik', 'Dr Vanessa Thom', 'HealthLink', 'removed', 'Invalid namespace address of receiving facility', 'YourGP'],
-              ['17/11/2026', 'Libby Grant', 'Dr Penny Gosling', 'HealthLink', 'removed', 'Invalid namespace address of receiving facility', 'YourGP'],
+              ['2026-05-12', '', 'Dr Veronica Kolos', 'Healthlink', 'removed', 'Invalid namespace address of receiving facility', 'Garema'],
+              ['2026-05-18', '', 'Dr Veronica Kolos', 'Healthlink', 'removed', 'Invalid namespace address of receiving facility', 'Garema'],
+              ['2026-05-25', '', 'Dr Veronica Kolos', 'Healthlink', 'removed', 'Invalid namespace address of receiving facility', 'Garema'],
+              ['2026-05-26', '', 'Dr Veronica Kolos', 'Healthlink', 'removed', 'Invalid namespace address of receiving facility', 'Garema'],
+              ['2026-05-26', '', 'Dr Veronica Kolos', 'Healthlink', 'removed', 'Invalid namespace address of receiving facility', 'Garema'],
+              ['2026-05-27', '', 'Dr Veronica Kolos', 'Healthlink', 'removed', 'Invalid namespace address of receiving facility', 'Garema'],
+              ['17/11/2026', '', 'Dr Vanessa Thom', 'HealthLink', 'removed', 'Invalid namespace address of receiving facility', 'YourGP'],
+              ['17/11/2026', '', 'Dr Penny Gosling', 'HealthLink', 'removed', 'Invalid namespace address of receiving facility', 'YourGP'],
             ],
           },
         },
@@ -5614,7 +5614,7 @@
           history: ['good', 'good', 'good', 'average', 'average', 'average', 'average', 'average'],
           trend: trend(weekLabels(47, 65), [0, 0, 1, 4, 0, 0, 1, 2, 0, 0, 0, 0, 0, 0, 2, 2, 2, 4, 2]),
           // YourGP's screen is empty again — the 2 new entries from last
-          // report (David Churches, Natasha Robinson) are gone, leaving
+          // report ([patient A], [patient B]) are gone, leaving
           // just the same 2 persisting Garema entries as always.
           rawDataTable: {
             overdueRule: { always: true },
@@ -5624,8 +5624,8 @@
               { label: 'Appointment time' }, { label: 'Type' }, { label: 'Status' }, { label: 'Notes' },
             ],
             rows: [
-              ['Ms Kanika Kakkad', 'Dr F. Donaghy', 'Garema Place Surgery', '2026-08-19', '12:00 PM', 'Standard appt.', 'At billing', 'Dob triage 2hr LM f/u from 30/7'],
-              ['Mr Marcelis Avery', 'Dr L. Goodchild', 'Garema Place Surgery', '2026-08-20', '12:30 PM', 'Long appt.', 'At billing', 'DOB, triage 2r VZ'],
+              ['', 'Dr F. Donaghy', 'Garema Place Surgery', '2026-08-19', '12:00 PM', 'Standard appt.', 'At billing', ''],
+              ['', 'Dr L. Goodchild', 'Garema Place Surgery', '2026-08-20', '12:30 PM', 'Long appt.', 'At billing', ''],
             ],
           },
         },
@@ -5645,11 +5645,11 @@
             mode: 'overdueCount',
           },
           // Garema's screen is completely empty again. Most of Report
-          // #64's YourGP rows are gone (resolved) — only Barbara
-          // Baranowski persists (now 19 days old, overdue) — and two
+          // #64's YourGP rows are gone (resolved) — only [patient]
+          // persists (now 19 days old, overdue) — and two
           // rows that were next-period bleed-through last report
-          // (Raymond Funnell, Katherine Maree Power) are now legitimately
-          // in-period here. Natasha Robinson's old claim (invoice
+          // ([patient A], [patient B]) are now legitimately
+          // in-period here. [patient]'s old claim (invoice
           // 1629536) is gone; this is a brand-new claim of hers (1635689).
           rawDataTable: {
             overdueRule: { dateColumn: 'Date', thresholdDays: 14 },
@@ -5658,28 +5658,28 @@
               { label: 'Date' }, { label: 'Invoice No' }, { label: 'Patient' }, { label: 'Provider' }, { label: 'Location' }, { label: 'Total', num: true },
             ],
             rows: [
-              ['05/11/2026', '1630629', 'Ms Barbara Baranowski', 'Dr Sheahan Ranasinghe', 'YourGP', '$1.00'],
-              ['17/11/2026', '1635108', 'Mr Raymond Funnell', 'Dr William Fong', 'YourGP', '$224.00'],
-              ['17/11/2026', '1635205', 'Miss Katherine Maree Power', 'Dr Mohammed Asif', 'YourGP', '$1.00'],
-              ['17/11/2026', '1635689', 'Ms Natasha Robinson', 'Dr Reiham Ibrahim', 'YourGP', '$1.00'],
-              ['18/11/2026', '1635735', 'Mr Christian Downie', 'Dr William Fong', 'YourGP', '$168.10'],
-              ['18/11/2026', '1635935', 'Mr Timothy Laird', 'Dr John Deery', 'YourGP', '$123.00'],
-              ['18/11/2026', '1635968', 'Mr James Van Heel', 'Dr Sheahan Ranasinghe', 'YourGP', '$0.00'],
-              ['18/11/2026', '1636042', 'Mrs Karen Lee Clark', 'Dr Roslyn Mackenzie', 'YourGP', '$1.00'],
-              ['19/11/2026', '1636560', 'Mr Luke Shoemark', 'Dr Samuel Primrose', 'YourGP', '$224.00'],
-              ['19/11/2026', '1636595', 'Mr Kurt Barton', 'Dr Sheahan Ranasinghe', 'YourGP', '$1.00'],
-              ['19/11/2026', '1636596', 'Mr Kamalpreet Singh', 'Dr John Deery', 'YourGP', '$123.00'],
-              ['20/11/2026', '1637190', 'Mr Nicolas Sharp', 'Dr Reiham Ibrahim', 'YourGP', '$1.00'],
-              ['20/11/2026', '1637226', "Mr Ross O'Reilly", 'Dr Reiham Ibrahim', 'YourGP', '$1.00'],
-              ['20/11/2026', '1637233', 'Richard Sinclair', 'Dr Reiham Ibrahim', 'YourGP', '$560.00'],
-              ['20/11/2026', '1637239', 'Mr Justin Bruhn', 'Dr Reiham Ibrahim', 'YourGP', '$224.45'],
-              ['20/11/2026', '1637398', 'Ms Beverley Ekert', 'Dr Reiham Ibrahim', 'YourGP', '$1.00'],
-              ['23/11/2026', '1637629', 'Ms Kaylene Reid', 'Dr Chi So', 'YourGP', '$1.00'],
-              ['23/11/2026', '1637706', 'Ms Sau Yi Ho', 'Dr William Fong', 'YourGP', '$45.05'],
-              ['23/11/2026', '1637738', 'Mr Denis Graham', 'Dr Sheahan Ranasinghe', 'YourGP', '$1.00'],
-              ['24/11/2026', '1638134', 'Mr David Harte', 'Dr Ian Chan', 'YourGP', '$1.00'],
-              ['24/11/2026', '1638420', 'Ms Margot Todhunter', 'Dr Ian Chan', 'YourGP', '$1.00'],
-              ['24/11/2026', '1638444', 'Mr Roberto Tomadini', 'Dr Ian Chan', 'YourGP', '$1.00'],
+              ['05/11/2026', '1630629', '', 'Dr Sheahan Ranasinghe', 'YourGP', '$1.00'],
+              ['17/11/2026', '1635108', '', 'Dr William Fong', 'YourGP', '$224.00'],
+              ['17/11/2026', '1635205', '', 'Dr Mohammed Asif', 'YourGP', '$1.00'],
+              ['17/11/2026', '1635689', '', 'Dr Reiham Ibrahim', 'YourGP', '$1.00'],
+              ['18/11/2026', '1635735', '', 'Dr William Fong', 'YourGP', '$168.10'],
+              ['18/11/2026', '1635935', '', 'Dr John Deery', 'YourGP', '$123.00'],
+              ['18/11/2026', '1635968', '', 'Dr Sheahan Ranasinghe', 'YourGP', '$0.00'],
+              ['18/11/2026', '1636042', '', 'Dr Roslyn Mackenzie', 'YourGP', '$1.00'],
+              ['19/11/2026', '1636560', '', 'Dr Samuel Primrose', 'YourGP', '$224.00'],
+              ['19/11/2026', '1636595', '', 'Dr Sheahan Ranasinghe', 'YourGP', '$1.00'],
+              ['19/11/2026', '1636596', '', 'Dr John Deery', 'YourGP', '$123.00'],
+              ['20/11/2026', '1637190', '', 'Dr Reiham Ibrahim', 'YourGP', '$1.00'],
+              ['20/11/2026', '1637226', '', 'Dr Reiham Ibrahim', 'YourGP', '$1.00'],
+              ['20/11/2026', '1637233', '', 'Dr Reiham Ibrahim', 'YourGP', '$560.00'],
+              ['20/11/2026', '1637239', '', 'Dr Reiham Ibrahim', 'YourGP', '$224.45'],
+              ['20/11/2026', '1637398', '', 'Dr Reiham Ibrahim', 'YourGP', '$1.00'],
+              ['23/11/2026', '1637629', '', 'Dr Chi So', 'YourGP', '$1.00'],
+              ['23/11/2026', '1637706', '', 'Dr William Fong', 'YourGP', '$45.05'],
+              ['23/11/2026', '1637738', '', 'Dr Sheahan Ranasinghe', 'YourGP', '$1.00'],
+              ['24/11/2026', '1638134', '', 'Dr Ian Chan', 'YourGP', '$1.00'],
+              ['24/11/2026', '1638420', '', 'Dr Ian Chan', 'YourGP', '$1.00'],
+              ['24/11/2026', '1638444', '', 'Dr Ian Chan', 'YourGP', '$1.00'],
             ],
           },
         },
@@ -5700,12 +5700,12 @@
               { label: 'Attempts', num: true }, { label: 'Date checked' }, { label: 'Patient' }, { label: 'Location' },
             ],
             rows: [
-              [1, '20/11/2026', 'Laffan, Benedict Edward', 'Lyneham'],
-              [1, '20/11/2026', 'Mckay, Saeran', 'Lyneham'],
-              [1, '21/11/2026', 'Nelson, Carmen', 'Crace'],
-              [2, '21/11/2026', 'Rowley, Stephen Lawrence', 'Crace'],
-              [1, '23/11/2026', 'Chesher, Paige Joan', 'Denman'],
-              [0, '24/11/2026', 'Ferry, Megan Helen', 'Crace4Kids'],
+              [1, '20/11/2026', '', 'Lyneham'],
+              [1, '20/11/2026', '', 'Lyneham'],
+              [1, '21/11/2026', '', 'Crace'],
+              [2, '21/11/2026', '', 'Crace'],
+              [1, '23/11/2026', '', 'Denman'],
+              [0, '24/11/2026', '', 'Crace4Kids'],
             ],
           },
         },
@@ -5743,7 +5743,7 @@
             mode: 'maxAge',
           },
           // 5 of the 6 persisting Garema entries have resolved — only
-          // Chloe Crawford remains (confirmed with Kenny: "only one, the
+          // [patient] remains (confirmed with Kenny: "only one, the
           // rest have been actioned"). YourGP's own 3 rows this report
           // all carry a blank status (no "removed/Invalid namespace"),
           // so none qualify.
@@ -5755,7 +5755,7 @@
               { label: 'Status' }, { label: 'Details' }, { label: 'Location' },
             ],
             rows: [
-              ['2026-05-12', 'Chloe Crawford', 'Dr Veronica Kolos', 'Healthlink', 'removed', 'Invalid namespace address of receiving facility', 'Garema'],
+              ['2026-05-12', '', 'Dr Veronica Kolos', 'Healthlink', 'removed', 'Invalid namespace address of receiving facility', 'Garema'],
             ],
           },
         },
@@ -5963,8 +5963,8 @@
           history: ['good', 'good', 'average', 'average', 'average', 'average', 'average', 'average'],
           trend: trend(weekLabels(48, 66), [0, 1, 4, 0, 0, 1, 2, 0, 0, 0, 0, 0, 0, 2, 2, 2, 4, 2, 5]),
           // Best Practice's own screen defaults to a 1st Nov start date,
-          // which hid two older YourGP entries (Michael Fish 17/09,
-          // Natasha Robinson 12/10 — the latter is why Report #65 thought
+          // which hid two older YourGP entries ([patient] 17/09,
+          // [patient] 12/10 — the latter is why Report #65 thought
           // she had resolved). Re-run from 1st Jan; Joshua confirmed all
           // five count. Plus the same 2 persisting Garema entries.
           rawDataTable: {
@@ -5975,11 +5975,11 @@
               { label: 'Appointment time' }, { label: 'Type' }, { label: 'Status' }, { label: 'Notes' },
             ],
             rows: [
-              ['Ms Kanika Kakkad', 'Dr F. Donaghy', 'Garema Place Surgery', '2026-08-19', '12:00 PM', 'Standard appt.', 'At billing', 'Dob triage 2hr LM f/u from 30/7'],
-              ['Mr Marcelis Avery', 'Dr L. Goodchild', 'Garema Place Surgery', '2026-08-20', '12:30 PM', 'Long appt.', 'At billing', 'DOB, triage 2r VZ'],
-              ['Mr Michael Fish', 'Dr R. Liu', 'Lyneham', '2026-09-17', '10:20 AM', 'Express Grey', 'At billing', '[C]'],
-              ['Ms Natasha Robinson', 'Dr R. Ibrahim', 'Crace4Kids', '2026-10-12', '12:40 PM', 'Procedure dr+theatre', 'At billing', '[C] X2 exc shoulder and calf'],
-              ['Miss Amy Wilson', 'Dr K. McMahon', 'Crace', '2026-11-26', '8:00 AM', 'Tele VIDEO ADHD', 'With doctor', '[C] [HD$] HD: ADHD prescribing  Video Consult - Long 20-30 m…'],
+              ['', 'Dr F. Donaghy', 'Garema Place Surgery', '2026-08-19', '12:00 PM', 'Standard appt.', 'At billing', ''],
+              ['', 'Dr L. Goodchild', 'Garema Place Surgery', '2026-08-20', '12:30 PM', 'Long appt.', 'At billing', ''],
+              ['', 'Dr R. Liu', 'Lyneham', '2026-09-17', '10:20 AM', 'Express Grey', 'At billing', ''],
+              ['', 'Dr R. Ibrahim', 'Crace4Kids', '2026-10-12', '12:40 PM', 'Procedure dr+theatre', 'At billing', ''],
+              ['', 'Dr K. McMahon', 'Crace', '2026-11-26', '8:00 AM', 'Tele VIDEO ADHD', 'With doctor', ''],
             ],
           },
         },
@@ -5998,7 +5998,7 @@
             values: [1, null, 1, 1, 0, 1, 1, 3, 0, 0, 0, 3, 3, 1, 1, 2, 0, 1, 1],
             mode: 'overdueCount',
           },
-          // Garema's held-account report is empty. Barbara Baranowski
+          // Garema's held-account report is empty. [patient]
           // (05/11) persists and is the only one over 14 days. Beverley
           // Ekert's invoice 1637398 now shows 23/11 (Report #65 had it
           // as 20/11) — transcribed as Best Practice shows it today.
@@ -6009,32 +6009,32 @@
               { label: 'Date' }, { label: 'Invoice No' }, { label: 'Patient' }, { label: 'Provider' }, { label: 'Location' }, { label: 'Total', num: true },
             ],
             rows: [
-              ['05/11/2026', '1630629', 'Ms Barbara Baranowski', 'Dr Sheahan Ranasinghe', 'YourGP', '$1.00'],
-              ['17/11/2026', '1635108', 'Mr Raymond Funnell', 'Dr William Fong', 'YourGP', '$224.00'],
-              ['18/11/2026', '1635935', 'Mr Timothy Laird', 'Dr John Deery', 'YourGP', '$123.00'],
-              ['18/11/2026', '1635968', 'Mr James Van Heel', 'Dr Sheahan Ranasinghe', 'YourGP', '$0.00'],
-              ['18/11/2026', '1636042', 'Mrs Karen Lee Clark', 'Dr Roslyn Mackenzie', 'YourGP', '$1.00'],
-              ['19/11/2026', '1636595', 'Mr Kurt Barton', 'Dr Sheahan Ranasinghe', 'YourGP', '$1.00'],
-              ['19/11/2026', '1636596', 'Mr Kamalpreet Singh', 'Dr John Deery', 'YourGP', '$123.00'],
-              ['23/11/2026', '1637398', 'Mrs Beverley Ekert', 'Dr Reiham Ibrahim', 'YourGP', '$1.00'],
-              ['23/11/2026', '1637706', 'Ms Sau Yi Ho', 'Dr William Fong', 'YourGP', '$45.05'],
-              ['23/11/2026', '1637738', 'Mr Denis Graham', 'Dr Sheahan Ranasinghe', 'YourGP', '$1.00'],
-              ['24/11/2026', '1638535', 'Ngioka Kamira Sams', 'Dr Elizabeth Muller', 'YourGP', '$1.00'],
-              ['25/11/2026', '1638818', 'Mr Joshua Rawson', 'Dr John Pyae', 'YourGP', '$1.00'],
-              ['25/11/2026', '1638965', 'Mr Matthew Mann', 'Dr Sheahan Ranasinghe', 'YourGP', '$1.00'],
-              ['25/11/2026', '1639092', 'Mr Klaus Mueller', 'Dr Reiham Ibrahim', 'YourGP', '$1.00'],
-              ['25/11/2026', '1639256', 'Mr Peter Michel', 'Dr John Pyae', 'YourGP', '$1.00'],
-              ['25/11/2026', '1639259', 'Mrs Judith Barker', 'Dr Reiham Ibrahim', 'YourGP', '$1.00'],
-              ['26/11/2026', '1639341', 'Ms Catherine McKenzie', 'Dr Chi So', 'YourGP', '$1.00'],
-              ['26/11/2026', '1639399', 'Richard Sinclair', 'Dr Reiham Ibrahim', 'YourGP', '$1.00'],
-              ['26/11/2026', '1639760', 'Wendy Osborne', 'Dr Reiham Ibrahim', 'YourGP', '$1.00'],
-              ['30/11/2026', '1640963', 'Mr Richard Larkey', 'Dr Chi So', 'YourGP', '$46.05'],
-              ['30/11/2026', '1640964', 'Mr Jonathan Haiblen', 'Dr Kit Wong', 'YourGP', '$1.00'],
-              ['01/12/2026', '1641478', 'Mrs Tracey Mahl', 'Dr Ian Chan', 'YourGP', '$1.00'],
-              ['01/12/2026', '1641645', 'Ms Janette Schroder', 'Dr Ian Chan', 'YourGP', '$1.00'],
-              ['01/12/2026', '1641722', 'Megan Evans', 'Dr Ian Chan', 'YourGP', '$1.00'],
-              ['01/12/2026', '1641832', 'Mr Douglas Crawford', 'Dr Ian Chan', 'YourGP', '$1.00'],
-              ['01/12/2026', '1641957', 'Mr Josip Bilac', 'Dr Sheahan Ranasinghe', 'YourGP', '$1.00'],
+              ['05/11/2026', '1630629', '', 'Dr Sheahan Ranasinghe', 'YourGP', '$1.00'],
+              ['17/11/2026', '1635108', '', 'Dr William Fong', 'YourGP', '$224.00'],
+              ['18/11/2026', '1635935', '', 'Dr John Deery', 'YourGP', '$123.00'],
+              ['18/11/2026', '1635968', '', 'Dr Sheahan Ranasinghe', 'YourGP', '$0.00'],
+              ['18/11/2026', '1636042', '', 'Dr Roslyn Mackenzie', 'YourGP', '$1.00'],
+              ['19/11/2026', '1636595', '', 'Dr Sheahan Ranasinghe', 'YourGP', '$1.00'],
+              ['19/11/2026', '1636596', '', 'Dr John Deery', 'YourGP', '$123.00'],
+              ['23/11/2026', '1637398', '', 'Dr Reiham Ibrahim', 'YourGP', '$1.00'],
+              ['23/11/2026', '1637706', '', 'Dr William Fong', 'YourGP', '$45.05'],
+              ['23/11/2026', '1637738', '', 'Dr Sheahan Ranasinghe', 'YourGP', '$1.00'],
+              ['24/11/2026', '1638535', '', 'Dr Elizabeth Muller', 'YourGP', '$1.00'],
+              ['25/11/2026', '1638818', '', 'Dr John Pyae', 'YourGP', '$1.00'],
+              ['25/11/2026', '1638965', '', 'Dr Sheahan Ranasinghe', 'YourGP', '$1.00'],
+              ['25/11/2026', '1639092', '', 'Dr Reiham Ibrahim', 'YourGP', '$1.00'],
+              ['25/11/2026', '1639256', '', 'Dr John Pyae', 'YourGP', '$1.00'],
+              ['25/11/2026', '1639259', '', 'Dr Reiham Ibrahim', 'YourGP', '$1.00'],
+              ['26/11/2026', '1639341', '', 'Dr Chi So', 'YourGP', '$1.00'],
+              ['26/11/2026', '1639399', '', 'Dr Reiham Ibrahim', 'YourGP', '$1.00'],
+              ['26/11/2026', '1639760', '', 'Dr Reiham Ibrahim', 'YourGP', '$1.00'],
+              ['30/11/2026', '1640963', '', 'Dr Chi So', 'YourGP', '$46.05'],
+              ['30/11/2026', '1640964', '', 'Dr Kit Wong', 'YourGP', '$1.00'],
+              ['01/12/2026', '1641478', '', 'Dr Ian Chan', 'YourGP', '$1.00'],
+              ['01/12/2026', '1641645', '', 'Dr Ian Chan', 'YourGP', '$1.00'],
+              ['01/12/2026', '1641722', '', 'Dr Ian Chan', 'YourGP', '$1.00'],
+              ['01/12/2026', '1641832', '', 'Dr Ian Chan', 'YourGP', '$1.00'],
+              ['01/12/2026', '1641957', '', 'Dr Sheahan Ranasinghe', 'YourGP', '$1.00'],
             ],
           },
         },
@@ -6057,15 +6057,15 @@
               { label: 'Attempts', num: true }, { label: 'Date checked' }, { label: 'Patient' }, { label: 'Location' },
             ],
             rows: [
-              [2, '25/11/2026', 'Tully, Oliver George', 'Lyneham'],
-              [1, '27/11/2026', 'Leber, Brodie', 'Crace4Kids'],
-              [1, '30/11/2026', 'Cox, Edward James', 'Crace4Kids'],
-              [1, '30/11/2026', 'Denley, Kathleen Helen', 'Lyneham'],
-              [2, '30/11/2026', 'Pavy, Erin', 'Crace4Kids'],
-              [1, '30/11/2026', 'Wijeyekoon, Ranee', 'Crace'],
-              [0, '01/12/2026', 'Agnew, Brian Bede', 'Crace'],
-              [0, '01/12/2026', 'Hodder, Geoffrey', 'Denman'],
-              [0, '01/12/2026', 'Smith, Elizabeth Alison', 'Crace'],
+              [2, '25/11/2026', '', 'Lyneham'],
+              [1, '27/11/2026', '', 'Crace4Kids'],
+              [1, '30/11/2026', '', 'Crace4Kids'],
+              [1, '30/11/2026', '', 'Lyneham'],
+              [2, '30/11/2026', '', 'Crace4Kids'],
+              [1, '30/11/2026', '', 'Crace'],
+              [0, '01/12/2026', '', 'Crace'],
+              [0, '01/12/2026', '', 'Denman'],
+              [0, '01/12/2026', '', 'Crace'],
             ],
           },
         },
@@ -6100,10 +6100,10 @@
             values: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 169, 177, 182, 189, 196, 203],
             mode: 'maxAge',
           },
-          // Chloe Crawford (Garema, 12th May) is still the only qualifying
+          // [patient] (Garema, 12th May) is still the only qualifying
           // "removed / Invalid namespace" entry — re-checked by running
           // Garema's report back to 1st Jan. YourGP's only removed entry
-          // (Arlo Hawke) is dated 1st Dec, after the period and 0 days old,
+          // ([patient]) is dated 1st Dec, after the period and 0 days old,
           // so it doesn't count; its other rows carry a blank status.
           rawDataTable: {
             overdueRule: { dateColumn: 'Date', thresholdDays: 7 },
@@ -6113,7 +6113,7 @@
               { label: 'Status' }, { label: 'Details' }, { label: 'Location' },
             ],
             rows: [
-              ['2026-05-12', 'Chloe Crawford', 'Dr Veronica Kolos', 'Healthlink', 'removed', 'Invalid namespace address of receiving facility', 'Garema'],
+              ['2026-05-12', '', 'Dr Veronica Kolos', 'Healthlink', 'removed', 'Invalid namespace address of receiving facility', 'Garema'],
             ],
           },
         },
@@ -6130,7 +6130,7 @@
           history: ['good', 'average', 'average', 'good', 'average', 'good', 'average', 'average'],
           // File-explorer screenshots of each clinic's "1 Faxes to be sent
           // Out" folder. Only files dated 23rd-27th Nov count (subfolders
-          // ignored): Lyneham's Calab James results (23/11). Crace's two
+          // ignored): Lyneham's [patient] results (23/11). Crace's two
           // files are dated 30th Nov / 1st Dec (next period); Denman has
           // no files at this level (its nested "Denman" subfolder ignored,
           // as agreed in Report #65).
@@ -6296,8 +6296,8 @@
           description: 'There is 1 uncompleted appointment.',
           history: ['good', 'average', 'average', 'average', 'average', 'average', 'average', 'average'],
           trend: trend(weekLabels(49, 67), [1, 4, 0, 0, 1, 2, 0, 0, 0, 0, 0, 0, 2, 2, 2, 4, 2, 5, 1]),
-          // Best Practice re-run from 1st Jan: only Kurt Barton (19/11) remains.
-          // Report #66's Fish, Robinson and Wilson have cleared, and Garema's
+          // Best Practice re-run from 1st Jan: only [patient] (19/11) remains.
+          // Report #66's three [patient] rows have cleared, and Garema's
           // uncompleted report (8 Jun-7 Dec) is now empty: its two persisting
           // August entries have gone.
           rawDataTable: {
@@ -6308,7 +6308,7 @@
               { label: 'Appointment time' }, { label: 'Type' }, { label: 'Status' }, { label: 'Notes' },
             ],
             rows: [
-              ['Mr Kurt Barton', 'Dr S. Ranasinghe', 'Crace4Kids', '2026-11-19', '4:00 PM', 'Procedure dr+theatre', 'At billing', '[C] Removal of skin lesion'],
+              ['', 'Dr S. Ranasinghe', 'Crace4Kids', '2026-11-19', '4:00 PM', 'Procedure dr+theatre', 'At billing', ''],
             ],
           },
         },
@@ -6337,32 +6337,32 @@
               { label: 'Date' }, { label: 'Invoice No' }, { label: 'Patient' }, { label: 'Provider' }, { label: 'Location' }, { label: 'Total', num: true },
             ],
             rows: [
-              ['23/11/2026', '1637706', 'Ms Sau Yi Ho', 'Dr William Fong', 'YourGP', '$45.05'],
-              ['26/11/2026', '1639341', 'Ms Catherine McKenzie', 'Dr Chi So', 'YourGP', '$1.00'],
-              ['26/11/2026', '1639399', 'Richard Sinclair', 'Dr Reiham Ibrahim', 'YourGP', '$1.00'],
-              ['01/12/2026', '1641478', 'Mrs Tracey Mahl', 'Dr Ian Chan', 'YourGP', '$1.00'],
-              ['01/12/2026', '1641957', 'Mr Josip Bilac', 'Dr Sheahan Ranasinghe', 'YourGP', '$1.00'],
-              ['03/12/2026', '1642844', 'Mr Denis Graham', 'Dr Sheahan Ranasinghe', 'YourGP', '$1.00'],
-              ['03/12/2026', '1642845', 'Mr Peter Michel', 'Dr John Pyae', 'YourGP', '$1.00'],
-              ['03/12/2026', '1642847', 'Mr Martin Hamilton', 'Dr Mohammed Asif', 'YourGP', '$1.00'],
-              ['03/12/2026', '1642860', 'Mr Paul Montgomery', 'Dr Mohammed Asif', 'YourGP', '$1.00'],
-              ['03/12/2026', '1642899', 'Mrs Alba Bono', 'Dr Mohammed Asif', 'YourGP', '$1.00'],
-              ['03/12/2026', '1642961', 'Mr Martin Hamilton', 'Dr Mohammed Asif', 'YourGP', '$1.00'],
-              ['04/12/2026', '1643521', 'Ms Gina Malouf', 'Dr Mohammed Asif', 'YourGP', '$1.00'],
-              ['04/12/2026', '1643801', 'Ms Gina Malouf', 'Dr Mohammed Asif', 'YourGP', '$1.00'],
-              ['04/12/2026', '1643802', 'Mr Roderick Cowdroy', 'Dr Ian Chan', 'YourGP', '$1.00'],
-              ['07/12/2026', '1644131', 'Mrs Kerry Stinson', 'Dr Reiham Ibrahim', 'YourGP', '$1.00'],
-              ['07/12/2026', '1644278', 'Mr Scott Sinclair-Wood', 'Dr John Deery', 'YourGP', '$123.00'],
-              ['08/12/2026', '1644775', 'Mr Isaac Holberton', 'Dr Tom Wigglesworth', 'YourGP', '$266.50'],
-              ['08/12/2026', '1644960', 'Miss Sylvia Pereira', 'Dr Kristin McMahon', 'YourGP', '$123.00'],
-              ['08/12/2026', '1645010', 'Mr Matthew Gregory Rose', 'Dr Tom Wigglesworth', 'YourGP', '$224.00'],
-              ['08/12/2026', '1645042', 'Mr David Stone', 'Dr Ian Chan', 'YourGP', '$1.00'],
-              ['08/12/2026', '1645050', 'Mrs Coralee Moss', 'Dr Sheahan Ranasinghe', 'YourGP', '$1.00'],
-              ['08/12/2026', '1645095', 'Mrs Amy Kreis', 'Dr Ian Chan', 'YourGP', '$1.00'],
-              ['08/12/2026', '1645098', 'Mr Daniel Billing', 'Dr Reiham Ibrahim', 'YourGP', '$1.00'],
-              ['08/12/2026', '1645118', 'Mr Peter Welch', 'Dr Ian Chan', 'YourGP', '$1.00'],
-              ['08/12/2026', '1645121', 'Mr Scott Sinclair-Wood', 'Dr John Deery', 'YourGP', '$123.00'],
-              ['08/12/2026', '1645204', 'Mr Timothy Kahn', 'Dr Ian Chan', 'YourGP', '$1.00'],
+              ['23/11/2026', '1637706', '', 'Dr William Fong', 'YourGP', '$45.05'],
+              ['26/11/2026', '1639341', '', 'Dr Chi So', 'YourGP', '$1.00'],
+              ['26/11/2026', '1639399', '', 'Dr Reiham Ibrahim', 'YourGP', '$1.00'],
+              ['01/12/2026', '1641478', '', 'Dr Ian Chan', 'YourGP', '$1.00'],
+              ['01/12/2026', '1641957', '', 'Dr Sheahan Ranasinghe', 'YourGP', '$1.00'],
+              ['03/12/2026', '1642844', '', 'Dr Sheahan Ranasinghe', 'YourGP', '$1.00'],
+              ['03/12/2026', '1642845', '', 'Dr John Pyae', 'YourGP', '$1.00'],
+              ['03/12/2026', '1642847', '', 'Dr Mohammed Asif', 'YourGP', '$1.00'],
+              ['03/12/2026', '1642860', '', 'Dr Mohammed Asif', 'YourGP', '$1.00'],
+              ['03/12/2026', '1642899', '', 'Dr Mohammed Asif', 'YourGP', '$1.00'],
+              ['03/12/2026', '1642961', '', 'Dr Mohammed Asif', 'YourGP', '$1.00'],
+              ['04/12/2026', '1643521', '', 'Dr Mohammed Asif', 'YourGP', '$1.00'],
+              ['04/12/2026', '1643801', '', 'Dr Mohammed Asif', 'YourGP', '$1.00'],
+              ['04/12/2026', '1643802', '', 'Dr Ian Chan', 'YourGP', '$1.00'],
+              ['07/12/2026', '1644131', '', 'Dr Reiham Ibrahim', 'YourGP', '$1.00'],
+              ['07/12/2026', '1644278', '', 'Dr John Deery', 'YourGP', '$123.00'],
+              ['08/12/2026', '1644775', '', 'Dr Tom Wigglesworth', 'YourGP', '$266.50'],
+              ['08/12/2026', '1644960', '', 'Dr Kristin McMahon', 'YourGP', '$123.00'],
+              ['08/12/2026', '1645010', '', 'Dr Tom Wigglesworth', 'YourGP', '$224.00'],
+              ['08/12/2026', '1645042', '', 'Dr Ian Chan', 'YourGP', '$1.00'],
+              ['08/12/2026', '1645050', '', 'Dr Sheahan Ranasinghe', 'YourGP', '$1.00'],
+              ['08/12/2026', '1645095', '', 'Dr Ian Chan', 'YourGP', '$1.00'],
+              ['08/12/2026', '1645098', '', 'Dr Reiham Ibrahim', 'YourGP', '$1.00'],
+              ['08/12/2026', '1645118', '', 'Dr Ian Chan', 'YourGP', '$1.00'],
+              ['08/12/2026', '1645121', '', 'Dr John Deery', 'YourGP', '$123.00'],
+              ['08/12/2026', '1645204', '', 'Dr Ian Chan', 'YourGP', '$1.00'],
             ],
           },
         },
@@ -6378,7 +6378,7 @@
           trend: trend(weekLabels(49, 67), [1, 2, 7, 6, 4, 2, 0, 3, 1, 3, 4, 5, 1, 5, 2, 0, 2, 2, 0]),
           // Follow up inbox, action "Reception to advise", status "Nil
           // status". The only pre-period row is a test record ("Patient, Dad",
-          // 03/12, Crace), excluded at Joshua's request. Sarah Snowdon (07/12)
+          // 03/12, Crace), excluded at Joshua's request. [patient] (07/12)
           // is next-period. All nine of Report #66's rows have cleared.
           rawDataTable: {
             overdueRule: { dateColumn: 'Date checked', thresholdDays: 7, inclusive: true },
@@ -6387,7 +6387,7 @@
               { label: 'Attempts', num: true }, { label: 'Date checked' }, { label: 'Patient' }, { label: 'Location' },
             ],
             rows: [
-              [1, '07/12/2026', 'Snowdon, Sarah', 'Crace4Kids'],
+              [1, '07/12/2026', '', 'Crace4Kids'],
             ],
           },
         },
@@ -6400,7 +6400,7 @@
           target: 'Nothing should be over 1 day old.',
           description: 'There are no unallocated reports over 1 day.',
           history: ['good', 'average', 'average', 'average', 'good', 'average', 'average', 'good'],
-          // Over-1-day count only, as always. Liev Kivshar's 3rd Sep letter
+          // Over-1-day count only, as always. [patient]'s 3rd Sep letter
           // has been allocated; the 5 unallocated items all arrived 7th/8th Dec.
           // Garema's own report has 7 items, all dated 7th Dec.
           trend: trend(weekLabels(49, 67), [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 5, 1, 0, 1, 1, 0]),
@@ -6420,10 +6420,10 @@
             values: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 169, 177, 182, 189, 196, 203, 210],
             mode: 'maxAge',
           },
-          // Chloe Crawford (Garema, 12th May) is still the only qualifying
+          // [patient] (Garema, 12th May) is still the only qualifying
           // "removed / Invalid namespace" entry, re-checked by running
           // Garema's report back to 1st Jan. YourGP's 5 rows since 1st Jan all
-          // carry a blank status (Arlo Hawke's removed entry has gone).
+          // carry a blank status ([patient]'s removed entry has gone).
           rawDataTable: {
             overdueRule: { dateColumn: 'Date', thresholdDays: 7 },
             caption: "This week's eReferrals over 7 days (Garema)",
@@ -6432,7 +6432,7 @@
               { label: 'Status' }, { label: 'Details' }, { label: 'Location' },
             ],
             rows: [
-              ['2026-05-12', 'Chloe Crawford', 'Dr Veronica Kolos', 'Healthlink', 'removed', 'Invalid namespace address of receiving facility', 'Garema'],
+              ['2026-05-12', '', 'Dr Veronica Kolos', 'Healthlink', 'removed', 'Invalid namespace address of receiving facility', 'Garema'],
             ],
           },
         },
@@ -6449,7 +6449,7 @@
           history: ['average', 'average', 'good', 'average', 'good', 'average', 'average', 'average'],
           // Read through RDCMan (G:\Scanner on ygp-ts04). Only files dated
           // 30th Nov-4th Dec count (subfolders ignored): Crace's two files of
-          // 4th Dec. Lyneham's Calab James results (23/11) predate the period;
+          // 4th Dec. Lyneham's [patient] results (23/11) predate the period;
           // everything else is dated 7th/8th Dec. Denman has none.
           clinics: [
             { clinic: 'Crace', current: 2, previous: 0, status: 'average', history4: ['average', 'average', 'good', 'average'] },
@@ -6602,8 +6602,8 @@
           description: 'There is 1 uncompleted appointment.',
           history: ['average', 'average', 'average', 'average', 'average', 'average', 'average', 'average'],
           trend: trend(weekLabels(50, 68), [4, 0, 0, 1, 2, 0, 0, 0, 0, 0, 0, 2, 2, 2, 4, 2, 5, 1, 1]),
-          // Best Practice re-run from 1st Jan: only Martin Hamilton (10/12,
-          // Crace, At billing) remains. Report #67's Kurt Barton has cleared.
+          // Best Practice re-run from 1st Jan: only [patient] (10/12,
+          // Crace, At billing) remains. Report #67's [patient] has cleared.
           // Garema's uncompleted report (15 Jun-14 Dec) is empty.
           rawDataTable: {
             overdueRule: { always: true },
@@ -6613,7 +6613,7 @@
               { label: 'Appointment time' }, { label: 'Type' }, { label: 'Status' }, { label: 'Notes' },
             ],
             rows: [
-              ['Mr Martin Hamilton', 'Dr M. Asif', 'Crace', '2026-12-10', '8:50 AM', 'ROS', 'At billing', '[C]'],
+              ['', 'Dr M. Asif', 'Crace', '2026-12-10', '8:50 AM', 'ROS', 'At billing', ''],
             ],
           },
         },
@@ -6633,7 +6633,7 @@
             mode: 'overdueCount',
           },
           // Garema's held-account report is empty. Sau Yi Ho (23/11) and
-          // Richard Sinclair (26/11) are the two over 14 days. Eleven rows are
+          // [patient] (26/11) are the two over 14 days. Eleven rows are
           // dated up to 11th Dec; the thirteen dated 15th Dec are next-period.
           rawDataTable: {
             overdueRule: { dateColumn: 'Date', thresholdDays: 14 },
@@ -6642,30 +6642,30 @@
               { label: 'Date' }, { label: 'Invoice No' }, { label: 'Patient' }, { label: 'Provider' }, { label: 'Location' }, { label: 'Total', num: true },
             ],
             rows: [
-              ['23/11/2026', '1637706', 'Ms Sau Yi Ho', 'Dr William Fong', 'YourGP', '$45.05'],
-              ['26/11/2026', '1639399', 'Richard Sinclair', 'Dr Reiham Ibrahim', 'YourGP', '$1.00'],
-              ['03/12/2026', '1642844', 'Mr Denis Graham', 'Dr Sheahan Ranasinghe', 'YourGP', '$1.00'],
-              ['07/12/2026', '1644131', 'Mrs Kerry Stinson', 'Dr Reiham Ibrahim', 'YourGP', '$1.00'],
-              ['08/12/2026', '1644775', 'Mr Isaac Holberton', 'Dr Tom Wigglesworth', 'YourGP', '$266.50'],
-              ['08/12/2026', '1645050', 'Mrs Coralee Moss', 'Dr Sheahan Ranasinghe', 'YourGP', '$1.00'],
-              ['08/12/2026', '1645098', 'Mr Daniel Billing', 'Dr Reiham Ibrahim', 'YourGP', '$1.00'],
-              ['08/12/2026', '1645118', 'Mr Peter Welch', 'Dr Ian Chan', 'YourGP', '$1.00'],
-              ['08/12/2026', '1645121', 'Mr Scott Sinclair-Wood', 'Dr John Deery', 'YourGP', '$123.00'],
-              ['08/12/2026', '1645426', 'Mr Kurt Barton', 'Dr Sheahan Ranasinghe', 'YourGP', '$1.00'],
-              ['10/12/2026', '1646643', 'Mr Jeremy Crane', 'Dr Tom Wigglesworth', 'YourGP', '$447.20'],
-              ['15/12/2026', '1648109', 'Mr William McCormick', 'Dr Ian Chan', 'YourGP', '$1.00'],
-              ['15/12/2026', '1648173', 'Mr Colin Bales', 'Dr Ian Chan', 'YourGP', '$1.00'],
-              ['15/12/2026', '1648275', 'Mr Adam Ray', 'Dr James Manley', 'YourGP', '$123.00'],
-              ['15/12/2026', '1648280', 'Mrs Margaret Clare Long', 'Dr Mohammed Asif', 'YourGP', '$1.00'],
-              ['15/12/2026', '1648301', 'Mrs Danielle DUNBAR', 'Dr James Manley', 'YourGP', '$160.00'],
-              ['15/12/2026', '1648315', 'Mrs Nerissa Hannaford', 'Dr Ian Chan', 'YourGP', '$1.00'],
-              ['15/12/2026', '1648329', 'Mr LIAM SMYTH', 'Dr Mohammed Asif', 'YourGP', '$1.00'],
-              ['15/12/2026', '1648405', 'Mrs Rebecca Babbs', 'Dr Vanessa Thom', 'YourGP', '$495.00'],
-              ['15/12/2026', '1648406', 'Mrs Rebecca Babbs', 'Dr Vanessa Thom', 'YourGP', '$615.00'],
-              ['15/12/2026', '1648408', 'Mrs Rebecca Babbs', 'Dr Vanessa Thom', 'YourGP', '$480.00'],
-              ['15/12/2026', '1648409', 'Mrs Rebecca Babbs', 'Dr Vanessa Thom', 'YourGP', '$640.00'],
-              ['15/12/2026', '1648437', 'Mr David Stone', 'Dr Ian Chan', 'YourGP', '$1.00'],
-              ['15/12/2026', '1648451', 'Mr Brian Reader', 'Dr Ian Chan', 'YourGP', '$1.00'],
+              ['23/11/2026', '1637706', '', 'Dr William Fong', 'YourGP', '$45.05'],
+              ['26/11/2026', '1639399', '', 'Dr Reiham Ibrahim', 'YourGP', '$1.00'],
+              ['03/12/2026', '1642844', '', 'Dr Sheahan Ranasinghe', 'YourGP', '$1.00'],
+              ['07/12/2026', '1644131', '', 'Dr Reiham Ibrahim', 'YourGP', '$1.00'],
+              ['08/12/2026', '1644775', '', 'Dr Tom Wigglesworth', 'YourGP', '$266.50'],
+              ['08/12/2026', '1645050', '', 'Dr Sheahan Ranasinghe', 'YourGP', '$1.00'],
+              ['08/12/2026', '1645098', '', 'Dr Reiham Ibrahim', 'YourGP', '$1.00'],
+              ['08/12/2026', '1645118', '', 'Dr Ian Chan', 'YourGP', '$1.00'],
+              ['08/12/2026', '1645121', '', 'Dr John Deery', 'YourGP', '$123.00'],
+              ['08/12/2026', '1645426', '', 'Dr Sheahan Ranasinghe', 'YourGP', '$1.00'],
+              ['10/12/2026', '1646643', '', 'Dr Tom Wigglesworth', 'YourGP', '$447.20'],
+              ['15/12/2026', '1648109', '', 'Dr Ian Chan', 'YourGP', '$1.00'],
+              ['15/12/2026', '1648173', '', 'Dr Ian Chan', 'YourGP', '$1.00'],
+              ['15/12/2026', '1648275', '', 'Dr James Manley', 'YourGP', '$123.00'],
+              ['15/12/2026', '1648280', '', 'Dr Mohammed Asif', 'YourGP', '$1.00'],
+              ['15/12/2026', '1648301', '', 'Dr James Manley', 'YourGP', '$160.00'],
+              ['15/12/2026', '1648315', '', 'Dr Ian Chan', 'YourGP', '$1.00'],
+              ['15/12/2026', '1648329', '', 'Dr Mohammed Asif', 'YourGP', '$1.00'],
+              ['15/12/2026', '1648405', '', 'Dr Vanessa Thom', 'YourGP', '$495.00'],
+              ['15/12/2026', '1648406', '', 'Dr Vanessa Thom', 'YourGP', '$615.00'],
+              ['15/12/2026', '1648408', '', 'Dr Vanessa Thom', 'YourGP', '$480.00'],
+              ['15/12/2026', '1648409', '', 'Dr Vanessa Thom', 'YourGP', '$640.00'],
+              ['15/12/2026', '1648437', '', 'Dr Ian Chan', 'YourGP', '$1.00'],
+              ['15/12/2026', '1648451', '', 'Dr Ian Chan', 'YourGP', '$1.00'],
             ],
           },
         },
@@ -6681,7 +6681,7 @@
           trend: trend(weekLabels(50, 68), [2, 7, 6, 4, 2, 0, 3, 1, 3, 4, 5, 1, 5, 2, 0, 2, 2, 0, 6]),
           // Follow up inbox, action "Reception to advise", status "Nil
           // status". The test record ("Patient, Dad", 03/12, Crace) is
-          // excluded at Joshua's request. Sarah Snowdon (07/12) is the only
+          // excluded at Joshua's request. [patient] (07/12) is the only
           // row over 7 days; six rows are dated 7th-10th Dec (in period) and
           // twelve are dated 12th-15th Dec (next-period).
           rawDataTable: {
@@ -6691,24 +6691,24 @@
               { label: 'Attempts', num: true }, { label: 'Date checked' }, { label: 'Patient' }, { label: 'Location' },
             ],
             rows: [
-              [2, '07/12/2026', 'Snowdon, Sarah', 'Crace4Kids'],
-              [1, '09/12/2026', "Healy, Nicole Jane", 'Crace4Kids'],
-              [1, '10/12/2026', "Coleman, Stephen Milton", 'Crace'],
-              [1, '10/12/2026', "Duncan, William Henry", 'Crace4Kids'],
-              [1, '10/12/2026', "Parducci, Alessia", 'Crace4Kids'],
-              [1, '10/12/2026', "Templeton, Elizabeth Mary", 'Crace'],
-              [1, '12/12/2026', "Brain, Tori", 'Denman'],
-              [1, '12/12/2026', "Wenzel, David Scott", 'Crace'],
-              [0, '14/12/2026', "Darmody, Tara", 'Crace4Kids'],
-              [1, '14/12/2026', "GROVE, Megan", 'Lyneham'],
-              [1, '14/12/2026', "Knudsen, Georgia", 'Crace4Kids'],
-              [0, '14/12/2026', "Palazzo, Maybelle Zelenia", 'Denman'],
-              [1, '15/12/2026', "Flint, Marie Bernadette", 'Crace'],
-              [1, '15/12/2026', "Flint, Marie Bernadette", 'Crace'],
-              [1, '15/12/2026', "Mackenzie, Regina Albira", 'Crace'],
-              [1, '15/12/2026', "Malycha, Bernard John", 'Crace'],
-              [3, '15/12/2026', "Nestler, Antoinette", 'Crace'],
-              [0, '15/12/2026', "Shilliday, Fiona", 'Crace4Kids'],
+              [2, '07/12/2026', '', 'Crace4Kids'],
+              [1, '09/12/2026', '', 'Crace4Kids'],
+              [1, '10/12/2026', '', 'Crace'],
+              [1, '10/12/2026', '', 'Crace4Kids'],
+              [1, '10/12/2026', '', 'Crace4Kids'],
+              [1, '10/12/2026', '', 'Crace'],
+              [1, '12/12/2026', '', 'Denman'],
+              [1, '12/12/2026', '', 'Crace'],
+              [0, '14/12/2026', '', 'Crace4Kids'],
+              [1, '14/12/2026', '', 'Lyneham'],
+              [1, '14/12/2026', '', 'Crace4Kids'],
+              [0, '14/12/2026', '', 'Denman'],
+              [1, '15/12/2026', '', 'Crace'],
+              [1, '15/12/2026', '', 'Crace'],
+              [1, '15/12/2026', '', 'Crace'],
+              [1, '15/12/2026', '', 'Crace'],
+              [3, '15/12/2026', '', 'Crace'],
+              [0, '15/12/2026', '', 'Crace4Kids'],
             ],
           },
         },
@@ -6743,7 +6743,7 @@
             mode: 'maxAge',
           },
           // Garema's report run back to 1st Jan (65 rows) shows every status
-          // blank: Chloe Crawford's removed / Invalid namespace entry (12th May)
+          // blank: [patient]'s removed / Invalid namespace entry (12th May)
           // has gone. YourGP's BP eReferral list since 1st Jan has six rows,
           // all with a blank status.
           rawDataTable: {
