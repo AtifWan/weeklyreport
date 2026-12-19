@@ -5716,7 +5716,7 @@
           current: 1,
           previous: 1,
           target: 'Nothing should be over 1 day old.',
-          description: 'There is 1 held unallocated report over 1 day. (Sean Minney, YourGP)',
+          description: 'There is 1 held unallocated report over 1 day. ([patient], YourGP)',
           history: ['good', 'good', 'good', 'average', 'average', 'average', 'good', 'average'],
           // `current` on this tracker has always meant the over-1-day
           // count specifically (confirmed again this report), not the
@@ -6076,7 +6076,7 @@
           current: 1,
           previous: 1,
           target: 'Nothing should be over 1 day old.',
-          description: 'There is 1 held unallocated report over 1 day. (Liev Kivshar, YourGP)',
+          description: 'There is 1 held unallocated report over 1 day. ([patient], YourGP)',
           history: ['good', 'good', 'average', 'average', 'average', 'good', 'average', 'average'],
           // Over-1-day count only, as always. Report #65's 12th May
           // outlier has gone; this week's one is a letter dated 3rd Sep
