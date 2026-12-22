@@ -55,7 +55,10 @@ def open_item(x, y, wait=5):
 
 def main():
     rdp_bg.capture()  # raises if RDCMan isn't signed in / showing
-    rdp_bg.rdcman_menu("View", "Client size", "1920 x 1200")
+    try:
+        rdp_bg.rdcman_menu("View", "Client size", "1920 x 1200")
+    except Exception as e:  # 22 Dec 2026: menu item not found; rdcman_login.py already set 1920x1200
+        print("Client size menu step skipped:", type(e).__name__)
     time.sleep(2)
     rdp_bg.click(*EXPLORER_TASKBAR)
     time.sleep(5)

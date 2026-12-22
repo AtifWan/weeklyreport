@@ -6872,5 +6872,352 @@
       // No commentary supplied this report.
       hotdocCommentary: null,
     },
+
+    // Report #69 — tracking period 14th-18th Dec 2026 (Mon-Fri), snapshot
+    // Tuesday 22nd Dec 2026, confirmed from Best Practice's own clock.
+    // YourGP rows read directly from Best Practice inside Joshua's RDCMan
+    // session on ygp-ts04; Garema rows read from Garema's own Best Practice
+    // through a second remote desktop Joshua had open (the Garema ygpapp
+    // reports were down). Garema's unallocated-reports window isn't on that
+    // login, so Garema's unallocated count is recorded as 0 (same as #68).
+    // Every figure confirmed with Joshua.
+    69: {
+      queueTrackers: [
+        {
+          id: 'medicare-rejections',
+          label: 'Medicare Rejections',
+          status: 'good',
+          current: 5,
+          previous: 2,
+          target: '0 claims older than 7 days.',
+          description: 'There are no claims older than 7 days.',
+          history: ['average', 'average', 'good', 'average', 'average', 'average', 'good', 'good'],
+          trend: trend(weekLabels(51, 69), [8, 6, 8, 13, 2, 2, 7, 18, 20, 25, 2, 4, 8, 5, 1, 7, 2, 2, 5]),
+          trendSecondary: {
+            name: 'Claims older than 7 days',
+            values: [5, 3, 1, 7, 1, 0, 1, 14, 15, 16, 0, 3, 2, 0, 1, 1, 1, 0, 0],
+            mode: 'overdueCount',
+          },
+          // YourGP's online claiming list (all batches, reconciled unticked)
+          // holds 24 rows: A0845@ (15th Dec, Medicare, unpaid) is the only one
+          // inside the period and is exactly 7 days old, so not over 7. The
+          // other 23 are dated 21st Dec (after the period). Garema's online
+          // claiming has 6 Medicare rows: four inside the period (15th Dec to
+          // 18th Dec, none over 7 days) and two dated 21st Dec. Last week's
+          // three YourGP rows have all cleared.
+          rawDataTable: {
+            overdueRule: { dateColumn: 'Date', thresholdDays: 7 },
+            caption: "This week's claims (Best Practice online claiming)",
+            columns: [
+              { label: 'Date' }, { label: 'Claim ID' }, { label: 'Correlation ID' }, { label: 'Provider' }, { label: 'Location' }, { label: 'Type' },
+              { label: 'Vouchers', num: true }, { label: 'Services', num: true }, { label: 'Amount claimed', num: true },
+              { label: 'Paid (this claim)', num: true }, { label: 'Paid (total)', num: true }, { label: 'Adjustment', num: true }, { label: 'Refund', num: true },
+              { label: 'Amount owing', num: true }, { label: 'Status' },
+            ],
+            rows: [
+              ['15/12/2026', 'A0845@', 'BPS0573652de1cd411254ec8', 'Dr Kristin McMahon', 'Crace', 'Medicare', 1, 2, '$28.05', '$0.00', '$0.00', '$0.00', '$0.00', '$28.05', 'Unpaid'],
+              ['15/12/2026', 'A4166@', 'BPS2281526739f9ca0c64b32', 'Dr Natasha Greer', 'Garema Place Surgery', 'Medicare', 5, 10, '$447.50', '$380.05', '$380.05', '$0.00', '$0.00', '$67.45', 'Received'],
+              ['17/12/2026', 'T4446@', 'BPS228154113d6140a9b4421', 'Dr Rachael Lay', 'Garema Place Surgery', 'Medicare', 1, 2, '$67.45', '$0.00', '$0.00', '$0.00', '$0.00', '$67.45', 'Received'],
+              ['17/12/2026', 'X2137@', 'BPS22815dcdd4ba63c6c44ae', 'Dr Felicity Donaghy', 'Garema Place Surgery', 'Medicare', 3, 6, '$245.70', '$204.00', '$204.00', '$0.00', '$0.00', '$41.70', 'Received'],
+              ['18/12/2026', 'K6965@', 'BPS228159310daddf4ee40d9', 'Dr Felicity Donaghy', 'Garema Place Surgery', 'Medicare', 4, 8, '$189.60', '$55.50', '$55.50', '$0.00', '$0.00', '$134.10', 'Received'],
+              ['21/12/2026', 'Z5994@', 'BPS057365fda713497b14a32', 'Dr Sheahan Ranasinghe', 'Crace4Kids', 'DVA', 1, 1, '$524.35', '$0.00', '$0.00', '$0.00', '$0.00', '$524.35', 'Received'],
+              ['21/12/2026', 'Y6911@', 'BPS057366cb5844783d04bc7', 'Dr Tom Mills', 'Crace', 'Medicare', 1, 2, '$67.45', '$0.00', '$0.00', '$0.00', '$0.00', '$67.45', 'Unpaid'],
+              ['21/12/2026', 'Y7300@', 'BPS05736da3558e9950144bb', 'Dr Kit Wong', 'Crace', 'Medicare', 1, 1, '$22.40', '$0.00', '$0.00', '$0.00', '$0.00', '$22.40', 'Unpaid'],
+              ['21/12/2026', 'Y7166@', 'BPS05736dc04e33e83fc4d6a', 'Dr Reiham Ibrahim', 'Crace4Kids', 'Medicare', 4, 8, '$269.80', '$0.00', '$0.00', '$0.00', '$0.00', '$269.80', 'Unpaid'],
+              ['21/12/2026', 'Y7318@', 'BPS05736ce087143d7bd4884', 'Dr Mara Matic', 'Crace4Kids', 'Medicare', 1, 2, '$168.10', '$0.00', '$0.00', '$0.00', '$0.00', '$168.10', 'Unpaid'],
+              ['21/12/2026', 'Y7611@', 'BPS057367087447caaa54aa9', 'Dr Sheahan Ranasinghe', 'Crace4Kids', 'Medicare', 3, 6, '$202.35', '$0.00', '$0.00', '$0.00', '$0.00', '$202.35', 'Unpaid'],
+              ['21/12/2026', 'Y7678@', 'BPS057361c70c47d86bf4307', 'Dr Roslyn Mackenzie', 'Crace4Kids', 'Medicare', 1, 2, '$28.05', '$0.00', '$0.00', '$0.00', '$0.00', '$28.05', 'Unpaid'],
+              ['21/12/2026', 'Y7355@', 'BPS057364252b8b5bd424e58', 'Dr Raymond Liu', 'Crace4Kids', 'Medicare', 1, 2, '$67.45', '$0.00', '$0.00', '$0.00', '$0.00', '$67.45', 'Unpaid'],
+              ['21/12/2026', 'Z2073@', 'BPS05736fdd4c608fe5f48f8', 'Dr Freya Ashman', 'Lyneham', 'Medicare', 1, 2, '$67.45', '$0.00', '$0.00', '$0.00', '$0.00', '$67.45', 'Unpaid'],
+              ['21/12/2026', 'Z2099@', 'BPS05736454447d245fb482f', 'Dr Riana Janse van Rensburg', 'Lyneham', 'Medicare', 12, 24, '$1323.60', '$0.00', '$0.00', '$0.00', '$0.00', '$1323.60', 'Unpaid'],
+              ['21/12/2026', 'Z9043@', 'BPS05736b4de7b6ac1514a52', 'Dr Mano Selvanathan', 'Lyneham', 'Medicare', 5, 10, '$342.55', '$0.00', '$0.00', '$0.00', '$0.00', '$342.55', 'Unpaid'],
+              ['21/12/2026', 'Z9446@', 'BPS057360e18c2d127b44929', 'Dr Penny Gosling', 'Crace4Kids', 'Medicare', 4, 8, '$569.90', '$0.00', '$0.00', '$0.00', '$0.00', '$569.90', 'Unpaid'],
+              ['21/12/2026', 'Z9312@', 'BPS0573602d888d1cc244731', 'Dr Samuel Primrose', 'Crace4Kids', 'Medicare', 11, 22, '$988.85', '$0.00', '$0.00', '$0.00', '$0.00', '$988.85', 'Unpaid'],
+              ['21/12/2026', 'A0217@', 'BPS0573649a96def473c4b1d', 'Dr Elliott Missen', 'Denman', 'Medicare', 8, 16, '$623.70', '$0.00', '$0.00', '$0.00', '$0.00', '$623.70', 'Unpaid'],
+              ['21/12/2026', 'A0410@', 'BPS0573699d5987aac644068', 'Dr Roslyn Mackenzie', 'Crace4Kids', 'Medicare', 1, 2, '$67.45', '$0.00', '$0.00', '$0.00', '$0.00', '$67.45', 'Unpaid'],
+              ['21/12/2026', 'Z9797@', 'BPS057362e25f5ae988f4279', 'Dr Tracy Fox', 'Denman', 'Medicare', 1, 2, '$67.45', '$0.00', '$0.00', '$0.00', '$0.00', '$67.45', 'Unpaid'],
+              ['21/12/2026', 'A0120@', 'BPS057363a0764bc4a9b4ee9', 'Dr Elizabeth Muller', 'Denman', 'Medicare', 4, 8, '$373.10', '$0.00', '$0.00', '$0.00', '$0.00', '$373.10', 'Unpaid'],
+              ['21/12/2026', 'A1366@', 'BPS0573678911b03a5f44928', 'Dr John Pyae', 'Crace4Kids', 'Medicare', 3, 6, '$162.95', '$0.00', '$0.00', '$0.00', '$0.00', '$162.95', 'Unpaid'],
+              ['21/12/2026', 'A8745@', 'BPS05736ad902608cff148f9', 'Dr Janine Kelly', 'Crace', 'Medicare', 4, 10, '$783.80', '$0.00', '$0.00', '$0.00', '$0.00', '$783.80', 'Unpaid'],
+              ['21/12/2026', 'B1259@', 'BPS05736ec95576a4db4491c', 'Dr Irvin Teo', 'Crace', 'Medicare', 5, 10, '$319.70', '$0.00', '$0.00', '$0.00', '$0.00', '$319.70', 'Unpaid'],
+              ['21/12/2026', 'B0992@', 'BPS057360e48a5e9613b4f0f', 'Dr Lisa Bron', 'Crace4Kids', 'Medicare', 1, 2, '$67.45', '$0.00', '$0.00', '$0.00', '$0.00', '$67.45', 'Unpaid'],
+              ['21/12/2026', 'B3017@', 'BPS057363c8d13b91a1744b0', 'Dr Tom Wigglesworth', 'Crace4Kids', 'Medicare', 2, 4, '$336.20', '$0.00', '$0.00', '$0.00', '$0.00', '$336.20', 'Unpaid'],
+              ['21/12/2026', 'B5222@', 'BPS057361b55cd07aae84263', 'Dr William Fong', 'Crace', 'Medicare', 8, 16, '$305.85', '$0.00', '$0.00', '$0.00', '$0.00', '$305.85', 'Unpaid'],
+              ['21/12/2026', 'Z2074@', 'BPS228156f7ad1f0d2a34202', 'Dr Felicity Donaghy', 'Garema Place Surgery', 'Medicare', 2, 4, '$94.80', '$0.00', '$0.00', '$0.00', '$0.00', '$94.80', 'Unpaid'],
+              ['21/12/2026', 'Z2077@', 'BPS228151453ef9b51df4796', 'Dr Libby Goodchild', 'Garema Place Surgery', 'Medicare', 2, 4, '$218.20', '$0.00', '$0.00', '$0.00', '$0.00', '$218.20', 'Unpaid'],
+            ],
+          },
+        },
+        {
+          id: 'uncompleted-appointments',
+          label: 'Uncompleted Appointments',
+          status: 'average',
+          current: 4,
+          previous: 1,
+          target: '0.',
+          description: 'There are 4 uncompleted appointments.',
+          history: ['average', 'average', 'average', 'average', 'average', 'average', 'average', 'average'],
+          trend: trend(weekLabels(51, 69), [0, 0, 1, 2, 0, 0, 0, 0, 0, 0, 2, 2, 2, 4, 2, 5, 1, 1, 4]),
+          // Best Practice re-run from 1st Jan: three YourGP rows (27th Jul
+          // Crace4Kids, 19th Nov Crace4Kids, 1st Dec Crace; all "Procedure
+          // dr+theatre", At billing) plus one Garema row (18th Dec, "Removal
+          // of Stitches", At billing). Last week's Crace row has cleared.
+          // Garema's own Best Practice, run from 1st Jan, has just that row.
+          rawDataTable: {
+            overdueRule: { always: true },
+            caption: "This week's uncompleted appointments (Best Practice)",
+            columns: [
+              { label: 'Patient' }, { label: 'Doctor' }, { label: 'Location' }, { label: 'Appointment date' },
+              { label: 'Appointment time' }, { label: 'Type' }, { label: 'Status' }, { label: 'Notes' },
+            ],
+            rows: [
+              ['', 'Dr R. Ibrahim', 'Crace4Kids', '2026-07-27', '1:30 PM', 'Procedure dr+theatre', 'At billing', ''],
+              ['', 'Dr S. Ranasinghe', 'Crace4Kids', '2026-11-19', '4:00 PM', 'Procedure dr+theatre', 'At billing', ''],
+              ['', 'Dr I. Chan', 'Crace', '2026-12-01', '10:20 AM', 'Procedure dr+theatre', 'At billing', ''],
+              ['', 'Dr F. Donaghy', 'Garema Place Surgery', '2026-12-18', '8:15 AM', 'Removal of Stitches', 'At billing', ''],
+            ],
+          },
+        },
+        {
+          id: 'held-billings',
+          label: 'Held Billings',
+          status: 'average',
+          current: 11,
+          previous: 11,
+          target: 'None over 14 days.',
+          description: 'There is 1 held billing over 14 days.',
+          history: ['average', 'average', 'good', 'average', 'average', 'average', 'average', 'average'],
+          trend: trend(weekLabels(51, 69), [5, 3, 4, 6, 5, 4, 4, 9, 11, 12, 10, 3, 7, 7, 16, 19, 14, 11, 11]),
+          trendSecondary: {
+            name: 'Held billings older than 14 days',
+            values: [1, 0, 1, 1, 3, 0, 0, 0, 3, 3, 1, 1, 2, 0, 1, 1, 1, 2, 1],
+            mode: 'overdueCount',
+          },
+          // Garema's held-account report is empty. Only the 23rd Nov invoice
+          // is over 14 days. Eleven rows are dated up to 18th Dec; the six
+          // dated 21st/22nd Dec are after the period. The 8th Dec rows are
+          // exactly 14 days old, so not over.
+          rawDataTable: {
+            overdueRule: { dateColumn: 'Date', thresholdDays: 14 },
+            caption: "This week's held accounts (Best Practice)",
+            columns: [
+              { label: 'Date' }, { label: 'Invoice No' }, { label: 'Patient' }, { label: 'Provider' }, { label: 'Location' }, { label: 'Total', num: true },
+            ],
+            rows: [
+              ['23/11/2026', '1637706', '', 'Dr William Fong', 'YourGP', '$45.05'],
+              ['08/12/2026', '1644775', '', 'Dr Tom Wigglesworth', 'YourGP', '$266.50'],
+              ['08/12/2026', '1645050', '', 'Dr Sheahan Ranasinghe', 'YourGP', '$1.00'],
+              ['08/12/2026', '1645121', '', 'Dr John Deery', 'YourGP', '$123.00'],
+              ['15/12/2026', '1648280', '', 'Dr Mohammed Asif', 'YourGP', '$1.00'],
+              ['15/12/2026', '1648301', '', 'Dr James Manley', 'YourGP', '$160.00'],
+              ['15/12/2026', '1648315', '', 'Dr Ian Chan', 'YourGP', '$1.00'],
+              ['15/12/2026', '1648329', '', 'Dr Mohammed Asif', 'YourGP', '$1.00'],
+              ['15/12/2026', '1648607', '', 'Dr Sheahan Ranasinghe', 'YourGP', '$123.00'],
+              ['17/12/2026', '1649615', '', 'Dr Mohammed Asif', 'YourGP', '$1.00'],
+              ['18/12/2026', '1650421', '', 'Dr Reiham Ibrahim', 'YourGP', '$1.00'],
+              ['21/12/2026', '1650834', '', 'Dr Reiham Ibrahim', 'YourGP', '$1.00'],
+              ['22/12/2026', '1651172', '', 'Dr John Deery', 'YourGP', '$123.00'],
+              ['22/12/2026', '1651174', '', 'Dr John Deery', 'YourGP', '$123.00'],
+              ['22/12/2026', '1651233', '', 'Dr Reiham Ibrahim', 'YourGP', '$1.00'],
+              ['22/12/2026', '1651418', '', 'Dr Mohammed Asif', 'YourGP', '$1.00'],
+              ['22/12/2026', '1651420', '', 'Dr Mohammed Asif', 'YourGP', '$1.00'],
+            ],
+          },
+        },
+        {
+          id: 'reception-to-advise',
+          label: 'Reception to Advise',
+          status: 'good',
+          current: 5,
+          previous: 6,
+          target: 'All entries should have a call daily. No RTAs older than a week.',
+          description: 'There are 0 RTAs older than 7 days.',
+          history: ['average', 'average', 'good', 'good', 'good', 'good', 'average', 'good'],
+          trend: trend(weekLabels(51, 69), [7, 6, 4, 2, 0, 3, 1, 3, 4, 5, 1, 5, 2, 0, 2, 2, 0, 6, 5]),
+          // Follow up inbox, action "Reception to advise", status "Nil
+          // status". The test record (dated 3rd Dec, Crace) is excluded at
+          // Joshua's request. Nothing is over 7 days (the oldest real row is
+          // 16th Dec, 6 days old); five rows are dated 16th-18th Dec (in
+          // period) and three are dated 20th/22nd Dec (next-period).
+          rawDataTable: {
+            overdueRule: { dateColumn: 'Date checked', thresholdDays: 7, inclusive: true },
+            caption: "This week's Reception to Advise (Best Practice)",
+            columns: [
+              { label: 'Attempts', num: true }, { label: 'Date checked' }, { label: 'Patient' }, { label: 'Location' },
+            ],
+            rows: [
+              [2, '16/12/2026', '', 'Crace4Kids'],
+              [3, '17/12/2026', '', 'Crace4Kids'],
+              [1, '18/12/2026', '', 'Crace4Kids'],
+              [2, '18/12/2026', '', 'Crace4Kids'],
+              [2, '18/12/2026', '', 'Lyneham'],
+              [1, '20/12/2026', '', 'Crace4Kids'],
+              [1, '20/12/2026', '', 'Crace4Kids'],
+              [0, '22/12/2026', '', 'Crace'],
+            ],
+          },
+        },
+        {
+          id: 'unallocated-reports',
+          label: 'Unallocated Reports',
+          status: 'good',
+          current: 0,
+          previous: 4,
+          target: 'Nothing should be over 1 day old.',
+          description: 'There are no unallocated reports over 1 day.',
+          history: ['average', 'average', 'good', 'average', 'average', 'good', 'average', 'good'],
+          // Over-1-day count only, as always. YourGP's list with "Show
+          // unallocated only", to 20th Dec, is empty: last week's four old
+          // letters no longer show. Only items dated 21st/22nd Dec remain,
+          // so none count. Garema's unallocated-reports window isn't on the
+          // remote desktop login used this week, so Garema is recorded as 0
+          // (as it was in #68).
+          trend: trend(weekLabels(51, 69), [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 5, 1, 0, 1, 1, 0, 4, 0]),
+        },
+        {
+          id: 'ereferrals-out',
+          label: 'eReferrals Out',
+          status: 'good',
+          current: 0,
+          previous: 0,
+          target: 'All need to be actioned within 7 days.',
+          description: 'There are no e-Referrals over 7 days.',
+          history: ['average', 'average', 'average', 'average', 'average', 'average', 'good', 'good'],
+          trend: trend(weekLabels(51, 69), [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 6, 6, 6, 1, 1, 1, 0, 0]),
+          trendSecondary: {
+            name: 'Age of oldest eReferral (days)',
+            values: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 169, 177, 182, 189, 196, 203, 210, 0, 0],
+            mode: 'maxAge',
+          },
+          // Garema's own Best Practice, eReferrals from 1st Jan with Hide
+          // Actioned ticked, lists 29 rows (13th May to 3rd Dec), every one
+          // "Waiting for Acknowledgement" - none is "removed / Invalid
+          // namespace", so none counts. YourGP's list from 1st Jan has five
+          // rows, all with a blank status (two are dated 22nd Dec).
+          rawDataTable: {
+            overdueRule: { dateColumn: 'Date', thresholdDays: 7 },
+            caption: "This week's eReferrals over 7 days (Garema)",
+            columns: [
+              { label: 'Date' }, { label: 'Patient' }, { label: 'Provider' }, { label: 'Messaging Provider' },
+              { label: 'Status' }, { label: 'Details' }, { label: 'Location' },
+            ],
+            rows: [],
+          },
+        },
+      ],
+
+      perClinicFolders: [
+        {
+          id: 'faxes-out-folder',
+          label: 'Faxes Out Folder',
+          current: 0,
+          previous: 5,
+          target: 0,
+          status: 'good',
+          history: ['good', 'average', 'good', 'average', 'average', 'average', 'average', 'good'],
+          // Read through RDCMan (G:\Scanner on ygp-ts04). Only files modified
+          // 14th-18th Dec count (subfolders ignored): all three clinic folders
+          // hold subfolders only, no loose files.
+          clinics: [
+            { clinic: 'Crace', current: 0, previous: 1, status: 'good', history4: ['good', 'average', 'average', 'good'] },
+            { clinic: 'Denman', current: 0, previous: 2, status: 'good', history4: ['good', 'good', 'average', 'good'] },
+            { clinic: 'Lyneham', current: 0, previous: 2, status: 'good', history4: ['average', 'good', 'average', 'good'] },
+          ],
+        },
+        {
+          id: 'direct-to-patient-file-folder',
+          label: 'Direct to Patient File Folder',
+          current: 10,
+          previous: 7,
+          target: 0,
+          // Unresolved files count, including persisting pre-period ones;
+          // files dated after 18th Dec don't. Crace: 24th Nov x2, 30th Nov,
+          // 9th Dec, 14th Dec and 16th Dec. Denman: 14th Dec. Lyneham: 19th
+          // Nov, 25th Nov and 1st Dec (two files of 22nd Dec excluded).
+          clinics: [
+            { clinic: 'Crace', current: 6, previous: 4, status: 'average', history4: ['average', 'average', 'average', 'average'] },
+            { clinic: 'Denman', current: 1, previous: 0, status: 'average', history4: ['good', 'good', 'good', 'average'] },
+            { clinic: 'Lyneham', current: 3, previous: 3, status: 'average', history4: ['average', 'average', 'average', 'average'] },
+          ],
+        },
+      ],
+
+      patientClaiming: {
+        label: 'Patient Claiming',
+        subtitle: 'Patients who have not received their rebates since 25th August 2025',
+        current: 116,
+        currentAmount: 11707.30,
+        note: null,
+        clinics: [
+          { clinic: 'Crace', patients: 22, amount: 2859.60 },
+          { clinic: 'Crace4Kids', patients: 45, amount: 3899.15 },
+          { clinic: 'Denman', patients: 37, amount: 3566.95 },
+          { clinic: 'Lyneham', patients: 12, amount: 1381.60 },
+        ],
+        trend4: {
+          labels: ['R66 (1 Dec)', 'R67 (8 Dec)', 'R68 (15 Dec)', 'R69 (22 Dec)'],
+          patients: [113, 115, 118, 116],
+          amounts: [11487.40, 11767.20, 11923.55, 11707.30],
+        },
+      },
+
+      atAGlance: [
+        // Same filters as before (Follow up inbox, read in Best Practice via
+        // RDCMan): Doctor to Advise = "Doctor to advise" + "Nil status";
+        // Urgent (Unbooked) = "Urgent appointment" + "Nil status";
+        // Receptionist to Advise (Contacted) = "Reception to advise" +
+        // "Contacted". Counted by rows, not unique patients.
+        { id: 'doctor-to-advise', label: 'Doctor to Advise (Nil)', value: 0, status: 'good' },
+        { id: 'urgent-unbooked', label: 'Urgent (Unbooked) Appointments', value: 9, status: 'average' },
+        { id: 'receptionist-to-advise', label: 'Receptionist to Advise (Contacted)', value: 2, status: 'average' },
+        {
+          id: 'healthlink-forms-parked',
+          label: 'Healthlink Forms in Parked',
+          value: null,
+          status: null,
+          olderReportOnly: true,
+          note: 'Shown in Report #36 (6th May 2026) as 12; dropped from the "At a Glance" tile by Report #55 and still absent in Reports #56 through #69.',
+        },
+      ],
+
+      hotdocNuas: [
+        {
+          id: 'hotdoc-to-action',
+          label: 'To Action',
+          status: null,
+          current: null,
+          target: 'Less than 5.',
+          olderReportOnly: true,
+          note: 'Tracked with its own traffic light and trend chart through Report #53 (current position 24); by Report #55 it still appears in the raw HotDoc widget (3), by Report #56 (2), Report #57 (4), Report #58, Report #59 (1), Report #60 (7), Report #61 (12) and Report #62 (17) too — still no dedicated tracker card. Not provided for Reports #63 through #66 either; Report #67 (Results Activity screen) showed To Action 2; Report #68 showed To Action 3; Report #69 showed none (0).',
+        },
+        {
+          id: 'hotdoc-to-call',
+          label: 'To Call',
+          status: 'good',
+          current: 45,
+          previous: 47,
+          target: 'Less than 50.',
+          trend: trend(weekLabels(51, 69), [125, 145, 123, 83, 88, 30, 47, 54, 43, 69, 64, 69, 68, 27, 48, 25, 45, 47, 45]),
+          // Read on screen (no PDF needed): 45 To Call rows across two pages
+          // (25 + 20), matching the badge. Phone attempts (3rd of 4 icons)
+          // summed across all 45 rows = 34 (was 10 last week).
+          trendSecondary: {
+            name: 'Calls attempted',
+            values: [null, null, null, null, null, null, null, null, null, null, 40, 35, 58, 20, 38, 22, 39, 10, 34],
+          },
+        },
+        {
+          id: 'hotdoc-unresolved',
+          label: 'Unresolved',
+          status: 'average',
+          current: 10,
+          previous: 10,
+          target: 'Less than 10.',
+          trend: trend(weekLabels(51, 69), [20, 21, 3, 13, 8, 8, 20, 27, 14, 17, 20, 12, 8, 18, 23, 21, 12, 10, 10]),
+        },
+      ],
+      // No commentary supplied this report.
+      hotdocCommentary: null,
+    },
   };
 })();

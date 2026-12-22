@@ -22,6 +22,7 @@ RDCMan). RDCMan scales the 1920x1200 session down to fit its window; this
 module scales the capture back up and scales clicks down.
 """
 import ctypes
+import os
 import time
 from collections import namedtuple
 from pathlib import Path
@@ -36,8 +37,12 @@ import win32ui
 user32 = ctypes.windll.user32
 user32.SetProcessDPIAware()
 
-RDCMAN_TITLE = "Remote Desktop Connection Manager"
-REMOTE_W, REMOTE_H = 1920, 1200
+# Defaults drive RDCMan at 1920x1200. To drive another Remote Desktop window (e.g. Garema's
+# "jump-..." mstsc window, 22 Dec 2026) set RDP_WINDOW_TITLE to part of its title and
+# RDP_REMOTE_W / RDP_REMOTE_H to that session's resolution before importing this module.
+RDCMAN_TITLE = os.environ.get("RDP_WINDOW_TITLE", "Remote Desktop Connection Manager")
+REMOTE_W = int(os.environ.get("RDP_REMOTE_W", 1920))
+REMOTE_H = int(os.environ.get("RDP_REMOTE_H", 1200))
 IMAGES = Path(__file__).resolve().parent / "images"  # reference pictures for find(); none needed yet
 SCALES = (1.0, 0.98, 1.02, 0.96, 1.04)  # resampling to/from the window size blurs a little
 
@@ -120,8 +125,17 @@ def capture(gray=False):
     user32.PrintWindow(top, sdc.GetSafeHdc(), 2)  # PW_RENDERFULLCONTENT
     raw = np.frombuffer(bmp.GetBitmapBits(True), dtype=np.uint8).reshape(h, w, 4)
     win32gui.DeleteObject(bmp.GetHandle()); sdc.DeleteDC(); mdc.DeleteDC(); win32gui.ReleaseDC(top, wdc)
-    remote = raw[it - tt:ib - tt, il - tl:ir - tl, :3]
-    remote = cv2.resize(remote, (REMOTE_W, REMOTE_H), interpolation=cv2.INTER_CUBIC)
+    remote = raw[max(it - tt, 0):ib - tt, max(il - tl, 0):ir - tl, :3]
+    if remote.shape[1] < (ir - il) * 0.98 or remote.shape[0] < (ib - it) * 0.98:
+        # A plain Remote Desktop (mstsc) window with scrollbars shows only part of the
+        # session at 1:1 (22 Dec 2026): paste what is visible at the top-left of a blank
+        # canvas rather than stretching it, so clicks still map 1:1 to remote pixels.
+        canvas = np.zeros((REMOTE_H, REMOTE_W, 3), dtype=np.uint8)
+        hh, ww = min(remote.shape[0], REMOTE_H), min(remote.shape[1], REMOTE_W)
+        canvas[:hh, :ww] = remote[:hh, :ww]
+        remote = canvas
+    else:
+        remote = cv2.resize(remote, (REMOTE_W, REMOTE_H), interpolation=cv2.INTER_CUBIC)
     return cv2.cvtColor(remote, cv2.COLOR_BGR2GRAY) if gray else np.ascontiguousarray(remote)
 
 

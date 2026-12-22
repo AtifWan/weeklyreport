@@ -1033,5 +1033,48 @@
         note: null,
       },
     },
+
+    // Report #69 — every clinic sorted by "Newest" in Google Maps (signed in),
+    // 22 Dec 2026. New reviews are those above the reviews already recorded
+    // in Report #68 (overlap proven for all four clinics). Crace's Graeme
+    // Pound, Patricia Duzevich and Graeme Lindner reviews are edited, but
+    // none was recorded in #67 or #68, so they count as new (Duzevich last
+    // appeared in #66). Denman's reviewer "Megan Wright" is recorded as shown.
+    // Lyneham had no new reviews, so its rolling-20 stays at last report's
+    // 4.85 (today's Newest order would give 4.80). Owner replies are as they
+    // showed when the reviews were read. Every figure confirmed with Joshua.
+    69: {
+      clinics: [
+        { name: 'YourGP@Crace', address: '5 Baratta St, Crace ACT 2911, Australia', rating: 4.8, reviewCount: 1348, rolling20Avg: 4.9, trend: 'unchanged' },
+        { name: 'YourGP@Denman', address: '1B Felstead Vis, Denman Prospect ACT 2611, Australia', rating: 4.8, reviewCount: 414, rolling20Avg: 4.75, trend: 'unchanged' },
+        { name: 'YourGP@Lyneham', address: '62 Brigalow St, Lyneham ACT 2602, Australia', rating: 4.8, reviewCount: 236, rolling20Avg: 4.85, trend: 'unchanged' },
+        { name: 'Garema Place Surgery', address: 'Florina Building, 1 Garema Pl, Canberra ACT 2601, Australia', rating: 4.3, reviewCount: 148, rolling20Avg: 4.95, trend: 'decreased' },
+      ],
+      weekReviews: [
+        { author: "Graeme Pound", site: 'Crace', reviewerMeta: "2 reviews", rating: 5, when: 'Edited 4 days ago', isNew: true, text: null, ownerReply: "Hi Graeme! Thank you for the 3-time 5-star review!!!! We really appreciate it. :)" },
+        { author: "Patricia Duzevich", site: 'Crace', reviewerMeta: "2 reviews", rating: 5, when: 'Edited 4 days ago', isNew: true, text: null, ownerReply: "Thank you for taking the time to leave us with another 5 star rating Patricia!" },
+        { author: "Graeme Lindner", site: 'Crace', reviewerMeta: "2 reviews", rating: 5, when: 'Edited 5 days ago', isNew: true, text: "My doctor was very thorough and understanding including some suggestions for alternate treatments for my condition.", ownerReply: "Thanks Graeme, being thorough and open to alternative treatments is a good combination in a GP, and we're glad your doctor offered both. Good to know the visit left you feeling understood." },
+        { author: "Megan Wright", site: 'Denman', reviewerMeta: "Local Guide · 19 reviews · 5 photos", rating: 5, when: '6 days ago', isNew: true, text: null, ownerReply: "So kind to give a 5-star review. Thanks!" },
+        { author: "Branka Brkic", site: 'Garema', reviewerMeta: "", rating: 5, when: '18 hours ago', isNew: true, text: "I saw Dr Felicity Donoghy this morning and always very impressed. I’ve been seeing Dr Donoghy over 15 years in the same surgery. She is very thorough and willing to listen and give the best advice. She clearly outlined next steps and was pleasant to deal with. The Garema Surgery is very well managed with an efficient reception team and nursing staff. I have always been able to get an appointment if I urgently need one. I feel very lucky to be in this practice. I can’t recommend this practice higly enough.", ownerReply: "Fifteen years with Dr Donaghy is a long run, Branka, and we're glad it's still going so well. Thanks for the kind words about the Garema reception and nursing team too." },
+        { author: "Paul Davies", site: 'Garema', reviewerMeta: "8 reviews", rating: 5, when: '21 hours ago', isNew: true, text: "Dr Lay was very professional and personable and I was more than happy with the service she gave.", ownerReply: "Hi Paul, thank you for the lovely feedback about Dr Lay. We're so glad you were happy with your visit, and we'll pass your comments on to her." },
+        { author: "Peter Kirubaithilakan", site: 'Garema', reviewerMeta: "7 reviews", rating: 5, when: '3 days ago', isNew: true, text: "Good Doctor and professional service. Trustworthy doctors. Thanks for your service.", ownerReply: "Thanks Peter, trustworthy is a big word for a doctor to earn, so we're glad you feel that about the team. Appreciate you taking the time to write." },
+        { author: "Margaret Moore", site: 'Garema', reviewerMeta: "", rating: 4, when: '3 days ago', isNew: true, text: null, ownerReply: "Hi Margaret! Appreciate that you took the time to leave us a rating. Thank you so much!" },
+        { author: "Graeme", site: 'Garema', reviewerMeta: "Local Guide · 72 reviews", rating: 5, when: 'Edited 4 days ago', isNew: true, text: "All doctors who I’ve seen here over the years have been excellent and thoroughly professional and supportive. They all listened to my exact issues and did so with the utmost care. The Telehealth services provided are outstanding as well, doctor Daniel Mogg was fantastic and caring.", ownerReply: "Dr Mogg gets to enjoy the new part of this one, Graeme. Thanks for coming back to add the telehealth and his name, and for sticking with us all these years." },
+        { author: "Steve Clarke", site: 'Garema', reviewerMeta: "12 reviews · 2 photos", rating: 5, when: '5 days ago', isNew: true, text: "I’ve been going to Gareema Surgery for over 26 years and have seen a range of doctors over that time. I have great faith in the care they have given me and have always fitted me in, in an emergency. Thankyou", ownerReply: "26 years is a long stretch, Steve, so thank you for trusting us with your care for that long. We're glad the Garema team has always found a spot for you when it was urgent." },
+        { author: "Michelle McLean", site: 'Garema', reviewerMeta: "1 review", rating: 5, when: '5 days ago', isNew: true, text: "Dr Donahy is a very experienced and excellent doctor", ownerReply: "Dr Donaghy gets to enjoy this one, Michelle. \"Very experienced\" is a fair description, and we're glad you've found that for yourself. Thanks for taking the time to write." },
+      ],
+      documentAudit: {
+        labels: [
+          'R51 (18 Aug)', 'R52 (25 Aug)', 'R53 (1 Sep)',
+          'R54 (8 Sep)', 'R55 (16 Sep)', 'R56 (22 Sep)', 'R57 (29 Sep)', 'R58 (7 Oct)', 'R59 (14 Oct)', 'R60 (20 Oct)', 'R61 (27 Oct)', 'R62 (3 Nov)', 'R63 (10 Nov)', 'R64 (17 Nov)', 'R65 (24 Nov)', 'R66 (1 Dec)', 'R67 (8 Dec)', 'R68 (15 Dec)', 'R69 (22 Dec)',
+        ],
+        values: [790, 774, 821, 819, 766, 783, 681, 479, 628, 579, 740, 917, 722, 785, 784, 878, 722, 700, 687],
+        // Read from Care GP Samantha's Document Audit page (default 7-day
+        // range, 15 Dec – 22 Dec): the "Imported" total (687: Uploader 322,
+        // Email 329, Manual 36) — not the 908 total, which also counts 182
+        // deleted and 28 reviewing documents. Confirmed with Joshua.
+        note: null,
+      },
+    },
   };
 })();
